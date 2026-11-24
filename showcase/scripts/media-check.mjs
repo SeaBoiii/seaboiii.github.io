@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import ffmpeg from 'ffmpeg-static';
 import { spawn } from 'node:child_process';
 const base = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const dir = path.join(base, 'public/showcase-assets/media');
+const assets = path.join(base, 'public/showcase-assets');
 async function run(args) {
   return new Promise((resolve, reject) => {
     const proc = spawn(ffmpeg, ['-hide_banner', '-loglevel', 'error', ...args], { windowsHide: true, stdio: ['ignore', 'ignore', 'pipe'] });
@@ -14,11 +14,15 @@ async function run(args) {
   });
 }
 await fs.mkdir(path.join(base, 'qa'), { recursive: true });
-const clips = (await fs.readdir(dir)).filter((f) => /\.(mp4|webm)$/.test(f));
 const results = [];
-for (const file of clips) {
-  await run(['-i', path.join(dir, file), '-f', 'null', '-']);
-  results.push({ file, bytes: (await fs.stat(path.join(dir, file))).size, full_decode: 'passed' });
+for (const directory of ['media', 'studies']) {
+  const dir = path.join(assets, directory);
+  const clips = (await fs.readdir(dir)).filter(file => /\.(mp4|webm)$/.test(file));
+  for (const file of clips) {
+    const source = path.join(dir, file);
+    await run(['-i', source, '-f', 'null', '-']);
+    results.push({ file: directory === 'media' ? file : directory + '/' + file, bytes: (await fs.stat(source)).size, full_decode: 'passed' });
+  }
 }
-await fs.writeFile(path.join(base, 'qa/media-verification.json'), JSON.stringify({ date: '2026-10-07', results }, null, 2) + '\n');
+await fs.writeFile(path.join(base, 'qa/media-verification.json'), JSON.stringify({ date: new Date().toISOString().slice(0, 10), results }, null, 2) + '\n');
 console.log(JSON.stringify(results));

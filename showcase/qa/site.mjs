@@ -140,12 +140,12 @@ async function axe(label,target = page) {
   report.accessibility.push({ label,violations });
   check(!violations.length,label + ' has no WCAG A/AA violations',violations);
 }
-async function steadyDraws(target = page) {
-  // Short sampling windows measure suspension rather than pixel appearance.
+async function stableStudyTime(target = page) {
+  const video = target.locator('[data-study-frame] video');
   await target.waitForTimeout(150);
-  const before = await target.evaluate(() => window.__qa.draws);
+  const before = await video.evaluate(element => element.currentTime);
   await target.waitForTimeout(250);
-  const after = await target.evaluate(() => window.__qa.draws);
+  const after = await video.evaluate(element => element.currentTime);
   return {before,after};
 }
 try {
@@ -189,15 +189,19 @@ try {
     }
     check(logoIds.length === new Set(logoIds).size,'SVG definition and title IDs are unique across all 12 marks');
     report.measurements.logoBytes = bytes;
-    const assets = await page.locator('main > section img,main > section source').evaluateAll(elements => elements.flatMap(element => [element.getAttribute('src'),element.getAttribute('srcset')]).filter(src => src?.startsWith('/')));
+    const assets = await page.locator('main > section img,main > section source').evaluateAll(elements => elements.flatMap(element => [
+      element.getAttribute('src'),
+      ...(element.getAttribute('srcset') || '').split(',').map(candidate => candidate.trim().split(/\s+/)[0]),
+    ]).filter(src => src?.startsWith('/')));
     for(const path of new Set(assets)) check((await context.request.head(base+path)).status() === 200,'Homepage media resolves: '+path);
     await screenshot('desktop-hero');
   });
   await group('Hero controls and five scroll-driven chapters',async () => {
     await home();
-    await page.waitForSelector('[data-scene-status="ready"],[data-scene-status="fallback"]',{timeout:30000});
-    const status = await page.locator('[data-scene-status]').getAttribute('data-scene-status');
-    check(status === 'ready','Default desktop renders the interactive 3D workbench',{status});
+    const study = page.locator('[data-study-frame]');
+    await study.locator('img').evaluate(image => image.decode());
+    check(await study.locator('video').evaluate(video => !video.currentSrc),'Cold load uses a still before motion input');
+    check(await page.locator('#project-index a[href^="/work/"]').count() === 6,'Directory links directly to all six case studies');
     for(const world of ['lens','circuit','book']) {
       await chapter('hero',.03);
       await pointerClick(page.locator('[data-workbench-select="'+world+'"]'));
@@ -224,10 +228,21 @@ try {
       if(key === 'hero') check(snapshots[0].selected === 'lens' && snapshots[1].selected === 'book','Hero scroll changes the rendered world from Lens to Book');
       if(key === 'career') check(snapshots[0].selected === '0' && snapshots[1].selected === '2','Career scroll reveals bring-up then recognition');
     }
+    for (const [progress,file] of [[.2,'camera'],[.53,'chip'],[.84,'novel'],[.14,'camera']]) {
+      await chapter('hero',progress);
+      await page.waitForFunction(({progress,file}) => {
+        const frame = document.querySelector('[data-study-frame]');
+        const video = frame.querySelector('video');
+        const expected = ((progress * 3) % 1) * (video.duration - 1/24);
+        return frame.dataset.study === file && frame.dataset.videoVisible === 'true' &&
+          !video.seeking && Math.abs(video.currentTime - expected) < .13;
+      },{progress,file});
+    }
+    check(true,'Forward and reverse scroll present the matching decoded camera, chip and novel frames');
     const events = await page.evaluate(() => window.__qa.chapters);
     check(['hero','career','projects','writing','experiments'].every(key => events.some(event => event.key === key && event.active && event.progress > .1)),'All five chapters emit active progress events');
     const draw = await page.evaluate(() => ({count:window.__qa.draws,hooks:window.__qa.hooks}));
-    check(draw.count > 0,'Interactive scene performs actual WebGL draws',draw);
+    check(draw.count === 0 && await page.locator('[data-study-frame] canvas').count() === 0,'The object studies perform zero WebGL draws',draw);
     report.measurements.desktopUnthrottled = await page.evaluate(() => ({cls:window.__qa.cls,lcp:window.__qa.lcp,transferBytes:performance.getEntriesByType('resource').reduce((sum,entry) => sum+entry.transferSize,0)}));
     for(const [key,name] of [['career','desktop-career'],['writing','desktop-writing'],['experiments','desktop-experiments']]) { await chapter(key,.7); await screenshot(name); }
   });
@@ -555,12 +570,12 @@ try {
   });
   await group('Background suspension and manual modal video controls',async () => {
     await home();
-    await page.waitForSelector('[data-scene-status="ready"]',{timeout:30000});
+    await page.locator('[data-study-frame] img').evaluate(image => image.decode());
     await chapter('hero',.14); await page.mouse.move(1180,320);
     await pointerClick(page.locator('[data-hero-phase="lens"] [data-project-open="icm-buddy"]'));
     await activeModal('icm-buddy');
-    const draw = await steadyDraws();
-    check(draw.before === draw.after,'Opening a dialog suspends the visible WebGL draw loop',draw);
+    const draw = await stableStudyTime();
+    check(draw.before === draw.after,'Opening a dialog holds the study frame',draw);
     check(await page.locator('main > section video').evaluateAll(videos => videos.every(video => video.paused)),'Background demonstration videos pause while a dialog is open');
     await page.keyboard.press('Escape'); await closed();
     await jump('icm-buddy');
@@ -588,8 +603,8 @@ try {
     await pointerClick(page.locator('[data-motion-toggle]'));
     await page.waitForFunction(() => document.documentElement.dataset.motion === 'on');
     await page.locator('#contact').scrollIntoViewIfNeeded(); await frames(page,3);
-    const offscreen = await steadyDraws();
-    check(offscreen.before === offscreen.after,'Workbench draw loop stops when its chapter is offscreen',offscreen);
+    const offscreen = await stableStudyTime();
+    check(offscreen.before === offscreen.after,'The study remains stationary outside the opening chapter',offscreen);
     check(await page.locator('main > section video').evaluateAll(videos => videos.every(video => video.paused)),'Offscreen background videos stop');
   });
   await group('Motion toggles preserve visible content and horizontal pane',async () => {
@@ -665,7 +680,7 @@ try {
     const touch = await newPage({hasTouch:true,isMobile:true,viewport:size});
     await home(touch.page);
     check(await touch.page.evaluate(() => matchMedia('(pointer:coarse)').matches),'Touch scenario actually uses a coarse pointer');
-    check(await touch.page.locator('html').getAttribute('data-cinematic') === 'off' && await touch.page.locator('.hero').evaluate(element => getComputedStyle(element).position !== 'sticky'),'A wide touch viewport still uses unpinned chapters');
+    check(await touch.page.locator('html').getAttribute('data-cinematic') === 'off' && await touch.page.locator('.object-intro').evaluate(element => getComputedStyle(element).position !== 'sticky'),'A wide touch viewport still uses unpinned chapters');
     await closeContext(touch.context);
     const reduced = await newPage({reducedMotion:'reduce'});
     await home(reduced.page);
@@ -685,6 +700,39 @@ try {
     check(new URL(noJS.page.url()).pathname === '/work/icm-buddy/' && await noJS.page.locator('h1').count() === 1 && await noJS.page.locator('.case-section').count() >= 3,'Ordinary project link opens complete fallback detail without JavaScript');
     await closeContext(noJS.context);
   });
+  await group('Touch study scrubbing and missing-film fallback',async () => {
+    const phone = await newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+    const requests = [];
+    phone.page.on('request', req => requests.push(req.url()));
+    await home(phone.page);
+    await phone.page.locator('.intro-actions a').first().waitFor();
+    check(!requests.some(url=>/studies\/.*\.mp4/.test(url)), 'A phone initially requests only a responsive poster');
+    for (const [file, progress] of [['chip',.5],['novel',.81]]) {
+      await phone.page.evaluate(progress => {
+        const plate = document.querySelector('[data-study-frame]').getBoundingClientRect();
+        const start = innerHeight * .51;
+        scrollTo({top:scrollY + plate.top - start + progress*(start+plate.height*.37),behavior:'instant'});
+      },progress);
+      await phone.page.waitForFunction(file => {
+        const frame = document.querySelector('[data-study-frame]');
+        return frame.dataset.study === file && frame.dataset.videoVisible === 'true' && frame.querySelector('video').currentTime > .1;
+      },file);
+    }
+    check(requests.filter(url=>/studies\/.*\.mp4/.test(url)).every(url=>url.endsWith('-small.mp4')), 'Phone touch scrolling selects the smaller motion clips');
+    await closeContext(phone.context);
+    const broken = await newPage();
+    await broken.page.route('**/studies/chip.mp4', route => route.abort());
+    await home(broken.page);
+    await broken.page.locator('[data-workbench-select="circuit"]').click();
+    await broken.page.waitForFunction(() => {
+      const frame = document.querySelector('[data-study-frame]');
+      return frame.dataset.study === 'chip' && frame.dataset.videoVisible !== 'true' && frame.querySelector('img').complete && !frame.querySelector('video').hasAttribute('src');
+    });
+    await broken.page.locator('[data-workbench-select="book"]').click();
+    await broken.page.waitForFunction(()=>document.querySelector('[data-study-frame] video').currentTime > .1);
+    check(true, 'A failed clip keeps its poster and the next subject still plays');
+    await closeContext(broken.context);
+  });
   await group('Capability checks avoid heavy scene downloads',async () => {
     for(const mode of ['no-webgl','save-data']) {
       const init = mode === 'no-webgl' ? () => {
@@ -694,11 +742,18 @@ try {
       const fallback = await newPage({},init);
       const requests = [];
       fallback.page.on('request',request => requests.push(request.url()));
-      await home(fallback.page); await fallback.page.waitForSelector('[data-scene-status="fallback"]'); await frames(fallback.page,4);
+      await home(fallback.page); await fallback.page.locator('[data-study-frame] img').evaluate(image => image.decode()); await frames(fallback.page,4);
       await fallback.page.waitForFunction(() => { const image=document.querySelector('.workbench-fallback'); return image.complete && image.naturalWidth > 0; });
-      check(await fallback.page.locator('.workbench-fallback').evaluate(image => getComputedStyle(image).opacity === '1' && image.complete && image.naturalWidth > 0) && await fallback.page.locator('.workbench-canvas canvas').count() === 0,'Capability fallback keeps the loaded visible poster: '+mode);
+      check(await fallback.page.locator('.workbench-fallback').evaluate(image => getComputedStyle(image).opacity === '1' && image.complete && image.naturalWidth > 0) && await fallback.page.locator('[data-study-frame] canvas').count() === 0,'Capability fallback keeps the loaded visible poster: '+mode);
       const heavy = requests.filter(url => heavyChunk(url) || sceneRequests.has(url));
       check(!heavy.length,'Capability check skips the heavy WebGL chunk: '+mode,heavy);
+      await fallback.page.locator('[data-workbench-select="book"]').click();
+      if(mode === 'no-webgl') {
+        await fallback.page.waitForFunction(() => document.querySelector('[data-study-frame] video').currentTime > .1);
+        check(true,'The novel film plays without WebGL');
+      } else {
+        check(!requests.some(url => /studies\/.*\.mp4/.test(url)), 'Save Data selects the novel poster without a video request');
+      }
       if(mode === 'save-data') {
         await fallback.page.locator('[data-project-stage="icm-buddy"] video').scrollIntoViewIfNeeded(); await frames(fallback.page,4);
         check(await fallback.page.locator('main > section video').evaluateAll(videos => videos.every(video => video.paused)),'Save Data prevents decorative video autoplay');

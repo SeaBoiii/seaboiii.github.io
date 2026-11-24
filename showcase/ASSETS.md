@@ -103,3 +103,7 @@ Tiny AI's physical example tiles, classifier and output node are native CSS geom
 | Train a Tiny AI, AI Rover Challenge, AMD Chip Challenge, Crosswinds in Sapa | New original vector compositions: converging example nodes, sensor rover, modular chip and mountain/wind paths. |
 
 The independent project marks do not use AMD’s corporate logo. The actual employer identity remains in the career section. New logos were checked as XML and rendered together on a dark contact sheet; asset requests passed.
+
+## Camera, chip and novel studies
+
+The homepage uses three original Blender Cycles models. The chip is an illustrative package, and the novel uses the original The Ledger of Ash cover from the library. Each has two WebP stills and two silent H.264 motion clips under `public/showcase-assets/studies/`. Run `npm run media:workbench` in `showcase` to rebuild them. The earlier workbench films remain in the About section.

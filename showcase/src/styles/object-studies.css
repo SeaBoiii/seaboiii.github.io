@@ -1,0 +1,83 @@
+/* The plate is composed like a studio photograph. The controls share its edge. */
+html[data-page=home] .object-intro {
+  display: grid;
+  align-content: center;
+  min-height: calc(100svh - var(--header-height));
+  padding-block: clamp(34px, 6vh, 76px);
+  background: var(--carbon);
+}
+html[data-cinematic=on] .object-chapter { height: 240svh; }
+.intro-spread {
+  display: grid;
+  grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
+  gap: clamp(36px, 5vw, 100px);
+  align-items: center;
+}
+html[data-page=home] .intro-type .hero-role {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0 0 clamp(20px, 4vh, 40px);
+}
+.intro-type .hero-role span { display: block; color: var(--text); font-weight: 600; font-size: 18px; }
+.intro-type h1 { font-size: clamp(62px, 6.85vw, 116px); line-height: .98; letter-spacing: -.065em; }
+.intro-summary { max-width: 37ch; color: var(--muted); margin: 28px 0; line-height: 1.65; font-size: clamp(16px, 1.24vw, 20px); }
+.intro-actions { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+.study-gallery { margin: 0; min-width: 0; }
+.study-frame {
+  position: relative;
+  width: min(100%, calc(72svh * 1.23));
+  aspect-ratio: 960 / 780;
+  background: var(--surface);
+  overflow: hidden;
+  margin-inline: auto;
+}
+.study-frame img, .study-frame video { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.study-frame video { opacity: 0; pointer-events: none; }
+.study-frame[data-video-visible=true] video { opacity: 1; }
+.study-gallery figcaption { margin: 0 auto; width: min(100%, calc(72svh * 1.23)); }
+.study-switch { display: flex; gap: 4px; border-bottom: 1px solid var(--line); }
+.study-switch button {
+  display: inline-flex; align-items: center; gap: 9px; min-height: 46px;
+  color: var(--muted); background: transparent; border: 0; padding: 8px 16px;
+  font: inherit; font-size: 14px; cursor: pointer;
+}
+.study-switch button:first-child { padding-left: 0; }
+.study-dot { width: 7px; height: 7px; border: 1px solid currentColor; border-radius: 50%; }
+.study-switch button[aria-pressed=true] { color: var(--text); }
+.study-switch button[aria-pressed=true] .study-dot { background: var(--copper); border-color: var(--copper); }
+.study-notes { padding: 13px 0 0; min-height: 76px; }
+.study-notes [data-hero-phase]:not([hidden]) { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 3px 14px; }
+.study-notes strong { color: var(--text); font-size: 17px; font-weight: 550; }
+.study-notes p { grid-column: 1; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.study-notes a { grid-column: 2; grid-row: 1 / 3; align-self: center; font-size: 13px; }
+html:not(.js) .study-switch { display: none; }
+.project-directory { padding-block: clamp(48px,7vw,100px); scroll-margin-top: var(--header-height); }
+.project-directory h2 { font-size: clamp(34px,4vw,58px); letter-spacing: -.045em; margin-bottom: 24px; }
+.project-directory ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); column-gap: 30px; }
+.project-directory li { border-top: 1px solid var(--line); }
+.project-directory a { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 94px; padding: 16px 0; text-decoration: none; }
+.directory-copy { display: grid; gap: 6px; }
+.directory-copy strong { color: var(--text); font-size: 18px; }
+.directory-copy span { color: var(--muted); font-size: 14px; }
+.directory-arrow { color: var(--copper); font-size: 21px; }
+.project-directory a:hover strong, .project-directory a:focus-visible strong { text-decoration: underline; text-underline-offset: .18em; }
+@media (min-width: 900px) and (max-height: 800px) {
+  .study-frame, .study-gallery figcaption { width: min(100%, calc(64svh * 1.23)); }
+}
+@media (max-width: 899px) {
+  html[data-page=home] .object-intro { min-height: 0; padding-block: 34px 38px; }
+  .intro-spread { grid-template-columns: 1fr; gap: 30px; max-width: 690px; }
+  html[data-page=home] .intro-type .hero-role { margin-bottom: 19px; }
+  .intro-type h1 { font-size: clamp(53px,9vw,80px); }
+  .intro-summary { margin: 18px 0; max-width: 43ch; }
+  .study-frame, .study-gallery figcaption { width: 100%; }
+  .project-directory ul { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 550px) {
+  .intro-actions { gap: 20px; }
+  .study-notes [data-hero-phase]:not([hidden]) { display: block; }
+  .study-notes p { margin: 3px 0 6px; }
+  .study-notes { min-height: 108px; }
+  .project-directory ul { grid-template-columns: 1fr; }
+  .project-directory a { min-height: 76px; }
+}

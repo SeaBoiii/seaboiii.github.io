@@ -1,14 +1,22 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Workbench from '../components/Workbench';
+import ObjectStudies from '../components/ObjectStudies.astro';
 import DemoVideo from '../components/DemoVideo.astro';
 import ProjectDialogs from '../components/ProjectDialogs.astro';
 import ProjectPreview from '../components/ProjectPreview.astro';
 import { profile, career, projects, experiments, books } from '../data/content';
 import '../styles/cinema.css';
+import '../styles/object-studies.css';
 import '../styles/project-reel.css';
 import '../styles/library-project.css';
-const marquee = ['Silicon brought to life', 'Ideas made tangible', 'Stories worth entering'];
+const projectIndexCopy: Record<string, string> = {
+  'icm-buddy': 'Program the movement of a camera lens.',
+  'train-a-tiny-ai': 'Teach a classifier by drawing examples.',
+  'ai-rover': 'Guide a virtual rover through five missions.',
+  'classility': 'Explore a character class through a quiz.',
+  'novels-library': 'Find a story in my fiction catalogue.',
+  'crosswinds-in-sapa': 'Make a choice in an illustrated prologue.',
+};
 const credits = [
   { role: 'Made by', names: ['Aleem Siddique'] },
   { role: 'Day job', names: [career.role + ', AMD'] },
@@ -18,33 +26,32 @@ const credits = [
 ];
 ---
 <Layout title="Aleem Siddique — Rough edges. Precise work." description="Product Development Engineer at AMD, independent builder and author. Explore Aleem Siddique’s engineering, interactive experiments and fictional worlds.">
-  <section id="workbench" class="chapter hero-chapter" data-workbench data-scroll-chapter="hero" data-scene="Sc. 01 · The opening" aria-label="Introduction and three-world creative journey">
-    <div class="chapter-pin hero">
-      <div class="workbench-stage"><Workbench covers={books.map(book => book.image)} client:visible /></div>
-      <div class="hero-grade" aria-hidden="true"></div>
-      <div class="hero-copy wrap">
-        <p class="hero-role"><span class="hero-name">Aleem Siddique</span>Product Development Engineer at AMD</p>
-        <h1><span class="title-line">Rough edges.</span><br /><span class="title-line">Precise work.</span></h1>
-        <p class="hero-intro">An engineer’s instinct. A builder’s restlessness. A writer’s imagination. There is always more beneath the surface.</p>
-        <div class="hero-phases">
-          <p data-hero-phase="lens"><strong>Curiosity is the raw material.</strong>I follow an idea far enough to make something real. <a href="/work/icm-buddy/" data-project-open="icm-buddy">Discover ICM Buddy</a></p>
-          <p data-hero-phase="circuit" hidden><strong>The detail makes the difference.</strong>From silicon bring-up to systems you can explore. <a href="#experience">Meet the engineer</a></p>
-          <p data-hero-phase="book" hidden><strong>Another side. Another world.</strong>Fiction built with the same care, one word at a time. <a href="/novel/">Enter my library</a></p>
+  <section id="workbench" class="chapter object-chapter" data-workbench data-scroll-chapter="hero" aria-label="Introduction and object studies">
+    <div class="chapter-pin object-intro">
+      <div class="intro-spread wrap">
+        <div class="intro-type">
+          <p class="hero-role"><span>Aleem Siddique</span>Product Development Engineer at AMD</p>
+          <h1>Rough edges.<br />Precise work.</h1>
+          <p class="intro-summary">At AMD I help bring semi-custom silicon into production. Outside the lab, I build camera tools, teach AI in the browser, and write fiction.</p>
+          <div class="intro-actions">
+            <a class="button button-primary" href="#project-index">Browse projects</a>
+            <a class="text-link" href="/novel/">Read my fiction</a>
+          </div>
         </div>
-        <div class="hero-actions"><a class="button button-primary" href="#work">Explore my work</a><a class="text-link" href="#experience">Experience</a></div>
+        <ObjectStudies />
       </div>
-      <div class="hero-base wrap">
-        <div class="scene-selector" aria-label="Choose a side"><button data-workbench-select="lens" aria-pressed="true">Curiosity</button><button data-workbench-select="circuit" aria-pressed="false">Precision</button><button data-workbench-select="book" aria-pressed="false">Worlds</button></div>
-        <p class="scene-caption" aria-live="polite"><span data-focus-caption="lens">The instinct to explore</span><span data-focus-caption="circuit" hidden>The craft beneath the surface</span><span data-focus-caption="book" hidden>The worlds on the other side</span></p>
-        <span class="scroll-hint" aria-hidden="true">A few sides of me <span>↓</span></span>
-      </div>
-      <div class="chapter-meter" aria-hidden="true"></div>
     </div>
   </section>
-  <div class="cine-marquee" aria-hidden="true"><div class="marquee-track">{[0, 1].map(() => <span class="marquee-run">{marquee.map(word => <span>{word}<i>✦</i></span>)}</span>)}</div></div>
+  <nav class="project-directory wrap" id="project-index" aria-labelledby="directory-title">
+    <h2 id="directory-title">Browse projects</h2>
+    <ul>{projects.map(project => <li><a href={'/work/' + project.slug + '/'}>
+      <span class="directory-copy"><strong>{project.title}</strong><span>{projectIndexCopy[project.slug]}</span></span>
+      <span class="directory-arrow" aria-hidden="true">↗</span>
+    </a></li>)}</ul>
+  </nav>
   <section id="experience" class="chapter career-chapter" data-scroll-chapter="career" data-scene="Sc. 02 · The day job" aria-labelledby="experience-title">
     <div class="chapter-pin wrap career-layout">
-      <div class="career-heading"><p class="scene-slate" aria-hidden="true" data-reveal="line"><span>Scene 02</span>INT. The lab · Day</p><p class="section-label" data-reveal="line">The day job</p><h2 id="experience-title" data-reveal="title">Making<br />silicon<br />work.</h2><p class="section-deck" data-reveal>Good engineering lives in the details, and in the trade-offs you find a way through.</p>
+      <div class="career-heading"><p class="scene-slate" aria-hidden="true" data-reveal="line"><span>Scene 02</span>INT. The lab · Day</p><p class="section-label" data-reveal="line">The day job</p><h2 id="experience-title" data-reveal="title">Making<br />silicon<br />work.</h2><p class="section-deck" data-reveal>I help bring semi-custom silicon into production at AMD. My technical paper earned second place at the 2024 Asia Technological Showcase.</p>
         <svg class="silicon-emblem" viewBox="0 0 320 320" aria-hidden="true"><g fill="none" stroke="currentColor"><rect x="76" y="76" width="168" height="168" rx="5"/><rect x="104" y="104" width="112" height="112" rx="2"/><path d="M126 126h68v68h-68Z M138 138h44v44h-44Z"/>{Array.from({length:8},(_,i)=><g><path d={'M'+(94+i*19)+' 48v28 M'+(94+i*19)+' 244v28'}/><path d={'M48 '+(94+i*19)+'h28 M244 '+(94+i*19)+'h28'}/></g>)}</g></svg>
       </div>
       <div class="career-story" data-reveal><div class="career-role"><span class="amd-mark">AMD <svg width="22" height="22" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h14v14h-5V8H3Zm0 8h6v6H3Z" fill="currentColor"/></svg></span><div><h3>{career.role}</h3><p>{career.dates}</p></div></div>
@@ -91,7 +98,7 @@ const credits = [
       <div class="experiment-grid" data-reveal>{experiments.map((experiment,index)=><article class="experiment-tile" data-spotlight style={'--project-accent:'+experiment.accent+';--mark-turn:'+(index%2 ? -10:10)+'deg;--mark-rise:'+(index%3)*18+'px'}><a href={experiment.href} data-project-open={experiment.slug} class="experiment-mark" tabindex="-1" aria-hidden="true"><img src={experiment.logo} alt="" width="112" height="112" loading="lazy"/></a><div class="experiment-copy"><p class="project-category">{experiment.category}</p><h3><a href={experiment.href} data-project-open={experiment.slug}>{experiment.title}</a></h3><p>{experiment.description}</p><div class="experiment-actions"><a class="text-link" href={experiment.href} data-project-open={experiment.slug} aria-label={'Explore '+experiment.title}>Explore details</a><a class="source-link" href={experiment.code} target="_blank" rel="noopener noreferrer" aria-label={'View '+experiment.title+' source'}>Source</a></div></div></article>)}</div>
     </div>
   </section>
-  <section class="about-section wrap section-pad" data-scene="Sc. 06 · Close-up" aria-labelledby="about-title"><div class="portrait-frame" data-reveal="wipe"><img src="/showcase-assets/media/portrait.webp" alt="Aleem Siddique" width="700" height="800" loading="lazy"/></div><div class="about-copy"><p class="scene-slate" aria-hidden="true" data-reveal="line"><span>Scene 06</span>Close-up</p><p class="section-label" data-reveal="line">A thread through it all</p><h2 id="about-title" data-reveal="title">Curiosity<br />came first.</h2><p>{profile.about}</p><p class="qualification">{profile.qualification}</p><a class="text-link" href={profile.linkedin} target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a><details class="motion-study"><summary>Watch the workbench motion study</summary><DemoVideo mp4="/showcase-assets/media/workbench-render.mp4" webm="/showcase-assets/media/workbench-render.webm" poster="/showcase-assets/media/workbench-poster.webp" label="A motion study of the actual interactive 3D scene"/><p>Rendered from the interactive scene.</p><details><summary>See the studio interpretation</summary><DemoVideo mp4="/showcase-assets/media/workbench-film.mp4" webm="/showcase-assets/media/workbench-film.webm" poster="/showcase-assets/media/workbench-film-poster.webp" label="Studio interpretation of a lens, circuit and book" loop={false}/><p>Generated concept visualization.</p></details></details></div></section>
+  <section class="about-section wrap section-pad" data-scene="Sc. 06 · Close-up" aria-labelledby="about-title"><div class="portrait-frame" data-reveal="wipe"><img src="/showcase-assets/media/portrait.webp" alt="Aleem Siddique" width="700" height="800" loading="lazy"/></div><div class="about-copy"><p class="scene-slate" aria-hidden="true" data-reveal="line"><span>Scene 06</span>Close-up</p><p class="section-label" data-reveal="line">A thread through it all</p><h2 id="about-title" data-reveal="title">Curiosity<br />came first.</h2><p>{profile.about}</p><p class="qualification">{profile.qualification}</p><a class="text-link" href={profile.linkedin} target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a><details class="motion-study"><summary>Watch an earlier workbench study</summary><DemoVideo mp4="/showcase-assets/media/workbench-render.mp4" webm="/showcase-assets/media/workbench-render.webm" poster="/showcase-assets/media/workbench-poster.webp" label="An archival rendering of the earlier interactive workbench"/><p>An earlier exploration of the portfolio’s visual identity.</p><details><summary>See the studio interpretation</summary><DemoVideo mp4="/showcase-assets/media/workbench-film.mp4" webm="/showcase-assets/media/workbench-film.webm" poster="/showcase-assets/media/workbench-film-poster.webp" label="Studio interpretation of a lens, circuit and book" loop={false}/><p>Generated concept visualization.</p></details></details></div></section>
   <section id="contact" class="contact-section section-pad" data-scene="End credits" aria-labelledby="contact-title"><div class="wrap contact-grid"><div><p class="scene-slate" aria-hidden="true" data-reveal="line"><span>End credits</span>Roll it</p><p class="section-label" data-reveal="line">Keep the conversation going</p><h2 id="contact-title" data-reveal="title">What are you<br />curious about?</h2></div><div class="contact-copy" data-reveal><p>A project, a story, a question. I’m always interested in a thoughtful conversation.</p><a class="contact-email" href={'mailto:'+profile.email}>{profile.email}</a><div class="contact-links"><a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a><a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="/novel/">Novel library</a></div></div></div>
     <div class="credits-roll wrap">{credits.map(credit => <div class="credit" data-reveal><p class="credit-role">{credit.role}</p><ul>{credit.names.map(name => <li>{name}</li>)}</ul></div>)}</div>
     <p class="fin" aria-hidden="true" data-reveal="title">Still curious.</p>

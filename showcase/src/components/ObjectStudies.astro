@@ -1,0 +1,28 @@
+---
+import { studies, studyPath } from '../data/studies';
+const first = studies[0];
+---
+<figure class="study-gallery">
+  <div class="study-frame" data-study-frame data-study={first.file}>
+    <img class="workbench-fallback" src={studyPath + first.file + '.webp'}
+      srcset={studyPath + first.file + '-small.webp 560w, ' + studyPath + first.file + '.webp 960w'}
+      sizes="(min-width: 900px) 52vw, 100vw" width="960" height="780" fetchpriority="high" alt={first.alt} />
+    <video muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+  </div>
+  <figcaption>
+    <div class="study-switch" role="group" aria-label="Choose an object study">
+      {studies.map((study, i) =>
+        <button type="button" data-workbench-select={study.world} aria-pressed={i === 0}>
+          <span aria-hidden="true" class="study-dot"></span>{study.name}
+        </button>
+      )}
+    </div>
+    <div class="study-notes">
+      {studies.map((study, i) => <div data-hero-phase={study.world} hidden={i > 0}>
+        <strong data-focus-caption={study.world}>{study.title}</strong>
+        <p>{study.description}</p>
+        <a class="text-link" href={study.link} data-project-open={study.world === 'lens' ? 'icm-buddy' : undefined}>{study.action}</a>
+      </div>)}
+    </div>
+  </figcaption>
+</figure>

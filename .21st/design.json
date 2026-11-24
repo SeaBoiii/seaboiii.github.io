@@ -1,7 +1,7 @@
 {
   "version": 1,
   "project": "Aleem Siddique - cinematic portfolio",
-  "framework": "Astro with isolated React / React Three Fiber islands",
+  "framework": "Static Astro portfolio with native scroll-driven video studies",
   "tokens": {
     "carbon": "#030405",
     "graphite": "#101317",
@@ -15,6 +15,7 @@
     "fiction": "Literata"
   },
   "decisions": [
+    "The homepage foregrounds three Blender-rendered objects: a camera, an illustrative chip package and The Ledger of Ash with its original cover. Responsive stills precede the scroll-driven video. A project directory provides direct routes to all six case studies.",
     "User selected cinematic dark, substantial on-page stories with deeper popouts, a three-world 3D journey and full cinematic desktop scrolling.",
     "Phones retain interactive 3D and the same content in a lighter vertical experience.",
     "One native scroll controller drives five chapters; no replacement routing or animation framework.",

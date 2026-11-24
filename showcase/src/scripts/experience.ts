@@ -1,5 +1,7 @@
+import { createStudyPlayer } from './study-player';
+import { type StudyWorld as World } from '../data/studies';
+
 type ChapterKey = 'hero' | 'career' | 'projects' | 'writing' | 'experiments';
-type World = 'lens' | 'circuit' | 'book';
 interface Chapter {
   element: HTMLElement;
   pin: HTMLElement;
@@ -57,6 +59,10 @@ export function initializeExperience() {
   const stages = [...document.querySelectorAll<HTMLElement>('[data-project-stage]')];
   const beats = [...document.querySelectorAll<HTMLElement>('[data-career-beat]')];
   const sceneButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-workbench-select]')];
+  const studyFrame = document.querySelector<HTMLElement>('[data-study-frame]');
+  const renderStudy = studyFrame ? createStudyPlayer(studyFrame) : undefined;
+  const worldNotes = [...document.querySelectorAll<HTMLElement>('[data-hero-phase]')];
+  let shownWorld: World | undefined;
   const dialogs = new Map([...document.querySelectorAll<HTMLDialogElement>('[data-project-dialog]')].map(dialog => [dialog.dataset.projectDialog!, dialog]));
   const canOpenDialogs = typeof HTMLDialogElement !== 'undefined' && typeof HTMLDialogElement.prototype.showModal === 'function';
   let frame = 0;
@@ -81,7 +87,8 @@ export function initializeExperience() {
   const pausedProgress = new Map<ChapterKey, number>();
   const motionEnabled = () => html.dataset.motion !== 'off';
   const cinematic = () => html.dataset.cinematic === 'on';
-  const headerHeight = () => header?.getBoundingClientRect().height ?? 72;
+  let measuredHeader = header?.offsetHeight ?? 72;
+  const headerHeight = () => measuredHeader;
   const railDistance = () => Math.max(0, (track?.scrollWidth ?? 0) - (viewport?.clientWidth ?? 0));
   const geometryKey = () => `${innerWidth}:${innerHeight}:${html.dataset.cinematic}:${headerHeight()}`;
 
@@ -92,13 +99,10 @@ export function initializeExperience() {
   }
 
   function syncWorld(world: World) {
+    if (world === shownWorld) return;
+    shownWorld = world;
     sceneButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.workbenchSelect === world)));
-    document.querySelectorAll<HTMLElement>('[data-focus-caption]').forEach(caption => { caption.hidden = caption.dataset.focusCaption !== world; });
-    document.querySelectorAll<HTMLElement>('[data-hero-phase]').forEach(copy => {
-      const selected = copy.dataset.heroPhase === world;
-      copy.hidden = !selected;
-      copy.classList.toggle('is-active', selected);
-    });
+    worldNotes.forEach(note => { note.hidden = note.dataset.heroPhase !== world; });
   }
 
   function stageProgress(stage: HTMLElement) {
@@ -116,13 +120,20 @@ export function initializeExperience() {
     return Math.max(0, Math.min(bounds.bottom, innerHeight) - Math.max(bounds.top, headerHeight()));
   }
 
-  function visibleStage() {
-    return [...stages].sort((a, b) => visibleAmount(b) - visibleAmount(a))[0];
+  const sections = [...document.querySelectorAll<HTMLElement>('main > section, main > article, main > nav')];
+  function mostVisible(elements: HTMLElement[]) {
+    let best = elements[0];
+    let most = -1;
+    for (const element of elements) {
+      const amount = visibleAmount(element);
+      if (amount > most) { best = element; most = amount; }
+    }
+    return best;
   }
+  const visibleStage = () => mostVisible(stages);
 
   function captureView(): ViewPosition {
-    const sections = [...document.querySelectorAll<HTMLElement>('main > section, main > article')];
-    const context = sections.sort((a, b) => visibleAmount(b) - visibleAmount(a))[0];
+    const context = mostVisible(sections);
     const chapter = chapters.find(item => item.element === context);
     let reference = chapter?.pin ?? context;
     let stage: string | undefined;
@@ -130,7 +141,7 @@ export function initializeExperience() {
       reference = cinematic() ? stages[activeStage] ?? stages[0] : visibleStage();
       stage = reference?.dataset.projectStage;
     } else if (chapter?.key === 'career' && !cinematic()) {
-      reference = [...beats].sort((a, b) => visibleAmount(b) - visibleAmount(a))[0] ?? reference;
+      reference = mostVisible(beats) ?? reference;
     }
     return { reference, top: reference?.getBoundingClientRect().top, stage, chapter, progress: chapter?.progress, cinematic: cinematic() };
   }
@@ -150,6 +161,7 @@ export function initializeExperience() {
   }
 
   function configureCinematic() {
+    measuredHeader = header?.offsetHeight ?? 72;
     html.dataset.cinematic = desktop.matches && motionEnabled() ? 'on' : 'off';
     html.style.setProperty('--header-height', `${headerHeight()}px`);
     const distance = railDistance();
@@ -231,26 +243,34 @@ export function initializeExperience() {
     // before our resize handler. Do not replace the previous viewport snapshot.
     if (viewportSize !== `${innerWidth}:${innerHeight}`) { scheduleResize(); return; }
     if (cinematic() && viewport && viewport.scrollLeft !== 0) viewport.scrollLeft = 0;
-    html.style.setProperty('--header-height', `${headerHeight()}px`);
-    if (projectChapter) {
-      const distance = railDistance();
-      projectChapter.element.style.setProperty('--rail-distance', `${distance}px`);
-      if (cinematic()) projectChapter.element.style.height = `${Math.ceil(innerHeight + distance)}px`;
-    }
     chapters.forEach(chapter => {
       const bounds = chapter.element.getBoundingClientRect();
       const travel = Math.max(1, chapter.element.offsetHeight - chapter.pin.offsetHeight);
       chapter.active = bounds.bottom > headerHeight() && bounds.top < innerHeight;
       chapter.progress = cinematic() ? clamp((headerHeight() - bounds.top) / travel) : pausedProgress.get(chapter.key) ?? 0;
-      chapter.element.style.setProperty('--progress', String(chapter.progress));
-      chapter.element.dataset.progress = chapter.progress.toFixed(4);
-      chapter.element.dataset.chapterActive = String(chapter.active);
-      if (chapter.key === 'hero') {
-        if (cinematic() && heroOverride && Math.abs(scrollY - overrideScroll) > 4) heroOverride = null;
-        syncWorld(heroOverride ?? (chapter.progress < 0.34 ? 'lens' : chapter.progress < 0.67 ? 'circuit' : 'book'));
+      if (force || chapter.progress !== chapter.lastProgress) {
+        chapter.element.style.setProperty('--progress', String(chapter.progress));
+        chapter.element.dataset.progress = chapter.progress.toFixed(4);
+      }
+      if (force || chapter.active !== chapter.lastActive) chapter.element.dataset.chapterActive = String(chapter.active);
+      if (chapter.key === 'hero' && chapter.active && studyFrame) {
+        let progress = chapter.progress;
+        const motion = motionEnabled() && !saveData();
+        if (!cinematic() && motion) {
+          // On touch screens the plate travels naturally through the viewport.
+          const plate = studyFrame.getBoundingClientRect();
+          const start = innerHeight * .51;
+          progress = clamp(Math.min(scrollY, start - plate.top) / Math.max(1, start + plate.height * .37));
+        }
+        const releaseDistance = cinematic() ? 4 : Math.max(100, innerHeight * .18);
+        if (motion && heroOverride && Math.abs(scrollY - overrideScroll) > releaseDistance) heroOverride = null;
+        const phase = Math.min(2, Math.floor(progress * 3));
+        const world = heroOverride ?? (['lens', 'circuit', 'book'] as const)[phase];
+        syncWorld(world);
+        renderStudy?.(world, clamp(progress * 3 - phase), !!heroOverride);
       }
       if (chapter.key === 'career') {
-        const activeBeat = cinematic() || pausedProgress.has(chapter.key) ? Math.min(beats.length - 1, Math.floor(chapter.progress * beats.length)) : Math.max(0, beats.indexOf([...beats].sort((a, b) => visibleAmount(b) - visibleAmount(a))[0]));
+        const activeBeat = cinematic() || pausedProgress.has(chapter.key) ? Math.min(beats.length - 1, Math.floor(chapter.progress * beats.length)) : Math.max(0, beats.indexOf(mostVisible(beats)));
         beats.forEach((beat, index) => { beat.classList.toggle('is-active', index === activeBeat); beat.dataset.active = String(index === activeBeat); });
       }
       if (chapter.key === 'projects' && stages.length) {
@@ -494,11 +514,16 @@ export function initializeExperience() {
   sceneButtons.forEach(button => button.addEventListener('click', () => {
     const world = button.dataset.workbenchSelect as World;
     heroOverride = world;
+    const hero = chapters.find(chapter => chapter.key === 'hero');
+    if (hero && cinematic()) {
+      const phase = sceneButtons.indexOf(button);
+      const top = chapterScroll(hero, (phase + .02) / 3);
+      window.scrollTo({ top, behavior: 'instant' });
+    }
     overrideScroll = scrollY;
     syncWorld(world);
-    window.dispatchEvent(new CustomEvent('workbench:select', { detail: world }));
+    renderStudy?.(world, 0, true, true);
   }));
-  window.addEventListener('workbench:focus', ((event: CustomEvent<World>) => syncWorld(event.detail)) as EventListener);
   motionButton?.addEventListener('click', () => changeMotion(!motionEnabled(), true));
   preference.addEventListener('change', () => {
     let saved: string | null = null;
@@ -561,10 +586,15 @@ export function initializeExperience() {
   });
   window.addEventListener('portfolio:motion', updateVideos);
   document.addEventListener('visibilitychange', updateVideos);
-  const resizeObserver = new ResizeObserver(scheduleUpdate);
+  function refreshGeometry() {
+    if (viewportSize === `${innerWidth}:${innerHeight}` && !modalOpen) configureCinematic();
+    scheduleUpdate();
+  }
+  const resizeObserver = new ResizeObserver(refreshGeometry);
+  if (header) resizeObserver.observe(header);
   if (viewport) resizeObserver.observe(viewport);
   if (track) resizeObserver.observe(track);
-  document.fonts.ready.then(scheduleUpdate);
+  document.fonts.ready.then(refreshGeometry);
   configureCinematic();
   syncMotionButton();
   updateChapters(true);

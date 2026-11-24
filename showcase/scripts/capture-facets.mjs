@@ -65,9 +65,11 @@ async function recordedDemoFrame(target, slug) {
 }
 try {
   await page.goto(base + '/', { waitUntil: 'networkidle' });
-  await page.waitForFunction(() => window.__workbenchCapture?.asset === 'higgsfield');
-  for (const [name, progress] of [['portfolio-desktop', 0], ['portfolio-precision', .49], ['portfolio-worlds', .93]]) {
-    await page.evaluate(progress => window.__workbenchCapture.setProgressAsync(progress), progress);
+  for (const [name, world] of [['portfolio-desktop', 'lens'], ['portfolio-precision', 'circuit'], ['portfolio-worlds', 'book']]) {
+    if (world !== 'lens') {
+      await page.locator('[data-workbench-select="' + world + '"]').click();
+      await page.waitForFunction(() => document.querySelector('[data-study-frame] video').ended);
+    }
     await snapshot(page, name);
   }
   await page.goto(base + '/novel/', { waitUntil: 'networkidle' });
@@ -114,7 +116,7 @@ try {
   const phone = await phoneContext.newPage();
   phone.on('pageerror', error => errors.push(error.message));
   await phone.goto(base + '/', { waitUntil: 'networkidle' });
-  await phone.waitForFunction(() => window.__workbenchCapture?.asset === 'higgsfield');
+  await phone.locator('[data-study-frame] img').evaluate(image => image.decode());
   await snapshot(phone, 'portfolio-mobile');
   await phone.goto(base + '/novel/', { waitUntil: 'networkidle' });
   await archiveSettled(phone);
