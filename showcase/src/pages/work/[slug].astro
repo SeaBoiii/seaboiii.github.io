@@ -14,8 +14,8 @@ const nextProject = projects[(projectIndex + 1) % projects.length];
 
 <Layout title={`${project.title} — Aleem Siddique`} description={project.summary} image={project.image}>
   <div class="case-study" aria-labelledby={`case-${project.slug}-title`}>
-    <a href={`/#project/${project.slug}`} class="text-link case-back">← Explore in the portfolio</a>
+    <a href="/#project-index" class="text-link case-back">← Project index</a>
     <ProjectDetails item={project} prefix={`case-${project.slug}`} standalone />
-    <nav class="next-project" aria-label="Next case study"><div><p class="eyebrow">Keep exploring</p><a href={`/work/${nextProject.slug}/`}>{nextProject.title} <span aria-hidden="true">→</span></a></div><a href="/#work" class="text-link">Back to selected work</a></nav>
+    <nav class="next-project" aria-label="Next case study"><div><p class="eyebrow">Next case study</p><a href={`/work/${nextProject.slug}/`}>{nextProject.title} <span aria-hidden="true">→</span></a></div><a href="/#project-index" class="text-link">All projects</a></nav>
   </div>
 </Layout>

@@ -3,12 +3,15 @@
   "project": "Aleem Siddique - cinematic portfolio",
   "framework": "Static Astro portfolio with native scroll-driven video studies",
   "tokens": {
-    "carbon": "#030405",
-    "graphite": "#101317",
-    "silverWhite": "#EDF0F2",
-    "mutedSilver": "#A9B1BA",
-    "iceBlue": "#A6D4E8",
-    "border": "#303840"
+    "carbon": "#131A1F",
+    "graphite": "#1C252B",
+    "silverWhite": "#F1F0EA",
+    "mutedSilver": "#B9C1C4",
+    "iceBlue": "#B9DBEA",
+    "copper": "#DFB992",
+    "border": "#3B474D",
+    "paper": "#E6E9E7",
+    "ink": "#172327"
   },
   "typography": {
     "interface": "IBM Plex Sans",

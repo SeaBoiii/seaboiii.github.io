@@ -25,11 +25,13 @@ const links = project?.links ?? (experiment ? [
     <Heading id={`${prefix}-title`} class="detail-title" tabindex={standalone ? undefined : '-1'}>{item.title}</Heading>
     <p class="detail-summary">{summary}</p>
     {project && <>
-      <dl class="detail-meta"><div><dt>My contribution</dt><dd>{project.role}</dd></div><div><dt>Context</dt><dd>{project.scope}</dd></div><div><dt>Year</dt><dd>{project.year}</dd></div></dl>
+      <dl class="detail-meta"><div><dt>Role</dt><dd>{project.role}</dd></div><div><dt>Context</dt><dd>{project.scope}</dd></div><div><dt>Year</dt><dd>{project.year}</dd></div></dl>
       <ul class="detail-stack" aria-label={`${item.title} technologies`}>{project.stack.map(technology => <li>{technology}</li>)}</ul>
     </>}
     <div class="detail-links">{links.map(link => <a class="text-link" href={link.href} target={link.href.startsWith('http') ? '_blank' : undefined} rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}>{link.label}<span aria-hidden="true">↗</span></a>)}</div>
   </header>
+
+  {project && <div class="detail-overview"><div><SectionHeading>My contribution</SectionHeading><p>{project.contribution}</p></div><div><SectionHeading>Outcome</SectionHeading><p>{project.outcome}</p></div></div>}
 
   {(project?.media || item.image) && <figure class="detail-media case-media">
     {project
@@ -43,7 +45,6 @@ const links = project?.links ?? (experiment ? [
   </figure>}
 
   {project && <>
-    <div class="detail-overview"><div><SectionHeading>What I contributed</SectionHeading><p>{project.contribution}</p></div><div><SectionHeading>What came out of it</SectionHeading><p>{project.outcome}</p></div></div>
     <div class="detail-notes" id={`${prefix}-notes`}>{project.sections.map((section, index) => <section class="detail-section case-section" aria-labelledby={`${prefix}-note-${index + 1}`}><SectionHeading id={`${prefix}-note-${index + 1}`}>{section.heading}</SectionHeading>{section.body.map(paragraph => <p>{paragraph}</p>)}</section>)}</div>
     <div class="detail-links detail-links-bottom">{links.map(link => <a class="text-link" href={link.href} target={link.href.startsWith('http') ? '_blank' : undefined} rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}>{link.label}<span aria-hidden="true">↗</span></a>)}</div>
   </>}

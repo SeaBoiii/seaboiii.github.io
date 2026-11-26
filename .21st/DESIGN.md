@@ -1,5 +1,7 @@
 # Aleem’s cinematic portfolio
 
+The portfolio leads with Aleem’s name and AMD role. The camera, chip and novel studies sit against graphite. A silver project index and matching contribution and outcome summaries provide a consistent reading surface across the homepage, case pages and project dialogs. Copper marks the role and selected controls. IBM Plex Sans carries the interface and technical work, with Literata reserved for fiction.
+
 ## Novels: literary gallery
 
 The approved novels direction uses dark ink #080A10, midnight #151B28, warm silver #EEECE6, muted #ADB4C3, lavender #B9C2E4 and borders #353D4D. Actual covers supply atmosphere. Three physical cover planes create the memorable opening, followed by curated collections and a complete searchable catalogue. Use Literata for literary display and reading; IBM Plex Sans for navigation and controls.

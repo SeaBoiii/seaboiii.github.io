@@ -1,59 +1,9 @@
-/* A material language shared with the archive: carbon outside, clarity within.
-   Native scroll is the clock. No intro gate, artificial film UI or idle loop. */
-html[data-page=home] {
-  --carbon:#080a10;
-  --surface:#131923;
-  --text:#eeece6;
-  --muted:#afb6c0;
-  --ice:#b9dbea;
-  --copper:#c89c78;
-  --line:#343c48;
-  --ease-film:cubic-bezier(.2,.75,.2,1);
-}
-html[data-page=home] .site-header { background:#080a10f2; border-color:#343c4877; }
-.wordmark svg { color:var(--copper,#b9dbea); }
-.site-nav a { position:relative; }
-.site-nav a::after { content:''; position:absolute; bottom:5px; left:0; width:0; height:1px; background:var(--copper); transition:width 180ms ease; }
-.site-nav a:hover::after { width:100%; }
-html[data-page=home] .hero { overflow:clip; }
-html[data-page=home] .hero-copy { z-index:2; padding-top:20px; }
-.hero-name { display:block; color:var(--text); font-size:17px; margin-bottom:5px; }
-html[data-page=home] .hero-role { font-size:12px; font-weight:400; line-height:1.5; letter-spacing:0; text-transform:none; color:var(--muted); margin-bottom:32px; }
-html[data-page=home] .hero h1 { max-width:790px; font-size:clamp(78px,7.9vw,130px); line-height:1.03; letter-spacing:-.065em; }
-.title-line { display:inline-block; }
-html[data-page=home] .hero-intro { max-width:355px; font-size:16px; line-height:1.75; margin-top:26px; }
-html[data-page=home] .hero-phases { min-height:102px; max-width:350px; margin-top:24px; }
-html[data-page=home] .hero-phases strong { font-size:18px; line-height:1.45; letter-spacing:-.02em; margin-bottom:6px; }
-html[data-page=home] .hero-phases p { font-size:13px; line-height:1.75; }
-html[data-page=home] .hero-actions { margin-top:24px; }
-.hero-grade { position:absolute; inset:0; z-index:0; pointer-events:none; background:linear-gradient(90deg,#080a10f0 0%,#080a10e0 24%,#080a1066 44%,transparent 59%); }
-html[data-page=home] .workbench-stage { background:var(--carbon); }
-html[data-page=home] .hero-base { z-index:3; padding-top:16px; border-top:1px solid #343c4866; }
-html[data-page=home] .scene-selector { gap:0; }
-html[data-page=home] .scene-selector button { border:0; border-bottom:1px solid var(--line); border-radius:0; background:transparent; padding:11px 18px; color:var(--muted); font-size:12px; transition:color 160ms,border-color 160ms; }
-html[data-page=home] .scene-selector button[aria-pressed=true] { background:transparent; color:var(--text); border-color:var(--copper); }
-html[data-page=home] .scene-selector button:hover { color:var(--text); }
-.chapter-meter { background:linear-gradient(90deg,var(--copper),var(--ice)); }
-html[data-page=home] .button { border-radius:2px; }
-html[data-page=home] .button-primary:hover { background:var(--ice); border-color:var(--ice); }
-html[data-page=home] .section-label { font-size:12px; color:var(--copper); margin-bottom:18px; }
-html[data-page=home] .career-chapter { background:#0d1119; }
-html[data-page=home] .project-viewport { border-block:1px solid #343c4855; }
+/* Homepage surfaces and motion treatments. Shared colors and control styles live in global.css. */
+html[data-page=home] .career-chapter { background:var(--surface); }
+html[data-page=home] .project-viewport { border-block:1px solid var(--line); }
 html[data-page=home] .project-demo { position:relative; }
-html[data-page=home] .project-demo video,html[data-page=home] .project-demo img { border:1px solid #343c4877; }
+html[data-page=home] .project-demo video,html[data-page=home] .project-demo img { border:1px solid var(--line); }
 .frame-tag { display:none; }
-.scene-slate { display:none; }
-.film-sprockets { display:none; }
-/* Quiet interludes give the next collection room. They carry real disciplines,
-   rather than moving marquees that compete with the scene. */
-.cine-marquee { padding:24px 56px; border-block:1px solid #343c4877; overflow:hidden; background:#0a0e16; }
-.marquee-track { display:flex; justify-content:center; }
-.marquee-run { display:flex; gap:44px; justify-content:center; align-items:center; color:var(--muted); font-size:13px; }
-.marquee-run:nth-child(2) { display:none; }
-.marquee-run>span { display:flex; gap:44px; align-items:center; white-space:nowrap; }
-.marquee-run i { color:var(--copper); font-size:11px; font-style:normal; }
-.cine-marquee-reverse { background:#0c1119; }
-.cine-marquee-reverse .marquee-run>span:nth-child(even) { display:none; }
 /* Entry reveals are a single restrained adjustment, with readable static HTML. */
 html[data-cinema=ready][data-motion=on] [data-reveal] { transition:transform 700ms var(--ease-film); }
 html[data-cinema=ready][data-motion=on] [data-reveal]:not(.is-in) { transform:translateY(18px); }
@@ -65,54 +15,6 @@ html[data-page=home] .book-cover { overflow:visible; }
 .portrait-frame::after { content:''; position:absolute; inset:0; border:1px solid #b9dbea20; pointer-events:none; }
 .experiment-tile { transition:border-color 200ms; }
 .experiment-tile:hover { border-color:var(--copper); }
-.credits-roll { display:grid; grid-template-columns:repeat(5,1fr); gap:30px; padding-block:64px; border-top:1px solid #343c4877; }
-.credit-role { color:var(--muted); font-size:11px; margin-bottom:12px; }
-.credit ul { padding:0; margin:0; list-style:none; font-size:12px; line-height:1.9; }
-html[data-page=home] .fin { max-width:1600px; margin:0 auto; padding:24px 56px 44px; font-size:clamp(72px,11vw,168px); font-weight:500; line-height:1.1; letter-spacing:-.065em; color:#8293a4; }
-@media (min-width:1024px) and (min-height:700px) {
-  html[data-page=home][data-cinematic=on] .hero { padding-top:clamp(60px,9vh,125px); }
-  html[data-page=home][data-cinematic=on] .hero-copy { width:min(1600px,calc(100% - 112px)); }
-}
-@media (min-width:1024px) and (max-height:850px) {
-  html[data-page=home] .hero h1 { font-size:clamp(76px,7.6vw,110px); }
-  html[data-page=home] .hero-role { margin-bottom:22px; }
-  html[data-page=home] .hero-intro { margin-top:19px; font-size:15px; }
-  html[data-page=home] .hero-phases { margin-top:15px; min-height:92px; }
-  html[data-page=home] .hero-actions { margin-top:15px; }
-}
-@media (max-width:1023px),(pointer:coarse) {
-  html[data-page=home] .hero { display:block; min-height:920px; padding-top:40px; }
-  html[data-page=home] .hero h1 { font-size:clamp(68px,9.2vw,100px); }
-  html[data-page=home] .workbench-stage { position:absolute; z-index:-1; margin-top:0; inset:250px -10% auto 10%; width:100%; height:540px; }
-  html[data-page=home] .hero-intro { max-width:355px; }
-  html[data-page=home] .hero-phases { margin-top:350px; }
-  .hero-grade { background:linear-gradient(180deg,#080a10 0,#080a1000 35%,#080a1000 65%,#080a10 87%); }
-  html[data-page=home] .hero-base { bottom:22px; }
-  .scene-caption { display:none; }
-  .cine-marquee { padding-inline:24px; }
-  .marquee-run { gap:20px; font-size:11px; }
-  .marquee-run>span { gap:20px; }
-  .credits-roll { grid-template-columns:repeat(3,1fr); }
-}
-@media (max-width:599px) {
-  html[data-page=home] .hero { min-height:1030px; padding:20px 0 110px; }
-  html[data-page=home] .hero-copy { padding-top:15px; }
-  html[data-page=home] .hero-name { font-size:15px; }
-  html[data-page=home] .hero-role { font-size:10px; margin-bottom:26px; }
-  html[data-page=home] .hero h1 { font-size:clamp(52px,10.5vw,73px); line-height:1.06; letter-spacing:-.055em; }
-  html[data-page=home] .hero-intro { font-size:14px; max-width:300px; margin-top:20px; }
-  html[data-page=home] .workbench-stage { inset:300px -25% auto -25%; width:150%; height:450px; }
-  html[data-page=home] .hero-phases { margin-top:375px; min-height:100px; max-width:320px; }
-  html[data-page=home] .hero-phases strong { font-size:18px; }
-  html[data-page=home] .hero-actions { margin-top:18px; gap:22px; }
-  html[data-page=home] .hero-base { flex-wrap:wrap; gap:14px; }
-  html[data-page=home] .scene-selector button { padding-inline:15px; }
-  html[data-page=home] .scroll-hint { font-size:10px; gap:10px; }
-  .cine-marquee { padding:18px 20px; }
-  .marquee-run>span:nth-child(n+3) { display:none; }
-  .credits-roll { grid-template-columns:1fr 1fr; padding-block:42px; gap:26px; }
-  html[data-page=home] .fin { padding-inline:24px; font-size:clamp(52px,12vw,82px); }
-}
 @media (prefers-reduced-motion:reduce) {
   html[data-page=home] *,html[data-page=home] *::before,html[data-page=home] *::after { animation:none!important; transition:none!important; }
 }
