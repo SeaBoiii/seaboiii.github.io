@@ -1,5 +1,11 @@
 # Asset provenance and generation budget
 
+## Current portfolio artwork
+
+OpenAI Image Generation produced four transparent product sheets for the camera, processor package, book binding and twelve miniature project marks. The book sheet received a second image-generation pass to isolate its parts. The chapter presents the camera and chip as conceptual assemblies and the novel as an imagined clothbound edition. The reader uses its original covers.
+
+`scripts/prepare-study-art.mjs` crops the three component cells, creates mobile and desktop WebP sheets under `public/showcase-assets/assemblies/`, and exports the twelve square WebP marks. CSS supplies depth and native scrolling controls the poses. The camera comparison uses the original hardware photo and photographic result. The colour classifier and rover route are small portfolio examples. Classility, the library and Crosswinds use original illustrations, covers and story text. The generation and recording notes below document previous revisions.
+
 ## Higgsfield facets revision — 15 November 2026
 
 Higgsfield 3D Jutsu produced the editable fractured carbon specimen in [this private project](https://higgsfield.ai/3d-jutsu/a80f0d8c-46ed-46de-b334-742fe93c8587), verified revision 2. The portable `assets/motion/aleem-specimen.glb` is 67,684 bytes, with 15 independent shell pivots, a polished core and copper A/traces. `assets/motion/provenance.json` records its hashes, coordinate convention, operation IDs and visual checks. Reproducible construction source is `tools/motion/build_aleem_specimen.py`.
@@ -106,4 +112,4 @@ The independent project marks do not use AMD’s corporate logo. The actual empl
 
 ## Camera, chip and novel studies
 
-The homepage uses three original Blender Cycles models. The chip is an illustrative package, and the novel uses the original The Ledger of Ash cover from the library. Each has two WebP stills and two silent H.264 motion clips under `public/showcase-assets/studies/`. Run `npm run media:workbench` in `showcase` to rebuild them. The earlier workbench films remain in the About section.
+The previous hero used three original Blender Cycles models. Its chip is an illustrative package, and the novel uses the original The Ledger of Ash cover from the library. Each has two WebP stills and two silent H.264 motion clips under `public/showcase-assets/studies/`. Their historical renderer is `scripts/render-studies.py`.

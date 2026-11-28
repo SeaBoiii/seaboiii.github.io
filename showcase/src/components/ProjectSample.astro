@@ -1,0 +1,56 @@
+---
+import type { Project } from '../data/content';
+import '../styles/project-samples.css';
+
+interface Props { project: Project; inStage?: boolean; eager?: boolean }
+const { project, inStage = false, eager = false } = Astro.props;
+const { slug } = project;
+const group = (inStage ? 'stage-' : 'detail-') + slug;
+const loading = eager ? 'eager' : 'lazy';
+const camera = slug === 'icm-buddy';
+const card = slug === 'classility';
+const tiny = slug === 'train-a-tiny-ai';
+const names = camera ? ['Prototype', 'Photograph'] : ['Illustration', 'Scoring'];
+---
+<div class:list={['project-sample', { 'project-demo-surface': inStage }]} data-sample={slug} role="group" aria-label={project.title + ' interactive preview'}>
+  {(camera || card) ? <>
+    <fieldset class="sample-views"><legend class="sr-only">Choose a view of {project.title}</legend>
+      {names.map((name, i) => <label><input type="radio" name={group} value={i} checked={i === 0}/><span>{name}</span></label>)}
+    </fieldset>
+    {camera ? <div class="sample-plates">
+      <figure class="sample-plate"><img src={project.image} alt={project.alt} loading={loading} width="960" height="535"/><figcaption>Two motors move the focus and zoom rings during the exposure.</figcaption></figure>
+      <figure class="sample-plate"><img src="/showcase-assets/media/icm-light-study.webp" alt="The Old Supreme Court in Singapore transformed by focus and zoom during a long exposure" loading="lazy" width="960" height="535"/><figcaption>Old Supreme Court, Singapore. A photograph made with the prototype.</figcaption></figure>
+    </div> : <div class="sample-cabinet">
+      <div class="paladin-print"><img src="/showcase-assets/media/classility-paladin.webp" alt="Original Paladin illustration of two armoured characters" loading={loading} width="480" height="720"/></div>
+      <div class="sample-plate"><small>Classility archetype</small><strong>Paladin</strong><p>The illustrated result card from a completed quiz.</p><a href="https://seaboiii.github.io/classility/#/card/class_paladin">Open this card ↗</a></div>
+      <div class="sample-plate"><small>Inside the quiz</small><strong>Six dimensions</strong><p>Each answer adds weight to Power, Faith, Arcana, Nature, Guard and Tactics. Matching rules select one of twenty classes.</p></div>
+    </div>}
+  </> : tiny ? <>
+    <div class="sample-heading"><small>Train a Tiny AI</small><strong>Colour classifier</strong></div>
+    <div class="colour-workspace">
+      <div class="test-swatch" aria-hidden="true"></div>
+      <div><small>Nearest example</small><output data-prediction>Blue</output>
+        <p data-explanation>The test colour sits closer to blue than red.</p>
+        <ul class="training-set" aria-label="Training examples"><li>Red</li><li>Blue</li><li data-purple hidden>Purple</li></ul>
+      </div>
+    </div>
+    <div class="sample-inputs" data-enhanced-controls>
+      <label class="mix-control">Test colour<input type="range" min="0" max="100" value="60" step="1" aria-label="Mix red and blue in the test colour" aria-valuetext="60 percent blue"/></label>
+      <label class="teach-control"><input type="checkbox"/> Teach a purple example</label>
+    </div>
+  </> : <>
+    <div class="sample-heading"><small>AI Rover Challenge</small><strong>Obstacle avoidance</strong></div>
+    <div class="rover-workspace">
+      <div class="mission-grid" aria-hidden="true">
+        {Array.from({length:15}, (_, i) => <i class:list={{ obstacle:i === 7, goal:i === 4 }}/>)}
+        <img class="mission-rover" src={project.logo} alt="" width="180" height="180" loading={loading}/>
+      </div>
+      <div class="mission-log" aria-live="polite" aria-atomic="true"><small data-step-count>Step 1 of 6</small><strong data-decision>Scan ahead</strong><p data-reading>The rover starts facing east. The next cell is clear.</p></div>
+    </div>
+    <div class="mission-controls" data-enhanced-controls><button type="button" data-back disabled>← Back</button><button type="button" data-next>Next step →</button></div>
+  </>}
+</div>
+<script>
+  import { initializeSamples } from '../scripts/project-samples';
+  initializeSamples();
+</script>

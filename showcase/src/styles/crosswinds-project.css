@@ -95,6 +95,12 @@ html[data-page=home] .crosswinds-art-frame .crosswinds-art,
 .crosswinds-choice { margin-top:19px; padding-top:14px; border-top:1px solid #343c48; }
 .crosswinds-choice>p { font-size:10px; color:#afb6c0; margin:0 0 5px; }
 .crosswinds-choice-list { list-style:none; padding:0; margin:0; font-size:13px; line-height:1.55; color:#eeece6; }
+.crosswinds-choice-list summary { cursor:pointer; padding:6px 0; color:#edceb0; text-underline-offset:3px; }
+.crosswinds-choice-list summary:hover { text-decoration:underline; }
+.crosswinds-next { border-left:2px solid #b89476; padding:0 12px; margin:8px 0 0; }
+.crosswinds-next strong { font-family:var(--reading); font-size:16px; }
+.crosswinds-next p { font-size:13px; }
+.crosswinds-story:has(details[open]) > blockquote { display:none; }
 .crosswinds-launch {
   display:inline-flex;
   align-items:center;

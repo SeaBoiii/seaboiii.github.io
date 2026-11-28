@@ -10,7 +10,12 @@ const { image, title, launch, inStage = false } = Astro.props;
       <p class="crosswinds-brand">{title}<span>Prologue</span></p>
       <p class="crosswinds-scene-title">Memory Load</p>
       <blockquote>Your phone is face-down, but you can feel the weight of it — five names pressing into one night. You try to sleep.</blockquote>
-      <div class="crosswinds-choice"><p>Opening choice</p><ul class="crosswinds-choice-list"><li>Let the memories come without trying to control the order.</li></ul></div>
+      <div class="crosswinds-choice"><p>Opening choice</p>
+        <details class="crosswinds-choice-list">
+          <summary>Let the memories come without trying to control the order.</summary>
+          <div class="crosswinds-next"><strong>The Five Rooms</strong><p>You don’t fall asleep. You drift.</p><p>Which room do you step into next?</p></div>
+        </details>
+      </div>
       <a class="crosswinds-launch" href={launch}>Play the story</a>
     </div>
   </div>

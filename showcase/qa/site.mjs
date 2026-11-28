@@ -141,11 +141,12 @@ async function axe(label,target = page) {
   check(!violations.length,label + ' has no WCAG A/AA violations',violations);
 }
 async function stableStudyTime(target = page) {
-  const video = target.locator('[data-study-frame] video');
-  await target.waitForTimeout(150);
-  const before = await video.evaluate(element => element.currentTime);
-  await target.waitForTimeout(250);
-  const after = await video.evaluate(element => element.currentTime);
+  const part = target.locator('.study-part').last();
+  const pose = () => part.evaluate(element => getComputedStyle(element).transform);
+  await target.waitForTimeout(450);
+  const before = await pose();
+  await frames(target,3);
+  const after = await pose();
   return {before,after};
 }
 try {
@@ -163,31 +164,23 @@ try {
       const stage = page.locator('[data-project-stage="'+slug+'"]');
       const facts = await stage.locator('.project-facts').evaluate(element => [...element.querySelectorAll('div')].map(item => ({ label:item.querySelector('dt').textContent.trim(),text:item.querySelector('dd').textContent.trim() })));
       check(facts.length === 2 && facts[0].label === 'My contribution' && facts[1].label === 'Outcome' && facts.every(fact => fact.text.length > 40),'Specific contribution and outcome appear without a popup: '+slug,facts);
-      const videoCount = await stage.locator('.project-demo video').count();
-      const imageCount = await stage.locator('.project-demo img').count();
-      const mediaPresent = videoCount ? videoCount === 1 : imageCount === (slug === 'novels-library' ? 4 : 1);
-      check(mediaPresent && (await stage.locator('figcaption').textContent()).trim().length > 20,'Captioned real preview or demonstration appears on-page: '+slug);
-      if(await stage.locator('video').count()) check(await stage.locator('video').getAttribute('controls') !== null && await stage.locator('video source').count() === 2,'On-page video has native controls and both formats: '+slug);
+      check(await stage.locator('video').count() === 0 && await stage.locator('.project-demo-surface').count() === 1 &&
+        (await stage.locator('.project-demo > figcaption').innerText()).length > 20,'A captioned, video-free work sample appears on-page: '+slug);
     }
     const career = await page.locator('#experience').innerText();
     check(career.includes('My team and I') && career.includes('2024') && !career.includes('patent'),'Career distinguishes team contribution and dated recognition');
     const ids = await page.locator('[id]').evaluateAll(elements => elements.map(element => element.id));
     check(ids.length === new Set(ids).size,'Homepage and hidden project files have unique HTML IDs');
-    const logoIds = [];
+    const images = new Set();
     let bytes = 0;
-    for(const slug of slugs) {
-      const response = await context.request.get(base+'/showcase-assets/logos/'+slug+'.svg');
-      const source = await response.text();
-      bytes += Buffer.byteLength(source);
-      check(response.status() === 200 && /image\/svg\+xml/.test(response.headers()['content-type'] || ''),'Logo resolves as SVG: '+slug);
-      const shape = await page.evaluate(svg => {
-        const document = new DOMParser().parseFromString(svg,'image/svg+xml');
-        return { valid:!document.querySelector('parsererror'),viewBox:document.documentElement.getAttribute('viewBox'),forbidden:document.querySelectorAll('image,text,script,foreignObject').length,geometry:document.querySelectorAll('path,circle,rect,polygon,polyline,line,ellipse').length,ids:[...document.querySelectorAll('[id]')].map(element => element.id),external:[...document.querySelectorAll('[href]')].some(element => !element.getAttribute('href').startsWith('#')) };
-      },source);
-      logoIds.push(...shape.ids);
-      check(shape.valid && shape.viewBox === '0 0 128 128' && !shape.forbidden && !shape.external && shape.geometry > 0,'Logo is native vector mark geometry: '+slug,shape);
+    for (const slug of slugs) {
+      const response = await context.request.get(base+'/showcase-assets/logos/'+slug+'.webp');
+      const body = await response.body();
+      bytes += body.length;
+      images.add(body.toString('base64'));
+      check(response.ok() && body.toString('ascii',8,12) === 'WEBP','Generated project mark resolves as WebP: '+slug);
     }
-    check(logoIds.length === new Set(logoIds).size,'SVG definition and title IDs are unique across all 12 marks');
+    check(images.size === 12 && await page.locator('svg, img[src$=".svg"]').count() === 0,'Twelve distinct raster identities and SVG-free portfolio markup');
     report.measurements.logoBytes = bytes;
     const assets = await page.locator('main > section img,main > section source').evaluateAll(elements => elements.flatMap(element => [
       element.getAttribute('src'),
@@ -199,8 +192,8 @@ try {
   await group('Hero controls and five scroll-driven chapters',async () => {
     await home();
     const study = page.locator('[data-study-frame]');
-    await study.locator('img').evaluate(image => image.decode());
-    check(await study.locator('video').evaluate(video => !video.currentSrc),'Cold load uses a still before motion input');
+    await study.locator('img').first().evaluate(image => image.decode());
+    check(await study.locator('video,canvas').count() === 0 && await study.locator('.study-part').count() === 3,'Cold load shows a camera assembly made of three raster planes');
     check(await page.locator('#project-index a[href^="/work/"]').count() === 6,'Directory links directly to all six case studies');
     for(const world of ['lens','circuit','book']) {
       await chapter('hero',.03);
@@ -232,13 +225,11 @@ try {
       await chapter('hero',progress);
       await page.waitForFunction(({progress,file}) => {
         const frame = document.querySelector('[data-study-frame]');
-        const video = frame.querySelector('video');
-        const expected = ((progress * 3) % 1) * (video.duration - 1/24);
-        return frame.dataset.study === file && frame.dataset.videoVisible === 'true' &&
-          !video.seeking && Math.abs(video.currentTime - expected) < .13;
+        const actual = Number(frame.querySelector('input').value);
+        return frame.dataset.study === file && Math.abs(actual - (12 + 88 * (progress*3%1))) < 5;
       },{progress,file});
     }
-    check(true,'Forward and reverse scroll present the matching decoded camera, chip and novel frames');
+    check(true,'Forward and reverse scroll set the matching subject and part separation');
     const events = await page.evaluate(() => window.__qa.chapters);
     check(['hero','career','projects','writing','experiments'].every(key => events.some(event => event.key === key && event.active && event.progress > .1)),'All five chapters emit active progress events');
     const draw = await page.evaluate(() => ({count:window.__qa.draws,hooks:window.__qa.hooks}));
@@ -258,7 +249,7 @@ try {
     for(let index=0;index<cases.length-1;index++) {
       await page.locator('[data-project-stage="'+cases[index]+'"] .project-actions a').last().focus();
       const slug = cases[index+1];
-      // Native video controls are legitimate Tab stops between consecutive panes.
+      // Interactive controls are legitimate Tab stops between consecutive panes.
       // Traverse them rather than assuming the next pane is one Tab away.
       let reached = false;
       for(let step=0;step<20;step++) {
@@ -267,7 +258,7 @@ try {
         reached = await page.evaluate(slug => document.activeElement.closest('[data-project-stage]')?.dataset.projectStage === slug,slug);
         if(reached) break;
       }
-      check(reached,'Keyboard can reach the next project through native video controls: '+slug);
+      check(reached,'Keyboard can reach the next project through interactive sample controls: '+slug);
       await page.waitForFunction(slug => { const stage=document.querySelector('[data-project-stage="'+slug+'"]'); return stage.dataset.active === 'true' && Math.abs(stage.getBoundingClientRect().left) < 2; },slug);
       const focus = await page.evaluate(() => ({slug:document.activeElement.closest('[data-project-stage]')?.dataset.projectStage,left:document.activeElement.getBoundingClientRect().left,right:document.activeElement.getBoundingClientRect().right,outline:getComputedStyle(document.activeElement).outlineStyle,railScroll:document.querySelector('.project-viewport').scrollLeft}));
       check(focus.slug === slug && focus.left >= 0 && focus.right <= size.width && focus.outline !== 'none' && focus.railScroll === 0,'Tab brings the next offscreen project control into view: '+slug,focus);
@@ -309,7 +300,7 @@ try {
     const position = await page.evaluate(() => scrollY);
     await page.keyboard.press('Enter');
     const dialog = await activeModal('novels-library');
-    check(await dialog.locator('.detail-media img').getAttribute('src') === image.src,'The library popout uses the same current screenshot');
+    check(await dialog.locator('.library-project-screen img').getAttribute('src') === image.src,'The library popout uses the same current screenshot');
     await page.evaluate(() => window.dispatchEvent(new CustomEvent('portfolio:chapter',{detail:{key:'projects',progress:.1,active:true}})));
     await frames(page,3);
     const duringModal = [await transform(surface),await transform(volume)];
@@ -347,8 +338,10 @@ try {
     check(/Crosswinds\s+in\s+Sapa/.test((await preview.textContent()).replace(/\s+/g,' ')),'The story preview carries the complete Crosswinds in Sapa identity');
     const image = await art.evaluate(image => ({src:image.getAttribute('src'),width:image.naturalWidth,height:image.naturalHeight}));
     check(image.src.endsWith('/crosswinds-prologue.webp') && image.width >= 1000 && image.height >= 500,'Crosswinds uses the original prologue artwork with a fresh asset URL',image);
-    const choices = await preview.locator('.crosswinds-choice-list').evaluate(element => ({count:element.querySelectorAll('li').length,text:element.textContent.trim()}));
-    check(choices.count === 1 && choices.text.includes('Let the memories come without trying to control the order.'),'The portfolio preview exposes the verified prologue choice',choices);
+    const choice = preview.locator('.crosswinds-choice-list summary');
+    await choice.click();
+    check(await preview.getByText('The Five Rooms').isVisible(),'The actual opening choice reveals the next scene');
+    await choice.click();
     const launch = preview.locator('.crosswinds-launch');
     check(await launch.getAttribute('href') === 'https://seaboiii.github.io/visual_novel/','Crosswinds retains an explicit launch link to the playable story');
     const transform = locator => locator.evaluate(element => getComputedStyle(element).transform);
@@ -397,87 +390,54 @@ try {
     }
   });
 
-  await group('Four dimensional engineering and identity previews',async () => {
+  await group('Interactive work samples on stage, in dialogs and on project routes',async () => {
     await home();
-    const presentations = [
-      {slug:'icm-buddy',attribute:'data-icm-project',title:'ICM Buddy'},
-      {slug:'train-a-tiny-ai',attribute:'data-tiny-ai-project',title:'Train a Tiny AI'},
-      {slug:'ai-rover',attribute:'data-rover-project',title:'AI Rover Challenge'},
-      {slug:'classility',attribute:'data-classility-project',title:'Classility'},
-    ];
-    const transform = locator => locator.evaluate(element => getComputedStyle(element).transform);
-    const controls = video => video.evaluate(element => {
-      const bounds = element.getBoundingClientRect();
-      const y = bounds.bottom-Math.min(24,bounds.height*.12);
-      const points = [.15,.5,.85].map(fraction => {
-        const x = bounds.left+bounds.width*fraction;
-        const hit = document.elementFromPoint(x,y);
-        return {x,y,clear:hit === element || element.contains(hit),hit:hit?.tagName};
-      });
-      return {points,clear:points.every(point => point.clear && point.y > 0 && point.y < innerHeight)};
-    });
-    check(await page.locator('.project-stage .project-demo-surface').count() === 6,'The four refreshed presentations retain six native project surfaces');
-    for(const [index,item] of presentations.entries()) {
-      await jump(item.slug);
-      const stage = page.locator('[data-project-stage="'+item.slug+'"]');
-      const preview = stage.locator('['+item.attribute+']');
-      const surface = stage.locator('.project-demo-surface');
-      const depth = preview.locator('.project-preview-depth');
-      const video = preview.locator('video');
-      await preview.locator('img').evaluateAll(images => Promise.all(images.map(image => {image.loading='eager';return image.decode();})));
-      await frames(page,3);
-      check(await preview.count() === 1 && await surface.count() === 1 && await depth.count() === 1,'The project has one shared dimensional presentation: '+item.slug);
-      check((await stage.locator('h3').first().textContent()).trim() === item.title && await stage.locator('.project-facts dd').count() === 2 && (await stage.locator('.project-purpose').textContent()).trim().length > 40,'The refreshed presentation retains the project story and contribution: '+item.slug);
-      check(await video.count() === 1 && await video.getAttribute('controls') !== null && await video.locator('source').count() === 2,'The refreshed presentation retains an authentic native-control recording: '+item.slug);
-      const desktopControls = await controls(video);
-      check(desktopControls.clear,'Foreground artwork leaves the native video control strip available: '+item.slug,desktopControls);
-      const progress = index/5;
-      await chapter('projects',Math.max(0,progress-.045));
-      const arriving = await transform(depth);
-      await chapter('projects',Math.min(1,progress+.045));
-      const departing = await transform(depth);
-      check(arriving !== 'none' && arriving !== departing,'Native scrolling changes the subject-specific depth pose: '+item.slug,{arriving,departing});
-      await jump(item.slug);
-      const bounds = await surface.boundingBox();
-      const neutral = await transform(surface);
-      await page.mouse.move(bounds.x+bounds.width*.78,bounds.y+bounds.height*.2);
-      await frames(page,3);
-      check(await transform(surface) !== neutral,'Active project depth responds to fine-pointer input: '+item.slug);
-      const open = stage.locator('.project-actions [data-project-open]');
-      await open.focus();
-      const before = [await transform(surface),await transform(depth)];
-      const position = await page.evaluate(() => scrollY);
-      await page.keyboard.press('Enter');
-      const dialog = await activeModal(item.slug);
-      check(await dialog.locator('['+item.attribute+']').count() === 1 && await dialog.locator('.detail-media video[controls]').count() === 1,'The popout shares the dimensional preview and native media: '+item.slug);
-      await page.evaluate(() => window.dispatchEvent(new CustomEvent('portfolio:chapter',{detail:{key:'projects',progress:.9,active:true}})));
-      await frames(page,3);
-      const frozen = [await transform(surface),await transform(depth)];
-      check(before.every((matrix,candidate) => matrix === frozen[candidate]),'Opening details freezes the exact subject and display pose: '+item.slug,{before,frozen});
-      check(await video.evaluate(element => element.paused),'The background demonstration pauses while details are open: '+item.slug);
-      await axe(item.title+' shared project popout');
-      await page.keyboard.press('Escape');
-      await closed(page,position);
-      const response = await context.request.get(base+'/work/'+item.slug+'/');
-      const markup = await response.text();
-      check(response.status() === 200 && markup.includes(item.attribute) && markup.includes('data-motion-video'),'The standalone case study shares the complete preview: '+item.slug);
+    async function exercise(sample,slug) {
+      if(slug === 'icm-buddy' || slug === 'classility') {
+        const options = sample.getByRole('radio');
+        await options.nth(0).focus();
+        await sample.page().keyboard.press('ArrowRight');
+        const plate = sample.locator('.sample-plate').last();
+        check(await options.nth(1).isChecked() && await plate.isVisible(),'Keyboard reveals the second view: '+slug);
+        await sample.page().keyboard.press('ArrowLeft');
+      } else if(slug === 'train-a-tiny-ai') {
+        const output = sample.locator('[data-prediction]');
+        const teach = sample.getByRole('checkbox');
+        await teach.check();
+        check(await output.innerText() === 'Purple','Teaching a third example changes a live prediction');
+        await sample.getByRole('slider').focus();
+        await sample.page().keyboard.press('Home');
+        check(await output.innerText() === 'Red','Moving the test input recomputes its nearest example');
+        await teach.uncheck();
+      } else {
+        const next = sample.locator('[data-next]');
+        await next.click(); await next.click();
+        check(await sample.locator('[data-decision]').innerText() === 'Turn north','The rover trace explains its obstacle decision');
+        await sample.locator('[data-back]').click();
+        check(await sample.locator('[data-step-count]').textContent() === 'Step 2 of 6','The rover trace steps back');
+        for (let i=0;i<4;i++) await next.click();
+        check(await next.innerText() === 'Restart ↻','The last decision offers a restart');
+        await next.click();
+        check(await sample.locator('[data-back]').isDisabled(),'Restart restores the initial rover state');
+      }
     }
-    check(await page.locator('[data-project-stage="train-a-tiny-ai"] .tiny-ai-network').getAttribute('aria-hidden') === 'true','The Tiny AI illustration has a descriptive HTML counterpart');
-    check(await page.locator('[data-project-stage="ai-rover"] .rover-model').getAttribute('aria-hidden') === 'true','The rover illustration has a descriptive HTML counterpart');
-    for(const width of [320,390]) {
-      const phone = await newPage({viewport:{width,height:900},isMobile:true,hasTouch:true});
-      await home(phone.page);
-      for(const item of presentations) {
-        const preview = phone.page.locator('[data-project-stage="'+item.slug+'"] ['+item.attribute+']');
-        await preview.scrollIntoViewIfNeeded();
-        await preview.locator('img').evaluateAll(images => Promise.all(images.map(image => {image.loading='eager';return image.decode();})));
-        const video = preview.locator('video');
-        await video.scrollIntoViewIfNeeded();
-        await frames(phone.page,3);
-        const dimensions = await overflow(phone.page);
-        check(dimensions.scroll <= width && dimensions.body <= width,'The dimensional preview fits '+width+'px without horizontal overflow: '+item.slug,dimensions);
-        const phoneControls = await controls(video);
-        check(phoneControls.clear,'Native video controls remain reachable at '+width+'px: '+item.slug,phoneControls);
+    for (const slug of cases.slice(0,4)) {
+      await jump(slug);
+      const stage = page.locator('[data-project-stage="'+slug+'"]');
+      await exercise(stage.locator('[data-sample]'),slug);
+      const y = await page.evaluate(()=>scrollY);
+      await pointerClick(stage.locator('.project-actions [data-project-open]'));
+      const dialog = await activeModal(slug);
+      await exercise(dialog.locator('[data-sample]'),slug);
+      await axe(slug+' interactive sample');
+      await page.keyboard.press('Escape'); await closed(page,y);
+    }
+    for (const width of [320,390]) {
+      const phone=await newPage({viewport:{width,height:800},isMobile:true,hasTouch:true});
+      for (const slug of cases.slice(0,4)) {
+        await phone.page.goto(base+'/work/'+slug+'/');
+        await exercise(phone.page.locator('[data-sample]'),slug);
+        check((await overflow(phone.page)).scroll <= width,'Interactive case study fits '+width+'px: '+slug);
       }
       await closeContext(phone.context);
     }
@@ -568,45 +528,24 @@ try {
       check(await page.evaluate(slug => document.activeElement.dataset.projectOpen === slug,slug),'Direct hash close focuses its matching card: '+slug);
     }
   });
-  await group('Background suspension and manual modal video controls',async () => {
-    await home();
-    await page.locator('[data-study-frame] img').evaluate(image => image.decode());
-    await chapter('hero',.14); await page.mouse.move(1180,320);
-    await pointerClick(page.locator('[data-hero-phase="lens"] [data-project-open="icm-buddy"]'));
+  await group('Hero input, modal suspension and offscreen stability',async () => {
+    await home(); await chapter('hero',.14);
+    const slider=page.locator('.study-scrub input');
+    const part=page.locator('.study-part').last();
+    const pose=()=>part.evaluate(el=>getComputedStyle(el).transform);
+    const start=await pose();
+    await slider.focus(); await page.keyboard.press('End');
+    check(await slider.inputValue() === '100' && await pose() !== start,'Keyboard separates real component planes');
+    await pointerClick(page.locator('[data-hero-phase="lens"] [data-project-open]'));
     await activeModal('icm-buddy');
-    const draw = await stableStudyTime();
-    check(draw.before === draw.after,'Opening a dialog holds the study frame',draw);
-    check(await page.locator('main > section video').evaluateAll(videos => videos.every(video => video.paused)),'Background demonstration videos pause while a dialog is open');
+    const frozen=await stableStudyTime();
+    check(frozen.before===frozen.after,'An open dialog holds the hero pose');
     await page.keyboard.press('Escape'); await closed();
-    await jump('icm-buddy');
-    const background = page.locator('[data-project-stage="icm-buddy"] video');
-    await background.evaluate(video => video.play());
-    await page.waitForFunction(() => !document.querySelector('[data-project-stage="icm-buddy"] video').paused);
-    await pointerClick(page.locator('[data-project-stage="icm-buddy"] .project-actions [data-project-open]'));
-    await activeModal('icm-buddy');
-    check(await background.evaluate(video => video.paused),'An already playing background demo stops on modal open');
-    await page.keyboard.press('Escape'); await closed();
-    await pointerClick(page.locator('[data-motion-toggle]'));
-    await page.waitForFunction(() => document.documentElement.dataset.motion === 'off');
-    const open = await opener('icm-buddy',page,true); await pointerClick(open);
-    const dialog = await activeModal('icm-buddy');
-    const video = dialog.locator('video');
-    await video.scrollIntoViewIfNeeded(); await frames(page,3);
-    check(await video.evaluate(video => video.controls && video.paused),'Motion-paused dialog video retains native controls without autoplay');
-    await video.evaluate(video => video.play());
-    await page.waitForFunction(() => { const video=document.querySelector('dialog[open] video'); return !video.paused && video.currentTime > .05; });
-    check(await video.evaluate(video => !video.paused),'Manual play works inside a motion-paused project dialog');
-    await video.evaluate(video => video.pause());
-    await dialog.locator('.dialog-project-nav').scrollIntoViewIfNeeded(); await video.scrollIntoViewIfNeeded(); await frames(page,4);
-    check(await video.evaluate(video => video.paused),'Manual pause survives modal scrolling');
-    await page.keyboard.press('Escape'); await closed();
-    await pointerClick(page.locator('[data-motion-toggle]'));
-    await page.waitForFunction(() => document.documentElement.dataset.motion === 'on');
-    await page.locator('#contact').scrollIntoViewIfNeeded(); await frames(page,3);
-    const offscreen = await stableStudyTime();
-    check(offscreen.before === offscreen.after,'The study remains stationary outside the opening chapter',offscreen);
-    check(await page.locator('main > section video').evaluateAll(videos => videos.every(video => video.paused)),'Offscreen background videos stop');
+    await page.locator('#contact').scrollIntoViewIfNeeded(); await frames();
+    const offscreen=await stableStudyTime();
+    check(offscreen.before===offscreen.after,'The offscreen study remains stationary');
   });
+
   await group('Motion toggles preserve visible content and horizontal pane',async () => {
     await home();
     for(const key of ['career','writing','experiments']) {
@@ -685,8 +624,8 @@ try {
     const reduced = await newPage({reducedMotion:'reduce'});
     await home(reduced.page);
     check(await reduced.page.locator('html').getAttribute('data-motion') === 'off' && await reduced.page.locator('html').getAttribute('data-cinematic') === 'off','OS reduced motion disables cinematic pinning');
-    await reduced.page.locator('[data-project-stage="icm-buddy"] video').scrollIntoViewIfNeeded(); await frames(reduced.page,4);
-    check(await reduced.page.locator('main > section video').evaluateAll(videos => videos.every(video => video.paused)),'Reduced motion suppresses decorative video autoplay');
+    await reduced.page.locator('[data-project-stage="icm-buddy"] [data-sample]').scrollIntoViewIfNeeded(); await frames(reduced.page,4);
+    check(await reduced.page.locator('.project-demo-surface').first().evaluate(el=>getComputedStyle(el).transform) === 'none','Reduced motion flattens the work sample');
     await reduced.page.locator('[data-workbench-select="book"]').click();
     check(await reduced.page.locator('[data-workbench-select="book"]').getAttribute('aria-pressed') === 'true','Reduced motion retains direct world controls');
     await reduced.page.evaluate(() => scrollBy({top:100,behavior:'instant'})); await frames(reduced.page,3);
@@ -695,72 +634,48 @@ try {
     const noJS = await newPage({javaScriptEnabled:false});
     await noJS.page.goto(base+'/',{waitUntil:'load'});
     check(await noJS.page.locator('h1').isVisible() && await noJS.page.locator('[data-project-stage]').count() === 6 && await noJS.page.locator('.experiment-tile').count() === 6 && await noJS.page.locator('.book-card').count() === 3,'Full introduction, stories, experiments and writing exist without JavaScript');
-    check(await noJS.page.locator('.workbench-fallback').isVisible() && await noJS.page.locator('html').getAttribute('data-cinematic') === 'off' && await noJS.page.locator('.chapter-pin').evaluateAll(elements => elements.every(element => getComputedStyle(element).position !== 'sticky')),'JavaScript-free site uses a visible poster and unpinned content');
+    check(await noJS.page.locator('.study-part img').first().isVisible() && await noJS.page.locator('html').getAttribute('data-cinematic') === 'off' && await noJS.page.locator('.chapter-pin').evaluateAll(elements => elements.every(element => getComputedStyle(element).position !== 'sticky')),'JavaScript-free site uses a visible poster and unpinned content');
     await noJS.page.locator('[data-project-stage="icm-buddy"] .project-actions [data-project-open]').click();
     check(new URL(noJS.page.url()).pathname === '/work/icm-buddy/' && await noJS.page.locator('h1').count() === 1 && await noJS.page.locator('.case-section').count() >= 3,'Ordinary project link opens complete fallback detail without JavaScript');
     await closeContext(noJS.context);
   });
-  await group('Touch study scrubbing and missing-film fallback',async () => {
+  await group('Touch scrolling, image fallback and constrained connections', async () => {
     const phone = await newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
-    const requests = [];
-    phone.page.on('request', req => requests.push(req.url()));
+    const requests=[];
+    phone.page.on('request',r=>requests.push(r.url()));
     await home(phone.page);
-    await phone.page.locator('.intro-actions a').first().waitFor();
-    check(!requests.some(url=>/studies\/.*\.mp4/.test(url)), 'A phone initially requests only a responsive poster');
-    for (const [file, progress] of [['chip',.5],['novel',.81]]) {
-      await phone.page.evaluate(progress => {
-        const plate = document.querySelector('[data-study-frame]').getBoundingClientRect();
-        const start = innerHeight * .51;
-        scrollTo({top:scrollY + plate.top - start + progress*(start+plate.height*.37),behavior:'instant'});
+    await phone.page.locator('.study-part img').first().evaluate(im=>im.decode());
+    check(requests.filter(url=>url.includes('/assemblies/')).every(url=>url.endsWith('/camera-small.webp')),'Cold mobile load fetches only the small camera sheet');
+    for (const [file,progress] of [['chip',.5],['novel',.81]]) {
+      await phone.page.evaluate(progress=>{
+        const plate=document.querySelector('[data-study-frame]').getBoundingClientRect();
+        const start=innerHeight*.51;
+        scrollTo({top:scrollY+plate.top-start+progress*(start+plate.height*.37),behavior:'instant'});
       },progress);
-      await phone.page.waitForFunction(file => {
-        const frame = document.querySelector('[data-study-frame]');
-        return frame.dataset.study === file && frame.dataset.videoVisible === 'true' && frame.querySelector('video').currentTime > .1;
-      },file);
+      await phone.page.waitForSelector('[data-study="'+file+'"]');
+      check(await phone.page.locator('.study-part img').first().evaluate(im=>im.currentSrc.endsWith('-small.webp')),'Touch scrolling selects the small '+file+' layers');
     }
-    check(requests.filter(url=>/studies\/.*\.mp4/.test(url)).every(url=>url.endsWith('-small.mp4')), 'Phone touch scrolling selects the smaller motion clips');
+    check(!requests.some(url=>/\.(mp4|webm|glb)(\?|$)/.test(url)),'Phone requests no movies or model files');
+    check(requests.filter(url=>url.includes('/assemblies/')).every(url=>url.endsWith('-small.webp')),'Changing subjects never fetches a desktop sheet on a phone');
     await closeContext(phone.context);
-    const broken = await newPage();
-    await broken.page.route('**/studies/chip.mp4', route => route.abort());
+    const broken=await newPage();
+    await broken.page.route('**/assemblies/chip.webp',route=>route.abort());
     await home(broken.page);
-    await broken.page.locator('[data-workbench-select="circuit"]').click();
-    await broken.page.waitForFunction(() => {
-      const frame = document.querySelector('[data-study-frame]');
-      return frame.dataset.study === 'chip' && frame.dataset.videoVisible !== 'true' && frame.querySelector('img').complete && !frame.querySelector('video').hasAttribute('src');
-    });
-    await broken.page.locator('[data-workbench-select="book"]').click();
-    await broken.page.waitForFunction(()=>document.querySelector('[data-study-frame] video').currentTime > .1);
-    check(true, 'A failed clip keeps its poster and the next subject still plays');
+    await broken.page.locator('[data-workbench-select=circuit]').click();
+    await broken.page.waitForSelector('[data-study=chip][data-fallback=true]');
+    check(await broken.page.locator('.study-scrub input').isDisabled(),'Failed assembly uses a separate generated mark and disables its slider');
+    await broken.page.locator('[data-workbench-select=book]').click();
+    await broken.page.waitForSelector('[data-study=novel][data-fallback=false]');
+    check(await broken.page.locator('.study-scrub input').isEnabled(),'Another subject remains fully usable after an image failure');
     await closeContext(broken.context);
+    const saver=await newPage({},()=>Object.defineProperty(navigator,'connection',{configurable:true,value:{saveData:true}}));
+    await home(saver.page);
+    await saver.page.locator('[data-workbench-select=book]').click();
+    await saver.page.waitForSelector('[data-study=novel]');
+    check(await saver.page.locator('.study-scrub input').inputValue()==='46','Save Data selects a static assembly pose');
+    await closeContext(saver.context);
   });
-  await group('Capability checks avoid heavy scene downloads',async () => {
-    for(const mode of ['no-webgl','save-data']) {
-      const init = mode === 'no-webgl' ? () => {
-        const original = HTMLCanvasElement.prototype.getContext;
-        HTMLCanvasElement.prototype.getContext = function(type,...args) { return String(type).startsWith('webgl') ? null : original.call(this,type,...args); };
-      } : () => { Object.defineProperty(navigator,'connection',{configurable:true,value:{saveData:true}}); };
-      const fallback = await newPage({},init);
-      const requests = [];
-      fallback.page.on('request',request => requests.push(request.url()));
-      await home(fallback.page); await fallback.page.locator('[data-study-frame] img').evaluate(image => image.decode()); await frames(fallback.page,4);
-      await fallback.page.waitForFunction(() => { const image=document.querySelector('.workbench-fallback'); return image.complete && image.naturalWidth > 0; });
-      check(await fallback.page.locator('.workbench-fallback').evaluate(image => getComputedStyle(image).opacity === '1' && image.complete && image.naturalWidth > 0) && await fallback.page.locator('[data-study-frame] canvas').count() === 0,'Capability fallback keeps the loaded visible poster: '+mode);
-      const heavy = requests.filter(url => heavyChunk(url) || sceneRequests.has(url));
-      check(!heavy.length,'Capability check skips the heavy WebGL chunk: '+mode,heavy);
-      await fallback.page.locator('[data-workbench-select="book"]').click();
-      if(mode === 'no-webgl') {
-        await fallback.page.waitForFunction(() => document.querySelector('[data-study-frame] video').currentTime > .1);
-        check(true,'The novel film plays without WebGL');
-      } else {
-        check(!requests.some(url => /studies\/.*\.mp4/.test(url)), 'Save Data selects the novel poster without a video request');
-      }
-      if(mode === 'save-data') {
-        await fallback.page.locator('[data-project-stage="icm-buddy"] video').scrollIntoViewIfNeeded(); await frames(fallback.page,4);
-        check(await fallback.page.locator('main > section video').evaluateAll(videos => videos.every(video => video.paused)),'Save Data prevents decorative video autoplay');
-      }
-      await closeContext(fallback.context);
-    }
-  });
+
   await group('Standalone project routes retain complete content on refresh',async () => {
     await page.setViewportSize(size);
     for(const slug of cases) {
@@ -768,7 +683,7 @@ try {
       await page.waitForSelector('html[data-experience-ready="true"]',{state:'attached'});
       check(response.status() === 200 && await page.locator('h1').count() === 1 && await page.locator('.case-section').count() >= 3,'Standalone detail includes the full project story: '+slug);
       await page.reload({waitUntil:'domcontentloaded'});
-      check(await page.locator('.detail-overview').count() === 1 && await page.locator('.detail-logo').getAttribute('src') === '/showcase-assets/logos/'+slug+'.svg','Standalone refresh retains contribution, outcome and identity: '+slug);
+      check(await page.locator('.detail-overview').count() === 1 && await page.locator('.detail-logo').getAttribute('src') === '/showcase-assets/logos/'+slug+'.webp','Standalone refresh retains contribution, outcome and identity: '+slug);
       const media = await page.locator('.case-media img,.case-media source').evaluateAll(elements => elements.map(element => element.getAttribute('src')));
       for(const path of media) check((await context.request.head(base+path)).status() === 200,'Standalone media resolves: '+slug+' / '+path);
     }

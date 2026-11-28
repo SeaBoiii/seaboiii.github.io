@@ -187,36 +187,7 @@ export function initializeExperience() {
     requestAnimationFrame(() => { if (!modalOpen) html.style.overflowAnchor = previousAnchoring; });
   }
 
-  const videos = [...document.querySelectorAll<HTMLVideoElement>('video[data-motion-video]')];
-  const visibleVideos = new Set<HTMLVideoElement>();
-  const manuallyPaused = new WeakSet<HTMLVideoElement>();
-  const manuallyPlaying = new WeakSet<HTMLVideoElement>();
-  const managedPause = new WeakSet<HTMLVideoElement>();
-  const managedPlay = new WeakSet<HTMLVideoElement>();
   const saveData = () => !!(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-
-  function pauseVideo(video: HTMLVideoElement) {
-    if (!video.paused) { managedPause.add(video); video.pause(); }
-  }
-
-  function updateVideo(video: HTMLVideoElement) {
-    const dialog = video.closest<HTMLDialogElement>('dialog');
-    const stage = video.closest<HTMLElement>('[data-project-stage]');
-    const available = !document.hidden && visibleVideos.has(video)
-      && (!dialog || dialog === activeDialog)
-      && (!modalOpen || dialog === activeDialog)
-      && (!stage || stage.dataset.active === 'true');
-    if (!available) { pauseVideo(video); manuallyPlaying.delete(video); return; }
-    if (manuallyPlaying.has(video)) return;
-    if (motionEnabled() && !saveData() && !manuallyPaused.has(video)) {
-      if (video.paused) {
-        managedPlay.add(video);
-        video.play().catch(() => { managedPlay.delete(video); });
-      }
-    } else pauseVideo(video);
-  }
-
-  function updateVideos() { videos.forEach(updateVideo); }
 
   function updateStage(index: number) {
     if (index === activeStage) return;
@@ -234,7 +205,6 @@ export function initializeExperience() {
     });
     const position = document.querySelector('[data-project-position]');
     if (position && selected) position.textContent = selected.querySelector('h3')?.textContent ?? '';
-    updateVideos();
   }
 
   function updateChapters(force = false) {
@@ -422,7 +392,6 @@ export function initializeExperience() {
       lockBackground();
     }
     if (activeDialog && activeDialog !== dialog) {
-      activeDialog.querySelectorAll('video').forEach(pauseVideo);
       const previous = activeDialog;
       activeDialog = null;
       previous.close();
@@ -433,14 +402,13 @@ export function initializeExperience() {
     const content = dialog.querySelector<HTMLElement>('.dialog-content');
     if (content) content.scrollTop = 0;
     dialog.querySelector<HTMLElement>('.detail-title')?.focus({ preventScroll: true });
-    updateVideos();
   }
 
   function hideProject() {
     const dialog = activeDialog;
     const context = modalContext;
     activeDialog = null;
-    if (dialog) { dialog.querySelectorAll('video').forEach(pauseVideo); if (dialog.open) dialog.close(); }
+    if (dialog?.open) dialog.close();
     modalOpen = false;
     closePending = false;
     html.dataset.modal = 'closed';
@@ -451,7 +419,6 @@ export function initializeExperience() {
     modalContext = null;
     updateChapters(true);
     window.dispatchEvent(new CustomEvent('portfolio:modal', { detail: { open: false } }));
-    updateVideos();
   }
 
   function openProject(slug: string, opener: HTMLElement) {
@@ -567,25 +534,6 @@ export function initializeExperience() {
   window.addEventListener('popstate', reconcileLocation);
   window.addEventListener('hashchange', reconcileLocation);
 
-  const videoObserver = new IntersectionObserver(entries => entries.forEach(entry => {
-    const video = entry.target as HTMLVideoElement;
-    if (entry.isIntersecting) visibleVideos.add(video); else visibleVideos.delete(video);
-    updateVideo(video);
-  }), { threshold: 0.25 });
-  videos.forEach(video => {
-    video.addEventListener('pause', () => {
-      if (managedPause.has(video)) managedPause.delete(video);
-      else { manuallyPaused.add(video); manuallyPlaying.delete(video); }
-    });
-    video.addEventListener('play', () => {
-      if (managedPlay.has(video)) managedPlay.delete(video); else manuallyPlaying.add(video);
-      manuallyPaused.delete(video);
-      if (document.hidden || (modalOpen && video.closest('dialog') !== activeDialog)) pauseVideo(video);
-    });
-    videoObserver.observe(video);
-  });
-  window.addEventListener('portfolio:motion', updateVideos);
-  document.addEventListener('visibilitychange', updateVideos);
   function refreshGeometry() {
     if (viewportSize === `${innerWidth}:${innerHeight}` && !modalOpen) configureCinematic();
     scheduleUpdate();

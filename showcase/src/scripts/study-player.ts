@@ -1,130 +1,87 @@
 import { studies, studyPath, type StudyWorld } from '../data/studies';
 
-/** The still is the first frame. Attach one native decoder on the first motion input. */
 export function createStudyPlayer(frame: HTMLElement) {
-  const image = frame.querySelector('img')!;
-  const video = frame.querySelector('video')!;
-  const connection = (navigator as Navigator & {
-    connection?: EventTarget & { saveData?: boolean };
-  }).connection;
-  const unavailable = new Set<StudyWorld>();
-  let selected = studies[0] as typeof studies[number];
-  let requested: StudyWorld = selected.world;
-  let incoming: HTMLImageElement | undefined;
-  let dissolve: Animation | undefined;
-  let visible = false;
-  let position = 0;
-  let preview = false;
-  let interacted = false;
-  let attached: StudyWorld | undefined;
+  const stack = frame.querySelector<HTMLElement>('.study-stack')!;
+  const space = frame.querySelector<HTMLElement>('.study-space')!;
+  const slider = frame.querySelector<HTMLInputElement>('input')!;
+  const title = frame.querySelector<HTMLElement>('[data-assembly-title]')!;
+  const parts = frame.querySelector<HTMLElement>('[data-assembly-parts]')!;
+  const small = matchMedia('(max-width: 700px)');
+  const pointer = matchMedia('(hover: hover) and (pointer: fine)');
+  const connection = (navigator as Navigator & { connection?: EventTarget & { saveData?: boolean } }).connection;
+  const canMove = () => document.documentElement.dataset.motion === 'on' && !connection?.saveData;
+  const available = () => !document.hidden && document.documentElement.dataset.modal !== 'open';
+  let wanted: StudyWorld = 'lens';
+  let version = 0;
+  let lastProgress = -1;
+  let handPosition: number | undefined;
+  let displayedProgress = .12;
 
-  const isVisible = () => visible && !document.hidden && document.documentElement.dataset.modal !== 'open';
-  const motionEnabled = () => document.documentElement.dataset.motion === 'on' && !connection?.saveData;
-  const release = () => {
-    video.pause();
-    frame.dataset.videoVisible = 'false';
-    if (attached) {
-      attached = undefined;
-      video.removeAttribute('src');
-      video.load();
+  function pose(value: number) {
+    displayedProgress = value;
+    frame.style.setProperty('--spread', String(value));
+    slider.value = String(Math.round(value * 100));
+  }
+
+  async function select(world: StudyWorld) {
+    const token = ++version;
+    const study = studies.find(item => item.world === world)!;
+    const src = studyPath + study.file + (small.matches ? '-small' : '') + '.webp';
+    const raster = new Image();
+    raster.src = src;
+    let fallback = false;
+    try { await raster.decode(); } catch { fallback = true; }
+    if (wanted !== world || version !== token) return;
+    for (const image of stack.querySelectorAll('img')) {
+      image.src = fallback ? '/showcase-assets/logos/' + study.fallback + '.webp' : src;
+      image.previousElementSibling?.removeAttribute('srcset');
     }
+    frame.dataset.fallback = String(fallback);
+    frame.dataset.study = study.file;
+    title.textContent = study.assembly;
+    parts.textContent = study.parts;
+    space.setAttribute('aria-label', fallback ? study.name : study.alt);
+    slider.disabled = fallback;
+    if (canMove() && available()) {
+      stack.getAnimations().forEach(animation => animation.cancel());
+      stack.animate([{ opacity: .25 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' });
+    }
+  }
+
+  slider.addEventListener('input', () => {
+    handPosition = Number(slider.value) / 100;
+    frame.dataset.manual = 'false';
+    pose(handPosition);
+  });
+  const resetTilt = () => {
+    stack.style.removeProperty('--view-x');
+    stack.style.removeProperty('--view-y');
   };
-
-  function present() {
-    if (selected.world !== requested || !isVisible() || !motionEnabled() || !attached || video.readyState < 2) return;
-    if (preview) {
-      frame.dataset.videoVisible = 'true';
-      return;
-    }
-    if (video.seeking) return;
-    const end = Math.max(0, video.duration - 1 / 24);
-    const time = Math.round(position * end * 24) / 24;
-    if (Number.isFinite(time) && Math.abs(video.currentTime - time) > 1 / 48) {
-      video.currentTime = time;
-    } else {
-      frame.dataset.videoVisible = 'true';
-    }
-  }
-
-  function sync() {
-    if (!motionEnabled()) { preview = false; release(); return; }
-    if (!isVisible()) { video.pause(); return; }
-    if (selected.world !== requested || !interacted || unavailable.has(selected.world)) return;
-    if (attached !== selected.world) {
-      attached = selected.world;
-      frame.dataset.videoVisible = 'false';
-      video.preload = 'auto';
-      const size = matchMedia('(max-width: 700px)').matches ? '-small' : '';
-      video.src = studyPath + selected.file + size + '.mp4';
-    }
-    if (preview && video.paused && !video.ended) {
-      video.play().catch(() => {
-        // Autoplay may be denied. Keep a usable still or seek a representative frame.
-        if (preview && isVisible() && video.paused) { preview = false; position = .5; present(); }
-      });
-    } else present();
-  }
-
-  video.addEventListener('loadeddata', present);
-  video.addEventListener('seeked', () => {
-    if (attached === requested && isVisible() && motionEnabled() && video.readyState >= 2) frame.dataset.videoVisible = 'true';
-    present();
-  });
-  video.addEventListener('error', () => {
-    if (!attached || !video.error) return;
-    unavailable.add(attached);
-    release();
-  });
-  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(frame);
-  document.addEventListener('visibilitychange', sync);
-  window.addEventListener('portfolio:modal', sync);
-  window.addEventListener('portfolio:motion', sync);
-  connection?.addEventListener?.('change', sync);
-
-  // Decode the incoming still over the frozen outgoing frame. Fast reversals
-  // invalidate the pending swap before it can show a stale subject.
-  async function choose(world: StudyWorld) {
-    requested = world;
-    dissolve?.cancel();
-    incoming?.remove();
-    incoming = undefined;
-    video.pause();
-    if (world === selected.world) return;
-    const next = studies.find(item => item.world === world)!;
-    const path = studyPath + next.file;
-    const poster = new Image();
-    incoming = poster;
-    poster.alt = '';
-    poster.sizes = image.sizes;
-    poster.srcset = path + '-small.webp 560w, ' + path + '.webp 960w';
-    poster.src = path + '.webp';
-    try { await poster.decode(); } catch { /* The video may still be available. */ }
-    if (incoming !== poster) return;
-    if (poster.naturalWidth && isVisible() && motionEnabled() && poster.animate) {
-      frame.append(poster);
-      dissolve = poster.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160, fill: 'both' });
-      await dissolve.finished.catch(() => {});
-      if (incoming !== poster) return;
-    }
-    release();
-    selected = next;
-    image.srcset = poster.srcset;
-    image.src = poster.src;
-    image.alt = next.alt;
-    frame.dataset.study = next.file;
-    poster.remove();
-    incoming = undefined;
-    dissolve = undefined;
-    sync();
-  }
+  space.addEventListener('pointermove', event => {
+    if (!pointer.matches || !canMove() || !available()) return;
+    const rect = space.getBoundingClientRect();
+    stack.style.setProperty('--view-x', String((event.clientX - rect.left) / rect.width - .5));
+    stack.style.setProperty('--view-y', String((event.clientY - rect.top) / rect.height - .5));
+  }, { passive: true });
+  space.addEventListener('pointerleave', resetTilt);
+  window.addEventListener('portfolio:motion', resetTilt);
+  connection?.addEventListener?.('change', resetTilt);
+  small.addEventListener('change', () => void select(wanted));
+  // If the first sheet fails, use the independently encoded identity artwork.
+  const first = stack.querySelector('img')!;
+  if (first.complete && !first.naturalWidth) void select(wanted);
+  else first.addEventListener('error', () => { if (!version) void select(wanted); }, { once: true });
 
   return (world: StudyWorld, progress: number, manual: boolean, replay = false) => {
-    if (world !== requested) void choose(world);
-    if (replay && attached && video.readyState > 0) video.currentTime = 0;
-    if (!manual && preview) video.pause();
-    preview = manual;
-    position = progress;
-    interacted ||= manual || progress > 0 || world !== 'lens';
-    sync();
+    if (!available()) return;
+    const changed = wanted !== world;
+    if (changed) { wanted = world; handPosition = undefined; void select(world); }
+    if (replay || (!manual && Math.abs(progress - lastProgress) > .002 && canMove())) handPosition = undefined;
+    lastProgress = progress;
+    if (handPosition !== undefined) return;
+    frame.dataset.manual = String(manual && canMove());
+    // Keep enough separation at rest for the assembly to read as a single subject.
+    const next = canMove() ? (manual ? .76 : .12 + .88 * progress) : .46;
+    if (next !== displayedProgress) pose(next);
   };
 }

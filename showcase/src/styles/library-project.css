@@ -1,7 +1,7 @@
 /* Physical cover, paper block and spine surfaces use the same real artwork as
    the library. The project reel supplies a bounded native-scroll position. */
 html[data-page=home] .project-demo-library { padding-block:12px; }
-html[data-page=home] .library-project {
+html .library-project {
   position:relative;
   width:100%;
   min-height:440px;
@@ -29,7 +29,7 @@ html[data-page=home] .library-project {
   box-shadow:0 26px 60px #0008;
   border-radius:6px;
 }
-html[data-page=home] .library-project-screen img {
+html .library-project-screen img {
   display:block;
   width:100%;
   height:auto;
@@ -76,7 +76,7 @@ html[data-page=home] .library-project-screen img {
   box-shadow:inset 4px 0 4px #0008;
   overflow:hidden;
 }
-html[data-page=home] .library-project-front img {
+html .library-project-front img {
   display:block;
   width:100%;
   height:100%;
@@ -145,7 +145,7 @@ html[data-motion=on] .projects-chapter:is([data-project-reel=active],[data-proje
   .library-project-book-title { font-size:10px; margin-top:28px; }
 }
 @media (max-width:1023px),(pointer:coarse) {
-  html[data-page=home] .library-project { min-height:0; }
+  html .library-project { min-height:0; }
   .library-project-books { padding:32% 4% 18px; gap:7%; }
   .library-project-book { width:26%; }
   .library-project-book-title { font-size:10px; margin-top:28px; }

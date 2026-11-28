@@ -128,9 +128,8 @@ a:focus-visible,button:focus-visible,video:focus-visible,summary:focus-visible {
   font-weight:500;
   white-space:nowrap
 }
-.wordmark svg {
-  color:var(--copper)
-}
+.motion-toggle::before { content:''; width:8px; height:12px; border-inline:2px solid currentColor; box-sizing:border-box; }
+.motion-toggle[aria-pressed=true]::before { width:10px; border:0; background:currentColor; clip-path:polygon(12% 0,100% 50%,12% 100%); }
 .site-nav {
   display:flex;
   margin-left:auto;
@@ -396,6 +395,7 @@ a:focus-visible,button:focus-visible,video:focus-visible,summary:focus-visible {
 .silicon-emblem {
   position:absolute;
   width:350px;
+  height:auto;
   right:-70px;
   bottom:-65px;
   color:#435260;

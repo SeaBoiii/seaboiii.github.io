@@ -20,7 +20,7 @@
     "preview:novels": "node scripts/serve.mjs --port=4175",
     "preview:facets": "node scripts/serve.mjs --port=4176",
     "test:archive": "node ../web/qa/archive-motion.mjs",
-    "media:workbench": "blender -b --python-exit-code 1 -P scripts/render-studies.py -- public/showcase-assets/studies"
+    "media:workbench": "node scripts/prepare-study-art.mjs"
   },
   "dependencies": {
     "@fontsource/ibm-plex-mono": "^5.3.0",

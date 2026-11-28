@@ -1,19 +1,17 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import ObjectStudies from '../components/ObjectStudies.astro';
-import DemoVideo from '../components/DemoVideo.astro';
 import ProjectDialogs from '../components/ProjectDialogs.astro';
 import ProjectPreview from '../components/ProjectPreview.astro';
 import { profile, career, projects, experiments, books } from '../data/content';
 import '../styles/cinema.css';
 import '../styles/object-studies.css';
 import '../styles/project-reel.css';
-import '../styles/library-project.css';
 const projectIndexCopy: Record<string, string> = {
-  'icm-buddy': 'Program the movement of a camera lens.',
-  'train-a-tiny-ai': 'Teach a classifier by drawing examples.',
-  'ai-rover': 'Guide a virtual rover through five missions.',
-  'classility': 'Explore a character class through a quiz.',
+  'icm-buddy': 'Compare the prototype with its photograph.',
+  'train-a-tiny-ai': 'Mix a colour and teach the classifier.',
+  'ai-rover': 'Step through a rover’s decisions.',
+  'classility': 'Inspect an illustrated character card.',
   'novels-library': 'Find a story in my fiction catalogue.',
   'crosswinds-in-sapa': 'Make a choice in an illustrated prologue.',
 };
@@ -39,6 +37,7 @@ const projectIndexCopy: Record<string, string> = {
     <div class="directory-inner wrap">
       <h2 id="directory-title">Project index</h2>
       <ul>{projects.map(project => <li><a href={'/work/' + project.slug + '/'}>
+        <img class="directory-mark" src={project.logo} width="44" height="44" alt="" loading="lazy" decoding="async"/>
         <span class="directory-copy"><strong>{project.title}</strong><span>{projectIndexCopy[project.slug]}</span></span>
         <span class="directory-arrow" aria-hidden="true">→</span>
       </a></li>)}</ul>
@@ -47,9 +46,9 @@ const projectIndexCopy: Record<string, string> = {
   <section id="experience" class="chapter career-chapter" data-scroll-chapter="career" aria-labelledby="experience-title">
     <div class="chapter-pin wrap career-layout">
       <div class="career-heading"><h2 id="experience-title" data-reveal="title">Engineering at AMD</h2><p class="section-deck" data-reveal>My team brings semi-custom processors into production for game consoles and handheld devices.</p>
-        <svg class="silicon-emblem" viewBox="0 0 320 320" aria-hidden="true"><g fill="none" stroke="currentColor"><rect x="76" y="76" width="168" height="168" rx="5"/><rect x="104" y="104" width="112" height="112" rx="2"/><path d="M126 126h68v68h-68Z M138 138h44v44h-44Z"/>{Array.from({length:8},(_,i)=><g><path d={'M'+(94+i*19)+' 48v28 M'+(94+i*19)+' 244v28'}/><path d={'M48 '+(94+i*19)+'h28 M244 '+(94+i*19)+'h28'}/></g>)}</g></svg>
+        <img class="silicon-emblem" src="/showcase-assets/logos/silicon-self.webp" width="180" height="180" alt="" loading="lazy"/>
       </div>
-      <div class="career-story" data-reveal><div class="career-role"><span class="amd-mark">AMD <svg width="22" height="22" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h14v14h-5V8H3Zm0 8h6v6H3Z" fill="currentColor"/></svg></span><div><h3>{career.role}</h3><p>{career.dates}</p></div></div>
+      <div class="career-story" data-reveal><div class="career-role"><span class="amd-mark">AMD</span><div><h3>{career.role}</h3><p>{career.dates}</p></div></div>
         <article class="career-beat is-active" data-career-beat="0"><h3>Product bring-up</h3><p>{career.summary}</p><ul class="product-list" aria-label="Products contributed to">{career.products.map(product=><li>{product}</li>)}</ul></article>
         <article class="career-beat" data-career-beat="1"><h3>Quality and yield</h3><p>Quality and yield can pull in opposite directions. My team and I worked to improve both together, challenging that trade-off through careful product development.</p></article>
         <article class="career-beat recognition" data-career-beat="2"><div class="award-number">2<span>nd</span></div><div><p class="award-year">Asia Technological Showcase / {career.recognition.year}</p><h3>Technical paper recognition</h3><p>{career.recognition.detail}</p></div></article>
@@ -69,12 +68,7 @@ const projectIndexCopy: Record<string, string> = {
           </div>
           <figure class:list={['project-demo', { 'project-demo-library': project.slug === 'novels-library' }]}>
             <ProjectPreview project={project} inStage/>
-            <figcaption>{project.slug === 'novels-library'
-              ? 'The current library and three starting points. Choose a cover to enter its story.'
-              : project.slug === 'crosswinds-in-sapa'
-                ? 'A scene preview using the original artwork and an excerpt from the prologue.'
-                : project.media?.caption ?? project.alt
-            }</figcaption>
+            <figcaption>{project.previewCaption}</figcaption>
           </figure>
         </article>)}
       </div></div>
@@ -92,7 +86,7 @@ const projectIndexCopy: Record<string, string> = {
       <div class="experiment-grid" data-reveal>{experiments.map((experiment,index)=><article class="experiment-tile" data-spotlight style={'--project-accent:'+experiment.accent+';--mark-turn:'+(index%2 ? -10:10)+'deg;--mark-rise:'+(index%3)*18+'px'}><a href={experiment.href} data-project-open={experiment.slug} class="experiment-mark" tabindex="-1" aria-hidden="true"><img src={experiment.logo} alt="" width="112" height="112" loading="lazy"/></a><div class="experiment-copy"><p class="project-category">{experiment.category}</p><h3><a href={experiment.href} data-project-open={experiment.slug}>{experiment.title}</a></h3><p>{experiment.description}</p><div class="experiment-actions"><a class="text-link" href={experiment.href} data-project-open={experiment.slug} aria-label={'Explore '+experiment.title}>Explore details</a><a class="source-link" href={experiment.code} target="_blank" rel="noopener noreferrer" aria-label={'View '+experiment.title+' source'}>Source</a></div></div></article>)}</div>
     </div>
   </section>
-  <section class="about-section wrap section-pad" aria-labelledby="about-title"><div class="portrait-frame" data-reveal="wipe"><img src="/showcase-assets/media/portrait.webp" alt="Aleem Siddique" width="700" height="800" loading="lazy"/></div><div class="about-copy"><h2 id="about-title" data-reveal="title">About me</h2><p>{profile.about}</p><p class="qualification">{profile.qualification}</p><a class="text-link" href={profile.linkedin} target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a><details class="motion-study"><summary>Watch an earlier workbench study</summary><DemoVideo mp4="/showcase-assets/media/workbench-render.mp4" webm="/showcase-assets/media/workbench-render.webm" poster="/showcase-assets/media/workbench-poster.webp" label="An archival rendering of the earlier interactive workbench"/><p>An earlier exploration of the portfolio’s visual identity.</p><details><summary>See the studio interpretation</summary><DemoVideo mp4="/showcase-assets/media/workbench-film.mp4" webm="/showcase-assets/media/workbench-film.webm" poster="/showcase-assets/media/workbench-film-poster.webp" label="Studio interpretation of a lens, circuit and book" loop={false}/><p>Generated concept visualization.</p></details></details></div></section>
+  <section class="about-section wrap section-pad" aria-labelledby="about-title"><div class="portrait-frame" data-reveal="wipe"><img src="/showcase-assets/media/portrait.webp" alt="Aleem Siddique" width="700" height="800" loading="lazy"/></div><div class="about-copy"><h2 id="about-title" data-reveal="title">About me</h2><p>{profile.about}</p><p class="qualification">{profile.qualification}</p><a class="text-link" href={profile.linkedin} target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a></div></section>
   <section id="contact" class="contact-section section-pad" aria-labelledby="contact-title">
     <div class="wrap contact-grid">
       <div>

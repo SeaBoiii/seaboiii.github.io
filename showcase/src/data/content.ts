@@ -12,13 +12,6 @@ export interface ProjectSection {
   body: string[];
 }
 
-export interface ProjectMedia {
-  mp4: string;
-  webm: string;
-  poster: string;
-  caption: string;
-}
-
 export interface Project {
   slug: string;
   title: string;
@@ -39,7 +32,7 @@ export interface Project {
   outcome: string;
   links: ContentLink[];
   sections: ProjectSection[];
-  media?: ProjectMedia;
+  previewCaption: string;
 }
 
 export interface Experiment {
@@ -106,7 +99,7 @@ export const projects: Project[] = [
     year: '2022',
     image: '/showcase-assets/media/icm-prototype.webp',
     alt: 'The ICM Buddy prototype attached to a DSLR, with stepper motors controlling the lens rings',
-    logo: '/showcase-assets/logos/icm-buddy.svg',
+    logo: '/showcase-assets/logos/icm-buddy.webp',
     accent: '#A99CFF',
     featured: true,
     role: 'Hardware, firmware and interaction design',
@@ -115,12 +108,7 @@ export const projects: Project[] = [
     stack: ['C++', 'Arduino Nano', 'AccelStepper', 'TFT / EEPROM', 'Electronics'],
     contribution: 'Designed and implemented the hardware and firmware prototype, including calibration, lens movement sequences and on-device controls.',
     outcome: 'A working mechanism with documented long-exposure photographs, schematics and reproducible firmware.',
-    media: {
-      mp4: '/showcase-assets/media/icm-demo.mp4',
-      webm: '/showcase-assets/media/icm-demo.webm',
-      poster: '/showcase-assets/media/icm-prototype.webp',
-      caption: 'Original ICM Buddy prototype footage showing the lens-control mechanism in motion.',
-    },
+    previewCaption: 'Compare the working prototype with a photograph made using its programmed lens movement.',
     links: [
       { label: 'View source', href: 'https://github.com/SeaBoiii/FYP' },
       { label: 'Read project report', href: 'https://github.com/SeaBoiii/FYP/blob/main/.documents/ICM_Buddy_Final_Report.pdf' },
@@ -166,7 +154,7 @@ export const projects: Project[] = [
     year: '2026',
     image: '/showcase-assets/media/tiny-ai.webp',
     alt: 'Train a Tiny AI interface with a drawing canvas, labelled examples and live prediction controls',
-    logo: '/showcase-assets/logos/train-a-tiny-ai.svg',
+    logo: '/showcase-assets/logos/train-a-tiny-ai.webp',
     accent: '#66D5FF',
     featured: true,
     role: 'Interactive workflow and local inference',
@@ -175,12 +163,7 @@ export const projects: Project[] = [
     stack: ['React', 'TypeScript', 'ONNX Runtime Web', 'WebNN / WebGPU', 'Python'],
     contribution: 'Built the drawing, teaching and prediction flow, integrated local ONNX inference, and packaged the runtime for offline use.',
     outcome: 'A self-contained browser experience with live predictions and an explicit display of the active compute backend.',
-    media: {
-      mp4: '/showcase-assets/media/tiny-ai-demo.mp4',
-      webm: '/showcase-assets/media/tiny-ai-demo.webm',
-      poster: '/showcase-assets/media/tiny-ai.webp',
-      caption: 'An authentic Color Mixer training and testing recording with eight examples across four classes. This classifier learns from the visitor’s examples and is separate from the pretrained ONNX Shape Sorter.',
-    },
+    previewCaption: 'Mix a test colour, then teach a third example to see how nearest-neighbour classification changes.',
     links: [{ label: 'View source', href: 'https://github.com/SeaBoiii/amd_trainatinyai' }],
     sections: [
       {
@@ -222,7 +205,7 @@ export const projects: Project[] = [
     year: '2026',
     image: '/showcase-assets/media/rover.webp',
     alt: 'AI Rover Challenge mission simulator with a rover map, telemetry and ordered control rules',
-    logo: '/showcase-assets/logos/ai-rover.svg',
+    logo: '/showcase-assets/logos/ai-rover.webp',
     accent: '#FFC36D',
     featured: true,
     role: 'Simulation, learning tools and interfaces',
@@ -231,12 +214,7 @@ export const projects: Project[] = [
     stack: ['React', 'TypeScript', 'Phaser', 'Zustand', 'Vitest / Playwright'],
     contribution: 'Built the virtual rover workflow and interfaces for configuring components, teaching a classifier, programming rules and inspecting decisions.',
     outcome: 'Five browser missions in which students can run, pause, step and replay a rover, then examine its decisions and performance.',
-    media: {
-      mp4: '/showcase-assets/media/rover-demo.mp4',
-      webm: '/showcase-assets/media/rover-demo.webm',
-      poster: '/showcase-assets/media/rover.webp',
-      caption: 'An authentic recording of rover setup, rule editing and a simulation run, including failure feedback for the learner to inspect and improve.',
-    },
+    previewCaption: 'Step through a sample obstacle-avoidance route and inspect the decision at each turn.',
     links: [
       { label: 'Try the challenge', href: 'https://seaboiii.github.io/amd_robotics/' },
       { label: 'View source', href: 'https://github.com/SeaBoiii/amd_robotics' },
@@ -281,7 +259,7 @@ export const projects: Project[] = [
     year: '2026',
     image: '/showcase-assets/media/classility.webp',
     alt: 'Classility’s fantasy-styled interface and illustrated RPG class result',
-    logo: '/showcase-assets/logos/classility.svg',
+    logo: '/showcase-assets/logos/classility.webp',
     accent: '#9ED1FF',
     featured: true,
     role: 'Quiz logic, visual experience and card export',
@@ -290,12 +268,7 @@ export const projects: Project[] = [
     stack: ['React', 'TypeScript', 'Vite', 'React Router', 'html-to-image'],
     contribution: 'Built the question flow, weighted scoring and conditional class matching, result presentation and downloadable card experience.',
     outcome: 'A live fantasy quiz with twenty archetypes, dimensional scoring and individually rendered result cards.',
-    media: {
-      mp4: '/showcase-assets/media/classility-demo.mp4',
-      webm: '/showcase-assets/media/classility-demo.webm',
-      poster: '/showcase-assets/media/classility.webp',
-      caption: 'An authentic quiz walkthrough from answer choices to an illustrated Classility result.',
-    },
+    previewCaption: 'Inspect an original result card and see how the quiz matches answers to an archetype.',
     links: [
       { label: 'Discover your class', href: 'https://seaboiii.github.io/classility/' },
       { label: 'View source', href: 'https://github.com/SeaBoiii/classility' },
@@ -340,7 +313,8 @@ export const projects: Project[] = [
     year: 'Ongoing',
     image: '/showcase-assets/media/novels-archive.webp',
     alt: 'The current dark novel library with its three-dimensional collection of Aleem’s actual book covers',
-    logo: '/showcase-assets/logos/novels-library.svg',
+    previewCaption: 'Choose a cover to enter the story, or open the library to browse the full catalogue.',
+    logo: '/showcase-assets/logos/novels-library.webp',
     accent: '#EDD3A1',
     featured: true,
     role: 'Writing, content workflow and reader development',
@@ -393,7 +367,8 @@ export const projects: Project[] = [
     year: 'Ongoing',
     image: '/showcase-assets/media/crosswinds-prologue.webp',
     alt: 'Original Crosswinds prologue artwork depicting five relationships and the mountains of Sapa',
-    logo: '/showcase-assets/logos/crosswinds-in-sapa.svg',
+    previewCaption: 'Read the opening choice from the prologue, then follow it into the next scene.',
+    logo: '/showcase-assets/logos/crosswinds-in-sapa.webp',
     accent: '#C6ACF3',
     featured: true,
     role: 'Narrative experience, game engine and authoring tools',
@@ -447,7 +422,7 @@ export const experiments: Experiment[] = [
     description: 'A reflective personality quiz told through eight forces and a potion of your own.',
     href: 'https://seaboiii.github.io/potionality/',
     code: 'https://github.com/SeaBoiii/potionality',
-    logo: '/showcase-assets/logos/potionality.svg',
+    logo: '/showcase-assets/logos/potionality.webp',
     accent: '#F0D88E',
     image: '/showcase-assets/media/potionality.webp',
   },
@@ -458,7 +433,7 @@ export const experiments: Experiment[] = [
     description: 'An independent learning experiment about component budgets and hardware trade-offs.',
     href: 'https://github.com/SeaBoiii/amd_buildapc',
     code: 'https://github.com/SeaBoiii/amd_buildapc',
-    logo: '/showcase-assets/logos/chip-challenge.svg',
+    logo: '/showcase-assets/logos/chip-challenge.webp',
     accent: '#FF8366',
   },
   {
@@ -468,7 +443,7 @@ export const experiments: Experiment[] = [
     description: 'An independent AMD-themed personality quiz with silicon-inspired archetypes.',
     href: 'https://seaboiii.github.io/amd_personality/',
     code: 'https://github.com/SeaBoiii/amd_personality',
-    logo: '/showcase-assets/logos/silicon-self.svg',
+    logo: '/showcase-assets/logos/silicon-self.webp',
     accent: '#ED1C24',
   },
   {
@@ -478,7 +453,7 @@ export const experiments: Experiment[] = [
     description: 'A browser strategy experiment inspired by the classic game.',
     href: 'https://seaboiii.github.io/age_of_war/',
     code: 'https://github.com/SeaBoiii/age_of_war',
-    logo: '/showcase-assets/logos/age-of-war.svg',
+    logo: '/showcase-assets/logos/age-of-war.webp',
     accent: '#F1B86B',
     image: '/showcase-assets/media/age-of-war.webp',
   },
@@ -489,7 +464,7 @@ export const experiments: Experiment[] = [
     description: 'An experimental browser world inspired by campaign strategy.',
     href: 'https://seaboiii.github.io/nizam/',
     code: 'https://github.com/SeaBoiii/nizam',
-    logo: '/showcase-assets/logos/nizam.svg',
+    logo: '/showcase-assets/logos/nizam.webp',
     accent: '#F0D88E',
     image: '/showcase-assets/media/nizam.webp',
   },
@@ -500,7 +475,7 @@ export const experiments: Experiment[] = [
     description: 'A familiar game loop, rebuilt for a quick browser session.',
     href: 'https://seaboiii.github.io/tetris/',
     code: 'https://github.com/SeaBoiii/tetris',
-    logo: '/showcase-assets/logos/tetris.svg',
+    logo: '/showcase-assets/logos/tetris.webp',
     accent: '#69BBF3',
     image: '/showcase-assets/media/tetris.webp',
   },

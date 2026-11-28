@@ -18,14 +18,14 @@
     "fiction": "Literata"
   },
   "decisions": [
-    "The homepage foregrounds three Blender-rendered objects: a camera, an illustrative chip package and The Ledger of Ash with its original cover. Responsive stills precede the scroll-driven video. A project directory provides direct routes to all six case studies.",
+    "The homepage uses OpenAI-generated WebP camera, chip and concept-binding layers. Native scroll and a keyboard-operable control move the three parts of each assembly. A project directory provides direct routes to all six case studies.",
     "User selected cinematic dark, substantial on-page stories with deeper popouts, a three-world 3D journey and full cinematic desktop scrolling.",
     "Phones retain interactive 3D and the same content in a lighter vertical experience.",
     "One native scroll controller drives five chapters; no replacement routing or animation framework.",
     "Twelve transparent project marks replace screenshot-heavy experiment cards.",
     "Native dialogs use shareable project fragments, restore focus and scroll, and suspend background media.",
     "The light version remains at commit 7f497cf4 in its original worktree; this branch is revamp/cinematic-dark.",
-    "No additional paid asset generation. Existing media, authored SVG and procedural 3D capture supply the redesign.",
+    "The current showcase uses twelve OpenAI-generated raster marks, original project evidence and interactive samples.",
     "21st catalog search remains unavailable without authentication; the selected Nothing reference and existing project assets ground the implementation.",
     "User approved the Literary Gallery novel redesign on revamp/novels-library, based on cinematic-dark 172b868d; no paid generation.",
     "The 2026-11-15 Higgsfield revision uses an asymmetric fractured carbon specimen, polished inner facets and a copper A: rough edges, precise work.",

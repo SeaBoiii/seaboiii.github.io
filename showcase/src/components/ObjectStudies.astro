@@ -4,10 +4,16 @@ const first = studies[0];
 ---
 <figure class="study-gallery">
   <div class="study-frame" data-study-frame data-study={first.file}>
-    <img class="workbench-fallback" src={studyPath + first.file + '.webp'}
-      srcset={studyPath + first.file + '-small.webp 560w, ' + studyPath + first.file + '.webp 960w'}
-      sizes="(min-width: 900px) 52vw, 100vw" width="960" height="780" fetchpriority="high" alt={first.alt} />
-    <video muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    <div class="study-plate-heading"><strong data-assembly-title>{first.assembly}</strong><span data-assembly-parts>{first.parts}</span></div>
+    <div class="study-space" role="img" aria-label={first.alt}>
+      <div class="study-stack">
+        {[0,1,2].map(i => <div class="study-part" data-part={i}><picture>
+          <source media="(max-width: 700px)" srcset={studyPath + first.file + '-small.webp'}/>
+          <img src={studyPath + first.file + '.webp'} width="1800" height="600" fetchpriority="high" alt="" draggable="false" />
+        </picture></div>)}
+      </div>
+    </div>
+    <label class="study-scrub"><span>Part separation</span><input type="range" min="0" max="100" value="12" step="1" aria-label="Part separation" /></label>
   </div>
   <figcaption>
     <div class="study-switch" role="group" aria-label="Choose an object study">
