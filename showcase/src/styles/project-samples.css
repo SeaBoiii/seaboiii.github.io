@@ -24,6 +24,8 @@
 .project-sample:has([value="1"]:checked) .sample-plate { display:none; }
 .project-sample:has([value="1"]:checked) .sample-plate ~ .sample-plate { display:block; }
 html .project-sample .sample-plate img { display:block; border:0; border-radius:1px; padding:0; background:#302e29; width:100%; height:auto; aspect-ratio:2.1; object-fit:contain; max-height:350px; }
+.case-media [data-sample=icm-buddy] .sample-plates { max-width:860px; margin-inline:auto; }
+.case-media [data-sample=icm-buddy] .sample-plate img { aspect-ratio:960/535; max-height:none; }
 html .project-sample .sample-plate figcaption { color:var(--sample-ink); font-size:13px; line-height:1.5; padding:12px 0 15px; margin:0; }
 .project-sample[data-sample=classility] { --sample-paper:#e8e1eb; --sample-rule:#c2b4c1; --sample-ink:#39283d; }
 .sample-cabinet { display:grid; grid-template-columns:38% 1fr; align-items:center; gap:7%; padding:4% 7%; }

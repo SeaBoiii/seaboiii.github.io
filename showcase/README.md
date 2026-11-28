@@ -29,13 +29,13 @@ The homepage has five scroll chapters: the three-world 3D opening, AMD career, s
 
 Desktop scrolling extends the lens barrel, lifts the silicon die and opens the novel; highlights career details; advances a horizontal project sequence; and arranges the book covers and experiment marks. A shared controller uses native document scrolling. Pinning requires a fine pointer, motion enabled, width ≥1024px and height ≥700px. Phones, short screens and reduced motion use stacked content.
 
-All twelve projects have transparent WebP marks. Their project details open in native modal dialogs. Share links use `/#project/<slug>`; Back closes a session, Forward reopens it, and switching projects replaces its history entry. Direct-link dismissal stays on the portfolio. Closing restores background scroll and keyboard focus. Background media and 3D stop while a dialog is open.
+All twelve projects have standalone pages at `/work/<slug>/`. The homepage loads the selected page into one native dialog on demand and reuses it on subsequent opens. A failed request offers a retry and a direct page link. Share links use `/#project/<slug>`. Back closes a session, Forward reopens it, and closing restores the visitor’s scroll position and keyboard focus.
 
 `src/styles/cinema.css` and `src/scripts/cinema.ts` now keep the cinematic rhythm through restrained entry movement, cover tilt, real project media and quiet interludes. Text stays at full contrast. The introductory wait, fake recording/timecode HUD, perpetual grain and film props were removed to let the sculptural scene and actual work carry the identity.
 
-The opening assembly uses one responsive WebP sheet per subject. Native scrolling or the part-separation control moves its three planes. The project rail, dialogs and case studies share the same samples, with direct links to the full projects.
+The opening assembly uses one responsive WebP sheet per subject. Visitors can extend the lens, lift the chip lid or open the cover using native scrolling or a labelled slider.
 
-The existing `/work/<slug>/` pages remain accessible as compatibility fallbacks. The six case studies and dialogs use the same detail component. AMD career facts and team attribution are preserved; independent AMD-themed projects remain distinct from employment work.
+The six featured case studies open with a result and an interactive sample before the engineering details. ICM Buddy opens on the original long exposure. The six experiment pages link to the original experiences and sources.
 
 ## Verification
 

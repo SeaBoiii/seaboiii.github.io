@@ -74,7 +74,8 @@ export const career = {
   company: 'AMD',
   role: 'Product Development Engineer',
   dates: '2022–present',
-  summary: 'Over four years bringing up semi-custom products and improving the balance between silicon quality and manufacturing yield.',
+  summary: 'My team brings semi-custom processors into production for game consoles and handheld devices.',
+  quality: 'I developed machine-learning methods that helped my team improve silicon quality while maintaining manufacturing yield and keeping test time steady.',
   products: ['Xbox', 'Steam Deck', 'PlayStation 5', 'PlayStation 5 Pro'],
   achievements: [
     'Work on product bring-up across semi-custom silicon, helping new products move toward dependable production.',
@@ -107,7 +108,7 @@ export const projects: Project[] = [
     independent: true,
     stack: ['C++', 'Arduino Nano', 'AccelStepper', 'TFT / EEPROM', 'Electronics'],
     contribution: 'Designed and implemented the hardware and firmware prototype, including calibration, lens movement sequences and on-device controls.',
-    outcome: 'A working mechanism with documented long-exposure photographs, schematics and reproducible firmware.',
+    outcome: 'ICM Buddy moves the focus and zoom rings during a long exposure so a photographer can repeat the same movement.',
     previewCaption: 'Compare the working prototype with a photograph made using its programmed lens movement.',
     links: [
       { label: 'View source', href: 'https://github.com/SeaBoiii/FYP' },
@@ -162,7 +163,7 @@ export const projects: Project[] = [
     independent: true,
     stack: ['React', 'TypeScript', 'ONNX Runtime Web', 'WebNN / WebGPU', 'Python'],
     contribution: 'Built the drawing, teaching and prediction flow, integrated local ONNX inference, and packaged the runtime for offline use.',
-    outcome: 'A self-contained browser experience with live predictions and an explicit display of the active compute backend.',
+    outcome: 'Learners can train a classifier in their browser, test a new example and see which class it predicts.',
     previewCaption: 'Mix a test colour, then teach a third example to see how nearest-neighbour classification changes.',
     links: [{ label: 'View source', href: 'https://github.com/SeaBoiii/amd_trainatinyai' }],
     sections: [
@@ -213,7 +214,7 @@ export const projects: Project[] = [
     independent: true,
     stack: ['React', 'TypeScript', 'Phaser', 'Zustand', 'Vitest / Playwright'],
     contribution: 'Built the virtual rover workflow and interfaces for configuring components, teaching a classifier, programming rules and inspecting decisions.',
-    outcome: 'Five browser missions in which students can run, pause, step and replay a rover, then examine its decisions and performance.',
+    outcome: 'Students can step through five browser missions and see which rule made their rover move, turn or stop.',
     previewCaption: 'Step through a sample obstacle-avoidance route and inspect the decision at each turn.',
     links: [
       { label: 'Try the challenge', href: 'https://seaboiii.github.io/amd_robotics/' },
@@ -267,7 +268,7 @@ export const projects: Project[] = [
     independent: true,
     stack: ['React', 'TypeScript', 'Vite', 'React Router', 'html-to-image'],
     contribution: 'Built the question flow, weighted scoring and conditional class matching, result presentation and downloadable card experience.',
-    outcome: 'A live fantasy quiz with twenty archetypes, dimensional scoring and individually rendered result cards.',
+    outcome: 'The quiz turns twenty answers into an illustrated, downloadable card for one of twenty fantasy archetypes.',
     previewCaption: 'Inspect an original result card and see how the quiz matches answers to an archetype.',
     links: [
       { label: 'Discover your class', href: 'https://seaboiii.github.io/classility/' },
@@ -322,7 +323,7 @@ export const projects: Project[] = [
     independent: true,
     stack: ['Next.js', 'TypeScript', 'Markdown', 'Python', 'Static export'],
     contribution: 'Write the stories and develop the publishing workflow, searchable library and dedicated chapter reader that present them.',
-    outcome: 'A static story library with genre discovery, reading settings, chapter navigation, bookmarks and alternate-ending support.',
+    outcome: 'Readers can find a story by genre, choose an ending where available and pick up at their saved place.',
     links: [
       { label: 'Find a story', href: '/novel/' },
       { label: 'View reader source', href: 'https://github.com/SeaBoiii/seaboiii.github.io/tree/main/web' },
@@ -376,7 +377,7 @@ export const projects: Project[] = [
     independent: true,
     stack: ['JavaScript', 'HTML / CSS', 'JSON', 'Python', 'GitHub Pages'],
     contribution: 'Connected branching scenes and relationship state to a browser story player, with a node-based editor for developing and testing routes.',
-    outcome: 'A playable branching narrative with condition-based endings, local save slots, a story log and a visual authoring workflow.',
+    outcome: 'The story tracks decisions across five relationships and uses their accumulated effects to choose an ending.',
     links: [
       { label: 'Play the story', href: 'https://seaboiii.github.io/visual_novel/' },
       { label: 'View source', href: 'https://github.com/SeaBoiii/visual_novel' },

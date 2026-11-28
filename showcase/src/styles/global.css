@@ -387,11 +387,11 @@ a:focus-visible,button:focus-visible,video:focus-visible,summary:focus-visible {
   font-size:clamp(44px,5vw,76px);
   line-height:1.04
 }
-.career-heading .section-deck {
-  margin-top:28px;
-  font-size:16px;
-  max-width:330px
-}
+.career-byline { margin:18px 0 0; color:var(--muted); }
+.career-byline span { white-space:nowrap; }
+.career-honour { margin-top:24px; padding-left:16px; border-left:2px solid var(--copper); max-width:32ch; }
+.career-honour strong { color:var(--copper); font-size:20px; }
+.career-honour p { font-size:15px; line-height:1.5; margin-top:4px; }
 .silicon-emblem {
   position:absolute;
   width:350px;
@@ -1052,7 +1052,7 @@ html[data-cinematic=on] .experiment-grid {
   height:44px;
   object-fit:contain
 }
-.detail-title {
+.detail-title, .dialog-loading-title {
   font-size:clamp(38px,5.2vw,72px);
   line-height:1.05;
   margin-bottom:22px
@@ -1066,11 +1066,11 @@ html[data-cinematic=on] .experiment-grid {
   display:grid;
   grid-template-columns:1.2fr 1fr .5fr;
   gap:25px;
-  margin:30px 0
+  margin:0
 }
 .detail-meta dt {
   font-size:11px;
-  color:var(--ice);
+  color:var(--ink-muted);
   margin-bottom:7px
 }
 .detail-meta dd {
@@ -1171,10 +1171,10 @@ html[data-cinematic=on] .experiment-grid {
 .case-study {
   max-width:1120px;
   margin:auto;
-  padding:65px 50px 95px
+  padding:36px 50px 95px
 }
 .case-back {
-  margin-bottom:35px
+  margin-bottom:22px
 }
 .case-study .dialog-content {
   padding:0
@@ -1750,7 +1750,7 @@ html[data-motion=off] .scroll-hint {
   .dialog-content {
     padding:30px 22px 45px
   }
-  .detail-title {
+  .detail-title, .dialog-loading-title {
     font-size:43px
   }
   .detail-logo {
@@ -1782,7 +1782,7 @@ html[data-motion=off] .scroll-hint {
     flex-wrap:wrap
   }
   .case-study {
-    padding:40px 20px 65px
+    padding:22px 20px 65px
   }
   .next-project {
     flex-direction:column;

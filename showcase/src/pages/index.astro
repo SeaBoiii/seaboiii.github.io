@@ -45,13 +45,17 @@ const projectIndexCopy: Record<string, string> = {
   </nav>
   <section id="experience" class="chapter career-chapter" data-scroll-chapter="career" aria-labelledby="experience-title">
     <div class="chapter-pin wrap career-layout">
-      <div class="career-heading"><h2 id="experience-title" data-reveal="title">Engineering at AMD</h2><p class="section-deck" data-reveal>My team brings semi-custom processors into production for game consoles and handheld devices.</p>
+      <div class="career-heading"><h2 id="experience-title" data-reveal="title">Engineering at AMD</h2>
+        <p class="career-byline">{career.role} <span>· {career.dates}</span></p>
+        <div class="career-honour">
+          <strong>{career.recognition.title}</strong>
+          <p>My technical paper at AMD’s {career.recognition.year} {career.recognition.event}.</p>
+        </div>
         <img class="silicon-emblem" src="/showcase-assets/logos/silicon-self.webp" width="180" height="180" alt="" loading="lazy"/>
       </div>
-      <div class="career-story" data-reveal><div class="career-role"><span class="amd-mark">AMD</span><div><h3>{career.role}</h3><p>{career.dates}</p></div></div>
+      <div class="career-story" data-reveal>
         <article class="career-beat is-active" data-career-beat="0"><h3>Product bring-up</h3><p>{career.summary}</p><ul class="product-list" aria-label="Products contributed to">{career.products.map(product=><li>{product}</li>)}</ul></article>
-        <article class="career-beat" data-career-beat="1"><h3>Quality and yield</h3><p>Quality and yield can pull in opposite directions. My team and I worked to improve both together, challenging that trade-off through careful product development.</p></article>
-        <article class="career-beat recognition" data-career-beat="2"><div class="award-number">2<span>nd</span></div><div><p class="award-year">Asia Technological Showcase / {career.recognition.year}</p><h3>Technical paper recognition</h3><p>{career.recognition.detail}</p></div></article>
+        <article class="career-beat" data-career-beat="1"><h3>Quality and yield</h3><p>{career.quality}</p></article>
       </div>
     </div>
   </section>
@@ -83,7 +87,7 @@ const projectIndexCopy: Record<string, string> = {
   </section>
   <section id="experiments" class="chapter experiments-chapter" data-scroll-chapter="experiments" aria-labelledby="experiments-title">
     <div class="chapter-pin wrap experiments-pin"><div class="section-top"><div><h2 id="experiments-title" data-reveal="title">Experiments</h2></div><p class="section-deck" data-reveal>Small games, simulations and personality quizzes.</p></div>
-      <div class="experiment-grid" data-reveal>{experiments.map((experiment,index)=><article class="experiment-tile" data-spotlight style={'--project-accent:'+experiment.accent+';--mark-turn:'+(index%2 ? -10:10)+'deg;--mark-rise:'+(index%3)*18+'px'}><a href={experiment.href} data-project-open={experiment.slug} class="experiment-mark" tabindex="-1" aria-hidden="true"><img src={experiment.logo} alt="" width="112" height="112" loading="lazy"/></a><div class="experiment-copy"><p class="project-category">{experiment.category}</p><h3><a href={experiment.href} data-project-open={experiment.slug}>{experiment.title}</a></h3><p>{experiment.description}</p><div class="experiment-actions"><a class="text-link" href={experiment.href} data-project-open={experiment.slug} aria-label={'Explore '+experiment.title}>Explore details</a><a class="source-link" href={experiment.code} target="_blank" rel="noopener noreferrer" aria-label={'View '+experiment.title+' source'}>Source</a></div></div></article>)}</div>
+      <div class="experiment-grid" data-reveal>{experiments.map((experiment,index)=><article class="experiment-tile" data-spotlight style={'--project-accent:'+experiment.accent+';--mark-turn:'+(index%2 ? -10:10)+'deg;--mark-rise:'+(index%3)*18+'px'}><a href={'/work/'+experiment.slug+'/'} data-project-open={experiment.slug} class="experiment-mark" tabindex="-1" aria-hidden="true"><img src={experiment.logo} alt="" width="112" height="112" loading="lazy"/></a><div class="experiment-copy"><p class="project-category">{experiment.category}</p><h3><a href={'/work/'+experiment.slug+'/'} data-project-open={experiment.slug}>{experiment.title}</a></h3><p>{experiment.description}</p><div class="experiment-actions"><a class="text-link" href={'/work/'+experiment.slug+'/'} data-project-open={experiment.slug} aria-label={'Explore '+experiment.title}>Explore details</a><a class="source-link" href={experiment.code} target="_blank" rel="noopener noreferrer" aria-label={'View '+experiment.title+' source'}>Source</a></div></div></article>)}</div>
     </div>
   </section>
   <section class="about-section wrap section-pad" aria-labelledby="about-title"><div class="portrait-frame" data-reveal="wipe"><img src="/showcase-assets/media/portrait.webp" alt="Aleem Siddique" width="700" height="800" loading="lazy"/></div><div class="about-copy"><h2 id="about-title" data-reveal="title">About me</h2><p>{profile.about}</p><p class="qualification">{profile.qualification}</p><a class="text-link" href={profile.linkedin} target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a></div></section>

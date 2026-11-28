@@ -8,8 +8,8 @@ const steps: Step[] = [
   [4, 0, 'Reach the goal', 'Two clear cells remain. The rover crosses them and stops at the goal.'],
 ];
 
-export function initializeSamples() {
-  document.querySelectorAll<HTMLElement>('[data-sample]:not([data-ready])').forEach(sample => {
+export function initializeSamples(root: ParentNode = document) {
+  root.querySelectorAll<HTMLElement>('[data-sample]:not([data-ready])').forEach(sample => {
     if (sample.dataset.sample === 'train-a-tiny-ai') {
       const mix = sample.querySelector<HTMLInputElement>('[type=range]')!;
       const teach = sample.querySelector<HTMLInputElement>('[type=checkbox]')!;

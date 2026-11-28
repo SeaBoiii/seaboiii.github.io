@@ -10,7 +10,7 @@ const loading = eager ? 'eager' : 'lazy';
 const camera = slug === 'icm-buddy';
 const card = slug === 'classility';
 const tiny = slug === 'train-a-tiny-ai';
-const names = camera ? ['Prototype', 'Photograph'] : ['Illustration', 'Scoring'];
+const names = camera ? ['Photograph', 'See the mechanism'] : ['Illustration', 'Scoring'];
 ---
 <div class:list={['project-sample', { 'project-demo-surface': inStage }]} data-sample={slug} role="group" aria-label={project.title + ' interactive preview'}>
   {(camera || card) ? <>
@@ -18,8 +18,8 @@ const names = camera ? ['Prototype', 'Photograph'] : ['Illustration', 'Scoring']
       {names.map((name, i) => <label><input type="radio" name={group} value={i} checked={i === 0}/><span>{name}</span></label>)}
     </fieldset>
     {camera ? <div class="sample-plates">
-      <figure class="sample-plate"><img src={project.image} alt={project.alt} loading={loading} width="960" height="535"/><figcaption>Two motors move the focus and zoom rings during the exposure.</figcaption></figure>
-      <figure class="sample-plate"><img src="/showcase-assets/media/icm-light-study.webp" alt="The Old Supreme Court in Singapore transformed by focus and zoom during a long exposure" loading="lazy" width="960" height="535"/><figcaption>Old Supreme Court, Singapore. A photograph made with the prototype.</figcaption></figure>
+      <figure class="sample-plate"><img src="/showcase-assets/media/icm-light-study.webp" alt="The Old Supreme Court in Singapore transformed by focus and zoom during a long exposure" loading={loading} width="960" height="535"/><figcaption>Old Supreme Court, Singapore. A long exposure made with ICM Buddy.</figcaption></figure>
+      <figure class="sample-plate"><img src={project.image} alt={project.alt} loading="lazy" width="960" height="535"/><figcaption>Two motors move the focus and zoom rings during the exposure.</figcaption></figure>
     </div> : <div class="sample-cabinet">
       <div class="paladin-print"><img src="/showcase-assets/media/classility-paladin.webp" alt="Original Paladin illustration of two armoured characters" loading={loading} width="480" height="720"/></div>
       <div class="sample-plate"><small>Classility archetype</small><strong>Paladin</strong><p>The illustrated result card from a completed quiz.</p><a href="https://seaboiii.github.io/classility/#/card/class_paladin">Open this card ↗</a></div>

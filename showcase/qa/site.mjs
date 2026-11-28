@@ -75,7 +75,7 @@ async function home(target = page,hash = '') {
   await target.waitForSelector('html[data-experience-ready="true"]',{state:'attached'});
   await target.evaluate(() => document.fonts.ready);
   await frames(target);
-  if(!entries) entries = await target.locator('dialog[data-project-dialog]').evaluateAll(dialogs => dialogs.map(dialog => ({slug:dialog.dataset.projectDialog,title:dialog.querySelector('.detail-title').textContent.trim()})));
+  if(!entries) entries = JSON.parse(await target.locator('[data-project-viewer]').getAttribute('data-entries'));
   return response;
 }
 async function screenshot(name,target = page) {
@@ -117,7 +117,7 @@ async function jump(slug,target = page) {
   await frames(target);
 }
 async function activeModal(slug,target = page) {
-  await target.waitForSelector('[data-project-dialog="' + slug + '"][open]');
+  await target.waitForSelector('[data-project-dialog="' + slug + '"][open] [data-detail-slug="' + slug + '"]');
   await target.waitForFunction(slug => location.pathname === '/' && location.hash === '#project/'+slug && document.documentElement.dataset.modal === 'open',slug);
   await frames(target);
   return target.locator('[data-project-dialog="' + slug + '"]');
@@ -157,8 +157,8 @@ try {
     check(response.status() === 200 && (await page.title()).includes('Aleem Siddique'),'Portfolio is served directly at root');
     check(await page.locator('h1').count() === 1 && (await page.locator('h1').textContent()).trim() === 'Aleem Siddique' && /Product Development Engineer/.test(await page.locator('.hero-role').textContent()) && /AMD/.test(await page.locator('.hero-role').textContent()),'Homepage has one clear portfolio introduction');
     check(await page.locator('html').getAttribute('data-cinematic') === 'on','Fine-pointer desktop enables cinematic scroll chapters');
-    entries = await page.locator('dialog[data-project-dialog]').evaluateAll(dialogs => dialogs.map(dialog => ({ slug:dialog.dataset.projectDialog,title:dialog.querySelector('.detail-title').textContent.trim() })));
-    check(entries.length === 12 && new Set(entries.map(item => item.slug)).size === 12 && slugs.every(slug => entries.some(item => item.slug === slug)),'All 12 unique project files are present');
+    check(entries.length === 12 && new Set(entries.map(item => item.slug)).size === 12 && slugs.every(slug => entries.some(item => item.slug === slug)),'All 12 project pages are available to the viewer');
+    check(await page.locator('dialog').count() === 1 && await page.locator('[data-detail-slug]').count() === 0,'Cold homepage contains a single empty project viewer');
     check(await page.locator('main > section [data-project-stage]').count() === 6 && await page.locator('main > section .experiment-tile').count() === 6 && await page.locator('.book-card').count() === 3,'All six detailed stories, six experiments and three books are on the main page');
     for(const slug of cases) {
       const stage = page.locator('[data-project-stage="'+slug+'"]');
@@ -168,7 +168,7 @@ try {
         (await stage.locator('.project-demo > figcaption').innerText()).length > 20,'A captioned, video-free work sample appears on-page: '+slug);
     }
     const career = await page.locator('#experience').innerText();
-    check(career.includes('My team and I') && career.includes('2024') && !career.includes('patent'),'Career distinguishes team contribution and dated recognition');
+    check(career.includes('helped my team') && career.includes('test time') && (await page.locator('.career-heading').innerText()).includes('2024'),'Career credits the machine-learning contribution and places dated recognition beside the role');
     const ids = await page.locator('[id]').evaluateAll(elements => elements.map(element => element.id));
     check(ids.length === new Set(ids).size,'Homepage and hidden project files have unique HTML IDs');
     const images = new Set();
@@ -195,11 +195,12 @@ try {
     await study.locator('img').first().evaluate(image => image.decode());
     check(await study.locator('video,canvas').count() === 0 && await study.locator('.study-part').count() === 3,'Cold load shows a camera assembly made of three raster planes');
     check(await page.locator('#project-index a[href^="/work/"]').count() === 6,'Directory links directly to all six case studies');
-    for(const world of ['lens','circuit','book']) {
+    for(const [world,label] of [['lens','Extend the lens'],['circuit','Lift the chip lid'],['book','Open the cover']]) {
       await chapter('hero',.03);
       await pointerClick(page.locator('[data-workbench-select="'+world+'"]'));
       await page.waitForFunction(world => document.querySelector('[data-workbench-select="'+world+'"]').getAttribute('aria-pressed') === 'true' && !document.querySelector('[data-hero-phase="'+world+'"]').hidden,world);
       check(await page.locator('[data-focus-caption="'+world+'"]').isVisible(),'Hero control selects and describes '+world);
+      await page.getByRole('slider',{name:label,exact:true}).waitFor();
     }
     await page.locator('[data-workbench-select="lens"]').focus();
     await page.keyboard.press('Tab');
@@ -219,7 +220,7 @@ try {
       check(snapshots.every(item => item.active === 'true' && item.pinned === 'sticky') && snapshots[1].progress > snapshots[0].progress+.65,'Scroll drives pinned '+key+' progress',snapshots);
       if(['projects','writing','experiments'].includes(key)) check(snapshots[0].transform !== snapshots[1].transform && snapshots[1].transform !== 'none','Visible geometry transforms with '+key+' scroll',snapshots.map(item => item.transform));
       if(key === 'hero') check(snapshots[0].selected === 'lens' && snapshots[1].selected === 'book','Hero scroll changes the rendered world from Lens to Book');
-      if(key === 'career') check(snapshots[0].selected === '0' && snapshots[1].selected === '2','Career scroll reveals bring-up then recognition');
+      if(key === 'career') check(snapshots[0].selected === '0' && snapshots[1].selected === '1','Career scroll highlights bring-up then quality and yield');
     }
     for (const [progress,file] of [[.2,'camera'],[.53,'chip'],[.84,'novel'],[.14,'camera']]) {
       await chapter('hero',progress);
@@ -395,6 +396,8 @@ try {
     async function exercise(sample,slug) {
       if(slug === 'icm-buddy' || slug === 'classility') {
         const options = sample.getByRole('radio');
+        if (slug === 'icm-buddy') check(await sample.getByRole('radio',{name:'Photograph',exact:true}).isChecked() &&
+          await sample.locator('img[src$="icm-light-study.webp"]').isVisible(),'ICM opens with the actual long-exposure photograph');
         await options.nth(0).focus();
         await sample.page().keyboard.press('ArrowRight');
         const plate = sample.locator('.sample-plate').last();
@@ -436,6 +439,8 @@ try {
       const phone=await newPage({viewport:{width,height:800},isMobile:true,hasTouch:true});
       for (const slug of cases.slice(0,4)) {
         await phone.page.goto(base+'/work/'+slug+'/');
+        const sampleTop = await phone.page.locator('.case-media').evaluate(el=>el.getBoundingClientRect().top);
+        check(sampleTop < phone.page.viewportSize().height,'The work sample starts in the first viewport at '+width+'px: '+slug,sampleTop);
         await exercise(phone.page.locator('[data-sample]'),slug);
         check((await overflow(phone.page)).scroll <= width,'Interactive case study fits '+width+'px: '+slug);
       }
@@ -465,6 +470,39 @@ try {
       const restored = await page.evaluate(slug => ({y:scrollY,url:location.pathname+location.search+location.hash,focused:document.activeElement?.dataset.qaOpener === slug}),slug);
       check(Math.abs(restored.y-before.y) < 1 && restored.focused && restored.url === before.url,'Dismissal restores exact scroll, original URL and opener focus: '+slug,{before,restored,method:index%2 ? 'Close':'Escape'});
     }
+  });
+  await group('On-demand details, retry, interrupted navigation and caching',async () => {
+    const fresh = await newPage();
+    const target = fresh.page;
+    const requests = [];
+    target.on('request',r=>{ if(new URL(r.url()).pathname.startsWith('/work/')) requests.push(r.url()); });
+    await home(target);
+    check(requests.length === 0,'The homepage requests no project detail pages on entry');
+    const url = '**/work/icm-buddy/';
+    await target.route(url,route=>route.fulfill({status:503,body:'unavailable'}),{times:1});
+    const link = await opener('icm-buddy',target);
+    await pointerClick(link,target);
+    const shell = target.locator('[data-project-viewer]');
+    await shell.locator('[data-dialog-retry]').waitFor();
+    check(await shell.locator('[data-dialog-fallback]').getAttribute('href') === '/work/icm-buddy/','A failed request keeps the standalone project link available');
+    await shell.locator('[data-dialog-retry]').click();
+    await activeModal('icm-buddy',target);
+    const before = requests.length;
+    await target.keyboard.press('Escape'); await closed(target);
+    await pointerClick(link,target); await activeModal('icm-buddy',target);
+    check(requests.length === before,'A reopened case study uses the loaded article');
+    let release;
+    const gate = new Promise(resolve=>{ release=resolve; });
+    await target.route('**/work/train-a-tiny-ai/',async route=>{ await gate; await route.continue().catch(()=>{}); });
+    await shell.locator('[data-project-open="train-a-tiny-ai"]').click();
+    await shell.locator('[data-dialog-pending]:visible').waitFor();
+    await shell.locator('[data-project-open="ai-rover"]').click();
+    await activeModal('ai-rover',target);
+    release();
+    await frames(target,4);
+    check(await shell.locator('[data-detail-slug]').getAttribute('data-detail-slug') === 'ai-rover','A late response cannot replace the next project');
+    await target.keyboard.press('Escape'); await closed(target);
+    await closeContext(fresh.context);
   });
   await group('Desktop resize, direct stage hashes and modal geometry',async () => {
     await page.setViewportSize(size);

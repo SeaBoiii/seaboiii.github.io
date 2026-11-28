@@ -5,6 +5,7 @@ export function createStudyPlayer(frame: HTMLElement) {
   const space = frame.querySelector<HTMLElement>('.study-space')!;
   const slider = frame.querySelector<HTMLInputElement>('input')!;
   const title = frame.querySelector<HTMLElement>('[data-assembly-title]')!;
+  const control = frame.querySelector<HTMLElement>('[data-assembly-control]')!;
   const parts = frame.querySelector<HTMLElement>('[data-assembly-parts]')!;
   const small = matchMedia('(max-width: 700px)');
   const pointer = matchMedia('(hover: hover) and (pointer: fine)');
@@ -39,6 +40,7 @@ export function createStudyPlayer(frame: HTMLElement) {
     frame.dataset.fallback = String(fallback);
     frame.dataset.study = study.file;
     title.textContent = study.assembly;
+    control.textContent = study.control;
     parts.textContent = study.parts;
     space.setAttribute('aria-label', fallback ? study.name : study.alt);
     slider.disabled = fallback;

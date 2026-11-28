@@ -1,4 +1,5 @@
 import { createStudyPlayer } from './study-player';
+import { createProjectViewer } from './project-viewer';
 import { type StudyWorld as World } from '../data/studies';
 
 type ChapterKey = 'hero' | 'career' | 'projects' | 'writing' | 'experiments';
@@ -63,7 +64,8 @@ export function initializeExperience() {
   const renderStudy = studyFrame ? createStudyPlayer(studyFrame) : undefined;
   const worldNotes = [...document.querySelectorAll<HTMLElement>('[data-hero-phase]')];
   let shownWorld: World | undefined;
-  const dialogs = new Map([...document.querySelectorAll<HTMLDialogElement>('[data-project-dialog]')].map(dialog => [dialog.dataset.projectDialog!, dialog]));
+  const dialog = document.querySelector<HTMLDialogElement>('[data-project-viewer]');
+  const viewer = dialog ? createProjectViewer(dialog) : null;
   const canOpenDialogs = typeof HTMLDialogElement !== 'undefined' && typeof HTMLDialogElement.prototype.showModal === 'function';
   let frame = 0;
   let resizeFrame = 0;
@@ -73,7 +75,6 @@ export function initializeExperience() {
   let activeStage = -1;
   let heroOverride: World | null = null;
   let overrideScroll = 0;
-  let activeDialog: HTMLDialogElement | null = null;
   let modalContext: ModalContext | null = null;
   let closePending = false;
   let bodyStyle = '';
@@ -299,7 +300,7 @@ export function initializeExperience() {
 
   function hashProject() {
     const match = location.hash.match(/^#project\/([a-z0-9-]+)$/);
-    return match && dialogs.has(match[1]) ? match[1] : null;
+    return match && viewer?.has(match[1]) ? match[1] : null;
   }
 
   function findOpener(slug: string) {
@@ -380,8 +381,7 @@ export function initializeExperience() {
   }
 
   function showProject(slug: string, context: ModalContext) {
-    const dialog = dialogs.get(slug);
-    if (!dialog || !canOpenDialogs) return;
+    if (!dialog || !viewer || !canOpenDialogs) return;
     closePending = false;
     if (!modalOpen) {
       modalContext = context;
@@ -391,24 +391,14 @@ export function initializeExperience() {
       cancelAnimationFrame(frame); frame = 0;
       lockBackground();
     }
-    if (activeDialog && activeDialog !== dialog) {
-      const previous = activeDialog;
-      activeDialog = null;
-      previous.close();
-    }
-    activeDialog = dialog;
     if (!dialog.open) dialog.showModal();
-    dialog.scrollTop = 0;
-    const content = dialog.querySelector<HTMLElement>('.dialog-content');
-    if (content) content.scrollTop = 0;
-    dialog.querySelector<HTMLElement>('.detail-title')?.focus({ preventScroll: true });
+    viewer.select(slug);
   }
 
   function hideProject() {
-    const dialog = activeDialog;
     const context = modalContext;
-    activeDialog = null;
     if (dialog?.open) dialog.close();
+    viewer?.clear();
     modalOpen = false;
     closePending = false;
     html.dataset.modal = 'closed';
@@ -422,7 +412,7 @@ export function initializeExperience() {
   }
 
   function openProject(slug: string, opener: HTMLElement) {
-    if (!dialogs.has(slug) || !canOpenDialogs) return;
+    if (!viewer?.has(slug) || !canOpenDialogs) return;
     if (modalOpen && modalContext) {
       const data = historyData();
       history.replaceState({ ...(history.state ?? {}), cinematicProject: { ...data, slug } }, '', `#project/${slug}`);
@@ -438,7 +428,7 @@ export function initializeExperience() {
   }
 
   function requestClose() {
-    if (!activeDialog || closePending) return;
+    if (!modalOpen || closePending) return;
     closePending = true;
     const data = historyData();
     if (data && modalContext?.session === data.session && sessions.has(data.session)) {
@@ -509,7 +499,7 @@ export function initializeExperience() {
   document.addEventListener('click', event => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !(event.target instanceof Element)) return;
     const opener = event.target.closest<HTMLAnchorElement>('a[data-project-open]');
-    if (opener && canOpenDialogs && dialogs.has(opener.dataset.projectOpen!)) {
+    if (opener && canOpenDialogs && viewer?.has(opener.dataset.projectOpen!)) {
       event.preventDefault(); closeMenu(); openProject(opener.dataset.projectOpen!, opener); return;
     }
     const jump = event.target.closest<HTMLAnchorElement>('a[data-project-jump]');
@@ -519,10 +509,10 @@ export function initializeExperience() {
       jumpToStage(jump.dataset.projectJump!);
     }
   });
-  dialogs.forEach(dialog => {
+  if (dialog) {
     dialog.querySelector<HTMLButtonElement>('[data-dialog-close]')?.addEventListener('click', requestClose);
     dialog.addEventListener('cancel', event => { event.preventDefault(); requestClose(); });
-    dialog.addEventListener('close', () => { if (activeDialog === dialog && modalOpen) requestClose(); });
+    dialog.addEventListener('close', () => { if (!dialog.open && modalOpen) requestClose(); });
     let backdropDown = false;
     const outside = (event: PointerEvent) => {
       const bounds = dialog.getBoundingClientRect();
@@ -530,7 +520,7 @@ export function initializeExperience() {
     };
     dialog.addEventListener('pointerdown', event => { backdropDown = event.target === dialog && outside(event); });
     dialog.addEventListener('pointerup', event => { if (backdropDown && event.target === dialog && outside(event)) requestClose(); backdropDown = false; });
-  });
+  }
   window.addEventListener('popstate', reconcileLocation);
   window.addEventListener('hashchange', reconcileLocation);
 

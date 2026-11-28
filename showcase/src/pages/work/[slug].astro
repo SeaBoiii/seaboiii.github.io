@@ -1,21 +1,22 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import ProjectDetails from '../../components/ProjectDetails.astro';
-import { projects, type Project } from '../../data/content';
+import { projects, experiments, type Project, type Experiment } from '../../data/content';
 
 export function getStaticPaths() {
-  return projects.map(project => ({ params: { slug: project.slug }, props: { project } }));
+  return [...projects, ...experiments].map(item => ({ params: { slug: item.slug }, props: { item } }));
 }
-interface Props { project: Project }
-const { project } = Astro.props;
-const projectIndex = projects.findIndex(entry => entry.slug === project.slug);
-const nextProject = projects[(projectIndex + 1) % projects.length];
+interface Props { item: Project | Experiment }
+const { item } = Astro.props;
+const featured = 'sections' in item;
+const collection = featured ? projects : experiments;
+const next = collection[(collection.findIndex(entry => entry.slug === item.slug) + 1) % collection.length];
+const indexUrl = featured ? '/#project-index' : '/#experiments';
 ---
-
-<Layout title={`${project.title} — Aleem Siddique`} description={project.summary} image={project.image}>
-  <div class="case-study" aria-labelledby={`case-${project.slug}-title`}>
-    <a href="/#project-index" class="text-link case-back">← Project index</a>
-    <ProjectDetails item={project} prefix={`case-${project.slug}`} standalone />
-    <nav class="next-project" aria-label="Next case study"><div><p class="eyebrow">Next case study</p><a href={`/work/${nextProject.slug}/`}>{nextProject.title} <span aria-hidden="true">→</span></a></div><a href="/#project-index" class="text-link">All projects</a></nav>
+<Layout title={item.title + ' — Aleem Siddique'} description={featured ? item.summary : item.description} image={item.image}>
+  <div class="case-study" aria-labelledby={'case-' + item.slug + '-title'}>
+    <a href={indexUrl} class="text-link case-back">← {featured ? 'Project index' : 'Experiments'}</a>
+    <ProjectDetails item={item} />
+    <nav class="next-project" aria-label="Next project"><div><p class="eyebrow">{featured ? 'Next case study' : 'Next experiment'}</p><a href={'/work/' + next.slug + '/'}>{next.title} <span aria-hidden="true">→</span></a></div><a href={indexUrl} class="text-link">{featured ? 'All projects' : 'All experiments'}</a></nav>
   </div>
 </Layout>

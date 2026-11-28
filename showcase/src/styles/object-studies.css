@@ -75,7 +75,11 @@ html[data-cinematic=on] .object-chapter { height: 240svh; }
 .study-frame[data-fallback=true] [data-part="0"] { display:block; width:46%; top:50%; left:50%; transform:translate(-50%,-50%); }
 .study-frame[data-fallback=true] [data-part="0"] img { width:100%; }
 html:not(.js) .study-scrub { display:none; }
-@media (max-width:450px) { .study-frame { aspect-ratio:1.25; } .study-plate-heading, .study-scrub { font-size:10px; } .study-plate-heading span { font-size:9px; } }
+@media (max-width:700px) {
+  .study-plate-heading, .study-plate-heading span, .study-scrub { font-size:12px; }
+  .study-scrub input { min-height:44px; width:30%; }
+}
+@media (max-width:450px) { .study-frame { aspect-ratio:1.25; } }
 @media (prefers-reduced-motion:reduce) { .study-frame[data-manual=true] .study-part { transition:none; } }
 .study-gallery figcaption { margin: 0 auto; width: min(100%, calc(72svh * 1.23)); }
 .study-switch { display: flex; gap: 4px; border-bottom: 1px solid var(--line); }

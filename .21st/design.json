@@ -1,7 +1,7 @@
 {
   "version": 1,
   "project": "Aleem Siddique - cinematic portfolio",
-  "framework": "Static Astro portfolio with native scroll-driven video studies",
+  "framework": "Static Astro portfolio with scroll-driven raster object studies",
   "tokens": {
     "carbon": "#131A1F",
     "graphite": "#1C252B",
@@ -18,6 +18,7 @@
     "fiction": "Literata"
   },
   "decisions": [
+    "Case studies lead with a one-sentence result and an interactive sample. ICM opens on the original long exposure. The homepage fetches project detail pages when their native dialog opens.",
     "The homepage uses OpenAI-generated WebP camera, chip and concept-binding layers. Native scroll and a keyboard-operable control move the three parts of each assembly. A project directory provides direct routes to all six case studies.",
     "User selected cinematic dark, substantial on-page stories with deeper popouts, a three-world 3D journey and full cinematic desktop scrolling.",
     "Phones retain interactive 3D and the same content in a lighter vertical experience.",
