@@ -506,6 +506,8 @@ try {
   });
   await group('Desktop resize, direct stage hashes and modal geometry',async () => {
     await page.setViewportSize(size);
+    // A fragment-only goto can reuse the previous test's document and history.
+    await page.goto('about:blank');
     await home(page,'#stage-classility');
     await page.waitForFunction(() => {
       const stage=document.querySelector('[data-project-stage="classility"]');
