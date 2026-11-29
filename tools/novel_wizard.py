@@ -4109,7 +4109,7 @@ class Wizard(tk.Tk):
         if not isinstance(saved_ui, dict):
             saved_ui = {}
 
-        mode_default = str(saved_ui.get("mode") or MODE_EDIT)
+        mode_default = str(saved_ui.get("mode") or MODE_CREATE)
         if mode_default not in {MODE_CREATE, MODE_EDIT}:
             mode_default = MODE_CREATE
         edit_submode_default = str(saved_ui.get("edit_submode") or EDIT_SUBMODE_EDIT)
@@ -4117,9 +4117,9 @@ class Wizard(tk.Tk):
             edit_submode_default = EDIT_SUBMODE_APPEND
         existing_default = slugify(str(saved_ui.get("existing_slug") or ""))
         try:
-            count_default = int(saved_ui.get("chapter_count", 3))
-        except Exception:
-            count_default = 3
+            count_default = int(saved_ui.get("chapter_count", 1))
+        except (TypeError, ValueError):
+            count_default = 1
         count_default = max(1, min(200, count_default))
 
         self._app_icon_image = None
@@ -4136,7 +4136,7 @@ class Wizard(tk.Tk):
         self.mode_var = tk.StringVar(value=mode_default)
         self.title_var = tk.StringVar()
         self.slug_var = tk.StringVar()
-        self.status_var = tk.StringVar(value="Complete")
+        self.status_var = tk.StringVar(value="Incomplete")
         self.cover_var = tk.StringVar()
         self.blurb_var = tk.StringVar()
         self.genre_var = tk.StringVar()
@@ -4174,6 +4174,8 @@ class Wizard(tk.Tk):
         self._build_ui()
         self._refresh_catalog()
         self._on_mode_change()
+        if mode_default == MODE_CREATE:
+            self.after_idle(self.title_entry.focus_set)
         if self._saved_geometry:
             try:
                 self.geometry(self._saved_geometry)
@@ -4375,13 +4377,6 @@ class Wizard(tk.Tk):
         if text:
             self.commit_desc_text.insert("1.0", text)
 
-    def _update_status_chip(self):
-        status = _normalize_status_choice(self.status_var.get())
-        if status == "Complete":
-            self.status_chip.configure(text="Complete", bg="#151B28", fg="#AFD8C4", bd=0)
-        else:
-            self.status_chip.configure(text="Incomplete", bg="#151B28", fg="#E5C790", bd=0)
-
     def _load_preview_image(self, path: Optional[Path], size: tuple[int, int] = (132, 198)):
         if path is None:
             return None, "No local image found."
@@ -4400,7 +4395,6 @@ class Wizard(tk.Tk):
     def _refresh_catalog(self):
         self.catalog = load_novel_catalog()
         self._existing_slugs = sorted(list_existing_slugs())
-        self._refresh_existing_choices(self.existing_slug_var.get())
         self._refresh_related_choices(self.related_to_var.get())
 
     def _ranked_slugs(self, query: str, candidates: list[str], exclude_slug: str = "") -> list[str]:
@@ -4425,13 +4419,6 @@ class Wizard(tk.Tk):
             ranked.append((score, s))
         ranked.sort(key=lambda item: item[0])
         return [slug for _, slug in ranked]
-
-    def _refresh_existing_choices(self, query: str = ""):
-        ranked = self._ranked_slugs(query, self._existing_slugs)
-        try:
-            self.existing_combo.configure(values=ranked[:30])
-        except Exception:
-            pass
 
     def _refresh_related_choices(self, query: str = ""):
         current_slug = slugify(self.slug_var.get())
@@ -4465,9 +4452,6 @@ class Wizard(tk.Tk):
             self.slug_var.set(slugify(self.title_var.get()))
             self._refresh_related_choices(self.related_to_var.get())
             self._set_auto_commit_message()
-
-    def _on_existing_query_change(self):
-        self._refresh_existing_choices(self.existing_slug_var.get())
 
     def _on_related_query_change(self):
         self._refresh_related_choices(self.related_to_var.get())
@@ -4516,15 +4500,13 @@ class Wizard(tk.Tk):
         return self.mode_var.get() == MODE_EDIT and self.edit_submode_var.get() == EDIT_SUBMODE_EDIT
 
     def _show_edit_submode_controls(self):
-        if not self.lbl_edit_submode.winfo_ismapped():
+        if not self.lbl_edit_submode.winfo_manager():
             self.lbl_edit_submode.pack(side="left", before=self.lbl_count)
             self.edit_submode_combo.pack(side="left", padx=(8, 14), before=self.lbl_count)
 
     def _hide_edit_submode_controls(self):
-        if self.lbl_edit_submode.winfo_ismapped():
-            self.lbl_edit_submode.pack_forget()
-        if self.edit_submode_combo.winfo_ismapped():
-            self.edit_submode_combo.pack_forget()
+        self.lbl_edit_submode.pack_forget()
+        self.edit_submode_combo.pack_forget()
 
     def _on_edit_submode_change(self):
         if self.mode_var.get() != MODE_EDIT:
@@ -4553,7 +4535,7 @@ class Wizard(tk.Tk):
         if self._is_edit_chapter_mode():
             self.spin_count.state(["disabled"])
             self.btn_bulk.state(["disabled"])
-            self.btn_bulk.configure(text="Bulk Append Files...")
+            self.btn_bulk.configure(text="Import files…")
             target_count = max(1, len(self._existing_chapter_entries))
             if int(self.count_var.get() or 0) != target_count:
                 self.count_var.set(target_count)
@@ -4564,7 +4546,7 @@ class Wizard(tk.Tk):
         else:
             self.spin_count.state(["!disabled"])
             self.btn_bulk.state(["!disabled"])
-            self.btn_bulk.configure(text="Bulk Append Files...")
+            self.btn_bulk.configure(text="Import files…")
             self.chapter_hint_var.set(f"Appending starts at chapter {self.start_order}.")
 
         if rebuild_tabs:
@@ -4799,7 +4781,7 @@ class Wizard(tk.Tk):
             self.slug_var.set("")
             self.existing_slug_var.set("")
             self.edit_submode_var.set(EDIT_SUBMODE_APPEND)
-            self.status_var.set("Complete")
+            self.status_var.set("Incomplete")
             self.cover_var.set("")
             self.blurb_var.set("")
             self.genre_var.set("")
@@ -4816,21 +4798,18 @@ class Wizard(tk.Tk):
             self.related_to_var.set("")
             self.start_order = 1
             self.chapter_hint_var.set("Chapters start from 1.")
-            self.btn_bulk.configure(text="Bulk Import Files...")
+            self.btn_bulk.configure(text="Import files…")
             self.spin_count.state(["!disabled"])
             self.btn_bulk.state(["!disabled"])
             self.btn_bulk_replace.state(["disabled"])
 
             self._hide_edit_submode_controls()
 
-            self.btn_commit.configure(text="Create & commit")
             self.selected_preview_frame.grid_remove()
         else:
             self._show_edit_submode_controls()
 
-            self.btn_commit.configure(text="Save & commit")
             self.selected_preview_frame.grid()
-            self._refresh_existing_choices(self.existing_slug_var.get())
             if self._existing_slugs and not slugify(self.existing_slug_var.get()):
                 self.existing_slug_var.set(self._existing_slugs[0])
             self.btn_bulk_replace.state(["!disabled"])
@@ -4844,7 +4823,6 @@ class Wizard(tk.Tk):
         self._refresh_selected_cover_preview()
         self._refresh_upload_cover_preview()
         self._refresh_related_cover_preview()
-        self._update_status_chip()
         self._set_auto_commit_message(force=True)
         self._queue_ui_state_save()
         self.studio.end_load()
@@ -4946,6 +4924,10 @@ class Wizard(tk.Tk):
             start = self.start_order if self.mode_var.get() == MODE_EDIT else 1
             orders = [start + i for i in range(n)]
 
+        editor_style = ttk.Style(self)
+        editor_border = editor_style.lookup("TEntry", "bordercolor")
+        editor_focus = editor_style.lookup("TEntry", "bordercolor", ["focus"])
+        title_label = "Chapter title" if self._is_edit_chapter_mode() else "Chapter title (optional)"
         for order in orders:
             frame = ttk.Frame(self.nb, padding=10)
             self.nb.add(frame, text=f"{order}")
@@ -4962,7 +4944,8 @@ class Wizard(tk.Tk):
                     var.set(val[:MAX_TITLE_LEN])
             title_var.trace_add("write", lambda *_, v=title_var: _validate_title(v))
             
-            ttk.Label(frame, text=f"Chapter {order} Title").pack(anchor="w")
+            ttk.Label(frame, text=f"Chapter {order}", style="Section.TLabel").pack(anchor="w", pady=(0, 4))
+            ttk.Label(frame, text=title_label, style="Title.TLabel").pack(anchor="w")
             title_entry = ttk.Entry(frame, textvariable=title_var)
             title_entry.pack(fill="x", pady=(2,8))
 
@@ -5068,7 +5051,7 @@ class Wizard(tk.Tk):
             txt_frame = ttk.Frame(frame)
             txt_frame.pack(fill="both", expand=True)
             yscroll = ttk.Scrollbar(txt_frame, orient="vertical")
-            text = tk.Text(txt_frame, wrap="word", width=30, height=18, undo=True, yscrollcommand=yscroll.set, font=(self._studio_serif, 12), padx=16, pady=12, spacing1=4, spacing3=8, relief="flat", highlightthickness=1, highlightbackground="#353D4D", highlightcolor="#B9C2E4")
+            text = tk.Text(txt_frame, wrap="word", width=30, height=18, undo=True, yscrollcommand=yscroll.set, font=(self._studio_serif, 12), padx=18, pady=14, spacing1=4, spacing3=8, relief="flat", highlightthickness=1, highlightbackground=editor_border, highlightcolor=editor_focus)
             yscroll.config(command=text.yview)
             yscroll.pack(side="right", fill="y")
 
@@ -5128,6 +5111,7 @@ class Wizard(tk.Tk):
                     "source_slug": preserved.get(order, {}).get("source_slug") or (Path(source_by_order[order]["path"]).stem if source_by_order.get(order, {}).get("path") else f"Chapter{order}"),
                     "source_digest": preserved.get(order, {}).get("source_digest") or (hashlib.sha256(Path(source_by_order[order]["path"]).read_bytes()).hexdigest() if source_by_order.get(order, {}).get("path") else ""),
                     "title_var": title_var,
+                    "title_entry": title_entry,
                     "text": text,
                     "music_mode_var": music_mode_var,
                     "music_source_var": music_source_var,

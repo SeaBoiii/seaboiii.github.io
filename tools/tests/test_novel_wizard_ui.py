@@ -206,15 +206,37 @@ class WizardUiTests(unittest.TestCase):
         self._select_book("as-if-you-never-left")
         index = next(index for index, item in enumerate(self.app.chapter_tabs) if item.get("source_slug") == "EpilogueA")
         self.app.nb.select(index)
-        with patch.object(studio_ui.webbrowser, "open", return_value=True) as open_browser:
+        with patch.object(studio_ui, "ensure_local_preview", return_value={"ok": True}) as preview, \
+                patch.object(studio_ui.webbrowser, "open", return_value=True) as open_browser:
             self.app.studio.open_page("reader")
-            open_browser.assert_called_once_with("http://127.0.0.1:4175/novel/as-if-you-never-left/EpilogueA/")
+            self._settle_layout()
+            route = "/novel/as-if-you-never-left/EpilogueA/"
+            preview.assert_called_once_with(wizard.REPO_ROOT, "http://127.0.0.1:4176", route)
+            open_browser.assert_called_once_with(f"http://127.0.0.1:4176{route}")
 
     def test_library_preview_is_available_for_an_untitled_book(self):
         self.assertEqual(self.app.slug_var.get(), "")
-        with patch.object(studio_ui.webbrowser, "open", return_value=True) as open_browser:
+        with patch.object(studio_ui, "ensure_local_preview", return_value={"ok": True}), \
+                patch.object(studio_ui.webbrowser, "open", return_value=True) as open_browser:
+            self.app.studio.open_page("archive")
+            self._settle_layout()
+            open_browser.assert_called_once_with("http://127.0.0.1:4176/novel/")
+            open_browser.reset_mock()
             self.app.studio.open_page("library")
-            open_browser.assert_called_once_with("http://127.0.0.1:4175/novel/#collection")
+            self._settle_layout()
+            open_browser.assert_called_once_with("http://127.0.0.1:4176/novel/#collection")
+
+    def test_appended_draft_cannot_open_as_a_saved_chapter(self):
+        self._select_book("as-if-you-never-left")
+        self.app.edit_submode_var.set(wizard.EDIT_SUBMODE_APPEND)
+        self.app._on_edit_submode_change()
+        self.app.update()
+        with patch.object(studio_ui, "ensure_local_preview") as preview, \
+                patch.object(studio_ui.webbrowser, "open") as open_browser:
+            self.app.studio.open_page("reader")
+            preview.assert_not_called()
+            open_browser.assert_not_called()
+            wizard.messagebox.showinfo.assert_called_once()
 
     def test_geometry_keeps_actions_and_editor_usable(self):
         for width, height in [(1280, 800), (940, 620)]:
@@ -224,7 +246,7 @@ class WizardUiTests(unittest.TestCase):
                     self.app.studio.workspace.select(self.app.studio.pages[title])
                     self.app.update()
                     self._settle_layout()
-                    action = self.app.btn_commit
+                    action = self.app.studio.primary_button
                     x = action.winfo_rootx() - self.app.winfo_rootx()
                     y = action.winfo_rooty() - self.app.winfo_rooty()
                     self.assertGreaterEqual(x, 0)
@@ -232,7 +254,7 @@ class WizardUiTests(unittest.TestCase):
                     self.assertLessEqual(x + action.winfo_width(), self.app.winfo_width())
                     self.assertLessEqual(y + action.winfo_height(), self.app.winfo_height())
                     if title == "Book":
-                        opener = self.app.studio.book_open_button
+                        opener = self.app.studio.draft_cover
                         self.assertTrue(opener.winfo_ismapped())
                         opener_x = opener.winfo_rootx() - self.app.winfo_rootx()
                         opener_y = opener.winfo_rooty() - self.app.winfo_rooty()
@@ -246,6 +268,86 @@ class WizardUiTests(unittest.TestCase):
                         self.assertGreaterEqual(editor.winfo_height(), 180)
                         if self.app.studio.reader_text.winfo_ismapped():
                             self.assertGreaterEqual(self.app.studio.reader_text.winfo_width(), 250)
+
+    def test_new_novel_button_restores_a_draft_after_opening_a_library_book(self):
+        studio = self.app.studio
+        self.app.title_var.set("A novel in progress")
+        self.app.chapter_tabs[0]["text"].insert("1.0", "This page belongs to the draft.")
+        studio.library_tree.selection_set("the-cinder-crown")
+        self.app.update()
+        self.assertEqual(self.app.mode_var.get(), wizard.MODE_EDIT)
+
+        studio.new_button.invoke()
+        self.app.update()
+        self.assertEqual(self.app.mode_var.get(), wizard.MODE_CREATE)
+        self.assertEqual(studio.workspace.select(), str(studio.pages["Book"]))
+        self.assertEqual(self.app.title_var.get(), "A novel in progress")
+        self.assertEqual(self.app.chapter_tabs[0]["text"].get("1.0", "end-1c"), "This page belongs to the draft.")
+
+    @unittest.skipUnless(wizard._PILImage and wizard._BeautifulSoup, "pillow and beautifulsoup4 are required")
+    def test_first_run_guides_a_new_writer_to_a_saved_novel(self):
+        self.state.clear()
+        with patch.object(wizard.Wizard, "_save_ui_state"):
+            self._restart()
+        app = self.app
+        studio = app.studio
+        button = studio.primary_button
+        self.assertEqual(app.mode_var.get(), wizard.MODE_CREATE)
+        self.assertEqual(app.status_var.get(), "Incomplete")
+        self.assertEqual(len(app.chapter_tabs), 1)
+
+        with tempfile.TemporaryDirectory(prefix="novel-wizard-first-run-") as directory:
+            root = Path(directory)
+            novels, images = root / "novel", root / "images"
+            novels.mkdir()
+            images.mkdir()
+            index = novels / "index.html"
+            index.write_text('<html><ul class="novel-grid" id="novelGrid"></ul></html>', encoding="utf-8")
+            cover = root / "cover.png"
+            wizard._PILImage.new("RGB", (400, 600), "#225948").save(cover)
+
+            with patch.multiple(wizard, REPO_ROOT=root, NOVEL_DIR=novels, IMAGES_DIR=images,
+                                AUDIO_DIR=root / "assets" / "audio", NOVELS_INDEX_HTML=index,
+                                RELATIONSHIPS_JSON=root / "tools" / "novel_relationships.json"):
+                button.invoke()
+                app.update()
+                self.assertEqual(studio.step_issue.get(), "Enter a title for your novel.")
+                app.title_var.set("The North Window")
+                app.blurb_var.set("A house by the sea has one room that never gets dark.")
+                button.invoke()
+                app.update()
+                self.assertEqual(studio.workspace.select(), str(studio.pages["Chapters"]))
+                self.assertFalse(app.edit_submode_combo.winfo_manager())
+                button.invoke()
+                app.update()
+                self.assertEqual(studio.step_issue.get(), "Write or import at least one chapter.")
+                app.chapter_tabs[0]["text"].insert("1.0", "The lighthouse came on before the sun had set.")
+                studio.add_chapter_button.invoke()
+                app.update()
+                self.assertEqual(len(app.chapter_tabs), 2)
+                self.assertEqual(app.nb.index("current"), 1)
+                button.invoke()
+                app.update()
+                self.assertEqual(studio.workspace.select(), str(studio.pages["Artwork"]))
+                button.invoke()
+                app.update()
+                self.assertEqual(studio.step_issue.get(), "Choose a cover image file to continue.")
+                with patch.object(wizard.filedialog, "askopenfilename", return_value=str(cover)):
+                    app.btn_browse.invoke()
+                button.invoke()
+                app.update()
+                self.assertEqual(studio.workspace.select(), str(studio.pages["Review"]))
+                self.assertIn("Ready to save", studio.check_text.get("1.0", "end"))
+                button.invoke()
+                app.update()
+                saved = novels / "the-north-window"
+                self.assertTrue((saved / "index.md").is_file())
+                self.assertIn("lighthouse", (saved / "Chapter1.md").read_text(encoding="utf-8"))
+                self.assertEqual(wizard.load_existing_chapter_entries("the-north-window")[0]["title"], "Chapter 1")
+                self.assertFalse((saved / "Chapter2.md").exists())
+                self.assertTrue((images / "the-north-window-cover-320.webp").is_file())
+                self.assertEqual(app.mode_var.get(), wizard.MODE_EDIT)
+                wizard.messagebox.showerror.assert_not_called()
 
     def test_hidden_draft_chapter_survives_count_changes_title_edit_and_restart(self):
         record = self.app.chapter_tabs[2]

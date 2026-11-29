@@ -19,6 +19,11 @@ import re
 import unicodedata
 from urllib.parse import quote, unquote, urlsplit
 
+try:
+    from .novel_preview import DEFAULT_PREVIEW_BASE, LOOPBACK_HOSTS
+except ImportError:
+    from novel_preview import DEFAULT_PREVIEW_BASE, LOOPBACK_HOSTS
+
 WORDS_PER_MINUTE = 220
 RESPONSIVE_WIDTHS = (320, 640, 960)
 BOOK_SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
@@ -228,17 +233,21 @@ def reading_minutes(word_count: int) -> int:
     return max(1, math.ceil(max(0, word_count) / WORDS_PER_MINUTE))
 
 
-def preview_urls(slug: str, chapter: str | None = None, base: str = "http://127.0.0.1:4175") -> dict:
+def preview_urls(slug: str, chapter: str | None = None, base: str = DEFAULT_PREVIEW_BASE) -> dict:
     if not BOOK_SLUG.fullmatch(slug):
         raise ValueError("A novel slug must use lowercase ASCII words separated by hyphens.")
     parsed = urlsplit(base)
-    if parsed.scheme not in ("http", "https") or not parsed.netloc or parsed.query or parsed.fragment:
+    if (parsed.scheme not in ("http", "https") or not parsed.hostname or parsed.port == 0
+            or parsed.username is not None or parsed.password is not None or parsed.query or parsed.fragment):
         raise ValueError("Preview base must be an HTTP(S) origin or path without a query or fragment.")
+    if parsed.hostname in LOOPBACK_HOSTS and (parsed.scheme != "http" or parsed.path not in ("", "/")):
+        raise ValueError(f"Use a local HTTP origin such as {DEFAULT_PREVIEW_BASE}.")
     if chapter and (not re.fullmatch(r"[A-Za-z0-9_-]+", chapter)):
         raise ValueError("Chapter URL must use a filename stem without slashes or an extension.")
     base = base.rstrip("/")
-    book = f"{base}/novel/{quote(slug)}/"
-    return {"library": f"{base}/novel/#collection", "book": book,
+    archive = f"{base}/novel/"
+    book = f"{archive}{quote(slug)}/"
+    return {"archive": archive, "library": f"{archive}#collection", "book": book,
             "reader": f"{book}{quote(chapter)}/" if chapter else ""}
 
 
@@ -408,7 +417,7 @@ def inspect_novel(repo_root: Path, slug: str, metadata_overrides: dict | None = 
     try:
         urls = preview_urls(slug, first)
     except ValueError:
-        urls = {"library": "http://127.0.0.1:4175/novel/#collection", "book": "", "reader": ""}
+        urls = {**preview_urls("new-story"), "book": ""}
     errors = sum(issue["severity"] == "error" for issue in issues)
     warnings = sum(issue["severity"] == "warning" for issue in issues)
     return {"slug": slug, "title": title, "status": status, "blurb": blurb, "cover": cover,

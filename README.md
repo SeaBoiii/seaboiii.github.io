@@ -47,10 +47,9 @@ Asset sources, generation prompts and estimated provider costs are documented in
 
 Use the wizard to create or append chapters and keep the novel index up to date:
 
-1. Run `python tools/novel_wizard.py` from this novels worktree, or double-click `tools/launch_novel_wizard.cmd`. The rebuilt Literary Studio includes book/chapter/artwork workspaces, draft recovery, current-page checks and background preview builds. See the [tool guide](tools/README.md).
-2. Fill in the novel details and chapters, then select **Create / Append**.
-3. The wizard also runs the optimizer to update `novel/index.html` and image variants.
-4. Rebuild `web/` and assemble the site to preview the updated reader.
+1. Run `python tools/novel_wizard.py` from the repository root, or double-click `tools/launch_novel_wizard.cmd`. See the [tool guide](tools/README.md).
+2. Select **New novel** and follow **Book details → Chapters → Cover → Review**. Select **Save novel** to add it to the library. The wizard updates `novel/index.html` and prepares responsive cover images.
+3. In Review, select **Build saved preview**, then **Open archive** or **Open catalogue**. The combined preview defaults to `http://127.0.0.1:4176`.
 
 The wizard supports novel creation and chapter appending, automatic slugs and ordering, formatted HTML/RTF paste, DOCX import, and chapter navigation. Its legacy index output remains useful to the content workflow; the deployed reader is generated from the Markdown content by `web/`.
 

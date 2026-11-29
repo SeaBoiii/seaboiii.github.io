@@ -10,11 +10,17 @@ import hashlib
 import http.client
 from pathlib import Path
 import shutil
-import socket
 import subprocess
 import sys
 import time
 from urllib.parse import urlsplit
+
+
+DEFAULT_PREVIEW_BASE = "http://127.0.0.1:4176"
+LEGACY_PREVIEW_BASE = "http://127.0.0.1:4175"
+LOOPBACK_HOSTS = ("127.0.0.1", "localhost")
+# Windows can take about two seconds to refuse a connection on an unused port.
+PROBE_TIMEOUT = 3.0 if sys.platform == "win32" else 0.75
 
 
 def _result(ok, status, message, url="", pid=None, started=False):
@@ -32,7 +38,7 @@ def preview_identity(repo_root: Path) -> str:
 
 def _probe(port: int, expected_id: str | None = None) -> str:
     """Distinguish a ready novel endpoint, an occupied port, and a closed port."""
-    connection = http.client.HTTPConnection("127.0.0.1", port, timeout=0.75)
+    connection = http.client.HTTPConnection("127.0.0.1", port, timeout=PROBE_TIMEOUT)
     try:
         # HTTPConnection ignores environment proxies and never follows redirects.
         connection.request("HEAD", "/novel/")
@@ -52,15 +58,16 @@ def _probe(port: int, expected_id: str | None = None) -> str:
         if error.errno in (errno.ECONNREFUSED, 10061):
             return "closed"
         return "occupied"
-    except (socket.timeout, http.client.HTTPException):
+    except http.client.HTTPException:
         return "occupied"
     finally:
         connection.close()
 
 
-def ensure_local_preview(repo_root: Path, base: str) -> dict:
+def ensure_local_preview(repo_root: Path, base: str, route: str = "/novel/") -> dict:
     """Return ``ok/status/message/url/pid/started`` without touching source files.
 
+    The requested library, book or chapter route must exist in the static export.
     Only an HTTP origin on ``localhost`` or ``127.0.0.1`` can start a process.
     Existing servers are reused only if their ``X-Portfolio-Preview`` header
     matches this worktree's build path. The header contains the first 16 hex
@@ -72,17 +79,25 @@ def ensure_local_preview(repo_root: Path, base: str) -> dict:
     try:
         address = urlsplit(str(base or "").strip())
         if address.username or address.password or address.query or address.fragment or address.path not in ("", "/"):
-            return _result(False, "invalid", "Use a plain preview origin, such as http://127.0.0.1:4175.")
-        if address.scheme != "http" or address.hostname not in ("127.0.0.1", "localhost"):
-            return _result(False, "unsupported", "Automatic preview startup requires an HTTP address on localhost or 127.0.0.1. Saved pages were built; remote previews remain separate.")
+            return _result(False, "invalid", f"Use a plain preview origin, such as {DEFAULT_PREVIEW_BASE}.")
+        if address.scheme != "http" or address.hostname not in LOOPBACK_HOSTS:
+            return _result(False, "unsupported", "Use an HTTP address on localhost or 127.0.0.1 to start the local preview.")
         port = address.port if address.port is not None else 80
         if not 1 <= port <= 65535:
             return _result(False, "invalid", "Choose a preview port between 1 and 65535.")
     except (ValueError, TypeError):
-        return _result(False, "invalid", "The preview address is invalid. Use http://127.0.0.1:4175.")
+        return _result(False, "invalid", f"The preview address is invalid. Use {DEFAULT_PREVIEW_BASE}.")
     origin = f"http://{address.hostname}:{port}"
-    url = origin + "/novel/"
+    url = origin + route
     root = Path(repo_root).resolve()
+    output = root / "showcase" / "site-dist"
+    page = (output / route.lstrip("/") / "index.html").resolve()
+    if not route.startswith("/novel/") or not page.is_relative_to(output.resolve()):
+        return _result(False, "invalid", "Choose a library, book or chapter route in the novel preview.")
+    if not (output / "novel" / "index.html").is_file():
+        return _result(False, "missing_build", "Use Build saved preview in Review to generate the local novel pages.", url)
+    if not page.is_file():
+        return _result(False, "missing_page", "This saved page is missing from the local preview. Use Build saved preview in Review to include it.", url)
     expected_id = preview_identity(root)
     state = _probe(port, expected_id)
     if state == "ready":
@@ -94,8 +109,6 @@ def ensure_local_preview(repo_root: Path, base: str) -> dict:
     script = root / "showcase" / "scripts" / "serve.mjs"
     if not script.is_file():
         return _result(False, "missing_script", f"Preview server script is missing: {script}", url)
-    if not (root / "showcase" / "site-dist" / "novel" / "index.html").is_file():
-        return _result(False, "missing_build", "Assemble the saved pages before starting the combined preview server.", url)
     node = shutil.which("node")
     if not node:
         return _result(False, "missing_node", "Node.js is unavailable. Install the project's supported Node.js version, then build the saved preview again.", url)

@@ -91,6 +91,21 @@ class PreviewStartupTests(unittest.TestCase):
         self.assertEqual(preview.ensure_local_preview(self.root, "http://127.0.0.1:4175")["status"], "missing_build")
         self.launch_mock.assert_not_called()
 
+    def test_missing_chapter_export_returns_rebuild_action_even_with_a_running_server(self):
+        self.probe_mock.return_value = "ready"
+        route = "/novel/quiet-door/EpilogueA/"
+        result = preview.ensure_local_preview(self.root, preview.DEFAULT_PREVIEW_BASE, route)
+        self.assertEqual(result["status"], "missing_page")
+        self.assertIn("Build saved preview", result["message"])
+
+        page = self.root / "showcase" / "site-dist" / route.strip("/") / "index.html"
+        page.parent.mkdir(parents=True)
+        page.write_text("<html>Ending</html>", encoding="utf-8")
+        result = preview.ensure_local_preview(self.root, preview.DEFAULT_PREVIEW_BASE, route)
+        self.assertTrue(result["ok"])
+        self.assertTrue(result["url"].endswith(route))
+        self.launch_mock.assert_not_called()
+
     def test_missing_node_does_not_launch(self):
         self.node_mock.return_value = None
         self.assertEqual(preview.ensure_local_preview(self.root, "http://127.0.0.1:4175")["status"], "missing_node")
@@ -121,7 +136,7 @@ class PreviewStartupTests(unittest.TestCase):
         connection = SimpleNamespace(request=lambda *args: None, getresponse=lambda: SimpleNamespace(status=302, getheader=lambda *args: "text/html"), close=lambda: None)
         with patch.object(preview.http.client, "HTTPConnection", return_value=connection) as factory:
             self.assertEqual(preview._probe(4175), "occupied")
-            factory.assert_called_once_with("127.0.0.1", 4175, timeout=0.75)
+            factory.assert_called_once_with("127.0.0.1", 4175, timeout=preview.PROBE_TIMEOUT)
 
     def test_matching_worktree_identity_is_ready(self):
         self.probe.stop()

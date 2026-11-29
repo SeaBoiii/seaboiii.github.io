@@ -110,17 +110,26 @@ python tools/generate_novel.py draft ... --image-endpoint http://127.0.0.1:7860
 
 ## 2) novel_wizard.py (Literary Studio)
 
-Novel Wizard now matches the dark literary library and the current Next.js book and reader pages. It remains a local desktop app; stories stay in the existing Markdown files.
+Novel Wizard is a light desktop writing workspace for the current Next.js library and reader. Stories live in Markdown files in this repository.
 
 ### Start
 
-From the **novels worktree** (`seaboiii.github.io-novels`, branch `revamp/novels-library`):
+From the repository root:
 
 ```powershell
 python tools/novel_wizard.py
 ```
 
 You can also double-click `tools/launch_novel_wizard.cmd`. The tool resolves its repository from its own script path. The original comparison worktrees keep their earlier authoring tool.
+
+### Add your first novel
+
+1. Choose **New novel** and enter a title and synopsis. New stories start as **Incomplete**.
+2. Write your first chapter or choose **Import files…**. Use **Add chapter** to create another editor. Leave a new chapter title blank to use its chapter number.
+3. Choose a cover image. A portrait image fits the library and book page.
+4. Review the checks and choose **Save novel**. Use **Build saved preview** to see the book in the website.
+
+Select a saved novel from **Library** to edit it. Use **Show optional book details** to add discovery tags and series information.
 
 ### Workspaces
 
@@ -135,19 +144,21 @@ Use comma-separated discovery terms that readers understand. The current library
 
 Edits recover automatically in the ignored `tools/novel_wizard_state.db`; JSON remains the fallback when SQLite is unavailable. Recovery copies survive book switches, app restarts and temporary reductions in the new chapter count. They do not update public story files. “Discard recovered draft” reloads the saved source after confirmation. Saving one editing mode retains unsaved work in the other mode.
 
-**Save files** writes the reviewed book without committing. **Save & commit** writes the files and creates a local commit containing only this save's changed paths, preserving unrelated staged work. Both keep the app open. No push or website publication occurs automatically.
+**Save novel** and **Save changes** write the reviewed book. Under **Review → Show Git commit options**, **Save & commit** creates a local commit containing only this save’s changed paths and preserves unrelated staged work. Publishing uses the repository’s separate Git workflow.
 
 File saves preflight inputs and roll back manuscript, media, relationships and compatibility-index changes if a write fails. Existing epilogue paths, unknown YAML fields, shelf order and novel index body are preserved. A chapter changed in another editor since it was loaded blocks saving; keep the recovery copy and reload before reconciling the two versions.
 
 Name replacement works on saved files. Save pending edits first; after replacement, the editor reloads the resulting manuscript.
 
-Shortcuts: **Ctrl+S** saves files, **Ctrl+Shift+S** saves and commits, and **Ctrl+F** focuses library search. Use Tab for controls and Ctrl+Page Up / Ctrl+Page Down for chapter navigation.
+**Ctrl+S** saves files, **Ctrl+Shift+S** saves and commits, and **Ctrl+F** focuses library search. Use Tab for controls and Ctrl+Page Up / Ctrl+Page Down for chapter navigation.
 
 ### Public-page preview
 
 The inline reading preview is a plain-text composition aid; final Markdown formatting belongs to the actual browser reader. “Open saved book page” and “Open saved chapter” preserve the public URLs, including literal epilogue filenames.
 
-The default browser preview address is **http://127.0.0.1:4175**. Save first, then use **Build saved preview** to export the current Next.js pages and assemble them with the cinematic portfolio. The build runs in the background and shows its output. It can start the local combined preview when needed; a matching preview from this worktree is reused. Other comparisons and servers are left alone. If a port belongs to another worktree or an older server cannot identify itself, choose an unused local port.
+The current combined preview defaults to **http://127.0.0.1:4176**. The Wizard updates the former default of `http://127.0.0.1:4175` when loading preferences. Save your work, then use **Build saved preview** in Review to rebuild the Next.js reader and Astro portfolio and assemble them. The build shows its progress in a separate window. **Open archive** starts at the 3D library entrance, and **Open catalogue** jumps to the searchable collection.
+
+The Wizard starts the local preview in the background or reuses a server from the same worktree. If a port belongs to another worktree, choose an unused local port. A remote preview address opens pages from that site. **Build saved preview** uses the default local address when a remote address is configured.
 
 Node.js 24 and the installed `web/` and `showcase/` dependencies are needed for preview builds. On a fresh checkout:
 

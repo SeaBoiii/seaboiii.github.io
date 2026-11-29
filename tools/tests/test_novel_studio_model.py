@@ -112,7 +112,7 @@ class NovelReadinessTests(unittest.TestCase):
         self.assertEqual(report["word_count"], 4)
         self.assertEqual(report["reading_minutes"], 1)
         self.assertEqual(report["chapter_count"], 1)
-        self.assertEqual(report["urls"]["reader"], "http://127.0.0.1:4175/novel/quiet-door/Chapter1/")
+        self.assertEqual(report["urls"]["reader"], "http://127.0.0.1:4176/novel/quiet-door/Chapter1/")
         self.assertIn("site build", report["estimate_note"])
 
     def test_missing_variant_is_an_error_because_site_requests_webp(self):
@@ -201,15 +201,20 @@ class NovelReadinessTests(unittest.TestCase):
 
 class PreviewUrlTests(unittest.TestCase):
     def test_urls_match_current_trailing_slash_static_routes(self):
-        self.assertEqual(preview_urls("quiet-door", "EpilogueA")["reader"], "http://127.0.0.1:4175/novel/quiet-door/EpilogueA/")
-        self.assertEqual(preview_urls("quiet-door", base="https://example.test")["book"], "https://example.test/novel/quiet-door/")
+        urls = preview_urls("quiet-door", "EpilogueA")
+        self.assertEqual(urls["archive"], "http://127.0.0.1:4176/novel/")
+        self.assertEqual(urls["library"], "http://127.0.0.1:4176/novel/#collection")
+        self.assertEqual(urls["reader"], "http://127.0.0.1:4176/novel/quiet-door/EpilogueA/")
+        self.assertEqual(preview_urls("quiet-door", base="https://example.test/story-site")["book"], "https://example.test/story-site/novel/quiet-door/")
 
     def test_invalid_route_inputs_are_rejected(self):
         for args in (("../quiet",), ("Quiet Door",), ("quiet-door", "../Chapter1")):
             with self.subTest(args=args), self.assertRaises(ValueError):
                 preview_urls(*args)
-        with self.assertRaises(ValueError):
-            preview_urls("quiet-door", base="file:///tmp/preview")
+        for base in ("file:///tmp/preview", "http://127.0.0.1:0", "http://localhost:70000",
+                     "http://localhost:4176/novel/", "https://user:password@example.test"):
+            with self.subTest(base=base), self.assertRaises(ValueError):
+                preview_urls("quiet-door", base=base)
 
 
 if __name__ == "__main__":

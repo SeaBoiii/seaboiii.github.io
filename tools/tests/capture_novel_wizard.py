@@ -79,8 +79,16 @@ def main():
     case = WizardUiTests()
     case.setUp()
     try:
+        app = case.app
+        for width, height in ((1280, 800), (940, 620)):
+            app.geometry(f"{width}x{height}+4000+4000")
+            app.update()
+            case._settle_layout()
+            path = output / f"new-novel-{width}.png"
+            capture(app, path)
+            print(path)
         case._select_book("the-cinder-crown")
-        for width, height, page in [(1280, 800, "Book"), (940, 620, "Book"), (1280, 800, "Chapters"), (940, 620, "Chapters"), (1280, 800, "Review")]:
+        for width, height, page in [(1280, 800, "Book"), (940, 620, "Book"), (1280, 800, "Chapters"), (940, 620, "Chapters"), (1280, 800, "Artwork"), (1280, 800, "Review")]:
             app = case.app
             app.geometry(f"{width}x{height}+4000+4000")
             app.studio.workspace.select(app.studio.pages[page])
