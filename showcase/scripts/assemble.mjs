@@ -1,4 +1,4 @@
-import { cp, mkdir, rm, writeFile, access } from 'node:fs/promises';
+import { cp, mkdir, rm, writeFile, access, readdir } from 'node:fs/promises';
 import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -22,5 +22,19 @@ for (const name of ['foryou.html', 'hny.html', 'vday.html', 'site.webmanifest', 
 }
 await cp(join(repoRoot, 'web/out'), output, { recursive: true });
 await cp(join(appRoot, 'dist'), output, { recursive: true });
+const novelsRoot = join(repoRoot, 'novel');
+for (const novel of await readdir(novelsRoot, { withFileTypes: true })) {
+  if (!novel.isDirectory()) continue;
+  const source = join(novelsRoot, novel.name, 'artwork');
+  const files = await readdir(source, { withFileTypes: true }).catch(error => {
+    if (error.code === 'ENOENT') return [];
+    throw error;
+  });
+  const images = files.filter(file => file.isFile() && /\.(?:webp|png|jpe?g|avif|gif)$/i.test(file.name));
+  if (!images.length) continue;
+  const destination = join(output, 'novel', novel.name, 'artwork');
+  await mkdir(destination, { recursive: true });
+  await Promise.all(images.map(file => cp(join(source, file.name), join(destination, file.name))));
+}
 await writeFile(join(output, '.nojekyll'), '');
 console.log('Combined portfolio and novel reader assembled in showcase/site-dist.');

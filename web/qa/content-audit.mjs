@@ -35,9 +35,9 @@ try {
   const novels = getAllNovels();
   const params = allChapterParams();
   check("Complete route inventory", () => {
-    assert.equal(novels.length, 50);
-    assert.equal(params.length, 820);
-    assert.equal(new Set(params.map(({ slug, chapter }) => `/novel/${slug}/${chapter}/`)).size, 820);
+    assert.equal(novels.length, 52);
+    assert.equal(params.length, 837);
+    assert.equal(new Set(params.map(({ slug, chapter }) => `/novel/${slug}/${chapter}/`)).size, params.length);
     for (const { slug, chapter } of params) assert.ok(fs.existsSync(path.join(repoRoot, "novel", slug, `${chapter}.md`)));
   });
   check("Curated catalogue order survives checkout", () => {
@@ -123,7 +123,7 @@ try {
     check(`Prose unchanged: ${slug}/${chapterSlug}`, () => assert.equal(chapter.html, expected));
   }
   assert.ok(redundantHeadings > 0, "The duplicate-heading preservation check must exercise real chapters.");
-  console.log(`Content audit passed: ${checks} checks, 50 books, 820 chapter/end routes, ${redundantHeadings} redundant headings removed without prose changes.`);
+  console.log(`Content audit passed: ${checks} checks, ${novels.length} books, ${params.length} chapter/end routes, ${redundantHeadings} redundant headings removed without prose changes.`);
 } finally {
   const resolved = fs.realpathSync(scratch);
   const tempRoot = fs.realpathSync(os.tmpdir());

@@ -8,6 +8,7 @@ const repo = resolve(here, '../..');
 const require = createRequire(join(repo, 'showcase/package.json'));
 const { chromium } = require('playwright');
 const AxeBuilder = require('@axe-core/playwright').default;
+const matter = createRequire(join(repo, 'web/package.json'))('gray-matter');
 const base = (process.env.SITE_URL || 'http://127.0.0.1:4175').replace(/\/$/, '');
 const out = resolve(here, 'artifacts');
 const groupFilter = (process.env.QA_GROUPS || '').split(',').map(value=>value.trim().toLowerCase()).filter(Boolean);
@@ -89,13 +90,19 @@ await group('Exported routes and optimized assets', async () => {
   let chapters = 0;
   for (const entry of directories) {
     routes.push('/novel/' + entry.name + '/');
-    const files = (await readdir(join(repo, 'novel', entry.name))).filter(file => /^Chapter\d+\.md$|^Epilogue.*\.md$/i.test(file));
+    const source = join(repo, 'novel', entry.name);
+    const files = (await readdir(source)).filter(file => /^Chapter\d+\.md$|^Epilogue.*\.md$/i.test(file));
     for (const file of files) { chapters++; routes.push('/novel/' + entry.name + '/' + file.slice(0,-3) + '/'); }
+    const { data } = matter(await readFile(join(source, 'index.md'), 'utf8'));
+    if (typeof data.cover === 'string' && data.cover.startsWith('/novel/' + entry.name + '/artwork/')) {
+      routes.push(data.cover, ...(data.gallery ?? []).map(item => item.url));
+      continue;
+    }
     for (const width of [320,640,960]) {
       try { await access(join(repo, 'images', entry.name + '-cover-' + width + '.webp')); } catch { missing.push(entry.name + ':' + width); }
     }
   }
-  check(directories.length === 50 && chapters === 820, 'All 50 novels and 820 chapters retained', { books: directories.length, chapters });
+  check(directories.length === 52 && chapters === 837, 'All 52 novels and 837 chapter and ending routes retained', { books: directories.length, chapters });
   check(missing.length === 0, 'Responsive cover variants exist', missing);
   const queue = [...routes];
   const failures = [];
@@ -106,13 +113,13 @@ await group('Exported routes and optimized assets', async () => {
       if (response.status() !== 200) failures.push({route, status:response.status()});
     }
   }));
-  check(failures.length === 0, 'All ' + routes.length + ' novel URLs return HTTP 200', failures);
+  check(failures.length === 0, 'All ' + routes.length + ' novel and artwork URLs return HTTP 200', failures);
 });
 
 await group('Library discovery and filters', async () => {
   await visit(page, '/novel/');
   check(await page.locator('.library-hero-book').count() === 3, 'Three featured cover worlds');
-  check(await page.locator('.library-catalogue-book').count() === 50, 'Complete catalogue rendered');
+  check(await page.locator('.library-catalogue-book').count() === 52, 'Complete catalogue rendered');
   check(await page.locator('.library-series-caption').count() === 4, 'Four real series featured');
   check(await page.locator('h1').count() === 1, 'Library one main heading');
   await screenshot(page, 'library-desktop');
