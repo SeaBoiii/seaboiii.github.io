@@ -35,8 +35,8 @@ try {
   const novels = getAllNovels();
   const params = allChapterParams();
   check("Complete route inventory", () => {
-    assert.equal(novels.length, 53);
-    assert.equal(params.length, 867);
+    assert.equal(novels.length, 54);
+    assert.equal(params.length, 887);
     assert.equal(new Set(params.map(({ slug, chapter }) => `/novel/${slug}/${chapter}/`)).size, params.length);
     for (const { slug, chapter } of params) assert.ok(fs.existsSync(path.join(repoRoot, "novel", slug, `${chapter}.md`)));
   });

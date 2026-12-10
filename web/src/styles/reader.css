@@ -55,6 +55,9 @@ html[data-reader="true"] { scroll-behavior: auto; }
 .reader-article .prose-reader blockquote { margin: 1.6em 0; padding: .2em 0 .2em 1.25em; border-left: 1px solid rgb(var(--accent) / .65); border-radius: 0; background: transparent; }
 .reader-article .prose-reader blockquote > :last-child { margin-bottom: 0; }
 .reader-article .prose-reader hr { width: 30px; margin: 2.8em auto; }
+.reader-article .prose-reader .chapter-illustration { margin: 2.4em 0; text-align: center; }
+.reader-article .prose-reader .chapter-illustration img { display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid rgb(var(--border) / .75); box-shadow: 0 12px 32px rgb(0 0 0 / .22); }
+.reader-article .prose-reader .chapter-illustration figcaption { margin-top: .85rem; font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: .85rem; font-style: italic; line-height: 1.55; color: rgb(var(--muted)); }
 .reader-ending-note { margin: 0 0 2.5rem; padding: 1rem 1.25rem; border-left: 2px solid rgb(var(--accent)); background: rgb(var(--surface)); font-size: .875rem; line-height: 1.6; }
 .reader-ending-note p { margin: 0 0 .3rem; font-weight: 500; }
 .reader-ending-note > span { color: rgb(var(--muted)); }
