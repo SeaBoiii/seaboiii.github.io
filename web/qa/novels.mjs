@@ -102,7 +102,7 @@ await group('Exported routes and optimized assets', async () => {
       try { await access(join(repo, 'images', entry.name + '-cover-' + width + '.webp')); } catch { missing.push(entry.name + ':' + width); }
     }
   }
-  check(directories.length === 55 && chapters === 903, 'All 55 novels and 903 chapter and ending routes retained', { books: directories.length, chapters });
+  check(directories.length === 56 && chapters === 919, 'All 56 novels and 919 chapter and ending routes retained', { books: directories.length, chapters });
   check(missing.length === 0, 'Responsive cover variants exist', missing);
   const queue = [...routes];
   const failures = [];
@@ -119,8 +119,8 @@ await group('Exported routes and optimized assets', async () => {
 await group('Library discovery and filters', async () => {
   await visit(page, '/novel/');
   check(await page.locator('.library-hero-book').count() === 3, 'Three featured cover worlds');
-  check(await page.locator('.library-catalogue-book').count() === 55, 'Complete catalogue rendered');
-  check(await page.locator('.library-series-caption').count() === 4, 'Four real series featured');
+  check(await page.locator('.library-catalogue-book').count() === 56, 'Complete catalogue rendered');
+  check(await page.locator('.library-series-caption').count() === 5, 'Five real series featured');
   check(await page.locator('h1').count() === 1, 'Library one main heading');
   await screenshot(page, 'library-desktop');
   await axe(page, 'Library dark');

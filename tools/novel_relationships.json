@@ -23,6 +23,12 @@
     "series_id": "abix-series",
     "series_label": "ABIX Series"
   },
+  "my-childhood-friend-became-the-nations-idol": {
+    "reading_order": 1,
+    "relation_type": "original",
+    "series_id": "three-steps-away",
+    "series_label": "Three Steps Away"
+  },
   "redstone-between-us": {
     "related_to": "the-abix-chronicle",
     "relation_type": "spin-off",
@@ -46,6 +52,13 @@
     "reading_order": 1,
     "series_id": "abix-series",
     "series_label": "ABIX Series"
+  },
+  "the-man-with-the-orange-towel": {
+    "reading_order": 3,
+    "related_to": "my-childhood-friend-became-the-nations-idol",
+    "relation_type": "companion",
+    "series_id": "three-steps-away",
+    "series_label": "Three Steps Away"
   },
   "the-silk-of-fate": {
     "reading_order": 2,
