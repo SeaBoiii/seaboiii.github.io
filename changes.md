@@ -125,3 +125,22 @@ The shared ProjectPreview renderer selects the same subject presentation for the
 Browser hit testing found two initial video planes behind transparent ancestor hit planes. Positive depth puts the complete interactive surface in front, while preserving the dimensional composition. Tests then verified control access on desktop and phones alongside exact modal freeze and background video suspension. The local 21st review completed with informational material-colour findings.
 
 All 412 portfolio checks passed across 17 groups with zero browser errors and automated accessibility violations. The four shared popouts passed accessibility checks. Control-strip hit tests passed at desktop, 320px and 390px widths. Visual review also covered 1024×768 layouts. The review gallery includes desktop and phone captures for all six featured projects. Video captures use fixed positions within the original supplied recordings.
+
+## Novel library redesign
+
+The user asked for a professional novel website that stays easy to use, with the newest novels first and different featured novels and series every day. The 3D archive landing scene, its scroll pinning and its motion toggle were replaced by a conventional reading-platform layout.
+
+- **Today's spotlight.** Three novels are featured for the reader's calendar day: one large feature with cover, tags, synopsis and a direct **Start reading** link, and two companion picks. The page backdrop takes its colour from the featured cover.
+- **Series of the day.** One series is selected each day and shown in reading order, with its size and estimated reading time. Every other series is one tab away.
+- **Newest first.** New releases lead the page, and the complete catalogue defaults to newest first. Novel Wizard appends each new book to `novel/index.html`, so that order is the publication order. Folders not yet listed there are treated as the newest. File timestamps change on checkout and are not used. The three newest books carry a **New** label.
+- **Simpler discovery.** Nine broad genre chips replace the long list of exact genre tags. Mood, series and reading length are the remaining filters, and status appears only when a book is ongoing. Filters live in the address, so results can be refreshed and shared, and older shared links still work.
+- **Book pages.** Each book has a cover-tinted introduction, clear facts, a synopsis and tags, a contents list with progress, and **More like this** recommendations based on shared genre and mood tags.
+- **Shared header and footer.** The header has search and direct links to new releases, series and the catalogue. A warm gold accent (deep amber in light mode) replaces the cool periwinkle, and metadata text is larger throughout.
+
+### How the daily rotation works
+
+GitHub Pages serves a single static export, so the browser decides the day. `web/src/lib/daily.ts` holds a seeded, input-order-independent shuffle that runs identically at build time and in the browser. Picks for consecutive days never overlap, and each novel leads the spotlight once in every cycle. The build pre-renders its own day's picks so the page is complete without JavaScript. A small script sets the reader's day on `<html>` before first paint. If it differs from the build day, CSS hides only the pre-rendered picks until the browser renders today's selection. This avoids a flash of yesterday's books. A three-second CSS fallback reveals them if scripts fail. Tabs left open past midnight update on return.
+
+### Review evidence
+
+The novels suite passed 117 checks, including new checks for newest-first order, oldest-first sort, genre chips, length filters, legacy filter links, header search and the daily rotation on two consecutive simulated days. The reader-state suite passed nine checks and the content audit passed 996, including the rotation invariants. The combined site's 20 novel and reader checks also passed. Library and book pages had no automated accessibility violations in light or dark themes. The cold-cache mobile library measured LCP 1.0s and CLS 0.004, compared with 1.17s and 0.013 before. These are local lab measurements.

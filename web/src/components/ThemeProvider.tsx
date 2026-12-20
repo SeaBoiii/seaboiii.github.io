@@ -1,4 +1,6 @@
-// Server-rendered <script> that initializes the theme before paint to avoid FOUC.
+import { DAY_BOOT_SCRIPT } from "@/lib/daily";
+
+// Server-rendered <script> that initializes the theme and today's date before paint.
 export function ThemeBootScript() {
   const code = `
 (function () {
@@ -8,6 +10,7 @@ export function ThemeBootScript() {
       document.documentElement.setAttribute('data-theme', saved);
     }
   } catch (e) {}
+  ${DAY_BOOT_SCRIPT}
 })();
 `.trim();
   return <script dangerouslySetInnerHTML={{ __html: code }} />;

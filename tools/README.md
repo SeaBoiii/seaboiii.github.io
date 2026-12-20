@@ -156,7 +156,7 @@ Name replacement works on saved files. Save pending edits first; after replaceme
 
 The inline reading preview is a plain-text composition aid; final Markdown formatting belongs to the actual browser reader. “Open saved book page” and “Open saved chapter” preserve the public URLs, including literal epilogue filenames.
 
-The current combined preview defaults to **http://127.0.0.1:4176**. The Wizard updates the former default of `http://127.0.0.1:4175` when loading preferences. Save your work, then use **Build saved preview** in Review to rebuild the Next.js reader and Astro portfolio and assemble them. The build shows its progress in a separate window. **Open archive** starts at the 3D library entrance, and **Open catalogue** jumps to the searchable collection.
+The current combined preview defaults to **http://127.0.0.1:4176**. The Wizard updates the former default of `http://127.0.0.1:4175` when loading preferences. Save your work, then use **Build saved preview** in Review to rebuild the Next.js reader and Astro portfolio and assemble them. The build shows its progress in a separate window. **Open archive** starts at the library home, where new books appear first under New releases, and **Open catalogue** jumps to the searchable collection.
 
 The Wizard starts the local preview in the background or reuses a server from the same worktree. If a port belongs to another worktree, choose an unused local port. A remote preview address opens pages from that site. **Build saved preview** uses the default local address when a remote address is configured.
 

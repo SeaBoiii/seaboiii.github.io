@@ -82,6 +82,16 @@ async function setRange(page, selector, value) {
   }, value);
 }
 const { page } = await surface();
+const novelSlugs = (await readdir(join(repo, 'novel'), { withFileTypes: true })).filter(entry => entry.isDirectory()).map(entry => entry.name);
+const relationships = JSON.parse(await readFile(join(repo, 'tools/novel_relationships.json'), 'utf8'));
+const seriesBooks = Object.values(relationships).filter(entry => entry.series_id).length;
+const seriesCount = new Set(Object.values(relationships).map(entry => entry.series_id).filter(Boolean)).size;
+// Novel Wizard appends each new book to the legacy index, so its last entry is the newest.
+const legacyOrder = [...new Set([...(await readFile(join(repo, 'novel/index.html'), 'utf8')).matchAll(/href=["']\/novel\/([^"'\/]+)\/["']/gi)].map(match => match[1].toLowerCase()))];
+const newestListed = legacyOrder.filter(slug => novelSlugs.includes(slug)).at(-1);
+const catalogueCards = '.catalogue-grid .book-card';
+const catalogueSearch = (target) => target.getByRole('searchbox', { name: /^Search novels by/ });
+const dayOf = (date) => Math.floor(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 864e5);
 
 await group('Exported routes and optimized assets', async () => {
   const directories = (await readdir(join(repo, 'novel'), { withFileTypes: true })).filter(entry => entry.isDirectory());
@@ -118,30 +128,78 @@ await group('Exported routes and optimized assets', async () => {
 
 await group('Library discovery and filters', async () => {
   await visit(page, '/novel/');
-  check(await page.locator('.library-hero-book').count() === 3, 'Three featured cover worlds');
-  check(await page.locator('.library-catalogue-book').count() === 56, 'Complete catalogue rendered');
-  check(await page.locator('.library-series-caption').count() === 5, 'Five real series featured');
+  check(await page.locator('.spotlight-title').count() === 1 && await page.locator('.spotlight-mini').count() === 2, 'Three books featured today');
+  check(await page.locator(catalogueCards).count() === novelSlugs.length, 'Complete catalogue rendered', { expected: novelSlugs.length });
+  check(await page.locator('.series-tab').count() === seriesCount, 'Every series available in the showcase', { expected: seriesCount });
   check(await page.locator('h1').count() === 1, 'Library one main heading');
+  const firstCard = await page.locator(catalogueCards + ' h3 a').first().getAttribute('href');
+  check(firstCard === '/novel/' + newestListed + '/', 'Catalogue lists the newest novel first', { firstCard, newestListed });
+  check((await page.locator('#new .book-card h3 a').first().getAttribute('href')) === firstCard, 'New releases lead with the newest novel');
   await screenshot(page, 'library-desktop');
   await axe(page, 'Library dark');
-  const search = page.getByRole('searchbox').first();
+  const search = catalogueSearch(page);
   await search.fill('Second Skin');
-  await page.waitForFunction(() => document.querySelectorAll('.library-catalogue-book').length === 2);
+  await page.waitForFunction((selector) => document.querySelectorAll(selector).length === 2, catalogueCards);
   check(new URL(page.url()).searchParams.get('q') === 'Second Skin', 'Search updates share URL');
   await page.reload({waitUntil:'networkidle'});
   check(await search.inputValue() === 'Second Skin', 'Search persists on refresh');
   await search.fill('zzzz-no-story-matches');
-  check(await page.locator('.library-empty').isVisible(), 'Search empty state');
+  check(await page.locator('.catalogue-empty').isVisible(), 'Search empty state');
   await page.getByRole('button', {name:'Show every novel'}).click();
-  await page.getByRole('combobox', {name:/^Collection/}).selectOption('series');
-  check(await page.locator('.library-catalogue-book').count() === 12, 'Connected stories filter includes actual 12 books');
+  await page.getByRole('combobox', {name:/^Series/}).selectOption('any');
+  check(await page.locator(catalogueCards).count() === seriesBooks, 'Series filter includes every connected book', { expected: seriesBooks });
   await page.getByRole('button', {name:'Clear filters'}).click();
-  await page.getByRole('combobox', {name:/^Status/}).selectOption('incomplete');
-  check(await page.locator('.library-catalogue-book').count() === 0, 'Incomplete is distinct from Complete');
-  await page.getByRole('button', {name:'Show every novel'}).click();
+  await page.getByRole('button', {name:/^Fantasy/}).click();
+  const fantasy = await page.locator(catalogueCards).count();
+  check(fantasy > 0 && fantasy < novelSlugs.length && new URL(page.url()).searchParams.get('genre') === 'fantasy', 'Genre chip narrows the catalogue and updates the URL', { fantasy });
+  await page.getByRole('button', {name:'All genres'}).click();
+  await page.getByRole('combobox', {name:/^Length/}).selectOption('short');
+  const short = await page.locator(catalogueCards).count();
+  check(short > 0 && short < novelSlugs.length, 'Length filter narrows the catalogue', { short });
+  await page.getByRole('button', {name:'Clear filters'}).click();
+  await page.getByRole('combobox', {name:/^Sort by/}).selectOption('oldest');
+  const oldestListed = legacyOrder.find(slug => novelSlugs.includes(slug));
+  check((await page.locator(catalogueCards + ' h3 a').first().getAttribute('href')) === '/novel/' + oldestListed + '/' && (await page.locator(catalogueCards + ' h3 a').last().getAttribute('href')) === firstCard, 'Oldest-first sort reverses publication order');
+  await page.getByRole('combobox', {name:/^Sort by/}).selectOption('newest');
+  await page.goto(base + '/novel/?category=series&sort=library', { waitUntil: 'networkidle' });
+  check(await page.locator(catalogueCards).count() === seriesBooks, 'Older shared filter links still work', { url: page.url() });
+  await page.goto(base + '/novel/', { waitUntil: 'networkidle' });
+  const headerSearch = page.getByRole('searchbox', { name: 'Search all novels' });
+  await headerSearch.fill('Second Skin');
+  await headerSearch.press('Enter');
+  await page.waitForFunction((selector) => document.querySelectorAll(selector).length === 2, catalogueCards);
+  check(new URL(page.url()).pathname === '/novel/' && await catalogueSearch(page).inputValue() === 'Second Skin', 'Header search filters the catalogue in place');
+  await page.getByRole('button', {name:'Clear filters'}).click();
   await page.getByRole('button', {name:'Switch to light mode'}).click();
   await axe(page, 'Library light');
   await page.getByRole('button', {name:'Switch to dark mode'}).click();
+});
+
+await group('Daily spotlight and series rotation', async () => {
+  const picks = [];
+  for (const when of ['2027-03-01T10:00:00', '2027-03-02T10:00:00']) {
+    const { page: daily } = await surface();
+    await daily.clock.setFixedTime(new Date(when));
+    await visit(daily, '/novel/');
+    await daily.waitForFunction((day) => document.querySelector('.spotlight')?.getAttribute('data-daily') === String(day), dayOf(new Date(when)));
+    picks.push({
+      day: await daily.locator('.spotlight').getAttribute('data-daily'),
+      books: await daily.locator('.spotlight-title a, .spotlight-mini h4 a').evaluateAll(links => links.map(link => link.getAttribute('href'))),
+      series: await daily.locator('.series-tab[aria-selected="true"]').innerText(),
+      visible: await daily.locator('.spotlight-title').evaluate(element => getComputedStyle(element).visibility),
+    });
+    if (picks.length === 1) {
+      const unselected = await daily.locator('.series-tab').evaluateAll(tabs => tabs.findIndex(tab => tab.getAttribute('aria-selected') === 'false'));
+      const next = daily.locator('.series-tab').nth(unselected);
+      await next.click();
+      check(await next.getAttribute('aria-selected') === 'true', 'Any series can be opened from its tab');
+      await next.press('ArrowRight');
+      check(await daily.locator('.series-tab[aria-selected="true"]').evaluate(element => element === document.activeElement), 'Series tabs support arrow keys');
+    }
+  }
+  check(picks.every(pick => pick.books.length === 3 && pick.visible === 'visible'), 'Spotlight renders three books for the reader’s day', picks);
+  check(picks[0].books.every(book => !picks[1].books.includes(book)), 'Consecutive days feature different novels', picks);
+  check(picks[0].series !== picks[1].series, 'Consecutive days feature different series', picks);
 });
 
 await group('Book introduction, chapter search and artwork dialogs', async () => {
@@ -149,6 +207,7 @@ await group('Book introduction, chapter search and artwork dialogs', async () =>
   check(await page.locator('.chapter-directory-row').count() > 0, 'Book chapters visible without mandatory overlay');
   check(await page.locator('h1').count() === 1, 'Book one main heading');
   check(await page.locator('.book-reading-order').isVisible(), 'Series reading order visible');
+  check(await page.locator('.book-similar .book-card').count() > 0, 'Similar novels recommended');
   await screenshot(page, 'book-desktop');
   await axe(page, 'Book introduction');
   const originalCount = await page.locator('.chapter-directory-row').count();
@@ -291,14 +350,14 @@ await group('Phone, 320px, spacing and no-JavaScript', async () => {
   check(await staticPage.locator('.prose-reader p').count()>20,'Reader prose available without JavaScript');
   check(await staticPage.locator('.reader-next-link').getAttribute('href') === '/novel/the-last-stranger/Chapter2/','NoJS next chapter navigation');
   await staticPage.goto(base+'/novel/');
-  check(await staticPage.locator('.library-catalogue-book').count()===50,'NoJS complete 50-book catalogue');
+  check(await staticPage.locator(catalogueCards).count()===novelSlugs.length,'NoJS complete catalogue');
+  check(await staticPage.locator('.spotlight-title').isVisible(),'NoJS featured books visible');
 });
 
 await group('Reduced motion, malformed preferences and blocked storage', async () => {
   const {page:reduced} = await surface({reducedMotion:'reduce'});
   await visit(reduced,'/novel/');
-  await reduced.evaluate(() => scrollTo(0,250));
-  check(await reduced.locator('.library-hero').evaluate(element => getComputedStyle(element).getPropertyValue('--library-drift').trim()==='0'),'Reduced motion disables cover drift');
+  check(await reduced.locator('.book-card-cover').first().evaluate(element => parseFloat(getComputedStyle(element).transitionDuration)===0),'Reduced motion disables cover movement');
   const {page:bad} = await surface({}, () => {
     localStorage.setItem('reader-prefs', JSON.stringify({fontScale:999,lineHeight:-20,width:NaN,fontId:'missing',theme:'unknown'}));
     localStorage.setItem('bookmark:the-last-stranger','{"chapterSlug":"../../oops","chapterLabel":"Wrong","chapterTitle":"Wrong","ts":1}');
@@ -311,9 +370,9 @@ await group('Reduced motion, malformed preferences and blocked storage', async (
     Storage.prototype.setItem=()=>{throw new DOMException('Unavailable','SecurityError');};
   });
   await visit(blocked,'/novel/');
-  await blocked.getByRole('searchbox').first().fill('Second Skin');
-  await blocked.waitForFunction(() => document.querySelectorAll('.library-catalogue-book').length === 2);
-  check(await blocked.locator('.library-catalogue-book').count()===2,'Search works when storage unavailable');
+  await catalogueSearch(blocked).fill('Second Skin');
+  await blocked.waitForFunction((selector) => document.querySelectorAll(selector).length === 2, catalogueCards);
+  check(await blocked.locator(catalogueCards).count()===2,'Search works when storage unavailable');
   await visit(blocked,'/novel/the-last-stranger/Chapter1/');
   await blocked.getByRole('button',{name:'Reading appearance'}).click();
   await blocked.getByRole('button',{name:/^Sepia/}).click();

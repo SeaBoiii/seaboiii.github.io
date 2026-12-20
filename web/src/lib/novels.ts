@@ -3,7 +3,8 @@ import path from "node:path";
 import matter from "gray-matter";
 import { NOVELS_ROOT, RELATIONSHIPS_PATH, splitCsv } from "./paths";
 import { getChapterList } from "./chapters";
-import type { GalleryItem, Novel, NovelRelationship } from "@/types/novel";
+import { seriesName } from "./series";
+import type { GalleryItem, Novel, NovelRelationship, NovelSummary, SeriesSummary } from "@/types/novel";
 
 let cache: Novel[] | null = null;
 
@@ -33,10 +34,10 @@ function prettifySlug(slug: string): string {
     .join(" ");
 }
 
-function chapterStats(slug: string): { count: number; wordCount: number; readingMinutes: number } {
+function chapterStats(slug: string): { count: number; wordCount: number; readingMinutes: number; first?: string } {
   const chapters = getChapterList(slug);
   const wordCount = chapters.reduce((total, chapter) => total + chapter.wordCount, 0);
-  return { count: chapters.length, wordCount, readingMinutes: Math.max(1, Math.ceil(wordCount / 220)) };
+  return { count: chapters.length, wordCount, readingMinutes: Math.max(1, Math.ceil(wordCount / 220)), first: chapters[0]?.slug };
 }
 
 function readLegacyIndexOrder(): Map<string, number> {
@@ -104,21 +105,65 @@ export function getAllNovels(): Novel[] {
       chapterCount: stats.count,
       wordCount: stats.wordCount,
       readingMinutes: stats.readingMinutes,
+      firstChapterSlug: stats.first,
+      releaseOrder: 0,
+      isNew: false,
     };
   });
 
-  // Preserve the author's curated shelf order. File timestamps change on checkout
-  // and cannot honestly represent publication dates.
-  novels.sort((a, b) => {
-    const ai = legacyOrder.get(a.slug.toLowerCase());
-    const bi = legacyOrder.get(b.slug.toLowerCase());
-    if (ai !== undefined && bi !== undefined) return ai - bi;
-    if (ai !== undefined) return -1;
-    if (bi !== undefined) return 1;
-    return a.order - b.order || a.title.localeCompare(b.title, "en") || a.slug.localeCompare(b.slug, "en");
-  });
+  // Novel Wizard appends every new book to the end of the legacy index, so its
+  // order is the publication order. File timestamps change on checkout and
+  // cannot honestly represent publication dates. Folders not yet listed there
+  // are the most recent additions.
+  const listed = novels.filter((novel) => legacyOrder.has(novel.slug.toLowerCase()))
+    .sort((a, b) => legacyOrder.get(a.slug.toLowerCase())! - legacyOrder.get(b.slug.toLowerCase())!);
+  const unlisted = novels.filter((novel) => !legacyOrder.has(novel.slug.toLowerCase()))
+    .sort((a, b) => a.order - b.order || a.title.localeCompare(b.title, "en") || a.slug.localeCompare(b.slug, "en"));
+  [...listed, ...unlisted].forEach((novel, index) => { novel.releaseOrder = index + 1; });
+
+  // Newest first everywhere the library lists books.
+  novels.sort((a, b) => b.releaseOrder - a.releaseOrder);
+  novels.slice(0, 3).forEach((novel) => { novel.isNew = true; });
   cache = novels;
   return novels;
+}
+
+/** Strip gallery data before sending a list of books to client components. */
+export function toSummary(novel: Novel): NovelSummary {
+  const { gallery: _gallery, ...summary } = novel;
+  return summary;
+}
+
+export function getAllSeries(): SeriesSummary[] {
+  const novels = getAllNovels();
+  const ids = Array.from(new Set(novels.map((novel) => novel.seriesId).filter((id): id is string => !!id)));
+  return ids.map((id) => {
+    const books = getNovelReadingSequence(novels.find((novel) => novel.seriesId === id)!);
+    const wordCount = books.reduce((total, book) => total + book.wordCount, 0);
+    return {
+      id,
+      name: seriesName(books[0].seriesLabel, id),
+      books: books.map(toSummary),
+      chapterCount: books.reduce((total, book) => total + book.chapterCount, 0),
+      wordCount,
+      readingMinutes: books.reduce((total, book) => total + book.readingMinutes, 0),
+      latestRelease: Math.max(...books.map((book) => book.releaseOrder)),
+    };
+  }).sort((a, b) => b.latestRelease - a.latestRelease);
+}
+
+/** Books sharing the most genre and mood tags, excluding the book's own series. */
+export function getSimilarNovels(novel: Novel, limit = 5): Novel[] {
+  const own = new Set(getNovelReadingSequence(novel).map((book) => book.slug));
+  const tags = (book: Novel) => new Set([...(book.genre ?? []), ...(book.tone ?? [])].map((tag) => tag.trim().toLowerCase()));
+  const mine = tags(novel);
+  return getAllNovels()
+    .filter((book) => !own.has(book.slug))
+    .map((book) => ({ book, score: [...tags(book)].filter((tag) => mine.has(tag)).length }))
+    .filter(({ score }) => score > 0)
+    .sort((a, b) => b.score - a.score || b.book.releaseOrder - a.book.releaseOrder)
+    .slice(0, limit)
+    .map(({ book }) => book);
 }
 
 export function getNovel(slug: string): Novel | undefined {

@@ -6,7 +6,12 @@ export default function ThemeToggle({className = ""}: {className?: string}) {
   useEffect(() => { setTheme(document.documentElement.dataset.theme === "light" ? "light" : "dark"); }, []);
   function toggle() {
     const next = theme === "dark" ? "light" : "dark";
-    setTheme(next); document.documentElement.dataset.theme = next;
+    setTheme(next);
+    // Switch every colour at once instead of animating through mismatched pairs.
+    const root = document.documentElement;
+    root.setAttribute("data-theme-switching", "");
+    root.dataset.theme = next;
+    requestAnimationFrame(() => requestAnimationFrame(() => root.removeAttribute("data-theme-switching")));
     try { localStorage.setItem("theme", next); } catch {}
   }
   return <button type="button" onClick={toggle} className={`theme-toggle ${className}`} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}>

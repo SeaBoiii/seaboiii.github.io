@@ -52,6 +52,26 @@ export interface Novel {
   chapterCount: number;
   wordCount: number;
   readingMinutes: number;
+  firstChapterSlug?: string;
+  /** Publication position: 1 is the first novel published, higher numbers are newer. */
+  releaseOrder: number;
+  /** One of the three most recently published novels. */
+  isNew: boolean;
+}
+
+/** Card data sent to the browser; galleries stay on book pages. */
+export type NovelSummary = Omit<Novel, "gallery">;
+
+export interface SeriesSummary {
+  id: string;
+  name: string;
+  /** Books in suggested reading order. */
+  books: NovelSummary[];
+  chapterCount: number;
+  wordCount: number;
+  readingMinutes: number;
+  /** Newest publication position among the series' books. */
+  latestRelease: number;
 }
 
 export interface NovelRelationship {

@@ -1,19 +1,27 @@
 import Link from "next/link";
-import type { Novel } from "@/types/novel";
+import type { NovelSummary } from "@/types/novel";
 import { coverImageUrl } from "@/lib/images";
+import { chapterCount, primaryGenre, shortDuration } from "@/lib/genres";
+import { bookPosition, seriesName } from "@/lib/series";
 import ResponsiveImage from "./ResponsiveImage";
+import "@/styles/cards.css";
 
-export default function NovelCard({ novel }: { novel: Novel }) {
+/** One link per card: the title link stretches over the whole card. */
+export default function NovelCard({ novel, variant = "full", sizes }: { novel: NovelSummary; variant?: "full" | "compact"; sizes?: string }) {
+  const incomplete = !/^complete$/i.test(novel.status.trim());
   return (
-    <article className="library-catalogue-book">
-      <Link href={`/novel/${novel.slug}/`} prefetch={false} className="library-catalogue-cover" aria-label={`Discover ${novel.title}`}><ResponsiveImage src={coverImageUrl(novel)} alt={`${novel.title} cover`} sizes="(max-width: 480px) 42vw, (max-width: 767px) 28vw, (max-width: 1100px) 21vw, 210px" /><span className="library-cover-action" aria-hidden="true">Enter the story ↗</span></Link>
-      <div className="library-catalogue-copy">
-        <p className="library-book-category">{novel.genre?.[0] ?? "Fiction"}</p>
-        <h3><Link href={`/novel/${novel.slug}/`} prefetch={false}>{novel.title}</Link></h3>
-        {novel.blurb && <p className="library-book-blurb">{novel.blurb}</p>}
-        <p className="library-book-meta"><span>{novel.chapterCount} chapters &amp; endings</span><span>{novel.status}</span></p>
-        <p className="library-book-time">About {novel.readingMinutes} min read</p>
-        {novel.seriesLabel && <a href={`/novel/?series=${encodeURIComponent(novel.seriesId ?? "")}#collection`} className="library-book-series">{novel.seriesLabel === "secondskin" ? "Second Skin" : novel.seriesLabel}{novel.readingOrder ? ` · Book ${novel.readingOrder}` : ""}</a>}
+    <article className={`book-card book-card-${variant}`}>
+      <div className="book-card-cover">
+        <ResponsiveImage src={coverImageUrl(novel)} alt="" sizes={sizes ?? "(max-width: 480px) 44vw, (max-width: 767px) 30vw, (max-width: 1180px) 22vw, 200px"} />
+        {novel.isNew && <span className="badge badge-new">New</span>}
+        {incomplete && <span className="badge badge-ongoing">Ongoing</span>}
+      </div>
+      <div className="book-card-body">
+        <h3 className="book-card-title"><Link href={`/novel/${novel.slug}/`} prefetch={false}>{novel.title}</Link></h3>
+        <p className="book-card-genre">{primaryGenre(novel.genre)}</p>
+        {variant === "full" && novel.blurb && <p className="book-card-blurb">{novel.blurb}</p>}
+        <p className="book-card-stats"><span>{chapterCount(novel.chapterCount)}</span><span>{shortDuration(novel.readingMinutes)}</span></p>
+        {variant === "full" && novel.seriesId && <p className="book-card-series">{seriesName(novel.seriesLabel, novel.seriesId)} · {bookPosition(novel)}</p>}
       </div>
     </article>
   );

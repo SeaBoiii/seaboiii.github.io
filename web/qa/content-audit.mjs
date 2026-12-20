@@ -19,7 +19,7 @@ const check = (message, callback) => {
 };
 
 try {
-  for (const name of ["paths", "chapters", "novels"]) {
+  for (const name of ["paths", "chapters", "series", "novels", "daily"]) {
     const source = fs.readFileSync(path.join(webRoot, "src/lib", `${name}.ts`), "utf8");
     const compiled = ts.transpileModule(source, {
       compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ES2022 },
@@ -30,7 +30,8 @@ try {
     });
     fs.writeFileSync(path.join(scratch, `${name}.mjs`), compiled);
   }
-  const { getAllNovels, getNovel, getNovelReadingSequence } = await import(pathToFileURL(path.join(scratch, "novels.mjs")));
+  const { getAllNovels, getAllSeries, getNovel, getNovelReadingSequence } = await import(pathToFileURL(path.join(scratch, "novels.mjs")));
+  const { dailyPicks } = await import(pathToFileURL(path.join(scratch, "daily.mjs")));
   const { getChapterList, getChapter, allChapterParams, getBranchChoicesAfter } = await import(pathToFileURL(path.join(scratch, "chapters.mjs")));
   const novels = getAllNovels();
   const params = allChapterParams();
@@ -40,12 +41,40 @@ try {
     assert.equal(new Set(params.map(({ slug, chapter }) => `/novel/${slug}/${chapter}/`)).size, params.length);
     for (const { slug, chapter } of params) assert.ok(fs.existsSync(path.join(repoRoot, "novel", slug, `${chapter}.md`)));
   });
-  check("Curated catalogue order survives checkout", () => {
+  check("Newest novels first, from the wizard's publication order", () => {
+    // Novel Wizard appends each new book to the legacy index; unlisted folders are newer still.
     const html = fs.readFileSync(path.join(repoRoot, "novel/index.html"), "utf8");
     const slugs = new Set(novels.map((novel) => novel.slug));
-    const expected = [...new Set([...html.matchAll(/href=["']\/novel\/([^"'\/]+)\/["']/gi)].map((match) => match[1].toLowerCase()))].filter((slug) => slugs.has(slug));
-    assert.deepEqual(novels.slice(0, expected.length).map((novel) => novel.slug), expected);
+    const published = [...new Set([...html.matchAll(/href=["']\/novel\/([^"'\/]+)\/["']/gi)].map((match) => match[1].toLowerCase()))].filter((slug) => slugs.has(slug));
+    const listed = new Set(published);
+    assert.deepEqual(novels.filter((novel) => listed.has(novel.slug)).map((novel) => novel.slug), [...published].reverse());
+    assert.ok(novels.findIndex((novel) => listed.has(novel.slug)) === novels.filter((novel) => !listed.has(novel.slug)).length);
+    assert.deepEqual(novels.map((novel) => novel.releaseOrder), novels.map((_, index) => novels.length - index));
+    assert.deepEqual(novels.filter((novel) => novel.isNew).map((novel) => novel.slug), novels.slice(0, 3).map((novel) => novel.slug));
     assert.ok(novels.every((novel) => !Object.hasOwn(novel, "lastChapterMtime")));
+  });
+  check("Daily spotlight changes every day and features every novel", () => {
+    const id = (novel) => novel.slug;
+    const start = 20000;
+    let previous = dailyPicks(novels, id, start - 1, 3, "spotlight");
+    const leads = new Map();
+    for (let day = start; day < start + novels.length; day++) {
+      const picks = dailyPicks(novels, id, day, 3, "spotlight");
+      assert.equal(new Set(picks.map(id)).size, 3);
+      assert.ok(picks.every((novel) => !previous.includes(novel)), `day ${day} repeats a pick from the day before`);
+      assert.deepEqual(dailyPicks([...novels].reverse(), id, day, 3, "spotlight"), picks, "picks must not depend on input order");
+      leads.set(picks[0].slug, (leads.get(picks[0].slug) ?? 0) + 1);
+      previous = picks;
+    }
+    assert.equal(leads.size, novels.length);
+  });
+  check("Daily series changes every day", () => {
+    const series = getAllSeries();
+    assert.ok(series.length > 1);
+    for (let day = 20000; day < 20400; day++) {
+      assert.notEqual(dailyPicks(series, (item) => item.id, day, 1, "series")[0].id, dailyPicks(series, (item) => item.id, day + 1, 1, "series")[0].id);
+    }
+    for (const item of series) assert.ok(item.books.length > 1 && item.books.every((book) => book.seriesId === item.id));
   });
   for (const novel of novels) {
     const chapters = getChapterList(novel.slug);
