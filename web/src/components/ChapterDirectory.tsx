@@ -35,13 +35,16 @@ export default function ChapterDirectory({ novelSlug, chapters }: { novelSlug: s
   const main = visible.filter((chapter) => !chapter.isEpilogue);
   const epilogues = visible.filter((chapter) => chapter.isEpilogue && chapter.epilogueType !== "branching");
   const branches = visible.filter((chapter) => chapter.epilogueType === "branching");
+  const mainTotal = chapters.filter((chapter) => !chapter.isEpilogue).length;
+  const endingTotal = chapters.length - mainTotal;
+  const summary = `${mainTotal} ${mainTotal === 1 ? "chapter" : "chapters"}${endingTotal ? ` and ${endingTotal} ${endingTotal === 1 ? "epilogue" : "epilogues"}` : ""}. Your progress is marked as you read.`;
 
   return (
     <section className="chapter-directory" id="chapters" aria-labelledby="chapter-directory-title">
       <div className="book-section-heading">
         <div>
-          <p className="book-section-kicker">Find your place</p>
-          <h2 className="section-heading" id="chapter-directory-title">Inside the story</h2>
+          <p className="eyebrow">Find your place</p>
+          <h2 className="section-title" id="chapter-directory-title">Chapters</h2>
         </div>
         <div className="chapter-directory-search">
           <label htmlFor="chapter-search">Search chapters</label>
@@ -52,9 +55,9 @@ export default function ChapterDirectory({ novelSlug, chapters }: { novelSlug: s
         </div>
       </div>
       <p className="chapter-directory-count" aria-live="polite" role="status">
-        {query.trim() ? `${visible.length} of ${chapters.length} sections` : "Every chapter, at your own pace."}
+        {query.trim() ? `${visible.length} of ${chapters.length} sections` : summary}
       </p>
-      {main.length > 0 && <ChapterGroup title="Chapters" chapters={main} novelSlug={novelSlug} current={current} progress={progress} />}
+      {main.length > 0 && <ChapterGroup title="Main story" chapters={main} novelSlug={novelSlug} current={current} progress={progress} />}
       {epilogues.length > 0 && <ChapterGroup title={epilogues.length === 1 ? "Epilogue" : "Epilogues"} chapters={epilogues} novelSlug={novelSlug} current={current} progress={progress} description={epilogues.length > 1 ? "Continue through these closing chapters in order." : undefined} />}
       {branches.length > 0 && <ChapterGroup title="Alternate endings" chapters={branches} novelSlug={novelSlug} current={current} progress={progress} description="These endings are parallel. Choose one after the final chapter, or explore each." />}
       {chapters.length === 0 && <p className="chapter-directory-empty">No chapters published yet.</p>}

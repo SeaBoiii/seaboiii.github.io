@@ -1,6 +1,6 @@
 # Literary gallery and reader
 
-The `revamp/aleem-facets` comparison adds a genuine, demand-rendered Three.js archive to the landing page and runs the combined site on **4176**. It retains the complete approved library, reader and authoring workflow described below. Next.js is now **15.5.29**, with asynchronous static-route parameters; the browser React runtime remains separate from the portfolio's React Three Fiber island. See [changes.md](../changes.md).
+The library home features three novels and one series each day, lists the newest novels first and runs in the combined site on **4176**. It retains the complete library, reader and authoring workflow described below. Next.js is **15.5.29**, with asynchronous static-route parameters. See [changes.md](../changes.md#novel-library-redesign).
 
 The novels redesign is on `revamp/novels-library`, based on the cinematic portfolio at `172b868d`. Next.js statically exports the existing Markdown books and chapters. Astro supplies the portfolio homepage; the combined output retains the existing standalone pages.
 
@@ -23,7 +23,13 @@ The independent worktree is `C:/Users/seabo/Documents/GitHub/seaboiii.github.io-
 
 ## Design and content
 
-The library uses the existing cover artwork, restrained CSS book depth and native scrolling. Curated collections lead into the complete searchable catalogue. Each book retains its full synopsis, contents, relationships and actual illustration gallery. Reading time is an estimate calculated at 220 words per minute.
+The library home opens with **Today's spotlight**: one featured novel and two companion picks. **New releases**, **Series of the day** and the complete catalogue follow. The catalogue has search, nine broad genre chips, and mood, series and length filters. Filters are kept in the address. Each book page keeps its full synopsis, contents, relationships and illustration gallery, and recommends similar books. Reading time is an estimate calculated at 220 words per minute.
+
+### Ordering and daily picks
+
+Novels are listed newest first. Novel Wizard appends each new book to `novel/index.html`, so the order of that file is the publication order. Folders not yet listed there count as the newest. The three newest books are labelled **New**.
+
+`src/lib/daily.ts` chooses the featured novels and series from the reader's local calendar day, using a seeded shuffle that gives the same result at build time and in every browser. Consecutive days never share a pick. The static build pre-renders its own day's picks for readers without JavaScript. Before first paint, `ThemeBootScript` records the reader's day on `<html>`. If it differs from the build day, CSS hides the pre-rendered picks until the browser renders today's. No daily rebuild is needed.
 
 The reader uses native selectable HTML prose. Night, dim, paper and sepia themes, font size, line spacing and width are independent reading preferences. Literata and IBM Plex Sans are self-hosted. The six older font options remain available and their font files download only when used.
 
@@ -49,6 +55,8 @@ npm --prefix showcase run test:site
 
 The novel suite checks exported content routes, discovery, book contents, ending navigation, saved progress, preference changes, keyboard and dialog behaviour, accessibility, 320px layouts and fallbacks. Reports and screenshots are written to `web/qa/artifacts/`. Performance numbers are local lab measurements, not field results.
 
-Verified on 7 October 2026: both production builds passed, along with 889 content checks, 316 combined site checks, 102 novels checks and nine reader-state regression groups. The tested pages had no automated accessibility violations or browser JavaScript errors. Cold-cache Chromium measurements at 390px, 4× CPU slowdown, 1.6Mbps and 80ms latency gave library LCP 1.17s / CLS 0.013 and reader LCP 0.63s / CLS 0.022.
+Verified on 20 December 2026 after the library redesign: both production builds, 996 content checks, 117 novels checks, nine reader-state groups and the combined site's 20 novel and reader checks passed, with no automated accessibility violations or browser JavaScript errors. The cold-cache mobile library measured LCP 1.0s / CLS 0.004 under the profile below.
+
+Earlier, on 7 October 2026: both production builds passed, along with 889 content checks, 316 combined site checks, 102 novels checks and nine reader-state regression groups. The tested pages had no automated accessibility violations or browser JavaScript errors. Cold-cache Chromium measurements at 390px, 4× CPU slowdown, 1.6Mbps and 80ms latency gave library LCP 1.17s / CLS 0.013 and reader LCP 0.63s / CLS 0.022.
 
 Existing covers and gallery assets supply the redesign. No paid generation is used.

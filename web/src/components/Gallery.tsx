@@ -17,7 +17,7 @@ export default function Gallery({ items, novelTitle }: { items: GalleryItem[]; n
   return (
     <section className="book-gallery" aria-labelledby="book-gallery-title">
       <div className="book-section-heading">
-        <div><p className="book-section-kicker">Beyond the page</p><h2 id="book-gallery-title" className="section-heading">A visual world</h2></div>
+        <div><p className="eyebrow">Beyond the page</p><h2 id="book-gallery-title" className="section-title">Illustrations</h2></div>
         <p>Artwork and imagined moments from <em>{novelTitle}</em>.</p>
       </div>
       <figure className="book-gallery-feature">

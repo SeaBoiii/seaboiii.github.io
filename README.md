@@ -1,6 +1,6 @@
 # Aleem Siddique’s portfolio
 
-Personal engineering portfolio, fiction library and browser experiments, published through GitHub Pages. The current `revamp/aleem-facets` comparison adds a Higgsfield-authored fractured specimen and an interactive 3D novel archive. See [changes.md](changes.md) for design decisions, provenance and review evidence.
+Personal engineering portfolio, fiction library and browser experiments, published through GitHub Pages. The current `revamp/aleem-facets` comparison adds a Higgsfield-authored fractured specimen. The novel library features different books and a different series every day, and lists the newest novels first. See [changes.md](changes.md) for design decisions, provenance and review evidence.
 
 The `revamp/cinematic-dark` branch adds a cinematic dark portfolio in [`showcase/`](showcase/README.md): a three-world 3D journey, native scroll chapters, six on-page project stories, twelve project identities, popout details, AMD experience and fiction. The earlier light fieldbook is preserved at commit `7f497cf4` in its own worktree. The original root `index.html` remains available for comparison. The existing novel reader and standalone pages are assembled alongside the new homepage.
 
@@ -19,7 +19,7 @@ npm --prefix showcase run assemble
 npm --prefix showcase run preview:facets
 ```
 
-Open **http://127.0.0.1:4176/** for the portfolio and **http://127.0.0.1:4176/novel/** for the 3D collection and reader. The feature branch produces a review artifact; only `main` publishes to GitHub Pages.
+Open **http://127.0.0.1:4176/** for the portfolio and **http://127.0.0.1:4176/novel/** for the novel library and reader. The feature branch produces a review artifact; only `main` publishes to GitHub Pages.
 
 For portfolio development alone, run `npm --prefix showcase run dev`. Astro’s development server does not include the root reader or cover assets; use the combined preview to verify writing links, covers and preserved pages. See the [showcase guide](showcase/README.md) for browser checks and implementation details.
 

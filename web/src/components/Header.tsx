@@ -1,27 +1,32 @@
 import Link from "next/link";
+import HeaderSearch from "./HeaderSearch";
 import ThemeToggle from "./ThemeToggle";
 
-export interface Crumb { label: string; href?: string; }
-
-export default function Header({ crumbs = [], rightSlot, className = "", showThemeToggle = true }: {
-  crumbs?: Crumb[]; rightSlot?: React.ReactNode; className?: string; autoHide?: boolean; showThemeToggle?: boolean;
+export default function Header({ rightSlot, className = "", showThemeToggle = true }: {
+  rightSlot?: React.ReactNode; className?: string; showThemeToggle?: boolean;
 }) {
   return <>
     <a href="#main" className="skip-link">Skip to content</a>
-    <header className={`novel-header ${className}`}>
-      <div className="novel-header-inner">
-        <div className="novel-header-left">
-          <Link href="/novel/" className="novel-brand" aria-label="Aleem’s Novels, library">
-            <svg viewBox="0 0 32 36" fill="none" aria-hidden="true"><path d="M16 8C11 3 5 4 2 4v24c5-1 10 0 14 4 4-4 9-5 14-4V4c-3 0-9-1-14 4Zm0 0v24" stroke="currentColor" strokeWidth="1.3"/><path d="M7 11c2 0 4 1 5 2m8 0c1-1 3-2 5-2M7 17c2 0 4 1 5 2m8 0c1-1 3-2 5-2" stroke="currentColor"/></svg>
-            <span>Aleem’s Novels</span>
-          </Link>
-          {crumbs.length > 0 && <nav aria-label="Breadcrumb" className="novel-breadcrumb">{crumbs.map((c,i) => <span key={i} className="flex min-w-0 items-center gap-2"><span aria-hidden="true">/</span>{c.href ? <Link href={c.href}>{c.label}</Link> : <span aria-current="page">{c.label}</span>}</span>)}</nav>}
-        </div>
-        <nav aria-label="Main navigation" className="novel-header-links">
-          <Link href="/novel/#collection">Browse</Link>
-          <Link href="/" className="portfolio-link">Portfolio</Link>
-          {rightSlot}{showThemeToggle && <ThemeToggle />}
+    <header className={`site-header ${className}`}>
+      <div className="site-header-inner">
+        <Link href="/novel/" className="site-brand" aria-label="Aleem’s Novels, library home">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="currentColor" opacity=".14" /><path d="M16 10.5c-2.8-2.4-6.2-2.6-8.5-2.4v13.6c2.6-.2 5.7.3 8.5 2.6 2.8-2.3 5.9-2.8 8.5-2.6V8.1c-2.3-.2-5.7 0-8.5 2.4Zm0 0v13.8" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" /></svg>
+          <span>Aleem’s Novels</span>
+        </Link>
+        <nav aria-label="Main navigation" className="site-nav">
+          <Link href="/novel/#new">New releases</Link>
+          <Link href="/novel/#series">Series</Link>
+          <Link href="/novel/#collection">All novels</Link>
+          <Link href="/" className="site-nav-portfolio">Portfolio</Link>
         </nav>
+        <div className="site-header-tools">
+          <HeaderSearch />
+          <Link href="/novel/#collection" className="header-icon-button header-browse" aria-label="Browse and search all novels">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 4.5 4.5" strokeLinecap="round" /></svg>
+          </Link>
+          {rightSlot}
+          {showThemeToggle && <ThemeToggle />}
+        </div>
       </div>
     </header>
   </>;

@@ -1,6 +1,6 @@
 import { chromium } from 'playwright';
 import AxeBuilder from '@axe-core/playwright';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readdir, writeFile } from 'node:fs/promises';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -733,14 +733,15 @@ try {
     await page.setViewportSize(size);
     const response = await page.goto(base+'/novel/',{waitUntil:'networkidle'});
     check(response.status() === 200,'Novel library is present in the assembled preview');
-    check(await page.locator('.library-catalogue-book').count() === 50,'Complete 50-book catalogue is present');
+    const novelDirectories = (await readdir(resolve(dirname(fileURLToPath(import.meta.url)), '../../novel'), { withFileTypes: true })).filter(entry => entry.isDirectory()).length;
+    check(await page.locator('.catalogue-grid .book-card').count() === novelDirectories,'Complete catalogue lists every novel',{expected:novelDirectories});
     const search = page.getByRole('searchbox',{name:/^Search novels by/});
     await search.fill('Second Skin');
-    await page.waitForFunction(() => document.querySelectorAll('.library-catalogue-book').length === 2);
-    check(await page.locator('.library-catalogue-book h3').evaluateAll(titles => titles.length === 2 && titles.every(title => title.textContent.includes('Second Skin'))),'Novel search finds both Second Skin books');
+    await page.waitForFunction(() => document.querySelectorAll('.catalogue-grid .book-card').length === 2);
+    check(await page.locator('.catalogue-grid .book-card h3').evaluateAll(titles => titles.length === 2 && titles.every(title => title.textContent.includes('Second Skin'))),'Novel search finds both Second Skin books');
     await search.fill('No such novel 6e12e0');
-    await page.waitForFunction(() => document.querySelectorAll('.library-catalogue-book').length === 0);
-    check(await page.locator('.library-catalogue-book').count() === 0 && await page.locator('.library-empty').isVisible(),'Novel search excludes nonmatching catalogue titles');
+    await page.waitForFunction(() => document.querySelectorAll('.catalogue-grid .book-card').length === 0);
+    check(await page.locator('.catalogue-grid .book-card').count() === 0 && await page.locator('.catalogue-empty').isVisible(),'Novel search excludes nonmatching catalogue titles');
     await search.fill('');
     const theme = await page.locator('html').getAttribute('data-theme');
     await page.getByRole('button',{name:/Switch to .* mode/}).click();
