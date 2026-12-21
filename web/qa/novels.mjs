@@ -112,7 +112,7 @@ await group('Exported routes and optimized assets', async () => {
       try { await access(join(repo, 'images', entry.name + '-cover-' + width + '.webp')); } catch { missing.push(entry.name + ':' + width); }
     }
   }
-  check(directories.length === 56 && chapters === 919, 'All 56 novels and 919 chapter and ending routes retained', { books: directories.length, chapters });
+  check(directories.length === 57 && chapters === 935, 'All 57 novels and 935 chapter and ending routes retained', { books: directories.length, chapters });
   check(missing.length === 0, 'Responsive cover variants exist', missing);
   const queue = [...routes];
   const failures = [];

@@ -36,8 +36,8 @@ try {
   const novels = getAllNovels();
   const params = allChapterParams();
   check("Complete route inventory", () => {
-    assert.equal(novels.length, 56);
-    assert.equal(params.length, 919);
+    assert.equal(novels.length, 57);
+    assert.equal(params.length, 935);
     assert.equal(new Set(params.map(({ slug, chapter }) => `/novel/${slug}/${chapter}/`)).size, params.length);
     for (const { slug, chapter } of params) assert.ok(fs.existsSync(path.join(repoRoot, "novel", slug, `${chapter}.md`)));
   });
@@ -130,6 +130,7 @@ try {
     assert.deepEqual(getNovelReadingSequence(getNovel("the-silk-of-fate")).map((novel) => novel.slug), ["crossroads-of-the-heart", "the-silk-of-fate"]);
     assert.deepEqual(getNovelReadingSequence(getNovel("where-we-learned-to-stay")).map((novel) => novel.slug), ["the-seats-we-left-empty", "where-we-learned-to-stay"]);
     assert.deepEqual(getNovelReadingSequence(getNovel("echoes-of-us")).slice(0, 2).map((novel) => novel.slug), ["the-abix-chronicle", "echoes-of-us"]);
+    assert.deepEqual(getNovelReadingSequence(getNovel("a-polite-distance")).map((novel) => novel.slug), ["my-childhood-friend-became-the-nations-idol", "a-polite-distance", "the-man-with-the-orange-towel"]);
   });
 
   // Compare every chapter with its original renderer. Only a redundant leading H1

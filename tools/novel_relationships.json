@@ -1,4 +1,11 @@
 {
+  "a-polite-distance": {
+    "reading_order": 2,
+    "related_to": "my-childhood-friend-became-the-nations-idol",
+    "relation_type": "companion",
+    "series_id": "three-steps-away",
+    "series_label": "Three Steps Away"
+  },
   "all-the-mercies": {
     "related_to": "the-abix-chronicle",
     "relation_type": "spin-off",
