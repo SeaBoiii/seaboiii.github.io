@@ -30,6 +30,19 @@
     "series_id": "abix-series",
     "series_label": "ABIX Series"
   },
+  "mirror-sync": {
+    "reading_order": 1,
+    "relation_type": "original",
+    "series_id": "mirror-sync",
+    "series_label": "Mirror Sync"
+  },
+  "mirror-sync-beyond-the-glass": {
+    "reading_order": 2,
+    "related_to": "mirror-sync",
+    "relation_type": "sequel",
+    "series_id": "mirror-sync",
+    "series_label": "Mirror Sync"
+  },
   "my-childhood-friend-became-the-nations-idol": {
     "reading_order": 1,
     "relation_type": "original",
