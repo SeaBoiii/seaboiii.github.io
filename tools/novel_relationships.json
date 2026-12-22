@@ -53,6 +53,13 @@
     "series_id": "abix-series",
     "series_label": "ABIX Series"
   },
+  "the-heiress-who-couldnt-marry": {
+    "reading_order": 4,
+    "related_to": "my-childhood-friend-became-the-nations-idol",
+    "relation_type": "companion",
+    "series_id": "three-steps-away",
+    "series_label": "Three Steps Away"
+  },
   "the-man-with-the-orange-towel": {
     "reading_order": 3,
     "related_to": "my-childhood-friend-became-the-nations-idol",
