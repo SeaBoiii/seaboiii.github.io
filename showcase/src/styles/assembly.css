@@ -15,6 +15,7 @@
     perspective(1100px) rotateY(calc(var(--open) * var(--turn))) rotate(calc(var(--lean) + var(--open) * var(--roll)))
     scaleX(calc(1 - (1 - var(--open)) * var(--narrow)));
 }
+.part picture { display: contents; }
 .part img { display: block; width: 300%; max-width: none; height: 100%; user-select: none; }
 .part[data-part='1'] { z-index: 2; }
 .part[data-part='2'] { z-index: 3; }

@@ -19,7 +19,9 @@
     "test:reader": "node ../web/qa/reader-state.mjs",
     "preview:novels": "node scripts/serve.mjs --port=4175",
     "preview:facets": "node scripts/serve.mjs --port=4176",
-    "media:workbench": "node scripts/prepare-study-art.mjs"
+    "media:workbench": "node scripts/prepare-study-art.mjs",
+    "media:crosswinds": "node scripts/prepare-crosswinds-art.mjs",
+    "media:ridgefront": "node scripts/prepare-ridgefront.mjs"
   },
   "dependencies": {
     "@fontsource-variable/mona-sans": "^5.3.1",
@@ -32,6 +34,7 @@
     "@astrojs/check": "0.9.10",
     "@axe-core/playwright": "^4.10.0",
     "@types/node": "^24.19.1",
+    "esbuild": "0.28.2",
     "ffmpeg-static": "^5.2.0",
     "playwright": "^1.56.0",
     "sharp": "^0.35.5",

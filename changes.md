@@ -1,5 +1,13 @@
 # Changes
 
+## Ridgefront, and the new Crosswinds — December 2026
+
+**Ridgefront.** The game joins as the second project. A picture of a battle says little about commanding one, so the panel runs the game's own engine: three short battlefields, four kinds of soldier, and the switch from general to single soldier that sets the game apart. The battles were tuned by letting the computer play them, so that attacking wins whichever soldiers a visitor picks. The engine waits until someone presses the button; the page itself gains only pictures.
+
+**Crosswinds in Sapa.** The visual novel was rebuilt with new art, a new story and a new opening, so its section was too. It shows the title picture and the cast, then plays the first scene in the game's own words, with its choice and the fog lifting afterwards. The case study describes the current game.
+
+**Performance.** A fifth project should not make the page slower. The opening objects are half their former size, unselected battlefields and the story's paintings wait until they are wanted, and nothing animates off screen. Changing the room's light used to repaint the whole window for a second; the lights now cross-fade. The tests guard all of it.
+
 ## One room, four projects — December 2026
 
 **Why.** The homepage listed twelve projects, most of them twice, and showed the novels three times. Six stories sat in a sideways rail that clipped its text, each panel had its own colours, and details opened in pop-ups. It was 18,000 pixels tall on a desktop.

@@ -3,7 +3,8 @@
 interface Props { object: 'camera' | 'chip' | 'novel'; eager?: boolean; class?: string }
 const { object, eager = false, class: className } = Astro.props;
 const source = '/showcase-assets/assemblies/' + object;
+const sizes = '(max-width: 700px) 440px, 1400px';
 ---
 <span class:list={['assembly', 'assembly-' + object, className]} data-assembly={object} aria-hidden="true">
-  {[0, 1, 2].map(part => <span class="part" data-part={part}><img src={source + '.webp'} srcset={`${source}-small.webp 960w, ${source}.webp 1800w`} sizes="(max-width: 700px) 440px, 1400px" width="1800" height="600" alt="" draggable="false" loading={eager ? 'eager' : 'lazy'} decoding="async" /></span>)}
+  {[0, 1, 2].map(part => <span class="part" data-part={part}><picture><source type="image/avif" srcset={`${source}-960.avif 960w, ${source}-1320.avif 1320w, ${source}-1800.avif 1800w`} sizes={sizes} /><img src={source + '.webp'} srcset={`${source}-small.webp 960w, ${source}.webp 1800w`} sizes={sizes} width="1800" height="600" alt="" draggable="false" loading={eager ? 'eager' : 'lazy'} decoding="async" /></picture></span>)}
 </span>

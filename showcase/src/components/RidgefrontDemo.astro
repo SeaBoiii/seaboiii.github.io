@@ -1,0 +1,73 @@
+---
+/* The game's own engine, playing three short battles written for this page. */
+import { battles, units } from '../scripts/ridgefront-battles';
+import '../styles/ridgefront.css';
+interface Props { launch: string; eager?: boolean }
+const { launch, eager = false } = Astro.props;
+const art = '/showcase-assets/ridgefront/';
+---
+<div class="ridgefront" data-ridgefront data-state="ready" data-battle={battles[0].id}>
+  <div class="ridgefront-field">
+    {battles.map((battle, index) => <picture hidden={index > 0}><source type="image/avif" srcset={`${art}${battle.id}.avif`} /><img class="ridgefront-poster" data-poster={battle.id} src={`${art}${battle.id}.webp`} alt={battle.alt} width="1760" height="800" loading={eager && index === 0 ? 'eager' : 'lazy'} decoding="async" /></picture>)}
+    <div class="ridgefront-stage"><canvas role="img" aria-label="The battlefield"></canvas></div>
+    <picture><source type="image/avif" srcset={art + 'logo.avif'} /><img class="ridgefront-logo" src={art + 'logo.webp'} alt="" width="820" height="354" loading={eager ? 'eager' : 'lazy'} decoding="async" /></picture>
+    <div class="ridgefront-walls">
+      <p class="ridgefront-wall"><span>Your citadel</span><span class="ridgefront-bar" role="meter" aria-label="Your walls" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" data-wall="player"><i></i></span></p>
+      <p class="ridgefront-wall"><span data-foe>{battles[0].walls}</span><span class="ridgefront-bar" role="meter" aria-label="Their walls" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" data-wall="enemy"><i></i></span></p>
+    </div>
+    <button type="button" class="ridgefront-pause" data-pause aria-label="Pause the battle" title="Pause the battle"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ridgefront-bars" d="M7 5h4v14H7zM13 5h4v14h-4z" /><path class="ridgefront-go" d="M8 5v14l11-7z" /></svg></button>
+    <p class="ridgefront-call" role="status"></p>
+  </div>
+
+  <div class="ridgefront-band">
+    <div class="ridgefront-page" data-page="ready">
+      <fieldset class="ridgefront-maps">
+        <legend>Choose a battlefield</legend>
+        {battles.map((battle, index) => <label>
+          <input type="radio" name="ridgefront-battle" value={battle.id} checked={index === 0} />
+          <img src={`${art}${battle.id}-small.webp`} alt="" width="420" height="202" loading="lazy" decoding="async" />
+          <span><strong>{battle.name}</strong>{battle.foe}</span>
+        </label>)}
+      </fieldset>
+      <div class="ridgefront-begin">
+        <button type="button" class="button button-primary" data-start data-needs-js>Take command</button>
+        <p>About two minutes, with no sound.</p>
+      </div>
+    </div>
+
+    <div class="ridgefront-page" data-page="orders" inert>
+      <p class="ridgefront-gold"><strong data-gold>700</strong>gold</p>
+      <ul class="ridgefront-cards">{units.map(unit => <li>
+        <button type="button" data-train={unit.id}>
+          <img src={`${art}unit-${unit.id}.webp`} alt="" width="192" height="192" loading="lazy" decoding="async" />
+          <span><strong><span class="ridgefront-long">{unit.name}</span><span class="ridgefront-short">{unit.short}</span></strong><em>{unit.use}</em><b>{unit.cost}<i> gold</i></b></span>
+          <small data-queue hidden><span></span><i> on the way</i></small>
+        </button>
+      </li>)}</ul>
+      <div class="ridgefront-orders">
+        <button type="button" class="button" data-stance="defend" aria-pressed="true">Defend</button>
+        <button type="button" class="button" data-stance="attack" aria-pressed="false">Attack</button>
+        <button type="button" class="button ridgefront-lead" data-lead>Fight as one soldier</button>
+      </div>
+    </div>
+
+    <div class="ridgefront-page" data-page="lead" inert>
+      <p class="ridgefront-hint"><strong data-name>You are a swordsman</strong><span class="ridgefront-keys">Arrow keys to move, space to strike</span><span class="ridgefront-touch">Hold to move, tap to strike</span></p>
+      <div class="ridgefront-pad">
+        <button type="button" class="button" data-move="-1" aria-label="Move left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 7 12l8 7z" /></svg></button>
+        <button type="button" class="button button-primary" data-strike>Strike</button>
+        <button type="button" class="button" data-move="1" aria-label="Move right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 8 7-8 7z" /></svg></button>
+      </div>
+      <button type="button" class="button" data-release>Command the army</button>
+    </div>
+
+    <div class="ridgefront-page" data-page="over" inert>
+      <p class="ridgefront-result"><strong data-result>Their walls are down</strong><span data-score></span></p>
+      <div class="actions"><a class="button button-primary" href={launch}>Play the full game</a><button type="button" class="button" data-again>Choose another battle</button></div>
+    </div>
+  </div>
+</div>
+<script>
+  import { initializeRidgefront } from '../scripts/ridgefront';
+  initializeRidgefront();
+</script>

@@ -12,6 +12,8 @@ The images, recordings and marks of Classility, Potionality, Chip Challenge, sil
 
 `media-gemini.mjs`, `media-omni-optimize.mjs` and `render-studies.py` made deleted files and are kept as a record.
 
+The `.avif` files in `assemblies/`, `crosswinds/` and `ridgefront/` are the same pictures as the `.webp` files next to them, encoded from the same originals by the same scripts.
+
 OpenAI Image Generation produced four transparent product sheets for the camera, processor package, book binding and twelve miniature project marks. The book sheet received a second image-generation pass to isolate its parts. The chapter presents the camera and chip as conceptual assemblies and the novel as an imagined clothbound edition. The reader uses its original covers.
 
 `scripts/prepare-study-art.mjs` crops the three component cells, creates mobile and desktop WebP sheets under `public/showcase-assets/assemblies/`, and exports the square WebP marks of the projects on the site. CSS supplies depth and native scrolling controls the poses. The camera comparison uses the original hardware photo and photographic result. The colour classifier and rover route are small portfolio examples. Classility, the library and Crosswinds use original illustrations, covers and story text. The generation and recording notes below document previous revisions.
@@ -95,11 +97,32 @@ All twelve marks under `public/showcase-assets/logos/` are transparent 128×128 
 
 The Independent Work library preview adds three CSS 3D volumes using the existing Crossroads of the Heart, Second Skin and The Ledger of Ash covers. Front, rear, spine and page surfaces form each linked book. The native chapter controller drives their depth. This update submitted zero paid generation jobs.
 
-### Crosswinds narrative artwork
+### Crosswinds in Sapa
 
-`crosswinds-prologue.webp` derives from the author's original 1536×614 `images/prologue.png`, verified at source commit `c150995bd455c3218efe225c4f5a7328c6e912de`. It was resized to 1280×512 and encoded as a 135,428-byte WebP at quality 88. The original PNG SHA256 is `98a67bce909954c28cdc35d4469b08787c7b685ef921721cc1eb000e35be71b7`. [Original artwork](https://github.com/SeaBoiii/visual_novel/blob/c150995bd455c3218efe225c4f5a7328c6e912de/images/prologue.png).
+The files in `public/showcase-assets/crosswinds/` come from the game at source commit [`6bc1b42`](https://github.com/SeaBoiii/visual_novel/tree/6bc1b42), made by `scripts/prepare-crosswinds-art.mjs`. Run it again when the game's art changes; it reads the published game unless `CROSSWINDS_URL` points at a local copy.
 
-The preview's Memory Load passage and single opening choice match node `prologue` in the same source revision. Its dark panels and depth are native CSS artwork. Paid generation submissions total zero. [Verified story data](https://github.com/SeaBoiii/visual_novel/blob/c150995bd455c3218efe225c4f5a7328c6e912de/data/story.json).
+| Files | Source and treatment |
+| --- | --- |
+| `cast.webp`, `cast-tall.webp` | The title screen's picture, arranged by the game itself for a wide and a tall frame, without the lettering. |
+| `pass*.webp`, `valley*.webp` | The Ô Quý Hồ pass in fog and in clear weather, cropped. |
+| `dasha.webp`, `dasha-faces.webp` | The painting of Dasha, and the six of her twelve faces that the scene uses. |
+| `places.webp`, `editor.webp` | Six of the places, and the story editor. |
+
+The author made the paintings with an image model; the prompts are in the game's repository. No new media was generated for the portfolio. The words in `CrosswindsDemo.astro` are quoted from scenes `p_pass` and `p_lift`, so check them if those scenes change. The painting used before, `crosswinds-prologue.webp`, belonged to the previous version of the game and is in the Git history.
+
+### Ridgefront
+
+The files in `public/showcase-assets/ridgefront/` and `logos/ridgefront.webp` come from [the game](https://github.com/SeaBoiii/ridgefront), made by `scripts/prepare-ridgefront.mjs` from a local clone. `source.json` names the commit.
+
+| Files | Source and treatment |
+| --- | --- |
+| `engine.js` | The game's simulation and renderer, unmodified, packed into one file with esbuild. |
+| `assets/art/` | The backdrops, strongholds and props that the three battles ask for, copied as they are. |
+| `ctesiphon*.webp`, `embers*.webp`, `snows*.webp`, `unit-*.webp` | Staged battles and soldiers, drawn by the game's renderer. |
+| `logo.webp`, `army.webp`, `ui-*.webp`, `acts.webp`, `logos/ridgefront.webp` | The game's logo, icon, README sheets and screenshots, resized. `acts.webp` joins four of them. |
+| `reem-kufi-latin.woff2` | Reem Kufi, the game's typeface, under the SIL Open Font License in `reem-kufi-OFL.txt`. |
+
+Soldiers and beasts are drawn in code. The author made the painted art with image models (OpenAI image generation and Higgsfield); `docs/artwork.md` in the game's repository describes it. No new media was generated for the portfolio.
 
 ### Engineering and identity project artwork
 

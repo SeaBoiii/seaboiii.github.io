@@ -1,6 +1,6 @@
 # Aleem Siddique’s portfolio
 
-Personal engineering portfolio and fiction library, published through GitHub Pages. The homepage shows four selected projects that can be tried in the page, the work at AMD, and the novels. The library features different books every day and lists the newest first.
+Personal engineering portfolio and fiction library, published through GitHub Pages. The homepage shows five selected projects that can be tried in the page, the work at AMD, and the novels. The library features different books every day and lists the newest first.
 
 The two halves are separate builds that share one look: the portfolio is an Astro site in [`showcase/`](showcase/README.md), the library and reader a Next.js export in [`web/`](web/README.md). [.21st/DESIGN.md](.21st/DESIGN.md) describes the design, and [changes.md](changes.md) records why it changed. The original root `index.html` remains in the repository for comparison.
 

@@ -115,6 +115,62 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: 'ridgefront',
+    title: 'Ridgefront',
+    category: 'Strategy game',
+    summary: 'A hand-inked war in the deserts of seventh-century Arabia. Dig for gold, raise an army and break the enemy’s walls. At any moment, you can step into one soldier and fight in the front rank yourself.',
+    year: '2026',
+    image: '/showcase-assets/ridgefront/ctesiphon.webp',
+    alt: 'Blue swordsmen, archers and spearmen meet a Persian army and its war elephant at sunset, below the great arch of Ctesiphon',
+    logo: '/showcase-assets/logos/ridgefront.webp',
+    role: 'Game design, engine, art direction and writing',
+    scope: 'Independent game',
+    stack: ['JavaScript', 'Canvas 2D', 'WebGL2', 'Web Audio', 'Playwright'],
+    contribution: 'I built the engine, the soldiers and beasts it draws, a campaign of 40 battles, and a guidebook that keeps the history apart from the legends.',
+    outcome: 'It runs in any modern browser, on computers and phones, and plays offline after the first visit.',
+    links: [
+      { label: 'Play the full game', href: 'https://seaboiii.github.io/ridgefront/' },
+      { label: 'View source and guidebook', href: 'https://github.com/SeaBoiii/ridgefront' },
+    ],
+    sections: [
+      {
+        heading: 'An army, and then one soldier.',
+        body: [
+          'You start with a few miners and a little gold. From there it’s a tug of war: dig, train, hold your ground, and break the enemy’s stronghold before it breaks yours. Spearmen stop riders, riders run down archers, and a war elephant walks through anyone who isn’t ready for it.',
+          'At any moment you can stop giving orders and fight as one of your own soldiers. The battle at the top of this page runs on the game’s real engine, so you can try that here.',
+        ],
+      },
+      {
+        heading: 'Forty battles along one road.',
+        body: [
+          'The campaign follows the early Muslim conquests in eight acts, from the wells of Arabia to Carthage in the west and Balkh in the east, over 19 painted battlefields. Of its 40 battles, 18 ask for something other than a siege: light four beacons at night, bring a retreat home over a bridge, or keep the supply wagons safe in a snowed-in pass.',
+          'Outside the campaign there are skirmishes between any two of six sides, an endless last stand, a daily battle that’s the same for everyone, and matches for two players joined by an invite code.',
+        ],
+      },
+      {
+        heading: 'History, tradition and tale.',
+        body: [
+          'The game has its own history book, the Chronicle, and the project’s README is written as a guidebook to the same road. They name their sources, and the guidebook keeps three things apart: what the sources agree on, stories nobody can check, and what the game made up. The fire djinn is made up, and it says so.',
+          'Soldiers and commanders are faceless ink figures. No prophet, caliph or member of the Prophet’s family appears.',
+        ],
+      },
+      {
+        heading: 'The same battle, every time.',
+        body: [
+          'The battle runs separately from the picture of it. Give it the same starting number and the same orders, and it ends the same way. Replays, two-player matches and the daily battle all depend on that.',
+          'It also means the computer can fight whole campaigns without a screen, which is how I check that no single kind of soldier wins too much. The 208 automated tests include every campaign battle.',
+        ],
+      },
+      {
+        heading: 'Ink first, then light.',
+        body: [
+          'Every soldier, camel and elephant is drawn in code, with no game framework. Where there’s a graphics card, a second layer lights the scene like a painting, with soft shadows, drifting haze and firelight. If a device can’t keep up, the picture gets simpler before the battle slows down.',
+          'The backdrops, strongholds and portraits were made with image models, to one written art direction. The commanders’ voices are synthesised too, in Arabic, Persian and Greek, and the browser plays the music live.',
+        ],
+      },
+    ],
+  },
+  {
     slug: 'ai-rover',
     title: 'AI Rover Challenge',
     category: 'Robotics simulator',
@@ -212,48 +268,55 @@ export const projects: Project[] = [
   {
     slug: 'crosswinds-in-sapa',
     title: 'Crosswinds in Sapa',
-    category: 'Interactive fiction',
-    summary: 'A visual novel about an engineer, five relationships and one decision. It remembers every choice, and the ending depends on all of them.',
+    category: 'Visual novel',
+    summary: 'Five women have asked you a question. You answered every one of them with “maybe”, and they’ve given you until Friday. It takes about 25 minutes, and can end 15 ways.',
     year: 'Ongoing',
-    image: '/showcase-assets/media/crosswinds-prologue.webp',
-    alt: 'Original Crosswinds prologue artwork depicting five relationships and the mountains of Sapa',
+    image: '/showcase-assets/crosswinds/cast.webp',
+    alt: 'The five women of the story in front of the rice terraces of Sapa at dawn: Dasha, Kira, Xin Yi, Suhaila and Jannah',
     logo: '/showcase-assets/logos/crosswinds-in-sapa.webp',
     role: 'Narrative experience, game engine and authoring tools',
     scope: 'Independent interactive fiction',
     stack: ['JavaScript', 'HTML / CSS', 'JSON', 'Python', 'GitHub Pages'],
-    contribution: 'I built the story player that tracks relationships across branching scenes, and a node-based editor for writing and testing them.',
-    outcome: 'The story tracks decisions across five relationships and uses their accumulated effects to choose an ending.',
+    contribution: 'I built the game, the editor its 86 scenes are written in, and a check that plays the story 1,500 times before every release.',
+    outcome: 'It runs on phones, tablets and computers, and keeps working offline.',
     links: [
       { label: 'Play the story', href: 'https://seaboiii.github.io/visual_novel/' },
       { label: 'View source', href: 'https://github.com/SeaBoiii/visual_novel' },
     ],
     sections: [
       {
-        heading: 'Choices that leave an afterimage.',
+        heading: 'Five messages, one week.',
         body: [
-          'Crosswinds in Sapa follows a Singaporean engineer facing a personal decision through five relationships. The story moves through work, friendship, travel and memory. Choices affect affection, trust and tension, so an ending depends on the accumulated journey.',
-          'I wanted the interaction to carry part of the storytelling. A choice should do more than lead to the next paragraph: its effect can stay with a relationship and change what becomes possible later.',
+          'You build failover systems for a living, so that when one server falls over, nobody has to know there was a choice. It has got into the rest of your life. Kira, your boss, wants an answer about Seoul by noon next Friday, and Jannah, Dasha, Xin Yi and Suhaila are each waiting for one of their own.',
+          'The week runs through an office at 2 am, a hawker centre, a children’s ward and a gala. Each ending is a postcard, and the ones you haven’t found leave you a hint.',
         ],
       },
       {
-        heading: 'Narrative structure becomes a small engine.',
+        heading: 'Choices come back later.',
         body: [
-          'Scenes, choices and their effects are represented as structured data. The player updates relationship state, follows scene links and evaluates ending conditions. Local save slots, a story log and a back control make it possible to explore more than one route.',
-          'My contribution brings the narrative and the browser system together. The engine supports condition-based endings instead of reducing every path to a single last decision.',
+          'A choice can change how much someone likes you, trusts you, or is on edge around you. It can also be something the story simply remembers: who you’ve told about Seoul, or the eight o’clock you promised to keep. Later scenes ask about both, so some lines, choices and whole scenes only appear if you earned them.',
+          'You can go back past any choice and try the other answer. There are saves, a log of everything said, and a page for each person.',
         ],
       },
       {
-        heading: 'Build tools for the person writing the story.',
+        heading: 'Only the face changes.',
         body: [
-          'A visual node graph makes the scene structure visible, with pan and zoom for exploring the branches. Scene editing, ending-rule controls and a live preview provide a way to revise both the words and their behaviour.',
-          'JSON import and export keep the story portable. A local Python development server supports the editor’s file operations, while the published player remains a self-contained static website.',
+          'Every person and place is painted. Each woman has twelve expressions, laid over one painting of her, so she can react in the middle of a sentence without the picture jumping. There are 27 painted places, and each lends its colours to the words beneath it.',
+          'I made the paintings with an image model. All five women were painted together in one picture first, because five separate pictures never matched. The prompts are in the repository.',
         ],
       },
       {
-        heading: 'Writing and software share the same space.',
+        heading: 'The preview is the real game.',
         body: [
-          'The public project includes a playable story and its authoring tools. It demonstrates how I think about state, navigation and content when the interface is itself part of the creative work.',
-          'It sits alongside the novel library as a different form of writing: one invites a reader to follow a story, while the other invites them to participate in its direction.',
+          'The editor shows the whole story as a map. Selecting a scene opens its words, choices, conditions and picture, and the preview plays the actual game from that scene as you type.',
+          'Scenes are written as plain lines of text with a little markup for who is speaking and how they look. The whole story is one JSON file.',
+        ],
+      },
+      {
+        heading: 'Nothing ships until it has been played.',
+        body: [
+          'Before each release, a script looks for broken links, missing paintings and words that are hard to read against their background. Then it plays the story 1,500 times, choosing at random or pursuing one person. If any ending can’t be reached, the release stops.',
+          'The game has no dependencies and no build step. It saves itself and its paintings in the browser, so it also works without a connection.',
         ],
       },
     ],

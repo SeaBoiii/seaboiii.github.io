@@ -5,7 +5,7 @@ import { projects, library, caseStudies, novelCount, books, type Project } from 
 import '../../styles/assembly.css';
 import '../../styles/case.css';
 
-const scenes: Record<string, string> = { 'icm-buddy': 'night', 'ai-rover': 'field', 'train-a-tiny-ai': 'lesson', 'crosswinds-in-sapa': 'dusk', 'novels-library': 'library' };
+const scenes: Record<string, string> = { 'icm-buddy': 'night', ridgefront: 'desert', 'ai-rover': 'field', 'train-a-tiny-ai': 'lesson', 'crosswinds-in-sapa': 'dusk', 'novels-library': 'library' };
 export function getStaticPaths() {
   return caseStudies.map(project => ({ params: { slug: project.slug }, props: { project } }));
 }
@@ -27,7 +27,7 @@ const external = (href: string) => href.startsWith('http');
       <p class="case-summary">{project.summary}</p>
     </header>
 
-    <div class:list={['case-demo', 'case-demo-' + project.slug, { wrap: !['icm-buddy', 'crosswinds-in-sapa'].includes(project.slug) }]}>
+    <div class:list={['case-demo', 'case-demo-' + project.slug, { wrap: !['icm-buddy', 'ridgefront', 'crosswinds-in-sapa'].includes(project.slug) }]}>
       {projects.includes(project)
         ? <ProjectDemo project={project} eager />
         : <a class="case-library" href="/novel/" aria-label={`Open the library of ${novelCount} novels`}>{books.map(book => <img src={book.image} alt="" width="640" height="960" />)}</a>}
@@ -49,6 +49,12 @@ const external = (href: string) => href.startsWith('http');
         {project.sections.map((section, index) => <section aria-labelledby={'note-' + index}>
           <h2 id={'note-' + index}>{section.heading}</h2>
           {section.body.map(paragraph => <p>{paragraph}</p>)}
+          {project.slug === 'ridgefront' && index === 0 && <figure class="case-photo"><img src="/showcase-assets/ridgefront/army.webp" alt="The twelve kinds of soldier you can train, from miner to heavy ballista, and six of the commanders who ride to your aid" width="1200" height="916" loading="lazy" /><figcaption>The army, as the game draws it.</figcaption></figure>}
+          {project.slug === 'ridgefront' && index === 1 && <figure class="case-photo"><img src="/showcase-assets/ridgefront/ui-campaign.webp" alt="The campaign map open at Act VI, with five battles pinned along the road from Pelusium to Dongola" width="1200" height="750" loading="lazy" /><figcaption>The campaign map. Each battle is pinned where it was fought.</figcaption></figure>}
+          {project.slug === 'ridgefront' && index === 2 && <figure class="case-photo"><img src="/showcase-assets/ridgefront/ui-chronicle.webp" alt="The Chronicle open at Amr ibn al-As, with the account of the battle of Heliopolis and its sources" width="1200" height="750" loading="lazy" /><figcaption>The Chronicle, open at one commander’s battles and their sources.</figcaption></figure>}
+          {project.slug === 'ridgefront' && index === 4 && <figure class="case-photo"><img src="/showcase-assets/ridgefront/acts.webp" alt="Four battles in progress: a green valley in the Zagros, a bank of the Nile, the ruins of Roman Carthage and the plain before Balkh" width="1600" height="652" loading="lazy" /><figcaption>Four of the eight acts: Nahavand, the Nile, Carthage and the road to Balkh.</figcaption></figure>}
+          {project.slug === 'crosswinds-in-sapa' && index === 2 && <figure class="case-photo"><img src="/showcase-assets/crosswinds/places.webp" alt="Six painted places: a preschool at sunset, a bus stop in the rain, a gala hall, a hawker centre, a snowy street in Seoul and Changi Airport at dusk" width="1524" height="678" loading="lazy" /><figcaption>Six of the 27 places.</figcaption></figure>}
+          {project.slug === 'crosswinds-in-sapa' && index === 3 && <figure class="case-photo"><img src="/showcase-assets/crosswinds/editor.webp" alt="The story editor: a list of scenes, a map of how they connect, and a form for the selected scene" width="1440" height="900" loading="lazy" /><figcaption>The editor, with all 86 scenes on the map.</figcaption></figure>}
           {project.slug === 'icm-buddy' && index === 1 && <figure class="case-photo"><img src={project.image} alt={project.alt} width="654" height="368" loading="lazy" /><figcaption>The prototype on a DSLR.</figcaption></figure>}
         </section>)}
         {['ai-rover', 'train-a-tiny-ai'].includes(project.slug) && <figure class="case-photo"><img src={project.image} alt={project.alt} width="1280" height="800" loading="lazy" /><figcaption>The full project. The demo above is a small version made for this page.</figcaption></figure>}

@@ -54,30 +54,32 @@ main { overflow-x: clip; }
 .skip-link:focus { transform: none; }
 html:not(.js) [data-needs-js] { display: none; }
 
-/* The room. A single lamp on the back wall, coloured by the current scene. */
-@property --lamp { syntax: '<color>'; inherits: true; initial-value: #23474b; }
-@property --spill { syntax: '<color>'; inherits: true; initial-value: #14262b; }
-@property --lamp-x { syntax: '<percentage>'; inherits: true; initial-value: 66%; }
-@property --lamp-y { syntax: '<percentage>'; inherits: true; initial-value: 46%; }
-.room {
-  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+/*
+ * The room. A single lamp on the back wall, coloured by the current scene. Each light is painted once;
+ * stage.ts fades the next one in over it, so a change of scene costs the browser almost nothing.
+ */
+.room { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: var(--bg); }
+.room i {
+  --lamp: #23474b; --spill: #14262b; --lamp-x: 66%; --lamp-y: 46%;
+  position: absolute; inset: 0; will-change: opacity; animation: room-light 1s ease;
   background:
     radial-gradient(ellipse 58% 62% at var(--lamp-x) var(--lamp-y), var(--lamp), transparent 100%),
     radial-gradient(ellipse 120% 90% at var(--lamp-x) 40%, var(--spill), transparent 100%),
     var(--bg);
-  transition: --lamp 1s ease, --spill 1s ease, --lamp-x 1.2s var(--ease), --lamp-y 1.2s var(--ease);
 }
-/* Fine grain keeps the gradients from banding on dark screens. */
+@keyframes room-light { from { opacity: 0; } }
+/* Fine grain keeps the gradients from banding on dark screens. No blend mode: it would redraw the window on every frame of a scroll. */
 .room::after {
-  content: ''; position: absolute; inset: 0; opacity: .07; mix-blend-mode: overlay;
+  content: ''; position: absolute; inset: 0; opacity: .022;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-html[data-scene='silicon'] .room { --lamp: #2f3478; --spill: #151833; --lamp-x: 44%; --lamp-y: 52%; }
-html[data-scene='night'] .room { --lamp: #1a2744; --spill: #0f1628; --lamp-x: 50%; --lamp-y: 40%; }
-html[data-scene='field'] .room { --lamp: #34502f; --spill: #17231a; --lamp-x: 66%; --lamp-y: 52%; }
-html[data-scene='lesson'] .room { --lamp: #562f58; --spill: #241629; --lamp-x: 34%; --lamp-y: 52%; }
-html[data-scene='dusk'] .room { --lamp: #7a4420; --spill: #2e1b12; --lamp-x: 50%; --lamp-y: 60%; }
-html[data-scene='library'] .room { --lamp: #651f2d; --spill: #280f18; --lamp-x: 40%; --lamp-y: 44%; }
+.room [data-light='silicon'] { --lamp: #2f3478; --spill: #151833; --lamp-x: 44%; --lamp-y: 52%; }
+.room [data-light='night'] { --lamp: #1a2744; --spill: #0f1628; --lamp-x: 50%; --lamp-y: 40%; }
+.room [data-light='desert'] { --lamp: #83571c; --spill: #2b1c0f; --lamp-x: 50%; --lamp-y: 56%; }
+.room [data-light='field'] { --lamp: #34502f; --spill: #17231a; --lamp-x: 66%; --lamp-y: 52%; }
+.room [data-light='lesson'] { --lamp: #562f58; --spill: #241629; --lamp-x: 34%; --lamp-y: 52%; }
+.room [data-light='dusk'] { --lamp: #8a4a3f; --spill: #2c1a1f; --lamp-x: 50%; --lamp-y: 56%; }
+.room [data-light='library'] { --lamp: #651f2d; --spill: #280f18; --lamp-x: 40%; --lamp-y: 44%; }
 
 /* Header: same box, same place, on both halves of the site. */
 .site-header { position: sticky; top: 0; z-index: 40; border-bottom: 1px solid #2d3440bf; background: #0c0e13db; -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); view-transition-name: site-header; }

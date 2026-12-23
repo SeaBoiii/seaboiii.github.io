@@ -6,9 +6,9 @@ import ProjectIntro from '../components/ProjectIntro.astro';
 import { profile, career, projects, library, books, novelCount, coverRows } from '../data/content';
 import '../styles/assembly.css';
 import '../styles/home.css';
-const [camera, rover, tiny, crosswinds] = projects;
+const [camera, ridgefront, rover, tiny, crosswinds] = projects;
 ---
-<Layout title="Aleem Siddique — Product Development Engineer" description="Product Development Engineer at AMD, independent builder and author. Try four of Aleem Siddique’s projects in the page, and read his fiction.">
+<Layout title="Aleem Siddique — Product Development Engineer" description="Product Development Engineer at AMD, independent builder and author. Try five of Aleem Siddique’s projects in the page, and read his fiction.">
   <section class="hero wrap" data-scene="studio" data-progress="leave" aria-labelledby="name">
     <h1 id="name">{profile.name}</h1>
     <div class="hero-copy">
@@ -54,7 +54,7 @@ const [camera, rover, tiny, crosswinds] = projects;
   <section id="work" class="work" aria-labelledby="work-title">
     <header class="work-heading wrap" data-scene="night">
       <h2 id="work-title">Selected projects</h2>
-      <p>Four I would show you first. Each one runs right here, so go ahead and try it.</p>
+      <p>Five I would show you first. Each one runs right here, so go ahead and try it.</p>
     </header>
 
     <article id={camera.slug} class="project project-camera" data-scene="night" aria-labelledby={camera.slug + '-title'}>
@@ -65,6 +65,11 @@ const [camera, rover, tiny, crosswinds] = projects;
         <figure><img src="/showcase-assets/media/icm-photograph.webp" alt="The Old Supreme Court in Singapore, its structure and lights pulled into streaks by a moving lens" width="748" height="497" loading="lazy" decoding="async" /><figcaption>The real thing: Singapore’s Old Supreme Court, photographed with ICM Buddy.</figcaption></figure>
         <figure><img src={camera.image} alt={camera.alt} width="654" height="368" loading="lazy" decoding="async" /><figcaption>The prototype. Two motors turn the focus and zoom rings.</figcaption></figure>
       </div>
+    </article>
+
+    <article id={ridgefront.slug} class="project project-story" data-scene="desert" aria-labelledby={ridgefront.slug + '-title'}>
+      <div class="wrap"><ProjectIntro project={ridgefront} /></div>
+      <ProjectDemo project={ridgefront} />
     </article>
 
     <article id={rover.slug} class="project project-split wrap" data-scene="field" aria-labelledby={rover.slug + '-title'}>

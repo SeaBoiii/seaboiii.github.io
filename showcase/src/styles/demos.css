@@ -1,3 +1,4 @@
+@import '@fontsource/literata/vietnamese-400.css';
 /* Hands-on demos, shared by the homepage and the case studies. */
 .demo-status { color: #c3c9d4; font-size: .975rem; line-height: 1.5; }
 
@@ -69,20 +70,75 @@ button.rover-cell:hover { background: #f1eee714; }
 .sketch-examples canvas:is([data-rank='2'], [data-rank='3']) { opacity: 1; box-shadow: inset 0 0 0 1px #e8bc6e99; }
 .sketch-class .button { min-height: 44px; padding: .45rem .85rem; font-size: .9rem; }
 
-/* Visual novel */
-.crosswinds-demo { position: relative; overflow: hidden; width: min(100% - 2 * var(--gutter), var(--page) - 2 * var(--gutter)); margin-inline: auto; border-radius: 18px; background: #2e1b12; box-shadow: 0 30px 70px #0008; }
-.crosswinds-art { width: 100%; aspect-ratio: 5 / 2; object-fit: cover; -webkit-mask: linear-gradient(#000 82%, transparent); mask: linear-gradient(#000 82%, transparent); }
-.crosswinds-box { position: relative; margin: -3.75rem clamp(1rem, 3vw, 2.5rem) clamp(1rem, 3vw, 2.5rem); padding: clamp(1.1rem, 2.2vw, 1.9rem) clamp(1.1rem, 2.6vw, 2.25rem); border: 1px solid #f4d29440; border-radius: 12px; background: #120c0aeb; font-family: var(--story); }
-.crosswinds-scene { color: var(--gold); font: 500 1rem/1.4 var(--body); }
-.crosswinds-box blockquote { margin-block: .5rem 1rem; max-width: 58ch; font-size: clamp(1.1rem, 1.7vw, 1.4rem); line-height: 1.55; }
-.crosswinds-choice summary { display: block; list-style: none; padding: .75rem 1.1rem; border: 1px solid #f4d29473; border-radius: 8px; background: #f4d29414; line-height: 1.45; cursor: pointer; transition: background-color 160ms; }
-.crosswinds-choice summary::-webkit-details-marker { display: none; }
-.crosswinds-choice summary::before { content: '› '; color: var(--gold); }
-.crosswinds-choice summary:hover { background: #f4d2942e; }
-.crosswinds-choice[open] summary { border-color: transparent; color: #cbbba9; }
-.crosswinds-choice > div { padding: 1rem 0 0 1.1rem; font-size: 1.1rem; line-height: 1.55; }
-.crosswinds-choice > div p + p { margin-top: .35rem; }
-.crosswinds-choice .button { margin-top: 1rem; }
+/* Visual novel: the game's own picture, words and colours, in the game's layout. */
+.crosswinds { --band: #0f3134; --ink: #fff1da; --accent: #ff9466; --quiet: #9fc0b4; position: relative; overflow: hidden; width: min(100% - 2 * var(--gutter), var(--page) - 2 * var(--gutter)); margin-inline: auto; border-radius: 18px; background: var(--band); color: var(--ink); box-shadow: 0 30px 70px #0008; transition: background-color 600ms; }
+.crosswinds:not([data-beat='cast']) { --band: #143b3f; --ink: #f4f4e4; --accent: #ff8a5c; --quiet: #9cc3bd; }
+.crosswinds-picture { position: relative; overflow: hidden; aspect-ratio: 1240 / 560; container-type: size; }
+.crosswinds-picture picture, .crosswinds-picture picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* On a laptop the picture gives up height, so that it and the words are on screen together. */
+@media (min-width: 701px) {
+  .crosswinds-picture { width: 100%; max-height: max(320px, 100svh - 356px); }
+  .crosswinds-picture > picture img { object-position: 50% 0; }
+}
+.crosswinds[data-away] .crosswinds-scene * { animation-play-state: paused !important; }
+.crosswinds-scene { position: absolute; inset: 0; opacity: 0; transition: opacity 650ms ease-out; }
+.crosswinds:not([data-beat='cast']) .crosswinds-scene { opacity: 1; }
+/* The wind takes the fog off from one side to the other. */
+.crosswinds-valley { -webkit-mask: linear-gradient(100deg, #000 40%, #0000 60%) 100% 0 / 260% 100% no-repeat; mask: linear-gradient(100deg, #000 40%, #0000 60%) 100% 0 / 260% 100% no-repeat; }
+.crosswinds[data-beat='valley'] .crosswinds-valley { -webkit-mask-position: 0 0; mask-position: 0 0; transition: -webkit-mask-position 2.6s cubic-bezier(.45, 0, .3, 1), mask-position 2.6s cubic-bezier(.45, 0, .3, 1); }
+.crosswinds-mist { position: absolute; inset: 20% -30% 0; background: radial-gradient(ellipse 30% 26% at 24% 46%, #fffaf47a, #fffaf400), radial-gradient(ellipse 26% 20% at 62% 30%, #fffaf46b, #fffaf400), radial-gradient(ellipse 34% 22% at 84% 66%, #fffaf466, #fffaf400); transition: opacity 1.6s, translate 2.6s ease-in; }
+.crosswinds:not([data-beat='cast']) .crosswinds-mist { animation: crosswinds-drift 26s ease-in-out infinite alternate; }
+.crosswinds[data-beat='valley'] .crosswinds-mist { opacity: 0; translate: 40% 0; }
+@keyframes crosswinds-drift { from { transform: translateX(-9%); } to { transform: translateX(9%); } }
+/* One painting of her, with one painted face laid over it, as in the game. */
+.crosswinds-dasha { position: absolute; top: 1.5%; left: 66%; height: 126%; aspect-ratio: 1024 / 1050; translate: -50% 0; transform-origin: 50% 100%; animation: crosswinds-breathe 5.2s ease-in-out infinite; }
+.crosswinds-dasha img { width: 100%; height: 100%; }
+.crosswinds-dasha i { position: absolute; left: 47.07%; top: 22.286%; width: 19.531%; height: 26.762%; background: url('/showcase-assets/crosswinds/dasha-faces.webp') 0 0 / 300% 200%; opacity: 0; }
+.crosswinds[data-look='soft'] .crosswinds-face { opacity: 1; }
+.crosswinds[data-look='surprised'] .crosswinds-face { opacity: 1; background-position: 50% 0; }
+.crosswinds[data-look='laugh'] .crosswinds-face { opacity: 1; background-position: 100% 0; }
+.crosswinds[data-look='away'] .crosswinds-face { opacity: 1; background-position: 0 100%; }
+.crosswinds[data-look='warm'] .crosswinds-face { opacity: 1; background-position: 50% 100%; }
+.crosswinds-dasha .crosswinds-blink { background-position: 100% 100%; animation: crosswinds-blink 5.6s steps(1) infinite; }
+.crosswinds:is([data-look='laugh'], [data-look='surprised']) .crosswinds-blink { visibility: hidden; }
+@keyframes crosswinds-breathe { 50% { transform: scaleY(1.006); } }
+@keyframes crosswinds-blink { 0%, 61%, 63.4%, 100% { opacity: 0; } 61.1%, 63.3% { opacity: 1; } }
+.crosswinds-felt { position: absolute; top: 1.1rem; left: 1.1rem; padding: .5rem 1.05rem; border-radius: 999px; background: #fbf3e2; color: #2a2233; font-size: 1rem; font-weight: 500; line-height: 1.3; }
+.crosswinds-felt:empty { display: none; }
+/* Every beat sits in the same cell, so the page never jumps between them. */
+.crosswinds-band { display: grid; font-family: var(--story); }
+.crosswinds-beat { grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 11.5rem) minmax(0, 1fr) auto; column-gap: clamp(1.5rem, 3.5vw, 3rem); padding: clamp(1.25rem, 2.2vw, 1.9rem) clamp(1.1rem, 2.6vw, 2.25rem) clamp(1.35rem, 2.4vw, 2.1rem); }
+.crosswinds-beat[inert] { visibility: hidden; }
+.crosswinds-beat:not([inert]) .crosswinds-line { animation: crosswinds-rise 420ms var(--ease) backwards; }
+@keyframes crosswinds-rise { from { opacity: 0; transform: translateY(8px); } }
+.crosswinds-place { font: 500 1rem/1.4 var(--body); }
+.crosswinds-place span { display: block; margin-top: .2rem; color: var(--quiet); font: 400 .95rem/1.45 var(--story); }
+.crosswinds-line { max-width: 42rem; }
+.crosswinds-line p { font-size: clamp(1.1rem, 1.55vw, 1.3rem); line-height: 1.55; }
+.crosswinds-line p + p { margin-top: .9rem; }
+.crosswinds-line strong { display: block; color: var(--accent); font: 600 1.05rem/1.4 var(--body); }
+.crosswinds-beat .actions { align-self: end; justify-content: flex-end; }
+.crosswinds .button { border-color: #fff1da5c; background: transparent; color: var(--ink); }
+.crosswinds .button:hover { border-color: var(--ink); background: #fff1da14; }
+.crosswinds .button-primary, .crosswinds .button-primary:hover { border-color: var(--accent); background: var(--accent); color: #0f2c2f; }
+.crosswinds .button-primary:hover { filter: brightness(1.08); }
+.crosswinds-choices { margin: .9rem -.85rem 0; border-bottom: 1px solid #fff1da33; list-style: none; }
+.crosswinds-choices button { display: grid; grid-template-columns: 1.4rem minmax(0, 1fr); gap: .5rem; width: 100%; min-height: 46px; align-items: baseline; padding: .7rem .85rem; border: 0; border-top: 1px solid #fff1da33; background: none; color: inherit; font-size: 1.1rem; line-height: 1.4; text-align: left; transition: background-color 120ms, color 120ms; }
+.crosswinds-choices button:focus-visible { outline-color: var(--accent); outline-offset: -2px; }
+.crosswinds-choices b { color: var(--accent); font: 600 1rem/1.4 var(--body); }
+.crosswinds-choices button:active { background: var(--accent); color: #0f2c2f; }
+.crosswinds-choices button:active b { color: inherit; }
+@media (hover: hover) {
+  .crosswinds-choices button:hover { background: var(--accent); color: #0f2c2f; }
+  .crosswinds-choices button:hover b { color: inherit; }
+}
+/* The names stand under the women they belong to. */
+.crosswinds-cast { grid-template-columns: 1fr; row-gap: 1.6rem; align-content: space-between; padding-inline: 0; }
+.crosswinds-names { display: grid; grid-template-columns: repeat(5, 1fr); list-style: none; text-align: center; }
+.crosswinds-names li { padding-inline: .75rem; color: var(--quiet); font-size: 1rem; line-height: 1.4; text-wrap: balance; }
+.crosswinds-names strong { display: block; margin-bottom: .15rem; color: var(--ink); font: 600 1.1rem/1.4 var(--body); }
+.crosswinds-start { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding-inline: clamp(1.1rem, 2.6vw, 2.25rem); }
+.crosswinds-start p { font-size: clamp(1.15rem, 1.9vw, 1.6rem); line-height: 1.4; }
 
 @media (max-width: 1100px) {
   .rover-rules { grid-template-columns: repeat(2, 1fr); }
@@ -97,6 +153,28 @@ button.rover-cell:hover { background: #f1eee714; }
   .exposure-copy { padding-block: 2.25rem 1rem; }
   .sketch-demo { grid-template-columns: 1fr; }
 }
+/* With less room, the button goes under the words instead of squeezing them. */
+@media (max-width: 1100px) {
+  .crosswinds-beat { grid-template-columns: minmax(0, 10.5rem) minmax(0, 1fr); align-content: start; row-gap: 1rem; }
+  .crosswinds-beat .actions { grid-column: 2; justify-content: flex-start; }
+  .crosswinds-beat.crosswinds-cast { grid-template-columns: 1fr; align-content: space-between; }
+}
+@media (max-width: 700px) {
+  .crosswinds-picture { aspect-ratio: 390 / 420; }
+  .crosswinds-dasha { top: 5%; left: 54%; height: 104%; }
+  .crosswinds-felt { top: .8rem; left: .8rem; }
+  .crosswinds-beat { grid-template-columns: 1fr; row-gap: .75rem; }
+  .crosswinds-place span { display: inline; margin-left: .35rem; }
+  .crosswinds-place span + span { display: none; }
+  .crosswinds-beat { align-content: start; }
+  .crosswinds-beat .actions { grid-column: 1; margin-top: .35rem; }
+  .crosswinds-beat.crosswinds-cast { align-content: space-between; }
+  .crosswinds-cast { row-gap: 1.1rem; }
+  .crosswinds-names { grid-template-columns: 1fr; padding-inline: 1.1rem; text-align: left; }
+  .crosswinds-names li { display: grid; grid-template-columns: 5rem 1fr; align-items: baseline; padding: .3rem 0; text-wrap: wrap; }
+  .crosswinds-names strong { margin: 0; font-size: 1.05rem; }
+  .crosswinds-start .button { width: 100%; }
+}
 @media (max-width: 560px) {
   .shutter-row .button { min-width: 0; flex: 1; }
   .exposure-controls { width: 100%; }
@@ -105,6 +183,4 @@ button.rover-cell:hover { background: #f1eee714; }
   .sketch-class [data-draw] { grid-column: 2; justify-self: start; padding-left: 0; }
   .sketch-class [data-teach] { grid-column: 3; }
   .rover-controls .button { flex: 1 1 auto; padding-inline: .9rem; }
-  .crosswinds-art { aspect-ratio: 3 / 2; }
-  .crosswinds-box { margin: -2.5rem .75rem .75rem; }
 }
