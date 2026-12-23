@@ -89,7 +89,10 @@ const seriesCount = new Set(Object.values(relationships).map(entry => entry.seri
 // Novel Wizard appends each new book to the legacy index, so its last entry is the newest.
 const legacyOrder = [...new Set([...(await readFile(join(repo, 'novel/index.html'), 'utf8')).matchAll(/href=["']\/novel\/([^"'\/]+)\/["']/gi)].map(match => match[1].toLowerCase()))];
 const newestListed = legacyOrder.filter(slug => novelSlugs.includes(slug)).at(-1);
+const visualNovels = JSON.parse(await readFile(join(repo, 'novel/visual-novels.json'), 'utf8'));
 const catalogueCards = '.catalogue-grid .book-card';
+const bookCards = catalogueCards + ':not(.book-card-visual)';
+const visualCards = catalogueCards + '.book-card-visual';
 const catalogueSearch = (target) => target.getByRole('searchbox', { name: /^Search novels by/ });
 const dayOf = (date) => Math.floor(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 864e5);
 
@@ -112,6 +115,7 @@ await group('Exported routes and optimized assets', async () => {
       try { await access(join(repo, 'images', entry.name + '-cover-' + width + '.webp')); } catch { missing.push(entry.name + ':' + width); }
     }
   }
+  for (const { slug } of visualNovels) for (const width of [320,640,960]) routes.push('/images/' + slug + '-cover-' + width + '.webp');
   check(directories.length === 59 && chapters === 976, 'All 59 novels and 976 chapter and ending routes retained', { books: directories.length, chapters });
   check(missing.length === 0, 'Responsive cover variants exist', missing);
   const queue = [...routes];
@@ -129,10 +133,10 @@ await group('Exported routes and optimized assets', async () => {
 await group('Library discovery and filters', async () => {
   await visit(page, '/novel/');
   check(await page.locator('.spotlight-title').count() === 1 && await page.locator('.spotlight-mini').count() === 2, 'Three books featured today');
-  check(await page.locator(catalogueCards).count() === novelSlugs.length, 'Complete catalogue rendered', { expected: novelSlugs.length });
+  check(await page.locator(bookCards).count() === novelSlugs.length && await page.locator(visualCards).count() === visualNovels.length, 'Complete catalogue rendered', { novels: novelSlugs.length, visualNovels: visualNovels.length });
   check(await page.locator('.series-tab').count() === seriesCount, 'Every series available in the showcase', { expected: seriesCount });
   check(await page.locator('h1').count() === 1, 'Library one main heading');
-  const firstCard = await page.locator(catalogueCards + ' h3 a').first().getAttribute('href');
+  const firstCard = await page.locator(bookCards + ' h3 a').first().getAttribute('href');
   check(firstCard === '/novel/' + newestListed + '/', 'Catalogue lists the newest novel first', { firstCard, newestListed });
   check((await page.locator('#new .book-card h3 a').first().getAttribute('href')) === firstCard, 'New releases lead with the newest novel');
   await screenshot(page, 'library-desktop');
@@ -159,7 +163,7 @@ await group('Library discovery and filters', async () => {
   await page.getByRole('button', {name:'Clear filters'}).click();
   await page.getByRole('combobox', {name:/^Sort by/}).selectOption('oldest');
   const oldestListed = legacyOrder.find(slug => novelSlugs.includes(slug));
-  check((await page.locator(catalogueCards + ' h3 a').first().getAttribute('href')) === '/novel/' + oldestListed + '/' && (await page.locator(catalogueCards + ' h3 a').last().getAttribute('href')) === firstCard, 'Oldest-first sort reverses publication order');
+  check((await page.locator(bookCards + ' h3 a').first().getAttribute('href')) === '/novel/' + oldestListed + '/' && (await page.locator(bookCards + ' h3 a').last().getAttribute('href')) === firstCard, 'Oldest-first sort reverses publication order');
   await page.getByRole('combobox', {name:/^Sort by/}).selectOption('newest');
   await page.goto(base + '/novel/?category=series&sort=library', { waitUntil: 'networkidle' });
   check(await page.locator(catalogueCards).count() === seriesBooks, 'Older shared filter links still work', { url: page.url() });
@@ -173,6 +177,38 @@ await group('Library discovery and filters', async () => {
   await page.getByRole('button', {name:'Switch to light mode'}).click();
   await axe(page, 'Library light');
   await page.getByRole('button', {name:'Switch to dark mode'}).click();
+});
+
+await group('Visual novels are listed, and told apart from the books', async () => {
+  const { page: visitor } = await surface();
+  await visit(visitor, '/novel/');
+  const expected = visualNovels.map(item => item.url).sort();
+  const links = (selector) => visitor.locator(selector).evaluateAll(items => items.map(item => item.getAttribute('href')).sort());
+  check(JSON.stringify(await links('.visual-panel h3 a')) === JSON.stringify(expected), 'The shelf offers every visual novel', expected);
+  check(JSON.stringify(await links(visualCards + ' h3 a')) === JSON.stringify(expected), 'Catalogue cards open the games', expected);
+  const labels = await visitor.locator(visualCards + ' .badge-visual').allInnerTexts();
+  check(labels.length === visualNovels.length && labels.every(label => /^visual novel$/i.test(label.trim())) && await visitor.locator(bookCards + ' .badge-visual').count() === 0, 'Only visual novels carry the label', labels);
+  check(await visitor.locator(visualCards + ' .book-card-stats').evaluateAll(items => items.every(item => /play/.test(item.textContent) && !/read/.test(item.textContent))), 'Their length is play time, not reading time');
+  await visitor.locator('#visual-novels').scrollIntoViewIfNeeded();
+  await visitor.waitForFunction(() => [...document.querySelectorAll('.visual-cover img')].every(image => image.complete && image.naturalWidth > 0));
+  check(true, 'Both covers load');
+  await visitor.locator('#visual-novels').screenshot({ path: resolve(out, 'visual-novels-shelf.png'), animations: 'disabled' });
+  const format = visitor.getByRole('combobox', {name:/^Format/});
+  await format.selectOption('visual');
+  check(await visitor.locator(visualCards).count() === visualNovels.length && await visitor.locator(bookCards).count() === 0 && new URL(visitor.url()).searchParams.get('format') === 'visual', 'Format filter shows only visual novels and updates the URL');
+  await format.selectOption('text');
+  check(await visitor.locator(visualCards).count() === 0 && await visitor.locator(bookCards).count() === novelSlugs.length, 'Format filter can leave only the novels');
+  await visitor.getByRole('button', {name:'Clear filters'}).click();
+  await catalogueSearch(visitor).fill('visual novel');
+  await visitor.waitForFunction(([selector, count]) => document.querySelectorAll(selector).length === count, [catalogueCards, visualNovels.length]);
+  check(await visitor.locator(visualCards).count() === visualNovels.length, 'Searching for “visual novel” finds them');
+  for (const width of [320, 390, 768, 901, 1024, 1100]) {
+    await visitor.setViewportSize({ width, height: 900 });
+    await visitor.goto(base + '/novel/', { waitUntil: 'load' });
+    await noOverflow(visitor, 'Library with visual novels at ' + width + 'px');
+    const header = await visitor.locator('.site-header-inner').evaluate(element => ({ width: element.clientWidth, scroll: element.scrollWidth, lines: Math.max(0, ...[...element.querySelectorAll('.site-nav a')].map(link => link.getClientRects().length && Math.round(link.offsetHeight / 36))) }));
+    check(header.scroll <= header.width + 1 && header.lines <= 1, 'Header fits on one line at ' + width + 'px', header);
+  }
 });
 
 await group('Daily spotlight and series rotation', async () => {
@@ -350,7 +386,7 @@ await group('Phone, 320px, spacing and no-JavaScript', async () => {
   check(await staticPage.locator('.prose-reader p').count()>20,'Reader prose available without JavaScript');
   check(await staticPage.locator('.reader-next-link').getAttribute('href') === '/novel/the-last-stranger/Chapter2/','NoJS next chapter navigation');
   await staticPage.goto(base+'/novel/');
-  check(await staticPage.locator(catalogueCards).count()===novelSlugs.length,'NoJS complete catalogue');
+  check(await staticPage.locator(catalogueCards).count()===novelSlugs.length+visualNovels.length,'NoJS complete catalogue');
   check(await staticPage.locator('.spotlight-title').isVisible(),'NoJS featured books visible');
 });
 

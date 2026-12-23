@@ -94,6 +94,8 @@ html[data-theme-switching] *, html[data-theme-switching] *::before, html[data-th
 .chip[aria-pressed="true"] .chip-count { color: inherit; opacity: .8; }
 .badge { display: inline-flex; align-items: center; padding: .2rem .55rem; border-radius: 999px; font-size: .7rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; line-height: 1.4; }
 .badge-new { background: rgb(var(--accent)); color: rgb(var(--on-accent)); }
+.badge-visual { gap: .35rem; background: rgb(var(--text)); color: rgb(var(--bg)); }
+.play-icon { flex-shrink: 0; }
 .badge-ongoing { background: rgb(var(--surface-2)); color: rgb(var(--text)); border: 1px solid rgb(var(--border)); }
 
 /* Header */
@@ -103,7 +105,7 @@ html[data-theme-switching] *, html[data-theme-switching] *::before, html[data-th
 .site-brand svg { width: 34px; height: 34px; color: rgb(var(--accent)); }
 .site-brand span { font-family: "Literata", Georgia, serif; font-size: 1.12rem; font-weight: 600; letter-spacing: -.01em; }
 .site-nav { display: flex; align-items: center; gap: .2rem; margin-left: .5rem; }
-.site-nav a { padding: .45rem .8rem; border-radius: 999px; color: rgb(var(--muted)); font-size: .9rem; font-weight: 500; text-decoration: none; transition: color 160ms ease, background-color 160ms ease; }
+.site-nav a { padding: .45rem .8rem; border-radius: 999px; color: rgb(var(--muted)); font-size: .9rem; font-weight: 500; text-decoration: none; white-space: nowrap; transition: color 160ms ease, background-color 160ms ease; }
 .site-nav a:hover { color: rgb(var(--text)); background: rgb(var(--surface)); }
 .site-header-tools { display: flex; align-items: center; gap: .6rem; margin-left: auto; }
 .header-search { display: flex; align-items: center; gap: .55rem; width: 240px; height: 42px; padding: 0 .95rem; border: 1px solid rgb(var(--border)); border-radius: 999px; background: rgb(var(--surface) / .8); color: rgb(var(--muted)); transition: border-color 160ms ease, width 200ms ease; }
@@ -161,12 +163,15 @@ html[data-theme-switching] *, html[data-theme-switching] *::before, html[data-th
 .prose-reader pre { max-width: 100%; overflow-x: auto; }
 .prose-reader img { height: auto; }
 
-@media (max-width: 1100px) {
+@media (max-width: 1240px) {
   .header-search { width: 200px; }
 }
-@media (max-width: 900px) {
-  .site-nav, .header-search { display: none; }
+@media (max-width: 1100px) {
+  .header-search { display: none; }
   .header-icon-button { display: inline-flex; }
+}
+@media (max-width: 900px) {
+  .site-nav { display: none; }
 }
 @media (max-width: 520px) {
   .header-portfolio { width: 42px; padding: 0; color: rgb(var(--accent)); }

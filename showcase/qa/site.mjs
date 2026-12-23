@@ -689,7 +689,7 @@ try {
     const response = await page.goto(base+'/novel/',{waitUntil:'networkidle'});
     check(response.status() === 200,'Novel library is present in the assembled preview');
     const novelDirectories = (await readdir(resolve(dirname(fileURLToPath(import.meta.url)), '../../novel'), { withFileTypes: true })).filter(entry => entry.isDirectory()).length;
-    check(await page.locator('.catalogue-grid .book-card').count() === novelDirectories,'Complete catalogue lists every novel',{expected:novelDirectories});
+    check(await page.locator('.catalogue-grid .book-card:not(.book-card-visual)').count() === novelDirectories,'Complete catalogue lists every novel',{expected:novelDirectories});
     const search = page.getByRole('searchbox',{name:/^Search novels by/});
     await search.fill('Second Skin');
     await page.waitForFunction(() => document.querySelectorAll('.catalogue-grid .book-card').length === 2);

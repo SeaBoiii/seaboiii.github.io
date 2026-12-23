@@ -48,8 +48,8 @@ export function readingDuration(minutes: number): string {
 }
 
 /** Rounded length used in compact cards, e.g. "4 hr read". */
-export function shortDuration(minutes: number): string {
-  if (minutes < 60) return `${minutes} min read`;
+export function shortDuration(minutes: number, action = "read"): string {
+  if (minutes < 60) return `${minutes} min ${action}`;
   const hours = Math.round(minutes / 30) / 2;
-  return `${hours % 1 ? hours.toFixed(1) : hours} hr read`;
+  return `${hours % 1 ? hours.toFixed(1) : hours} hr ${action}`;
 }

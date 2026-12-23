@@ -15,6 +15,7 @@ export default function Header({ rightSlot, className = "", showThemeToggle = tr
         </Link>
         <nav aria-label="Main navigation" className="site-nav">
           <Link href="/novel/#new">New releases</Link>
+          <Link href="/novel/#visual-novels">Visual novels</Link>
           <Link href="/novel/#series">Series</Link>
           <Link href="/novel/#collection">All novels</Link>
         </nav>

@@ -1,14 +1,15 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import type { NovelSummary } from "@/types/novel";
+import type { LibraryEntry, VisualNovel } from "@/types/novel";
 import { GENRE_SHELVES, availableShelves, inShelf } from "@/lib/genres";
 import { LIBRARY_FILTER_EVENT, type LibraryFilterRequest } from "@/lib/library-events";
 import { seriesName } from "@/lib/series";
 import NovelCard from "./NovelCard";
+import VisualNovelCard from "./VisualNovelCard";
 
-type Filters = { q: string; genre: string; mood: string; series: string; length: string; status: string; sort: string };
-const defaults: Filters = { q: "", genre: "all", mood: "all", series: "all", length: "all", status: "all", sort: "newest" };
+type Filters = { q: string; format: string; genre: string; mood: string; series: string; length: string; status: string; sort: string };
+const defaults: Filters = { q: "", format: "all", genre: "all", mood: "all", series: "all", length: "all", status: "all", sort: "newest" };
 const SORTS: [string, string][] = [["newest", "Newest first"], ["oldest", "Oldest first"], ["az", "Title A–Z"], ["za", "Title Z–A"], ["shortest", "Shortest read"], ["longest", "Longest read"]];
 const LENGTHS: [string, string, (minutes: number) => boolean][] = [
   ["short", "Under 2 hours", (minutes) => minutes < 120],
@@ -18,19 +19,21 @@ const LENGTHS: [string, string, (minutes: number) => boolean][] = [
 const LEGACY_SORTS: Record<string, string> = { library: "newest", chapters: "longest", series: "newest" };
 const normalize = (value: string) => value.trim().toLowerCase().replace(/\s+/g, " ");
 const capitalise = (value: string) => value.charAt(0).toUpperCase() + value.slice(1);
-const isComplete = (novel: NovelSummary) => /^complete$/i.test(novel.status.trim());
+const isVisual = (entry: LibraryEntry): entry is VisualNovel => "format" in entry;
+const isComplete = (novel: LibraryEntry) => /^complete$/i.test(novel.status.trim());
 
-export default function NovelExplorer({ novels }: { novels: NovelSummary[] }) {
+export default function NovelExplorer({ entries }: { entries: LibraryEntry[] }) {
   const [filters, setFilters] = useState<Filters>(defaults);
   const [ready, setReady] = useState(false);
-  const shelves = useMemo(() => availableShelves(novels), [novels]);
+  const shelves = useMemo(() => availableShelves(entries), [entries]);
   const moods = useMemo(() => {
     const counts = new Map<string, number>();
-    novels.forEach((novel) => new Set((novel.tone ?? []).map(normalize)).forEach((tone) => tone && counts.set(tone, (counts.get(tone) ?? 0) + 1)));
+    entries.forEach((novel) => new Set((novel.tone ?? []).map(normalize)).forEach((tone) => tone && counts.set(tone, (counts.get(tone) ?? 0) + 1)));
     return [...counts].filter(([, count]) => count >= 2).sort((a, b) => a[0].localeCompare(b[0]));
-  }, [novels]);
-  const seriesOptions = useMemo(() => [...new Map(novels.filter((novel) => novel.seriesId).map((novel) => [novel.seriesId!, seriesName(novel.seriesLabel, novel.seriesId)])).entries()].sort((a, b) => a[1].localeCompare(b[1])), [novels]);
-  const showStatus = useMemo(() => novels.some(isComplete) && novels.some((novel) => !isComplete(novel)), [novels]);
+  }, [entries]);
+  const seriesOptions = useMemo(() => [...new Map(entries.filter((novel) => novel.seriesId).map((novel) => [novel.seriesId!, seriesName(novel.seriesLabel, novel.seriesId)])).entries()].sort((a, b) => a[1].localeCompare(b[1])), [entries]);
+  const visualCount = useMemo(() => entries.filter(isVisual).length, [entries]);
+  const showStatus = useMemo(() => entries.some(isComplete) && entries.some((novel) => !isComplete(novel)), [entries]);
 
   useEffect(() => {
     const sanitize = (value: Record<string, unknown>): Filters => {
@@ -41,6 +44,7 @@ export default function NovelExplorer({ novels }: { novels: NovelSummary[] }) {
       const sort = LEGACY_SORTS[text("sort")] ?? text("sort");
       return {
         q: (text("q") || text("query")).slice(0, 300),
+        format: ["text", "visual"].includes(text("format")) ? text("format") : "all",
         // Older links used exact genre tags; map them onto the broad shelf that contains them.
         genre: shelves.some((shelf) => shelf.key === genre) ? genre : GENRE_SHELVES.find((shelf) => genre && shelf.pattern.test(genre) && shelves.some((item) => item.key === shelf.key))?.key ?? "all",
         mood: moods.some(([key]) => key === normalize(text("mood"))) ? normalize(text("mood")) : "all",
@@ -75,14 +79,15 @@ export default function NovelExplorer({ novels }: { novels: NovelSummary[] }) {
   const filtered = useMemo(() => {
     const query = normalize(filters.q);
     const lengthTest = LENGTHS.find(([key]) => key === filters.length)?.[2];
-    const result = novels.filter((novel) => {
+    const result = entries.filter((novel) => {
+      if (filters.format !== "all" && isVisual(novel) !== (filters.format === "visual")) return false;
       if (filters.status === "complete" && !isComplete(novel) || filters.status === "incomplete" && isComplete(novel)) return false;
       if (filters.series === "standalone" && novel.seriesId || filters.series === "any" && !novel.seriesId) return false;
       if (!["all", "standalone", "any"].includes(filters.series) && novel.seriesId !== filters.series) return false;
       if (filters.genre !== "all" && !inShelf(novel.genre, filters.genre)) return false;
       if (filters.mood !== "all" && !(novel.tone ?? []).some((tone) => normalize(tone) === filters.mood)) return false;
       if (lengthTest && !lengthTest(novel.readingMinutes)) return false;
-      return !query || normalize([novel.title, novel.blurb ?? "", ...(novel.genre ?? []), ...(novel.tone ?? []), ...(novel.setting ?? []), seriesName(novel.seriesLabel, novel.seriesId)].join(" ")).includes(query);
+      return !query || normalize([novel.title, isVisual(novel) ? "visual novel" : "", novel.blurb ?? "", ...(novel.genre ?? []), ...(novel.tone ?? []), ...(novel.setting ?? []), seriesName(novel.seriesLabel, novel.seriesId)].join(" ")).includes(query);
     });
     if (filters.sort === "newest") return result;
     return [...result].sort((a, b) => {
@@ -92,7 +97,7 @@ export default function NovelExplorer({ novels }: { novels: NovelSummary[] }) {
       if (filters.sort === "shortest") return a.readingMinutes - b.readingMinutes || a.title.localeCompare(b.title, "en");
       return b.readingMinutes - a.readingMinutes || a.title.localeCompare(b.title, "en");
     });
-  }, [novels, filters]);
+  }, [entries, filters]);
   const activeCount = (Object.keys(defaults) as (keyof Filters)[]).filter((key) => key !== "sort" && filters[key] !== defaults[key]).length;
   const update = (key: keyof Filters, value: string) => setFilters((current) => ({ ...current, [key]: value }));
   const reset = () => setFilters((current) => ({ ...defaults, sort: current.sort }));
@@ -116,6 +121,7 @@ export default function NovelExplorer({ novels }: { novels: NovelSummary[] }) {
         ))}
       </div>
       <div className="catalogue-filters">
+        <Select label="Format" value={filters.format} disabled={!ready} onChange={(value) => update("format", value)} options={[["all", "Any format"], ["text", `Novels to read (${entries.length - visualCount})`], ["visual", `Visual novels to play (${visualCount})`]]} />
         <Select label="Mood" value={filters.mood} disabled={!ready} onChange={(value) => update("mood", value)} options={[["all", "Any mood"], ...moods.map(([key, count]): [string, string] => [key, `${capitalise(key)} (${count})`])]} />
         <Select label="Series" value={filters.series} disabled={!ready} onChange={(value) => update("series", value)} options={[["all", "All novels"], ["standalone", "Standalone novels"], ["any", "Any series"], ...seriesOptions]} />
         <Select label="Length" value={filters.length} disabled={!ready} onChange={(value) => update("length", value)} options={[["all", "Any length"], ...LENGTHS.map(([key, text]): [string, string] => [key, text])]} />
@@ -123,9 +129,9 @@ export default function NovelExplorer({ novels }: { novels: NovelSummary[] }) {
         {activeCount > 0 && <button type="button" className="catalogue-clear" onClick={reset}>Clear filters <span aria-hidden="true">×</span></button>}
       </div>
       <noscript><p className="catalogue-noscript">Search and filters need JavaScript. The complete collection is listed below, newest first, and every story can be read.</p></noscript>
-      <p className="catalogue-count" role="status" aria-live="polite">{filtered.length === novels.length ? `Showing all ${novels.length} novels` : `${filtered.length} of ${novels.length} novels match`}</p>
+      <p className="catalogue-count" role="status" aria-live="polite">{filtered.length === entries.length ? `Showing all ${entries.length - visualCount} novels and ${visualCount} visual novels` : `${filtered.length} of ${entries.length} stories match`}</p>
       {filtered.length
-        ? <div className="catalogue-grid">{filtered.map((novel) => <NovelCard key={novel.slug} novel={novel} />)}</div>
+        ? <div className="catalogue-grid">{filtered.map((entry) => isVisual(entry) ? <VisualNovelCard key={entry.slug} visualNovel={entry} /> : <NovelCard key={entry.slug} novel={entry} />)}</div>
         : <div className="catalogue-empty"><h3>No novels match those filters</h3><p>Try a broader search, or clear the filters to see the whole collection.</p><button className="btn btn-secondary" type="button" onClick={reset}>Show every novel</button></div>}
     </div>
   );
