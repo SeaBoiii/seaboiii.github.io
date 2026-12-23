@@ -32,6 +32,8 @@ for (const [name, source, edges] of [
   for (const [suffix, width] of [['', 1800], ['-small', 960]]) {
     await sharp(sheet).resize({ width }).webp({ quality: 84, effort: 6 }).toFile(join(dir, name + suffix + '.webp'));
   }
+  // Half the size for the same likeness. The WebP sheets remain for browsers without AVIF.
+  for (const width of [960, 1320, 1800]) await sharp(sheet).resize({ width }).avif({ quality: 62, effort: 5 }).toFile(join(dir, `${name}-${width}.avif`));
 }
 
 // The order of the marks on the sheet. Only those on the site are exported.

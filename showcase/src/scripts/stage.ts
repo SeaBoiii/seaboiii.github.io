@@ -23,9 +23,21 @@ export function initializeStage() {
 
   // One lamp: the section in the middle of the window sets its colour.
   const navigation = [...document.querySelectorAll<HTMLAnchorElement>('[data-nav]')];
+  const room = document.querySelector('.room');
+  function shine(scene: string) {
+    html.dataset.scene = scene;
+    const lit = room?.lastElementChild as HTMLElement | null | undefined;
+    if (!room || lit?.dataset.light === scene) return;
+    const lamp = document.createElement('i');
+    lamp.dataset.light = scene;
+    room.append(lamp);
+    // Racing down the page shouldn't leave a pile of lights fading at once.
+    while (room.childElementCount > 3) room.firstElementChild!.remove();
+    Promise.all(lamp.getAnimations().map(fade => fade.finished)).then(() => { while (lamp.previousElementSibling) lamp.previousElementSibling.remove(); }, () => {});
+  }
   const light = new IntersectionObserver(entries => entries.forEach(entry => {
     if (!entry.isIntersecting) return;
-    html.dataset.scene = (entry.target as HTMLElement).dataset.scene;
+    shine((entry.target as HTMLElement).dataset.scene!);
     const current = entry.target.closest('section[id]')?.id;
     navigation.forEach(link => {
       if (link.dataset.nav === current) link.setAttribute('aria-current', 'true');

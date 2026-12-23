@@ -13,7 +13,7 @@ const workers = Math.max(1, Number(process.env.QA_WORKERS) || 3);
 const groupFilter = (process.env.QA_GROUPS || '').split(',').map(value => value.trim().toLowerCase()).filter(Boolean);
 const output = resolve(dirname(fileURLToPath(import.meta.url)), 'artifacts');
 await mkdir(output, { recursive: true });
-const projects = ['icm-buddy','ai-rover','train-a-tiny-ai','crosswinds-in-sapa'];
+const projects = ['icm-buddy','ridgefront','ai-rover','train-a-tiny-ai','crosswinds-in-sapa'];
 const cases = [...projects,'novels-library'];
 const retired = ['classility','potionality','chip-challenge','silicon-self','age-of-war','nizam','tetris'];
 const size = { width:1440, height:900 };
@@ -89,7 +89,7 @@ try {
     check(response.status() === 200 && (await page.title()).includes('Aleem Siddique'),'Portfolio is served directly at root');
     check(await page.locator('h1').count() === 1 && (await page.locator('h1').textContent()).trim() === 'Aleem Siddique' && /Product Development Engineer at AMD/.test(await page.locator('.hero-role').textContent()),'Homepage has one clear introduction');
     const listed = await page.locator('#work article').evaluateAll(items => items.map(item => item.id));
-    check(listed.join() === projects.join(),'Exactly the four selected projects are shown, in order',listed);
+    check(listed.join() === projects.join(),'Exactly the five selected projects are shown, in order',listed);
     for(const slug of projects) {
       const article = page.locator('#'+slug);
       check((await article.locator('.project-summary').innerText()).length > 40 && (await article.locator('.project-part').innerText()).length > 40,'Summary and contribution are readable without opening anything: '+slug);
@@ -138,7 +138,7 @@ try {
   group('Chapters: light, pinned chip and navigation state',async ({ page }) => {
     await home(page);
     const seen = [];
-    for(const [selector,scene,nav] of [['.hero','studio',null],['#experience','silicon','experience'],['#icm-buddy','night','work'],['#ai-rover','field','work'],['#train-a-tiny-ai','lesson','work'],['#crosswinds-in-sapa','dusk','work'],['#fiction','library','fiction'],['#about','studio','about']]) {
+    for(const [selector,scene,nav] of [['.hero','studio',null],['#experience','silicon','experience'],['#icm-buddy','night','work'],['#ridgefront','desert','work'],['#ai-rover','field','work'],['#train-a-tiny-ai','lesson','work'],['#crosswinds-in-sapa','dusk','work'],['#fiction','library','fiction'],['#about','studio','about']]) {
       await reveal(page,selector,120);
       await page.waitForFunction(scene => document.documentElement.dataset.scene === scene,scene);
       const current = await page.locator('.site-nav [aria-current]').evaluateAll(links => links.map(link => link.dataset.nav));
@@ -171,6 +171,154 @@ try {
       check(await page.locator('[data-shutter="'+movement+'"]').getAttribute('aria-pressed') === 'true' && (await page.locator('[data-exposure-status]').innerText()).length > 15,'The result is described: '+movement);
     }
     await screenshot(page,'desktop-exposure');
+  });
+
+  group('Demo: battle, every battlefield can be won',async () => {
+    const { Game,UNITS } = await import('../public/showcase-assets/ridgefront/engine.js');
+    const { battles,units } = await import('../src/scripts/ridgefront-battles.ts');
+    check(units.every(unit => UNITS[unit.id]?.cost === unit.cost),'The cards show the game’s own prices');
+    const train = (...types) => (game,second) => game.train('player',types[second % types.length]);
+    const ways = { 'attack at once':[0],swordsmen:[12,train('blade')],archers:[12,train('archer')],'camel riders':[12,train('lancer')],'spearmen first':[35,train('shield','archer')],'two soldiers':[30,(game,second) => second < 2 && game.train('player','blade')],'never attack':[Infinity,train('blade','archer')] };
+    const results = {};
+    for(const battle of battles) for(const [way,[attack,orders]] of Object.entries(ways)) {
+      const game = new Game({ mode:'drill',levelDef:battle.level,seed:11 });
+      for(let second=0;second<180 && game.status === 'playing';second++) {
+        if(second === attack) game.setStance('player','attack');
+        orders?.(game,second);
+        for(let i=0;i<10;i++) game.tick(.1);
+        game.drainEvents();
+        if(second % 20 === 0) await new Promise(setImmediate);
+      }
+      (results[battle.id] ??= {})[way] = game.status + ' ' + Math.round(game.time);
+    }
+    report.measurements.battles = results;
+    for(const [id,played] of Object.entries(results)) {
+      const { 'never attack':never,...rest } = played;
+      check(Object.values(rest).every(result => result.startsWith('victory') && +result.split(' ')[1] > 45 && +result.split(' ')[1] < 170),'Attacking wins within three minutes, whoever was trained: '+id,rest);
+      check(!never.startsWith('defeat'),'Holding back never loses the battle: '+id,never);
+    }
+  });
+
+  group('Demo: battle',async ({ page,newPage }) => {
+    // The packed engine, with a handle on the battle in progress so the end can be tested in seconds.
+    const handle = target => target.route('**/ridgefront/engine.js',async route => {
+      const body = await (await route.fetch()).text();
+      const name = body.match(/([\w$]+) as Game\b/)[1];
+      await route.fulfill({ contentType:'text/javascript',body:body.replace(name+' as Game','__Game as Game')+`\nclass __Game extends ${name}{constructor(options){super(options);window.battle=this}}` });
+    });
+    const state = target => target.locator('.ridgefront').getAttribute('data-state');
+    const begin = async target => { await target.locator('[data-start]').click(); await target.waitForFunction(() => document.querySelector('.ridgefront').dataset.state === 'playing'); await target.waitForFunction(() => window.battle.time > .3); };
+    const asked = [];
+    page.on('request',request => /ridgefront\/(engine|assets)/.test(request.url()) && asked.push(request.url()));
+    await handle(page);
+    await home(page);
+    await reveal(page,'.ridgefront');
+    check(!asked.length,'Nothing of the game loads until it is asked for',asked);
+    const poster = () => page.evaluate(() => [...document.querySelectorAll('.ridgefront-poster')].filter(image => getComputedStyle(image).opacity === '1').map(image => image.dataset.poster).join());
+    await page.locator('[name=ridgefront-battle][value=embers]').check({ force:true });
+    await page.waitForFunction(() => getComputedStyle(document.querySelector('[data-poster=embers]')).opacity === '1');
+    check(await poster() === 'embers','Choosing a battlefield shows it');
+    await screenshot(page,'desktop-ridgefront');
+    const height = await page.locator('.ridgefront').evaluate(element => element.offsetHeight);
+    await begin(page);
+    check(await page.evaluate(() => window.battle.map.id === 'cinder' && window.battle.faction === 'ember'),'The chosen battle begins');
+    check(/break their walls/i.test(await page.locator('.ridgefront-call').innerText()),'The first words say what to do');
+    check(await page.evaluate(() => { const box = document.querySelector('.ridgefront').getBoundingClientRect(); return box.top >= 0 && box.bottom <= innerHeight; }),'The field and its orders fit on a laptop screen together');
+    const gold = () => page.locator('[data-gold]').innerText().then(Number);
+    const before = await gold();
+    await page.locator('[data-train=shield]').click();
+    check(await gold() < before-150,'Training a soldier costs gold');
+    check(await page.locator('[data-train=shield] [data-queue]').innerText().then(text => text.includes('1')),'The card says one is on the way');
+    await page.evaluate(() => { window.battle.teams.player.gold = 10; });
+    await page.locator('[data-train=lancer]').click();
+    check(/not enough gold/i.test(await page.locator('.ridgefront-call').innerText()),'Too little gold is explained');
+    await page.locator('[data-stance=attack]').click();
+    check(await page.evaluate(() => window.battle.teams.player.stance) === 'attack' && await page.locator('[data-stance=attack]').getAttribute('aria-pressed') === 'true','Attack sends the army forward');
+    await page.locator('[data-lead]').click();
+    const soldier = () => page.evaluate(() => { const { controlled } = window.battle.teams.player; return controlled == null ? null : window.battle.unitMap.get(controlled)?.x ?? null; });
+    const from = await soldier();
+    const scrolled = await page.evaluate(() => scrollY);
+    await page.keyboard.down('ArrowRight');
+    await page.waitForFunction(x => { const { controlled } = window.battle.teams.player; return window.battle.unitMap.get(controlled)?.x > x+25; },from);
+    await page.keyboard.up('ArrowRight');
+    await page.keyboard.down('Space');
+    await page.waitForFunction(() => window.battle.teams.player.input.attack);
+    await page.keyboard.up('Space');
+    check(from !== null && await page.evaluate(() => scrollY) === scrolled,'One soldier can be moved and can strike from the keyboard, without scrolling the page');
+    await page.keyboard.press('Escape');
+    check(await soldier() === null && await page.locator('[data-page=orders]').evaluate(element => !element.inert),'Escape gives the army back');
+    await page.locator('[data-lead]').click();
+    await page.evaluate(() => { const { controlled } = window.battle.teams.player; window.battle.kill(window.battle.unitMap.get(controlled),null); });
+    await page.waitForFunction(() => document.querySelector('.ridgefront').dataset.band === 'orders');
+    check(/soldier fell/i.test(await page.locator('.ridgefront-call').innerText()),'Losing that soldier gives the army back and says so');
+    const time = () => page.evaluate(() => window.battle.time);
+    await page.locator('[data-pause]').click();
+    const held = await time();
+    await page.waitForTimeout(300);
+    check(await time() === held && /carry on/i.test(await page.locator('[data-pause]').getAttribute('aria-label')),'Pause holds the battle');
+    await page.locator('[data-pause]').click();
+    await page.waitForFunction(held => window.battle.time > held,held);
+    // Only a strip of the field on screen: above the fold with the pause button, or below it with the orders.
+    const goOn = async () => { const from = await time(); return page.waitForFunction(from => window.battle.time > from+.2,from,{ timeout:10000 }).then(() => true,() => false); };
+    await page.evaluate(() => scrollBy({ top:document.querySelector('.ridgefront').getBoundingClientRect().top-innerHeight+90,behavior:'instant' }));
+    await page.waitForTimeout(250);
+    await press(page,'[data-pause]');
+    await press(page,'[data-pause]');
+    check(await goOn(),'Carrying on brings the field back when it is below the screen');
+    await reveal(page,'.ridgefront');
+    await page.evaluate(() => { const field = document.querySelector('.ridgefront-field'); scrollBy({ top:field.getBoundingClientRect().bottom-document.querySelector('.site-header').clientHeight-20,behavior:'instant' }); });
+    await page.waitForTimeout(250);
+    await press(page,'[data-stance=defend]');
+    check(await goOn(),'An order brings the field back when it is above the screen');
+    await reveal(page,'#fiction');
+    await page.waitForTimeout(250);
+    const away = await time();
+    await page.waitForTimeout(300);
+    check(await time() === away,'The battle waits while it is off screen');
+    await reveal(page,'.ridgefront');
+    await page.evaluate(() => window.battle.destroyFortress(window.battle.teams.enemy.fortress));
+    await page.waitForFunction(() => document.querySelector('.ridgefront').dataset.state === 'over',null,{ timeout:25000 });
+    check(await page.locator('[data-result]').innerText() === 'Their walls are down' && /on the field/.test(await page.locator('[data-score]').innerText()),'Winning says so, with the score',await page.locator('[data-score]').innerText());
+    check(await page.locator('.ridgefront [data-page=over] a').getAttribute('href') === 'https://seaboiii.github.io/ridgefront/','The end leads to the full game');
+    check(await page.locator('.ridgefront').evaluate(element => element.offsetHeight) === height,'The panel keeps one height throughout');
+    await page.locator('[data-again]').click();
+    check(await state(page) === 'ready' && await page.locator('[data-start]').evaluate(element => element === document.activeElement),'Another battle can be chosen');
+    await page.locator('[name=ridgefront-battle][value=snows]').check({ force:true });
+    await begin(page);
+    await page.evaluate(() => window.battle.destroyFortress(window.battle.teams.player.fortress));
+    await page.waitForFunction(() => document.querySelector('.ridgefront').dataset.state === 'over',null,{ timeout:25000 });
+    check(await page.locator('[data-result]').innerText() === 'Your walls have fallen','Losing says so too');
+    await page.context().close();
+
+    const phone = await newPage({ viewport:{ width:390,height:844 },hasTouch:true,isMobile:true,reducedMotion:'reduce' });
+    await handle(phone.page);
+    await home(phone.page);
+    await reveal(phone.page,'.ridgefront',70);
+    await phone.page.locator('[data-start]').tap();
+    await phone.page.waitForFunction(() => window.battle?.time > .3);
+    check(await phone.page.evaluate(() => document.documentElement.scrollWidth <= innerWidth && [...document.querySelectorAll('.ridgefront-cards button')].every(card => card.scrollWidth <= card.clientWidth+1)),'Cards and field fit a phone');
+    check(await phone.page.evaluate(() => [...document.querySelectorAll('.ridgefront-page:not([inert]) button')].every(button => button.offsetHeight >= 44)),'Every order is big enough to tap');
+    await screenshot(phone.page,'phone-ridgefront');
+    await phone.context.close();
+    for(const [width,height] of [[320,640],[844,390]]) {
+      const small = await newPage({ viewport:{ width,height },hasTouch:true,isMobile:true,reducedMotion:'reduce' });
+      await handle(small.page);
+      await home(small.page);
+      await reveal(small.page,'.ridgefront',70);
+      await small.page.locator('[data-start]').tap();
+      await small.page.waitForFunction(() => window.battle?.time > .3);
+      const seen = await small.page.evaluate(() => { const header = document.querySelector('.site-header').getBoundingClientRect().bottom; const field = document.querySelector('.ridgefront-field').getBoundingClientRect(), attack = document.querySelector('[data-stance=attack]').getBoundingClientRect(); return { above:Math.round(field.top-header),below:Math.round(innerHeight-attack.bottom) }; });
+      check(seen.above >= -1 && seen.below >= 0,`The field and Attack are on screen together at ${width}×${height}`,seen);
+      await small.context.close();
+    }
+
+    const broken = await newPage();
+    await broken.page.route('**/ridgefront/engine.js',route => route.abort());
+    await home(broken.page);
+    await reveal(broken.page,'.ridgefront');
+    await broken.page.locator('[data-start]').click();
+    await broken.page.waitForFunction(() => /couldn.t load/.test(document.querySelector('.ridgefront-call').textContent));
+    check(await state(broken.page) === 'ready' && await broken.page.locator('[data-start]').innerText() === 'Try again','If the game can’t load, it says so and offers another try');
   });
 
   group('Demo: rover',async ({ page }) => {
@@ -211,11 +359,48 @@ try {
     check(clipped === 0,'Example thumbnails fit their rows');
   });
 
-  group('Demo: story choice and first lines',async ({ page }) => {
+  group('Demo: visual novel',async ({ page }) => {
     await home(page);
-    await reveal(page,'.crosswinds-demo');
-    await page.locator('.crosswinds-choice summary').click();
-    check(await page.getByRole('link',{ name:'Continue in the game' }).isVisible(),'Choosing continues the story and leads to the game');
+    await reveal(page,'.crosswinds-band');
+    const stage = page.locator('[data-crosswinds]');
+    const press = name => stage.getByRole('button',{ name }).click();
+    const height = async () => Math.round((await stage.boundingBox()).height);
+    const face = () => page.locator('.crosswinds-face').evaluate(element => { const style = getComputedStyle(element); return style.opacity+' '+style.backgroundPosition; });
+    const before = await height();
+    // Each name has to stand under the woman it belongs to: five equal columns, as in the picture.
+    const names = await page.locator('.crosswinds-names li').evaluateAll(items => items.map(item => { const box = item.getBoundingClientRect(); const picture = document.querySelector('.crosswinds-picture').getBoundingClientRect(); return { name:item.querySelector('strong').textContent,x:Math.round((box.left+box.width/2-picture.left)/picture.width*100) }; }));
+    check(JSON.stringify(names.map(({ x }) => x)) === '[10,30,50,70,90]','Five women are introduced, each above her name',names);
+    const faces = []; const feelings = [];
+    for(const answer of [/spare of everything/,/My email/,/You first/]) {
+      await press('Play the opening'); await press('Next');
+      check(await stage.locator('.crosswinds-choices button:visible').count() === 3,'Dasha asks a question with three answers');
+      await press(answer);
+      faces.push(await face()); feelings.push(await page.locator('.crosswinds-felt').innerText());
+      check(await stage.locator('.crosswinds-beat:not([inert])').count() === 1 && await height() === before,'The page keeps its height while the story moves on');
+      await press('Next');
+      await page.waitForFunction(() => /^0(px|%)/.test(getComputedStyle(document.querySelector('.crosswinds-valley')).maskPosition));
+      const link = stage.getByRole('link',{ name:'Play the whole story' });
+      check((await link.getAttribute('href')).endsWith('/visual_novel/') && await page.evaluate(() => document.activeElement.textContent) === 'Play the whole story','The fog lifts, and the story leads to the game');
+      await press('Start again');
+    }
+    check(new Set(faces).size === 3 && faces.every(value => value.startsWith('1')),'Her face changes with each answer',faces);
+    check(feelings[0] === 'Dasha trusts you more' && feelings.every(Boolean),'The answer changes how she feels about you',feelings);
+    check(await stage.locator('img').evaluateAll(images => images.every(image => image.complete && image.naturalWidth > 0)),'Every painting has loaded');
+  });
+
+  group('Demo: visual novel on a laptop screen',async ({ newPage }) => {
+    for(const [width,height] of [[1280,800],[1366,768]]) {
+      const { page,context } = await newPage({ viewport:{ width,height } });
+      await home(page);
+      await reveal(page,'.crosswinds',70);
+      const box = await page.locator('.crosswinds').boundingBox();
+      check(box.y >= 0 && box.y+box.height <= height,`Picture and words fit the screen together at ${width}×${height}`,box);
+      await context.close();
+    }
+  });
+
+  group('Demo: first lines',async ({ page }) => {
+    await home(page);
     await reveal(page,'.first-lines');
     const titles = [];
     for(let index=0;index<3;index++) {
@@ -313,17 +498,26 @@ try {
     // Pausing also ends whatever a demo is in the middle of, with its result in place.
     const running = await newPage();
     await home(running.page);
-    for(const [name,area,start,limit,settled] of [
-      ['exposure','[data-exposure]','[data-shutter="zoom"]',1500,() => document.querySelector('[data-exposure]').dataset.state === 'done' && document.querySelector('[data-shutter="zoom"]').getAttribute('aria-pressed') === 'true'],
-      ['rover','[data-rover]','[data-rover-run]',150,() => document.querySelector('[data-rover]').dataset.outcome === 'flag' && document.querySelector('[data-rover-run]').textContent === 'Run mission'],
-      ['shape','[data-sketch]','[data-draw="Square"]',150,() => document.querySelector('[data-guess]').textContent === 'Square'],
+    // Counted in drawn frames, because a busy machine stretches seconds but not frames.
+    for(const [name,area,start,settled] of [
+      ['exposure','[data-exposure]','[data-shutter="zoom"]',() => document.querySelector('[data-exposure]').dataset.state === 'done' && document.querySelector('[data-shutter="zoom"]').getAttribute('aria-pressed') === 'true'],
+      ['rover','[data-rover]','[data-rover-run]',() => document.querySelector('[data-rover]').dataset.outcome === 'flag' && document.querySelector('[data-rover-run]').textContent === 'Run mission'],
+      ['shape','[data-sketch]','[data-draw="Square"]',() => document.querySelector('[data-guess]').textContent === 'Square'],
     ]) {
       await reveal(running.page,area);
       await running.page.click(start);
       await running.page.waitForTimeout(80);
+      await running.page.evaluate(settled => {
+        const done = new Function('return ('+settled+')()');
+        window.framesToSettle = new Promise(resolve => document.querySelector('[data-motion-toggle]').addEventListener('click',() => {
+          let count = 0;
+          const look = () => { if(done() || count > 60) resolve(count); else { count++; requestAnimationFrame(look); } };
+          requestAnimationFrame(look);
+        },{ once:true }));
+      },settled.toString());
       await press(running.page,'[data-motion-toggle]');
-      const stopped = await running.page.waitForFunction(settled,null,{ timeout:limit }).then(() => true,() => false);
-      check(stopped,'Pausing motion finishes a running '+name+' at once');
+      const settling = await running.page.evaluate(() => window.framesToSettle);
+      check(settling <= 6,'Pausing motion finishes a running '+name+' at once',settling);
       await press(running.page,'[data-motion-toggle]');
     }
     const reduced = await newPage({ reducedMotion:'reduce' });
@@ -340,7 +534,7 @@ try {
   group('Without JavaScript',async ({ newPage }) => {
     const { page } = await newPage({ javaScriptEnabled:false });
     await page.goto(base+'/',{ waitUntil:'load' });
-    check(await page.locator('h1').isVisible() && await page.locator('#work article').count() === 4 && await page.locator('.first-page blockquote').first().isVisible(),'Introduction, projects and fiction are all present');
+    check(await page.locator('h1').isVisible() && await page.locator('#work article').count() === projects.length && await page.locator('.first-page blockquote').first().isVisible(),'Introduction, projects and fiction are all present');
     check(await page.locator('[data-shutter]').first().isHidden() && await page.locator('[data-rover-run]').isHidden() && await page.locator('[data-motion-toggle]').isHidden(),'Controls that need JavaScript are not shown');
     await page.locator('#icm-buddy').getByRole('link',{ name:/case study/i }).click();
     check(new URL(page.url()).pathname === '/work/icm-buddy/' && await page.locator('.case-notes section').count() >= 3,'Case studies open as ordinary pages');
@@ -373,11 +567,61 @@ try {
     page.on('request',request => requests.push(request.url()));
     await home(page);
     const sheets = requests.filter(url => url.includes('/assemblies/'));
-    check(sheets.length >= 3 && sheets.every(url => url.endsWith('-small.webp')),'Phones receive the small object artwork',sheets);
+    check(sheets.length >= 3 && sheets.every(url => url.endsWith('-960.avif')),'Phones receive the small object artwork',sheets);
     check(!requests.some(url => /\.(mp4|webm|glb)(\?|$)/.test(url)),'No movies or model files are requested');
     const shift = await page.evaluate(() => new Promise(resolve => { let total = 0; new PerformanceObserver(list => list.getEntries().forEach(entry => { if(!entry.hadRecentInput) total += entry.value; })).observe({ type:'layout-shift',buffered:true }); setTimeout(() => resolve(total),300); }));
     report.measurements.mobileLayoutShift = shift;
     check(shift < .1,'The page does not jump while loading',shift);
+  });
+
+  group('Quiet page: nothing runs or loads until it is wanted',async ({ page,context }) => {
+    await context.addInitScript(() => { window.drawn = 0; const next = window.requestAnimationFrame.bind(window); window.requestAnimationFrame = action => next(time => { window.drawn++; action(time); }); });
+    const files = [];
+    page.on('response',async response => { const file = { url:response.url(),size:0 }; files.push(file); file.size = (await response.body().catch(() => '')).length; });
+    const wanted = pattern => files.filter(file => pattern.test(file.url)).map(file => file.url.split('/').at(-1));
+    /** Frames asked for and endless movements during half a second. frames() itself asks for none here. */
+    const busy = () => page.evaluate(async () => {
+      const before = window.drawn;
+      await new Promise(done => { setTimeout(done,500); });
+      return { frames:window.drawn-before,moving:document.getAnimations().filter(animation => animation.playState === 'running' && animation.effect.getTiming().iterations === Infinity).map(animation => animation.animationName) };
+    });
+    const idle = state => state.frames === 0 && !state.moving.length;
+    await home(page);
+    await page.waitForTimeout(400);
+    const first = Math.round(files.reduce((total,file) => total+file.size,0)/1024);
+    report.measurements.firstScreenKB = first;
+    check(first < 1000,'The first screen stays under 1,000 KB',first);
+    for(const section of ['.hero','#experience','#icm-buddy','#ridgefront','#ai-rover','#train-a-tiny-ai','#crosswinds-in-sapa','#fiction','#about']) {
+      await reveal(page,section);
+      if(section === '#icm-buddy') { await reveal(page,'[data-exposure]'); await page.waitForFunction(() => document.querySelector('[data-exposure]').dataset.state === 'done',null,{ timeout:30000 }); }
+      await page.waitForTimeout(300);
+      const state = await busy();
+      check(idle(state),'Nothing keeps running while resting on '+section,state);
+    }
+    const all = Math.round(files.reduce((total,file) => total+file.size,0)/1024);
+    report.measurements.wholePageKB = all;
+    check(all < 2900,'Scrolling through the whole page stays under 2,900 KB',all);
+    check(!wanted(/ridgefront\/(engine|assets|embers\.|snows\.)|crosswinds\/(pass|valley|dasha)/).length,'Battles and story scenes are not fetched by scrolling past',wanted(/ridgefront|crosswinds/));
+
+    await reveal(page,'.crosswinds');
+    await page.click('[data-to=pass]');
+    await page.waitForFunction(() => document.querySelector('.crosswinds').dataset.beat === 'pass');
+    check((await busy()).moving.length > 0 && await page.evaluate(() => [...document.querySelectorAll('.crosswinds-scene > picture:first-child img, .crosswinds-dasha img')].every(image => image.naturalWidth > 0)),'The story scene appears with its paintings, and breathes');
+    await reveal(page,'.ridgefront');
+    await page.waitForTimeout(300);
+    const left = await busy();
+    check(idle(left),'The story scene stops while it is off screen',left);
+    await page.click('[data-start]');
+    await page.waitForFunction(() => document.querySelector('.ridgefront').dataset.state === 'playing');
+    check((await busy()).frames > 0,'A started battle runs');
+    await page.click('[data-pause]');
+    const paused = await busy();
+    check(idle(paused),'A paused battle does no work',paused);
+    await page.click('[data-pause]');
+    await reveal(page,'#ai-rover');
+    await page.waitForTimeout(300);
+    const away = await busy();
+    check(idle(away),'A battle left behind does no work',away);
   });
 
   group('Accessibility: homepage',async ({ page }) => {

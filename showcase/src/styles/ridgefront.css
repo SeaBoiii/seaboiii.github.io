@@ -1,0 +1,182 @@
+/* Ridgefront: the playable battle. Ink, lapis and gold, as in the game. */
+@font-face { font-family: 'Reem Kufi'; src: url('/showcase-assets/ridgefront/reem-kufi-latin.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
+
+/* The field gives up height before the orders leave the screen. */
+.ridgefront { --ink: #17120d; --ink-2: #241c14; --sand: #f6e6c6; --dim: #c9b48e; --brass: #f0c257; --lapis: #2b4c9b; --rust: #c4432b; position: relative; overflow: hidden; width: min(100% - 2 * var(--gutter), var(--page) - 2 * var(--gutter)); margin-inline: auto; scroll-margin-top: 12px; border-radius: 18px; background: var(--ink); color: var(--sand); }
+.ridgefront-field { position: relative; overflow: hidden; height: clamp(300px, min(45vw, 100svh - 290px), 560px); background: #3a2413; }
+.ridgefront-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 500ms ease-out; }
+.ridgefront[data-battle='ctesiphon'] [data-poster='ctesiphon'], .ridgefront[data-battle='embers'] [data-poster='embers'], .ridgefront[data-battle='snows'] [data-poster='snows'] { opacity: 1; }
+.ridgefront:is([data-state='playing'], [data-state='over']) .ridgefront-poster { opacity: 0; }
+.ridgefront:is([data-state='playing'], [data-state='over']) .ridgefront-poster, .ridgefront:is([data-state='ready'], [data-state='loading']) .ridgefront-stage { visibility: hidden; }
+
+/* The engine lays its light and its words over the ink as two more canvases. */
+.ridgefront-stage { position: absolute; inset: 0; }
+.ridgefront-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; }
+.ridgefront-stage canvas + canvas { pointer-events: none; }
+.ridgefront-stage canvas[hidden] { display: none; }
+.ridgefront-stage canvas.under-gl { opacity: 0; }
+.ridgefront-stage:has(canvas:focus-visible)::after { content: ''; position: absolute; inset: 3px; border: 2px solid var(--brass); border-radius: 15px 15px 0 0; pointer-events: none; }
+
+.ridgefront-logo { position: absolute; top: 5.5%; left: 50%; width: auto; height: 30%; translate: -50% 0; filter: drop-shadow(0 6px 18px #1a0e0680); transition: opacity 300ms, translate 500ms var(--ease); }
+.ridgefront:is([data-state='playing'], [data-state='over']) .ridgefront-logo { opacity: 0; translate: -50% -14%; }
+
+.ridgefront-walls { position: absolute; inset: 0 0 auto; display: grid; align-items: end; grid-template-columns: 1fr 1fr; gap: 5.5rem; padding: .8rem 1.1rem 2.2rem; background: linear-gradient(#17120dcc, #17120d00); }
+.ridgefront-wall { font: 500 1rem/1.3 'Reem Kufi', var(--body); }
+.ridgefront-wall + .ridgefront-wall { text-align: right; }
+.ridgefront-bar { display: block; height: 10px; margin-top: .35rem; border-radius: 3px; background: #0c0907cc; overflow: hidden; }
+.ridgefront-bar i { display: block; height: 100%; background: #4f8fe8; transform-origin: 0 50%; transform: scaleX(var(--left, 1)); transition: transform 250ms ease-out; }
+.ridgefront-wall + .ridgefront-wall i { background: #e2573d; transform-origin: 100% 50%; }
+.ridgefront-pause { position: absolute; top: .7rem; left: 50%; display: grid; place-items: center; width: 46px; height: 46px; padding: 0; translate: -50% 0; border: 1px solid #f6e6c659; border-radius: 50%; background: #17120dcc; color: var(--sand); }
+.ridgefront-pause:hover { border-color: var(--brass); }
+.ridgefront-pause svg, .ridgefront-pad svg { width: 24px; height: 24px; fill: currentColor; }
+.ridgefront[data-paused='true'] .ridgefront-bars, .ridgefront:not([data-paused='true']) .ridgefront-go { display: none; }
+.ridgefront:not([data-state='playing']) :is(.ridgefront-walls, .ridgefront-pause) { visibility: hidden; }
+.ridgefront-call { position: absolute; top: 5rem; left: 50%; width: max-content; max-width: min(92%, 36rem); padding: .55rem 1.1rem; translate: -50% 0; border-radius: 8px; background: #17120de0; color: var(--sand); font-size: 1.05rem; line-height: 1.4; text-align: center; text-wrap: balance; pointer-events: none; }
+.ridgefront-call:empty { display: none; }
+
+/* A row of brass teeth, the trim the game puts round its own panels. */
+.ridgefront-band { position: relative; display: grid; border-top: 2px solid var(--brass); }
+.ridgefront-band::before { content: ''; position: absolute; inset: 0 0 auto; height: 7px; background: conic-gradient(from 135deg at 50% 0, var(--brass) 90deg, #0000 0) 50% 0 / 14px 7px repeat-x; }
+.ridgefront-page { grid-area: 1 / 1; display: grid; align-items: center; gap: 1rem clamp(1.25rem, 2.6vw, 2.25rem); padding: clamp(1.6rem, 2.4vw, 1.9rem) clamp(1.1rem, 2.2vw, 1.75rem) clamp(1.2rem, 2vw, 1.6rem); }
+html:not(.js) .ridgefront-band { height: 7px; }
+html:not(.js) .ridgefront-page { display: none; }
+.ridgefront-page[inert] { visibility: hidden; }
+.ridgefront-page:not([inert]) { animation: ridgefront-in 380ms var(--ease); }
+@keyframes ridgefront-in { from { opacity: 0; transform: translateY(8px); } }
+.ridgefront strong { font-family: 'Reem Kufi', var(--body); font-weight: 600; }
+
+.ridgefront-page[data-page='ready'] { grid-template-columns: minmax(0, 1fr) auto; }
+.ridgefront-maps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; min-width: 0; border: 0; }
+.ridgefront-maps legend { float: left; grid-column: 1 / -1; padding: 0; color: var(--dim); }
+.ridgefront-maps label { position: relative; display: grid; grid-template-columns: 38% minmax(0, 1fr); align-items: center; border-radius: 10px; background: var(--ink-2); overflow: hidden; cursor: pointer; }
+.ridgefront-maps input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.ridgefront-maps img { width: 100%; height: 100%; min-height: 84px; object-fit: cover; object-position: 46% 50%; }
+.ridgefront-maps span { padding: .6rem .9rem; color: var(--dim); font-size: .95rem; line-height: 1.35; }
+.ridgefront-maps strong { display: block; margin-bottom: .1rem; color: var(--sand); font-size: 1.1rem; line-height: 1.25; }
+.ridgefront-maps label::after { content: ''; position: absolute; inset: 0; border: 2px solid #f6e6c61f; border-radius: 10px; pointer-events: none; transition: border-color 160ms; }
+.ridgefront-maps label:hover::after { border-color: #f6e6c666; }
+.ridgefront-maps label:has(:checked)::after { border-color: var(--brass); }
+.ridgefront-maps label:has(:focus-visible) { outline: 3px solid var(--brass); outline-offset: 3px; }
+.ridgefront-begin { display: grid; justify-items: center; gap: .55rem; }
+.ridgefront-begin .button { min-width: 12.5rem; min-height: 54px; font-size: 1.05rem; }
+.ridgefront-begin p { color: var(--dim); font-size: .95rem; }
+
+.ridgefront-page[data-page='orders'] { grid-template-columns: auto minmax(0, 1fr) auto; }
+.ridgefront-gold { min-width: 4.4rem; color: var(--dim); line-height: 1.2; }
+.ridgefront-gold strong { display: block; color: var(--brass); font-size: 1.9rem; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.ridgefront-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; list-style: none; }
+.ridgefront-cards button { position: relative; display: grid; grid-template-columns: 74px minmax(0, 1fr); align-items: center; width: 100%; height: 100%; min-height: 96px; padding: .35rem .7rem .35rem .2rem; border: 2px solid #f6e6c61f; border-radius: 10px; background: var(--ink-2); color: inherit; text-align: left; transition: border-color 160ms, background-color 160ms; }
+.ridgefront-cards button:hover { border-color: var(--brass); }
+.ridgefront-cards button:active { background: #3a2d1e; }
+.ridgefront-cards img { width: 74px; height: 74px; }
+.ridgefront-cards strong { display: block; font-size: 1.08rem; line-height: 1.2; }
+.ridgefront-cards em { display: block; color: var(--dim); font-size: .875rem; font-style: normal; line-height: 1.3; }
+.ridgefront-cards b { color: var(--brass); font-size: .95rem; font-weight: 600; line-height: 1.4; }
+.ridgefront-cards i { font-style: normal; font-weight: 400; }
+.ridgefront-cards .is-dear img { filter: grayscale(1) brightness(.75); }
+.ridgefront-cards .is-dear b { color: #ef9079; }
+.ridgefront-cards small { position: absolute; top: -.6rem; left: -.4rem; min-width: 2rem; padding: .15rem .5rem; border-radius: 999px; background: var(--lapis); color: #fff; font-size: .95rem; font-weight: 600; line-height: 1.4; text-align: center; }
+.ridgefront-cards small[hidden] { display: none; }
+.ridgefront-cards small i { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ridgefront-short { display: none; }
+.ridgefront-orders { display: grid; grid-template-columns: 1fr 1fr; gap: .55rem; }
+.ridgefront-lead { grid-column: 1 / -1; }
+.ridgefront .button { border-color: #f6e6c659; background: #0000; color: var(--sand); }
+.ridgefront .button:hover { border-color: var(--sand); background: #f6e6c614; }
+.ridgefront .button-primary, .ridgefront .button-primary:hover { border-color: var(--brass); background: var(--brass); color: #231603; }
+.ridgefront .button-primary:hover { filter: brightness(1.07); }
+.ridgefront .button[aria-pressed='true'], .ridgefront .button[aria-pressed='true']:hover { border-color: #7ea2ee; background: var(--lapis); color: #fff; }
+.ridgefront .button[data-stance='attack'][aria-pressed='true'] { border-color: #ef8d78; background: #a83722; }
+
+.ridgefront-page[data-page='lead'] { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+.ridgefront-page[data-page='lead'] > :last-child { justify-self: end; }
+.ridgefront-hint strong, .ridgefront-result strong { display: block; color: var(--sand); font-size: 1.45rem; line-height: 1.25; }
+.ridgefront-hint, .ridgefront-result { color: var(--dim); text-wrap: balance; }
+.ridgefront-pad { display: flex; gap: .6rem; }
+.ridgefront-pad .button { min-width: 72px; min-height: 62px; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.ridgefront-pad .button-primary { min-width: 9.5rem; font-size: 1.1rem; }
+.ridgefront-touch { display: none; }
+@media (pointer: coarse) { .ridgefront-keys { display: none; } .ridgefront-touch { display: inline; } }
+.ridgefront-page[data-page='over'] { grid-template-columns: minmax(0, 1fr) auto; }
+.ridgefront-result strong { font-size: clamp(1.5rem, 2.4vw, 2.1rem); }
+
+@media (max-width: 1100px) {
+  .ridgefront-page[data-page='ready'] { grid-template-columns: 1fr; }
+  .ridgefront-begin { grid-template-columns: auto 1fr; justify-items: start; align-items: center; column-gap: 1.1rem; }
+  .ridgefront-page[data-page='orders'] { grid-template-columns: auto minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
+  .ridgefront-cards { grid-column: 1 / -1; grid-row: 1; height: 100%; }
+  .ridgefront-orders { grid-template-columns: repeat(3, auto); justify-content: end; }
+  .ridgefront-lead { grid-column: auto; }
+  .ridgefront-gold strong { display: inline; margin-right: .4rem; }
+}
+@media (max-width: 860px) {
+  .ridgefront-maps label { grid-template-columns: 1fr; }
+  .ridgefront-maps img { height: auto; min-height: 0; aspect-ratio: 420 / 202; }
+  .ridgefront-cards button { grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: center; padding: .3rem .25rem .55rem; text-align: center; }
+  .ridgefront-cards em { display: none; }
+  .ridgefront-cards img { width: min(100%, 104px); height: auto; }
+}
+@media (max-width: 700px) {
+  .ridgefront-field { height: clamp(250px, 100svh - 490px, 350px); }
+  .ridgefront-logo { height: 23%; top: 3.5%; }
+  .ridgefront-poster { object-position: 47% 50%; }
+  .ridgefront-walls { gap: 4rem; padding: .7rem .8rem 1.6rem; }
+  .ridgefront-wall { font-size: .9rem; }
+  .ridgefront-pause { top: .5rem; }
+  .ridgefront-call { top: 4.1rem; font-size: 1rem; }
+  .ridgefront-page { padding-inline: .8rem; }
+  .ridgefront-maps { grid-template-columns: 1fr; gap: .5rem; }
+  .ridgefront-maps label { grid-template-columns: 92px minmax(0, 1fr); }
+  .ridgefront-maps img { height: 100%; min-height: 64px; aspect-ratio: auto; }
+  .ridgefront-maps span { padding: .45rem .8rem; }
+  .ridgefront-begin { grid-template-columns: 1fr; justify-items: stretch; text-align: center; }
+  .ridgefront-page[data-page='orders'] { grid-template-rows: auto minmax(0, 11.5rem) auto; align-content: start; }
+  .ridgefront-gold { grid-column: 1 / -1; grid-row: 1; }
+  .ridgefront-cards { grid-row: 2; gap: .4rem; }
+  .ridgefront-long, .ridgefront-cards b i { display: none; }
+  .ridgefront-short { display: inline; }
+  .ridgefront-cards small { left: 50%; translate: -50% 0; }
+  .ridgefront-orders { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; justify-content: stretch; }
+  .ridgefront-lead { grid-column: 1 / -1; }
+  .ridgefront-page[data-page='lead'], .ridgefront-page[data-page='over'] { grid-template-columns: 1fr; align-content: center; text-align: center; }
+  .ridgefront-page[data-page='lead'] > :last-child { justify-self: center; }
+  .ridgefront-pad { display: grid; grid-template-columns: 1fr 1.7fr 1fr; }
+  .ridgefront-pad .button { min-width: 0; min-height: 72px; }
+  .ridgefront-page[data-page='over'] .actions { justify-content: center; }
+}
+@media (max-width: 360px) {
+  .ridgefront-field { height: clamp(210px, 100svh - 430px, 300px); }
+  .ridgefront-page[data-page='orders'] { grid-template-rows: auto minmax(0, 7.5rem) auto; }
+  .ridgefront-wall { line-height: 1.15; }
+  .ridgefront-call { top: 4.6rem; }
+  .ridgefront-cards strong { font-size: .95rem; }
+}
+
+/* A phone held sideways: the field on top, everything else in one row. */
+@media (min-width: 560px) and (max-height: 520px) {
+  .ridgefront-field { height: max(170px, 100svh - 222px); }
+  .ridgefront-walls { padding: .35rem .8rem 1rem; }
+  .ridgefront-pause { top: .3rem; }
+  .ridgefront-call { top: 3.4rem; padding-block: .3rem; font-size: .95rem; }
+  .ridgefront-page { gap: .6rem .8rem; padding: 1rem .8rem .7rem; }
+  .ridgefront-page[data-page='ready'] { grid-template-columns: minmax(0, 1fr) auto; }
+  .ridgefront-maps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ridgefront-maps label { grid-template-columns: 1fr; }
+  .ridgefront-maps img { display: none; }
+  .ridgefront-begin { grid-template-columns: auto; justify-items: center; }
+  .ridgefront-page[data-page='orders'] { grid-template: auto / auto minmax(0, 1fr) auto; align-content: center; }
+  .ridgefront-gold { grid-area: auto; min-width: 3.2rem; }
+  .ridgefront-gold strong { display: block; font-size: 1.5rem; }
+  .ridgefront-cards { grid-area: auto; gap: .4rem; }
+  .ridgefront-cards button { grid-template-columns: minmax(0, 1fr); justify-items: center; min-height: 0; padding: .1rem .2rem .3rem; text-align: center; }
+  .ridgefront-cards img { width: 48px; height: 48px; }
+  .ridgefront-cards strong { font-size: .95rem; }
+  .ridgefront-cards em, .ridgefront-cards b i, .ridgefront-long { display: none; }
+  .ridgefront-short { display: inline; }
+  .ridgefront-orders { grid-area: auto; grid-template-columns: auto auto; gap: .4rem; }
+  .ridgefront-orders .button { min-height: 44px; padding-inline: .9rem; }
+  .ridgefront-lead { grid-column: 1 / -1; }
+  .ridgefront-page[data-page='lead'] { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); text-align: left; }
+  .ridgefront-pad .button { min-height: 60px; }
+  .ridgefront-page[data-page='over'] { grid-template-columns: minmax(0, 1fr) auto; text-align: left; }
+}

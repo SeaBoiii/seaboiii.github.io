@@ -1,15 +1,90 @@
 ---
-interface Props { image: string; launch: string; eager?: boolean }
-const { image, launch, eager = false } = Astro.props;
+/* The first minutes of the game, word for word from its scenes p_pass and p_lift. */
+interface Props { alt: string; launch: string; eager?: boolean }
+const { alt, launch, eager = false } = Astro.props;
+const art = '/showcase-assets/crosswinds/';
+const loading = eager ? 'eager' : 'lazy';
+const cast = [
+  ['Dasha', 'Someone you met on a mountain'],
+  ['Kira', 'Your boss'],
+  ['Xin Yi', 'Your best friend'],
+  ['Suhaila', 'Someone you nearly married'],
+  ['Jannah', 'An old school friend'],
+];
+const answers = [
+  { id: 'spare', text: '“Nothing. That’s the trouble. I’ve a good life, with a spare of everything.”', look: 'surprised', felt: 'Dasha trusts you more', reply: 'She doesn’t laugh. “A spare of everything,” she repeats, trying it out. “Spare heart also?”' },
+  { id: 'email', text: '“My email.”', look: 'laugh', felt: 'Dasha feels closer to you', reply: 'She laughs properly, head back, and the wind takes it straight down the valley.' },
+  { id: 'first', text: '“You first.”', look: 'away', felt: 'Dasha feels closer to you', reply: '“Me? I run from one mailbox,” she says, and looks pleased when you don’t understand.' },
+];
 ---
-<div class="crosswinds-demo">
-  <img class="crosswinds-art" src={image} alt="Painted prologue scene: five relationships drifting through cloud above the mountains of Sapa" width="1280" height="512" loading={eager ? 'eager' : 'lazy'} decoding="async" />
-  <div class="crosswinds-box">
-    <p class="crosswinds-scene">Prologue: Memory Load</p>
-    <blockquote>Your phone is face-down, but you can feel the weight of it — five names pressing into one night. You try to sleep.</blockquote>
-    <details class="crosswinds-choice">
-      <summary>Let the memories come without trying to control the order.</summary>
-      <div><p class="crosswinds-scene">The Five Rooms</p><p>You don’t fall asleep. You drift.</p><p>Which room do you step into next?</p><a class="button button-primary" href={launch}>Continue in the game</a></div>
-    </details>
+<div class="crosswinds" data-crosswinds data-beat="cast">
+  <div class="crosswinds-picture">
+    <picture>
+      <source type="image/avif" media="(max-width: 700px)" srcset={art + 'cast-tall.avif'} width="1000" height="1077" />
+      <source type="image/avif" srcset={art + 'cast.avif'} />
+      <source media="(max-width: 700px)" srcset={art + 'cast-tall.webp'} width="1000" height="1077" />
+      <img src={art + 'cast.webp'} alt={alt} width="1760" height="795" loading={loading} decoding="async" />
+    </picture>
+    <template>
+    <div class="crosswinds-scene" aria-hidden="true">
+      <picture>
+        <source media="(max-width: 700px)" srcset={art + 'pass-tall.webp'} />
+        <img src={art + 'pass.webp'} alt="" width="1536" height="800" decoding="async" />
+      </picture>
+      <picture class="crosswinds-valley">
+        <source media="(max-width: 700px)" srcset={art + 'valley-tall.webp'} />
+        <img src={art + 'valley.webp'} alt="" width="1536" height="800" decoding="async" />
+      </picture>
+      <div class="crosswinds-mist"></div>
+      <div class="crosswinds-dasha">
+        <img src={art + 'dasha.webp'} alt="" width="1024" height="1050" decoding="async" />
+        <i class="crosswinds-face"></i><i class="crosswinds-blink"></i>
+      </div>
+    </div>
+    </template>
+    <p class="crosswinds-felt" role="status"></p>
+  </div>
+  <div class="crosswinds-band" aria-live="polite">
+    <div class="crosswinds-beat crosswinds-cast" data-page="cast">
+      <ul class="crosswinds-names">{cast.map(([name, role]) => <li><strong>{name}</strong>{role}</li>)}</ul>
+      <div class="crosswinds-start">
+        <p>Five messages. One week. No “or”.</p>
+        <button type="button" class="button button-primary" data-to="pass" data-needs-js>Play the opening</button>
+      </div>
+    </div>
+    <div class="crosswinds-beat" data-page="pass" inert>
+      <p class="crosswinds-place">The Pass<span>Ô Quý Hồ pass, Sapa</span><span>Last November</span></p>
+      <div class="crosswinds-line">
+        <p>The motorbike dies at two thousand metres, which is the sort of thing you’d have planned for, if you had planned any of this.</p>
+        <p><strong>Dasha</strong>“On a pass the wind has two sides. You cannot wait for it to stop. You choose a side, and you lean.”</p>
+      </div>
+      <div class="actions"><button type="button" class="button button-primary" data-to="question">Next</button></div>
+    </div>
+    <div class="crosswinds-beat" data-page="question" data-look="soft" inert>
+      <p class="crosswinds-place">The Pass<span>Ô Quý Hồ pass, Sapa</span><span>Last November</span></p>
+      <div class="crosswinds-line">
+        <p><strong>Dasha</strong>“So,” she says, as if it followed. “What are you running from?”</p>
+        <ol class="crosswinds-choices">{answers.map((answer, index) => <li><button type="button" data-to={answer.id}><b>{index + 1}</b><span>{answer.text}</span></button></li>)}</ol>
+      </div>
+    </div>
+    {answers.map(answer => <div class="crosswinds-beat" data-page={answer.id} data-look={answer.look} data-felt={answer.felt} inert>
+      <p class="crosswinds-place">The Pass<span>Ô Quý Hồ pass, Sapa</span><span>Last November</span></p>
+      <div class="crosswinds-line">
+        <p><strong>Dasha</strong>{answer.reply}</p>
+      </div>
+      <div class="actions"><button type="button" class="button button-primary" data-to="valley">Next</button></div>
+    </div>)}
+    <div class="crosswinds-beat" data-page="valley" data-look="warm" inert>
+      <p class="crosswinds-place">The Pass<span>Ô Quý Hồ pass, Sapa</span><span>Last November</span></p>
+      <div class="crosswinds-line">
+        <p>The fog lifts while you’re looking at your boots. All at once there’s a valley, with terraces cut into it like contour lines on a map, and a road you’d have sworn wasn’t there.</p>
+        <p><strong>Dasha</strong>“Look at that,” she says. “Every day it was there.”</p>
+      </div>
+      <div class="actions"><a class="button button-primary" href={launch}>Play the whole story</a><button type="button" class="button" data-to="cast">Start again</button></div>
+    </div>
   </div>
 </div>
+<script>
+  import { initializeCrosswinds } from '../scripts/crosswinds';
+  initializeCrosswinds();
+</script>

@@ -9,7 +9,7 @@ One dark room, two halves. The portfolio and the novel library share the same ba
 
 ## Portfolio
 
-Four projects, chosen because each can be tried in the page. Every section has something to do and says in plain words what Aleem did. Demos are small honest versions of the real thing and say so. Case studies are ordinary pages with the same demo at the top.
+Five projects, chosen because each can be tried in the page. Every section has something to do and says in plain words what Aleem did. Demos are small honest versions of the real thing and say so. Case studies are ordinary pages with the same demo at the top.
 
 The page scrolls one way. Only the chip section holds still, and only on large screens. Nothing waits for an animation, no text sits below readable contrast, and pausing motion leaves everything in its finished state.
 
