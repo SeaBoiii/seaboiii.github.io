@@ -38,6 +38,7 @@ function mount(root: HTMLElement) {
   const canvas = find<HTMLCanvasElement>('canvas');
   const call = find('.ridgefront-call');
   const start = find<HTMLButtonElement>('[data-start]');
+  const maps = find<HTMLFieldSetElement>('.ridgefront-maps');
   const pages = [...root.querySelectorAll<HTMLElement>('[data-page]')];
   const cards = [...root.querySelectorAll<HTMLButtonElement>('[data-train]')];
   const walls = { player: find('[data-wall=player]'), enemy: find('[data-wall=enemy]') };
@@ -105,7 +106,8 @@ function mount(root: HTMLElement) {
   async function begin() {
     if (state === 'loading') return;
     setState('loading');
-    start.disabled = true;
+    // From here on the battlefield is settled: its art is on the way.
+    maps.disabled = start.disabled = true;
     start.textContent = 'Raising the army…';
     try {
       engine = await loadEngine();
@@ -114,12 +116,12 @@ function mount(root: HTMLElement) {
       await Promise.all([renderer.ensure(battle.map, battle.faction), document.fonts.load('700 16px "Reem Kufi"')]);
     } catch {
       setState('ready');
-      start.disabled = false;
+      maps.disabled = start.disabled = false;
       start.textContent = 'Try again';
       say('The battle couldn’t load. Check your connection, then try again.');
       return;
     }
-    start.disabled = false;
+    maps.disabled = start.disabled = false;
     start.textContent = 'Take command';
     const calm = !motionEnabled();
     // Nothing gory, and no shaking when somebody has asked for less motion.
@@ -335,7 +337,12 @@ function mount(root: HTMLElement) {
 
   new IntersectionObserver(entries => { visible = entries.at(-1)!.isIntersecting; wake(); }, { threshold: .25 }).observe(find('.ridgefront-field'));
   document.addEventListener('visibilitychange', wake);
-  new ResizeObserver(() => { if (renderer && state !== 'ready') renderer.resize(); }).observe(canvas);
+  new ResizeObserver(() => {
+    if (!renderer || state === 'ready') return;
+    renderer.resize();
+    // Resizing wipes the picture. A battle that is standing still has to be drawn once more.
+    if (game && !frame) renderer.render(game, 0, {});
+  }).observe(canvas);
   onPause(() => { if (state === 'playing') setPaused(true); });
 
   // Browsers remember which battlefield was picked before a reload.

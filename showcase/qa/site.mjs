@@ -308,9 +308,55 @@ try {
       await small.page.locator('[data-start]').tap();
       await small.page.waitForFunction(() => window.battle?.time > .3);
       const seen = await small.page.evaluate(() => { const header = document.querySelector('.site-header').getBoundingClientRect().bottom; const field = document.querySelector('.ridgefront-field').getBoundingClientRect(), attack = document.querySelector('[data-stance=attack]').getBoundingClientRect(); return { above:Math.round(field.top-header),below:Math.round(innerHeight-attack.bottom) }; });
+      check(await small.page.evaluate(() => [...document.querySelectorAll('.ridgefront-stage canvas')].filter(canvas => !canvas.hidden).every(canvas => Math.abs(canvas.width/canvas.height-canvas.clientWidth/canvas.clientHeight) < .02)),`Soldiers are not squashed at ${width}×${height}`);
       check(seen.above >= -1 && seen.below >= 0,`The field and Attack are on screen together at ${width}×${height}`,seen);
       await small.context.close();
     }
+
+    // A phone turned on its side while the battle is paused, with and without WebGL to light the scene.
+    for(const lit of [true,false]) {
+      const turned = await newPage({ viewport:{ width:390,height:844 },hasTouch:true,isMobile:true },lit ? undefined : () => {
+        const original = HTMLCanvasElement.prototype.getContext;
+        HTMLCanvasElement.prototype.getContext = function(type,...rest) { return type.startsWith('webgl') ? null : original.call(this,type,...rest); };
+      });
+      await handle(turned.page);
+      await home(turned.page);
+      await reveal(turned.page,'.ridgefront',70);
+      await turned.page.locator('[data-start]').tap();
+      await turned.page.waitForFunction(() => window.battle?.time > .3);
+      await turned.page.locator('[data-pause]').tap();
+      // Every layer on show has to fit the field, and the ink underneath has to hold a drawing.
+      const picture = () => turned.page.evaluate(() => {
+        const layers = [...document.querySelectorAll('.ridgefront-stage canvas')].filter(canvas => !canvas.hidden);
+        const { data } = layers[0].getContext('2d').getImageData(0,0,layers[0].width,layers[0].height);
+        let painted = 0;
+        for(let index=3;index<data.length;index+=4) if(data[index]) painted++;
+        return { painted:painted/(data.length/4),fits:layers.every(canvas => Math.abs(canvas.width/canvas.height-canvas.clientWidth/canvas.clientHeight) < .02),layers:layers.length };
+      });
+      const upright = await picture(), stopped = await turned.page.evaluate(() => window.battle.time);
+      await turned.page.setViewportSize({ width:844,height:390 });
+      await turned.page.waitForTimeout(400);
+      const sideways = await picture();
+      check(sideways.fits && sideways.painted > upright.painted/2 && upright.painted > .02,'A paused battle is drawn again when the phone turns, '+(lit ? 'with' : 'without')+' WebGL',{ upright,sideways });
+      check(await turned.page.evaluate(() => window.battle.time) === stopped,'Drawing it again does not move the battle on, '+(lit ? 'with' : 'without')+' WebGL');
+      await turned.context.close();
+    }
+
+    // The battlefield is settled once its art starts loading.
+    const slow = await newPage();
+    await handle(slow.page);
+    const art = [];
+    await slow.page.route('**/ridgefront/assets/art/**',async route => { art.push(route.request().url().split('/art/')[1]); await new Promise(done => setTimeout(done,700)); await route.continue(); });
+    await home(slow.page);
+    await reveal(slow.page,'.ridgefront');
+    await slow.page.locator('[data-start]').click();
+    for(let i=0;i<50 && !art.length;i++) await slow.page.waitForTimeout(50);
+    await slow.page.evaluate(() => document.querySelector('[name=ridgefront-battle][value=snows]').click());
+    await slow.page.waitForFunction(() => window.battle?.time > .1);
+    const fought = await slow.page.evaluate(() => window.battle.map.art);
+    check(art.some(name => fought.endsWith(name)),'The battle that starts is the one whose art was loaded',{ fought,art });
+    check(await slow.page.evaluate(() => document.querySelector('[name=ridgefront-battle]:checked').value === document.querySelector('.ridgefront').dataset.battle && !document.querySelector('.ridgefront-maps').disabled),'The choice of battlefield matches, and opens again afterwards');
+    await slow.context.close();
 
     const broken = await newPage();
     await broken.page.route('**/ridgefront/engine.js',route => route.abort());
