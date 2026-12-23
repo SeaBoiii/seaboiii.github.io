@@ -1,0 +1,14 @@
+---
+import type { Project } from '../data/content';
+import ExposureDemo from './ExposureDemo.astro';
+import RoverDemo from './RoverDemo.astro';
+import SketchDemo from './SketchDemo.astro';
+import CrosswindsDemo from './CrosswindsDemo.astro';
+import '../styles/demos.css';
+interface Props { project: Project; eager?: boolean }
+const { project, eager = false } = Astro.props;
+---
+{project.slug === 'icm-buddy' && <ExposureDemo eager={eager}><slot /></ExposureDemo>}
+{project.slug === 'ai-rover' && <RoverDemo />}
+{project.slug === 'train-a-tiny-ai' && <SketchDemo />}
+{project.slug === 'crosswinds-in-sapa' && <CrosswindsDemo image={project.image} launch={project.links[0].href} eager={eager} />}

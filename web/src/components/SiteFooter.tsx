@@ -12,7 +12,7 @@ export default function SiteFooter() {
           <Link href="/novel/#new">New releases</Link>
           <Link href="/novel/#series">Series</Link>
           <Link href="/novel/#collection">All novels</Link>
-          <Link href="/">Portfolio</Link>
+          <a href="/">Portfolio</a>
         </nav>
         <p className="site-footer-note">Stories by Aleem Siddique. Reading progress is saved only on this device.</p>
       </div>

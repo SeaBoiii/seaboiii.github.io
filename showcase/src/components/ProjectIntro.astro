@@ -1,0 +1,21 @@
+---
+import type { Project } from '../data/content';
+interface Props { project: Project; mark?: boolean }
+const { project, mark = true } = Astro.props;
+const [primary] = project.links;
+---
+<header class="project-intro">
+  <div class="project-name">
+    {mark && <img class="project-mark" src={project.logo} alt="" width="96" height="96" loading="lazy" decoding="async" />}
+    <h3 id={project.slug + '-title'} style={`view-transition-name:title-${project.slug}`}>{project.title}</h3>
+    <p class="project-kind">{project.category}, {project.year.toLowerCase()}</p>
+  </div>
+  <div class="project-text">
+    <p class="project-summary">{project.summary}</p>
+    <p class="project-part">{project.contribution}</p>
+    <div class="actions">
+      <a class="button button-primary" href={`/work/${project.slug}/`} aria-label={`Read the ${project.title} case study`}>Case study</a>
+      <a class="button" href={primary.href}>{primary.label}</a>
+    </div>
+  </div>
+</header>

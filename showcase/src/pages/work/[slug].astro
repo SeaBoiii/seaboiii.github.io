@@ -1,22 +1,62 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import ProjectDetails from '../../components/ProjectDetails.astro';
-import { projects, experiments, type Project, type Experiment } from '../../data/content';
+import ProjectDemo from '../../components/ProjectDemo.astro';
+import { projects, library, caseStudies, novelCount, books, type Project } from '../../data/content';
+import '../../styles/assembly.css';
+import '../../styles/case.css';
 
+const scenes: Record<string, string> = { 'icm-buddy': 'night', 'ai-rover': 'field', 'train-a-tiny-ai': 'lesson', 'crosswinds-in-sapa': 'dusk', 'novels-library': 'library' };
 export function getStaticPaths() {
-  return [...projects, ...experiments].map(item => ({ params: { slug: item.slug }, props: { item } }));
+  return caseStudies.map(project => ({ params: { slug: project.slug }, props: { project } }));
 }
-interface Props { item: Project | Experiment }
-const { item } = Astro.props;
-const featured = 'sections' in item;
-const collection = featured ? projects : experiments;
-const next = collection[(collection.findIndex(entry => entry.slug === item.slug) + 1) % collection.length];
-const indexUrl = featured ? '/#project-index' : '/#experiments';
+interface Props { project: Project }
+const { project } = Astro.props;
+const position = caseStudies.findIndex(entry => entry.slug === project.slug);
+const next = caseStudies[(position + 1) % caseStudies.length];
+const isLibrary = project === library;
+const external = (href: string) => href.startsWith('http');
 ---
-<Layout title={item.title + ' — Aleem Siddique'} description={featured ? item.summary : item.description} image={item.image}>
-  <div class="case-study" aria-labelledby={'case-' + item.slug + '-title'}>
-    <a href={indexUrl} class="text-link case-back">← {featured ? 'Project index' : 'Experiments'}</a>
-    <ProjectDetails item={item} />
-    <nav class="next-project" aria-label="Next project"><div><p class="eyebrow">{featured ? 'Next case study' : 'Next experiment'}</p><a href={'/work/' + next.slug + '/'}>{next.title} <span aria-hidden="true">→</span></a></div><a href={indexUrl} class="text-link">{featured ? 'All projects' : 'All experiments'}</a></nav>
-  </div>
+<Layout title={project.title + ' — Aleem Siddique'} description={project.summary} image={project.image} scene={scenes[project.slug]}>
+  <article class="case" aria-labelledby="case-title">
+    <header class="case-header wrap">
+      <a class="text-link case-back" href={isLibrary ? '/#fiction' : '/#work'}>{isLibrary ? 'Back to fiction' : 'Back to projects'}</a>
+      <div class="case-title">
+        <img src={project.logo} alt="" width="132" height="132" />
+        <h1 id="case-title" style={`view-transition-name:title-${project.slug}`}>{project.title}</h1>
+      </div>
+      <p class="case-summary">{project.summary}</p>
+    </header>
+
+    <div class:list={['case-demo', 'case-demo-' + project.slug, { wrap: !['icm-buddy', 'crosswinds-in-sapa'].includes(project.slug) }]}>
+      {projects.includes(project)
+        ? <ProjectDemo project={project} eager />
+        : <a class="case-library" href="/novel/" aria-label={`Open the library of ${novelCount} novels`}>{books.map(book => <img src={book.image} alt="" width="640" height="960" />)}</a>}
+    </div>
+
+    <div class="case-body wrap">
+      <aside class="case-facts" aria-label="Project facts">
+        <dl>
+          <div><dt>Role</dt><dd>{project.role}</dd></div>
+          <div><dt>Context</dt><dd>{project.scope}</dd></div>
+          <div><dt>Year</dt><dd>{project.year}</dd></div>
+          <div><dt>Built with</dt><dd>{project.stack.join(', ')}</dd></div>
+        </dl>
+        <ul>{project.links.map(link => <li><a class="text-link" href={link.href} target={external(link.href) ? '_blank' : undefined} rel={external(link.href) ? 'noopener noreferrer' : undefined}>{link.label}</a></li>)}</ul>
+      </aside>
+      <div class="case-notes">
+        <p class="case-part">{project.contribution} {project.outcome}</p>
+        {project.slug === 'icm-buddy' && <figure class="case-photo"><img src="/showcase-assets/media/icm-photograph.webp" alt="The Old Supreme Court in Singapore, its structure and lights pulled into streaks by a moving lens" width="748" height="497" loading="lazy" /><figcaption>Singapore’s Old Supreme Court, photographed with ICM Buddy.</figcaption></figure>}
+        {project.sections.map((section, index) => <section aria-labelledby={'note-' + index}>
+          <h2 id={'note-' + index}>{section.heading}</h2>
+          {section.body.map(paragraph => <p>{paragraph}</p>)}
+          {project.slug === 'icm-buddy' && index === 1 && <figure class="case-photo"><img src={project.image} alt={project.alt} width="654" height="368" loading="lazy" /><figcaption>The prototype on a DSLR.</figcaption></figure>}
+        </section>)}
+        {['ai-rover', 'train-a-tiny-ai'].includes(project.slug) && <figure class="case-photo"><img src={project.image} alt={project.alt} width="1280" height="800" loading="lazy" /><figcaption>The full project. The demo above is a small version made for this page.</figcaption></figure>}
+      </div>
+    </div>
+
+    <nav class="case-next wrap" aria-label="Next project">
+      <a href={'/work/' + next.slug + '/'}><span>Next project</span><strong>{next.title}</strong><img src={next.logo} alt="" width="132" height="132" loading="lazy" /></a>
+    </nav>
+  </article>
 </Layout>

@@ -1,0 +1,49 @@
+---
+import { columns, rows, start, flag, crates } from '../scripts/rover-rules';
+const cells = Array.from({ length: columns * rows }, (_, index) => ({ x: index % columns, y: Math.floor(index / columns) }));
+const placed = new Set(crates);
+const rules = [
+  ['stop', 'the rover is on the flag', 'stop'],
+  ['turn-away', 'the way ahead is blocked', 'turn to an open side'],
+  ['turn-toward', 'the flag is off to one side', 'turn towards it'],
+  ['drive', 'none of these apply', 'drive forward'],
+];
+---
+<div class="rover-demo" data-rover style={`--columns:${columns};--rows:${rows}`}>
+  <div class="rover-board" role="group" aria-label={`Mission map, ${columns} columns by ${rows} rows. Select a cell to place or remove a crate. Arrow keys move between cells.`}>
+    {cells.map(({ x, y }) => {
+      const key = `${x},${y}`;
+      const isStart = x === start.x && y === start.y;
+      const isFlag = x === flag.x && y === flag.y;
+      return isStart || isFlag
+        ? <span class:list={['rover-cell', isFlag ? 'is-flag' : 'is-start']} data-cell={key} role="img" aria-label={isFlag ? 'Flag' : 'Rover start'}>
+            {isFlag && <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M13 34V7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M13 8c6-3 9 3 16 0v12c-7 3-10-3-16 0Z" fill="currentColor"/></svg>}
+          </span>
+        : <button type="button" class="rover-cell" data-cell={key} tabindex="-1" aria-pressed={placed.has(key) ? 'true' : 'false'} aria-label={`Crate at column ${x + 1}, row ${y + 1}`}></button>;
+    })}
+    <span class="rover-unit" aria-hidden="true">
+      <svg viewBox="0 0 100 100">
+        <path class="rover-beam" d="M70 50 L178 12 A114 114 0 0 1 178 88 Z"/>
+        <g class="rover-wheels"><rect x="16" y="14" width="20" height="12" rx="4"/><rect x="42" y="14" width="20" height="12" rx="4"/><rect x="66" y="16" width="18" height="12" rx="4"/><rect x="16" y="74" width="20" height="12" rx="4"/><rect x="42" y="74" width="20" height="12" rx="4"/><rect x="66" y="72" width="18" height="12" rx="4"/></g>
+        <rect class="rover-body" x="16" y="26" width="64" height="48" rx="9"/>
+        <path class="rover-panel" d="M23 33h26v34H23z M36 33v34 M23 50h26"/>
+        <circle class="rover-head" cx="66" cy="50" r="10"/><circle class="rover-eye" cx="69" cy="50" r="4.4"/>
+      </svg>
+    </span>
+  </div>
+  <div class="rover-side">
+    <ol class="rover-rules" aria-label="Rover rules, checked in order">
+      {rules.map(([rule, condition, action]) => <li data-rule={rule}><span>{rule === 'drive' ? 'Otherwise' : 'If ' + condition}</span><strong>{action}</strong></li>)}
+    </ol>
+    <div class="rover-controls" data-needs-js>
+      <button type="button" class="button button-primary" data-rover-run>Run mission</button>
+      <button type="button" class="button" data-rover-step>One step</button>
+      <button type="button" class="button button-quiet" data-rover-clear>Clear crates</button>
+    </div>
+    <p class="demo-status" data-rover-status role="status">Tap the map to place crates, then run the mission.</p>
+  </div>
+</div>
+<script>
+  import { initializeRover } from '../scripts/rover';
+  initializeRover();
+</script>

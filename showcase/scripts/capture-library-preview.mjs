@@ -10,21 +10,11 @@ const browser = await chromium.launch({ headless: true });
 try {
   const page = await browser.newPage({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 });
   await page.goto(base + '/novel/', { waitUntil: 'networkidle' });
-  await page.waitForSelector('[data-archive-state="ready"]');
   await page.evaluate(() => document.fonts.ready);
-  let last = '';
-  let settled = false;
-  for (let attempt = 0, stable = 0; attempt < 80; attempt++) {
-    const next = await page.locator('.library-archive-canvas').getAttribute('data-archive-frames');
-    stable = next === last ? stable + 1 : 0;
-    if (stable >= 3) { settled = true; break; }
-    last = next;
-    await page.waitForTimeout(150);
-  }
-  if (!settled) throw new Error('Library scene has not settled for capture');
+  await page.evaluate(() => Promise.all([...document.images].filter(image => image.getBoundingClientRect().top < innerHeight).map(image => image.decode().catch(() => {}))));
   const screenshot = await page.screenshot();
   await sharp(screenshot).webp({ quality: 90 }).toFile(output);
-  console.log('Updated novels-archive.webp from the current 3D library at ' + base + '/novel/');
+  console.log('Updated novels-archive.webp from the current library at ' + base + '/novel/');
 } finally {
   await browser.close();
 }

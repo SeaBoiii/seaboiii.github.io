@@ -1,0 +1,45 @@
+/* Three objects, each cut into three parts on one sprite sheet. The box is the
+   size of the largest part; the others are placed relative to it and travel by
+   `--open`. Percentages in translate() refer to the part itself. */
+@property --open { syntax: '<number>'; inherits: true; initial-value: 0; }
+
+.assembly { --open: 0; position: relative; isolation: isolate; display: block; aspect-ratio: 1; }
+.assembly::before {
+  content: ''; position: absolute; z-index: -1; left: 2%; right: -8%; bottom: 5%; height: 20%;
+  background: radial-gradient(ellipse closest-side, #000c, #0006 55%, transparent);
+}
+.part {
+  --x: 0%; --y: 0%; --turn: 0deg; --roll: 0deg; --lean: 0deg; --narrow: 0;
+  position: absolute; left: var(--cx, 50%); top: var(--cy, 50%); width: var(--w, 100%); aspect-ratio: 1; overflow: hidden;
+  transform: translate(-50%, -50%) translate(calc(var(--open) * var(--x)), calc(var(--open) * var(--y)))
+    perspective(1100px) rotateY(calc(var(--open) * var(--turn))) rotate(calc(var(--lean) + var(--open) * var(--roll)))
+    scaleX(calc(1 - (1 - var(--open)) * var(--narrow)));
+}
+.part img { display: block; width: 300%; max-width: none; height: 100%; user-select: none; }
+.part[data-part='1'] { z-index: 2; }
+.part[data-part='2'] { z-index: 3; }
+.part[data-part='1'] img { transform: translateX(-33.3333%); }
+.part[data-part='2'] img { transform: translateX(-66.6667%); }
+
+/* Camera. Measured on the artwork: the mount ring is centred at 61%/57.5% of the
+   body and the barrel's rear rim at 18%/50% of its own tile. The barrel is
+   scaled to the ring, seated on its near edge, and leans 3 degrees so that its
+   axis is square to the body. The glass fills the barrel's front ring. */
+.assembly-camera::after {
+  content: ''; position: absolute; z-index: 1; left: 34%; top: 27%; width: 60%; height: 62%; border-radius: 50%; opacity: calc(1 - var(--open) * 1.6);
+  background: radial-gradient(closest-side, #000d 60%, #0007 80%, transparent);
+}
+.assembly-camera [data-part='0'] { --x: -7%; }
+.assembly-camera [data-part='1'] { --w: 61%; --cx: 73.1%; --cy: 58.7%; --lean: 3deg; --x: 32%; --y: 1.7%; }
+.assembly-camera [data-part='2'] { --w: 44.7%; --cx: 89.7%; --cy: 62.1%; --lean: 3deg; --x: 104%; --y: 5.4%; --narrow: .23; }
+
+/* Chip. The lid is smaller than the substrate, so its border shows all round. */
+.assembly-chip::before { left: 8%; right: 4%; bottom: 3%; height: 34%; }
+.assembly-chip [data-part='0'] { --y: 30%; }
+.assembly-chip [data-part='1'] { --w: 80%; --cy: 46.5%; }
+.assembly-chip [data-part='2'] { --w: 85%; --cy: 43.5%; --y: -38%; }
+
+.assembly-novel::before { left: 6%; right: -4%; bottom: -3%; height: 14%; }
+.assembly-novel [data-part='0'] { --x: 6%; --roll: 3deg; }
+.assembly-novel [data-part='1'] { --w: 94%; --cy: 46.6%; --x: 1%; --turn: -22deg; --roll: -5deg; }
+.assembly-novel [data-part='2'] { --w: 98%; --cx: 48%; --cy: 46.6%; --x: -12%; --turn: -62deg; --roll: -7deg; transform-origin: 17% 50%; }

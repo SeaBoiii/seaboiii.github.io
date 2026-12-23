@@ -1,21 +1,23 @@
 ---
 import '../styles/global.css';
-interface Props { title: string; description: string; image?: string }
-const { title, description, image = '/showcase-assets/media/social-card.jpg' } = Astro.props;
+import displayFont from '@fontsource-variable/mona-sans/files/mona-sans-latin-wdth-normal.woff2?url';
+interface Props { title: string; description: string; image?: string; scene?: string }
+const { title, description, image = '/showcase-assets/media/social-card.jpg', scene = 'studio' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const home = Astro.url.pathname === '/';
-const anchor = (id: string) => `${home ? '' : '/'}#${id}`;
+const nav = [['experience', 'AMD'], ['work', 'Projects'], ['fiction', 'Fiction'], ['about', 'About']];
 ---
 <!doctype html>
-<html lang="en" data-cinematic="off" data-page={home ? 'home' : 'case'}>
+<html lang="en" data-scene={scene} data-page={home ? 'home' : 'case'}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#131a1f" />
+    <meta name="theme-color" content="#0c0e13" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -23,38 +25,58 @@ const anchor = (id: string) => `${home ? '' : '/'}#${id}`;
     <meta property="og:image" content={new URL(image, Astro.site)} />
     <meta name="twitter:card" content="summary_large_image" />
     <script is:inline>
-      document.documentElement.classList.add('js');
-      try {
-        const saved = localStorage.getItem('fieldbook-motion');
-        document.documentElement.dataset.motion = saved === 'off' || (saved !== 'on' && matchMedia('(prefers-reduced-motion: reduce)').matches) ? 'off' : 'on';
-      } catch { document.documentElement.dataset.motion = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : 'on'; }
-      document.documentElement.dataset.cinematic = document.documentElement.dataset.motion === 'on' && matchMedia('(min-width: 1024px) and (min-height: 700px) and (hover: hover) and (pointer: fine)').matches ? 'on' : 'off';
+      (() => {
+        const root = document.documentElement;
+        let saved = null;
+        try { saved = localStorage.getItem('fieldbook-motion'); } catch {}
+        const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        root.classList.add('js');
+        // The motion button also covers the fade between pages. A skipped or interrupted
+        // fade rejects its promise, which is expected and needs no report.
+        for (const name of ['pageswap', 'pagereveal']) addEventListener(name, ({ viewTransition }) => {
+          if (!viewTransition) return;
+          for (const step of ['ready', 'finished', 'updateCallbackDone']) viewTransition[step].catch(() => {});
+          if (root.dataset.motion === 'off') viewTransition.skipTransition();
+        });
+        root.dataset.motion = saved === 'off' || (saved !== 'on' && reduced) ? 'off' : 'on';
+      })();
     </script>
   </head>
   <body>
+    <div class="room" aria-hidden="true"></div>
     <a href="#main" class="skip-link">Skip to content</a>
     <header class="site-header">
-      <a class="wordmark" href="/" aria-label="Aleem Siddique, home">
-        <span>Aleem Siddique</span>
-      </a>
-      <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu <span aria-hidden="true">+</span></button>
-      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
-        <a href={anchor('project-index')} aria-current={home ? undefined : 'location'}>Projects</a>
-        <a href={anchor('experience')}>Experience</a>
-        <a href={anchor('writing')}>Writing</a>
-        <a href={anchor('contact')}>Contact</a>
-      </nav>
-      <button class="motion-toggle" data-motion-toggle aria-pressed="false"><span>Pause motion</span></button>
+      <div class="site-header-inner">
+        <a class="site-brand" href="/" aria-label="Aleem Siddique, portfolio home">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="currentColor" opacity=".14"/><circle cx="16" cy="16" r="8.6" stroke="currentColor" stroke-width="1.6"/><circle cx="16" cy="16" r="4" stroke="currentColor" stroke-width="1.6"/><path d="M13.6 12.6a4.2 4.2 0 0 1 2.4-.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".6"/></svg>
+          <span>Aleem Siddique</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+          {nav.map(([id, label]) => <a href={`${home ? '' : '/'}#${id}`} data-nav={id}>{label}</a>)}
+        </nav>
+        <div class="site-header-tools">
+          <a class="button button-small" href="/novel/">Novel library</a>
+          <button type="button" class="icon-button" data-motion-toggle aria-pressed="false" aria-label="Pause motion" title="Pause motion">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="icon-pause" d="M9 6v12M15 6v12"/><path class="icon-play" d="M8 5.5v13l10-6.5Z"/></svg>
+          </button>
+        </div>
+      </div>
     </header>
     <main id="main"><slot /></main>
-    <footer class="site-footer wrap">
-      <span>Aleem Siddique · Singapore</span>
-      <a href="https://github.com/SeaBoiii/seaboiii.github.io" target="_blank" rel="noopener noreferrer">Website source</a>
-      <span>© {new Date().getFullYear()}</span>
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <p>Aleem Siddique, Singapore</p>
+        <nav aria-label="Footer">
+          <a href="/novel/">Novel library</a>
+          <a href="https://www.linkedin.com/in/a1e3m/">LinkedIn</a>
+          <a href="https://github.com/SeaBoiii">GitHub</a>
+          <a href="https://github.com/SeaBoiii/seaboiii.github.io">Website source</a>
+        </nav>
+      </div>
     </footer>
     <script>
-      import { initializeExperience } from '../scripts/experience';
-      initializeExperience();
+      import { initializeStage } from '../scripts/stage';
+      initializeStage();
     </script>
   </body>
 </html>
