@@ -1,12 +1,10 @@
 # Aleem Siddique’s portfolio
 
-Personal engineering portfolio, fiction library and browser experiments, published through GitHub Pages. The current `revamp/aleem-facets` comparison adds a Higgsfield-authored fractured specimen. The novel library features different books and a different series every day, and lists the newest novels first. See [changes.md](changes.md) for design decisions, provenance and review evidence.
+Personal engineering portfolio and fiction library, published through GitHub Pages. The homepage shows four selected projects that can be tried in the page, the work at AMD, and the novels. The library features different books every day and lists the newest first.
 
-The `revamp/cinematic-dark` branch adds a cinematic dark portfolio in [`showcase/`](showcase/README.md): a three-world 3D journey, native scroll chapters, six on-page project stories, twelve project identities, popout details, AMD experience and fiction. The earlier light fieldbook is preserved at commit `7f497cf4` in its own worktree. The original root `index.html` remains available for comparison. The existing novel reader and standalone pages are assembled alongside the new homepage.
+The two halves are separate builds that share one look: the portfolio is an Astro site in [`showcase/`](showcase/README.md), the library and reader a Next.js export in [`web/`](web/README.md). [.21st/DESIGN.md](.21st/DESIGN.md) describes the design, and [changes.md](changes.md) records why it changed. The original root `index.html` remains in the repository for comparison.
 
 ## Run the portfolio
-
-This branch starts from the latest remote main and integrates the approved novel library and authoring studio before adding the shared 3D direction. It uses **4176** for the combined portfolio and archive. Earlier designs remain in their existing branches and worktrees.
 
 Use **Node.js 24**. Run these commands from the repository root:
 
@@ -27,7 +25,7 @@ For portfolio development alone, run `npm --prefix showcase run dev`. Astro’s 
 
 | Location | Purpose |
 | --- | --- |
-| `showcase/` | Astro portfolio, isolated React/Three.js interactions, case studies and new media |
+| `showcase/` | Astro portfolio, in-page demos, case studies and media |
 | `web/` | Next.js static-export novel library and chapter reader |
 | `novel/` | Markdown stories, chapter metadata and legacy indexes |
 | `index.html` | Original portfolio homepage, retained for comparison |
@@ -35,11 +33,11 @@ For portfolio development alone, run `npm --prefix showcase run dev`. Astro’s 
 | `tools/` | Novel authoring, metadata and image utilities |
 | `.github/workflows/` | Build, comparison artifacts and deployment automation |
 
-The build combines the existing 875-page reader export with the new portfolio. The Astro homepage overlays the reader’s root entrypoint; the `/novel/` routes, reading settings, bookmarks and alternate endings remain available.
+The build combines the reader export with the portfolio. The Astro homepage overlays the reader’s root entrypoint, so links from the library to the portfolio must be plain `<a>` elements rather than Next.js links.
 
 ## Deployment and comparison
 
-The workflow builds `main`, `revamp/**` branches and pull requests targeting `main`. Comparison builds upload a **`portfolio-comparison`** artifact containing `showcase/site-dist/`. Only `main` uploads and deploys a GitHub Pages artifact. Working on the revamp branch does not automatically publish the redesign live.
+The workflow builds `main`, `revamp/**` branches and pull requests targeting `main`. Comparison builds upload a **`portfolio-comparison`** artifact containing `showcase/site-dist/`. Only `main` uploads and deploys a GitHub Pages artifact. Other branches never publish.
 
 Asset sources, generation prompts and estimated provider costs are documented in [`showcase/ASSETS.md`](showcase/ASSETS.md). The current paid media estimate is **about US$0.83**, within the **SGD$28 Gemini cap** and **US$30 combined asset cap**. Credentials are used only during offline generation and are absent from the website.
 

@@ -1,3 +1,19 @@
+# Changes
+
+## One room, four projects — December 2026
+
+**Why.** The homepage listed twelve projects, most of them twice, and showed the novels three times. Six stories sat in a sideways rail that clipped its text, each panel had its own colours, and details opened in pop-ups. It was 18,000 pixels tall on a desktop.
+
+**Selection.** ICM Buddy, AI Rover Challenge, Train a Tiny AI and Crosswinds in Sapa stay. Each does something a visitor can try in the page. The novels are their own chapter, and their library keeps a case study. Classility, Potionality, Chip Challenge, silicon·self, Age of War, Nizam and Tetris left the showcase; the projects themselves are untouched, and their old addresses lead to the selection.
+
+**Experience.** The portfolio took on the library’s palette, header and buttons, and one lamp changes colour from section to section. The chip, camera and book open the page, act as its navigation and return in their own sections. Screenshots and recordings gave way to working demos: a long exposure drawn live, a rover that names the rule it follows, a classifier that learns a star, the first choice of the story and the first line of three novels.
+
+**Camera.** Closed, the lens hung low and to the right of its mount and left the ring bare. The parts are now placed from measurements of the artwork: the barrel sits on the ring, leans with the body, and the glass fills its opening. A browser check guards the fit.
+
+**Library.** “Portfolio” used to open an empty “Opening the library…” page, because Next.js looked for the homepage inside its own build. It is now an ordinary link, visible on every screen size. Titles no longer lose their descenders.
+
+**Retired code.** The project rail, dialogs, scroll chapters, study player and their styles are gone, and so is the script that captured them. The notes below describe those earlier revisions.
+
 # Rough edges. Precise work.
 
 This revision translates Aleem's brief — a rough exterior with a polished interior — into a shared visual language for his portfolio and novel collection. The purpose of the motion is to reveal the person and the work, while keeping the work itself easy to explore.

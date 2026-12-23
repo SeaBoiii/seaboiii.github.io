@@ -16,53 +16,32 @@ export interface Project {
   slug: string;
   title: string;
   category: string;
-  discipline: 'Engineering' | 'Interactive' | 'Stories';
   summary: string;
   year: string;
   image: string;
   alt: string;
   logo: string;
-  accent: string;
-  featured: boolean;
   role: string;
   scope: string;
-  independent: boolean;
   stack: string[];
   contribution: string;
   outcome: string;
   links: ContentLink[];
   sections: ProjectSection[];
-  previewCaption: string;
-}
-
-export interface Experiment {
-  slug: string;
-  title: string;
-  category: 'Interfaces' | 'Games' | 'Learning';
-  description: string;
-  href: string;
-  code: string;
-  logo: string;
-  accent: string;
-  image?: string;
 }
 
 export interface Book {
   slug: string;
   title: string;
   genre: string;
-  description: string;
+  opening: string;
   href: string;
+  firstChapter: string;
   image: string;
-  alt: string;
-  chapterCount: number;
-  status: string;
 }
 
 export const profile = {
   name: 'Aleem Siddique',
-  role: 'Product development engineer. Builder. Writer.',
-  intro: 'I bring products to life, make complex systems tangible, and find stories in the spaces between.',
   email: 'seaboiiigamer@gmail.com',
   github: 'https://github.com/SeaBoiii',
   linkedin: 'https://www.linkedin.com/in/a1e3m/',
@@ -77,16 +56,10 @@ export const career = {
   summary: 'My team brings semi-custom processors into production for game consoles and handheld devices.',
   quality: 'I developed machine-learning methods that helped my team improve silicon quality while maintaining manufacturing yield and keeping test time steady.',
   products: ['Xbox', 'Steam Deck', 'PlayStation 5', 'PlayStation 5 Pro'],
-  achievements: [
-    'Work on product bring-up across semi-custom silicon, helping new products move toward dependable production.',
-    'Contribute to quality and yield improvement with my team. We have found ways to improve both together, challenging a trade-off that often pulls them in opposite directions.',
-    'Translate engineering work into an internally published technical paper and share it with colleagues at the Asia Technological Showcase.',
-  ],
   recognition: {
     year: '2024',
     title: '2nd place',
     event: 'Asia Technological Showcase',
-    detail: 'Recognition for my internally published technical paper at AMD’s annual Asia Technological Showcase.',
   },
 };
 
@@ -94,22 +67,17 @@ export const projects: Project[] = [
   {
     slug: 'icm-buddy',
     title: 'ICM Buddy',
-    category: 'Embedded systems / Photography',
-    discipline: 'Engineering',
-    summary: 'Precise mechanics. Unexpected photographs. A camera-lens controller that makes creative movement repeatable.',
+    category: 'Hardware and photography',
+    summary: 'A camera attachment that turns the focus and zoom rings with motors during a long exposure, so a photographer can repeat a movement exactly.',
     year: '2022',
     image: '/showcase-assets/media/icm-prototype.webp',
     alt: 'The ICM Buddy prototype attached to a DSLR, with stepper motors controlling the lens rings',
     logo: '/showcase-assets/logos/icm-buddy.webp',
-    accent: '#A99CFF',
-    featured: true,
     role: 'Hardware, firmware and interaction design',
     scope: 'University final-year project',
-    independent: true,
     stack: ['C++', 'Arduino Nano', 'AccelStepper', 'TFT / EEPROM', 'Electronics'],
-    contribution: 'Designed and implemented the hardware and firmware prototype, including calibration, lens movement sequences and on-device controls.',
+    contribution: 'I designed and built the hardware and firmware, including lens calibration, movement sequences and the on-device controls.',
     outcome: 'ICM Buddy moves the focus and zoom rings during a long exposure so a photographer can repeat the same movement.',
-    previewCaption: 'Compare the working prototype with a photograph made using its programmed lens movement.',
     links: [
       { label: 'View source', href: 'https://github.com/SeaBoiii/FYP' },
       { label: 'Read project report', href: 'https://github.com/SeaBoiii/FYP/blob/main/.documents/ICM_Buddy_Final_Report.pdf' },
@@ -147,75 +115,19 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: 'train-a-tiny-ai',
-    title: 'Train a Tiny AI',
-    category: 'Browser AI / Learning',
-    discipline: 'Engineering',
-    summary: 'Draw it. Teach it. Test it. An approachable AI lesson that puts learning directly in your hands.',
-    year: '2026',
-    image: '/showcase-assets/media/tiny-ai.webp',
-    alt: 'Train a Tiny AI interface with a drawing canvas, labelled examples and live prediction controls',
-    logo: '/showcase-assets/logos/train-a-tiny-ai.webp',
-    accent: '#66D5FF',
-    featured: true,
-    role: 'Interactive workflow and local inference',
-    scope: 'Independent STEM learning project',
-    independent: true,
-    stack: ['React', 'TypeScript', 'ONNX Runtime Web', 'WebNN / WebGPU', 'Python'],
-    contribution: 'Built the drawing, teaching and prediction flow, integrated local ONNX inference, and packaged the runtime for offline use.',
-    outcome: 'Learners can train a classifier in their browser, test a new example and see which class it predicts.',
-    previewCaption: 'Mix a test colour, then teach a third example to see how nearest-neighbour classification changes.',
-    links: [{ label: 'View source', href: 'https://github.com/SeaBoiii/amd_trainatinyai' }],
-    sections: [
-      {
-        heading: 'Let people teach the model themselves.',
-        body: [
-          'Machine learning is easier to understand when a learner can change the examples and see the effect. I built Train a Tiny AI for a STEM-booth setting, where visitors draw shapes or symbols, label their examples and test new drawings.',
-          'The app is designed to run offline after a one-time installation. That makes the lesson practical in a booth setting and keeps its central interaction independent of a cloud service.',
-        ],
-      },
-      {
-        heading: 'Two pathways, two different lessons.',
-        body: [
-          'The teachable pathway uses a small nearest-neighbour classifier built from the visitor’s drawings. A separate pretrained ONNX Shape Sorter recognises circles, triangles, squares and stars. The first makes training tangible; the second introduces how an existing model can run on available hardware.',
-          'My work connects the canvas, examples and predictions into a clear learning flow. I also integrated ONNX Runtime Web and the locally packaged model and runtime files, so inference does not require a CDN.',
-        ],
-      },
-      {
-        heading: 'Detect capability, then use it.',
-        body: [
-          'Accelerator availability depends on the browser, hardware and runtime. The application attempts available WebNN and WebGPU backends, verifies a usable session, and falls back to the CPU when acceleration cannot run.',
-          'The active backend is shown in the interface. The model running on an accelerator is the pretrained Shape Sorter; the visitor-trained classifier is a separate pathway. Making that distinction explicit keeps the demonstration understandable.',
-        ],
-      },
-      {
-        heading: 'A small interface for a big idea.',
-        body: [
-          'The result is a local drawing-and-prediction experience with a reproducible offline setup and a Python tool for regenerating the shape model. Learners can compare examples and predictions rather than simply watching a prepared animation.',
-          'This is an independent public learning project with an AMD theme. It illustrates machine-learning concepts and browser inference; it is separate from my semiconductor product development work.',
-        ],
-      },
-    ],
-  },
-  {
     slug: 'ai-rover',
     title: 'AI Rover Challenge',
-    category: 'Simulation / Robotics',
-    discipline: 'Engineering',
-    summary: 'A virtual rover, a teachable classifier, and a clear view of why the machine made its next move.',
+    category: 'Robotics simulator',
+    summary: 'A browser simulator where students give a rover sensors, rules and a small classifier, then watch which rule made it move, turn or stop.',
     year: '2026',
     image: '/showcase-assets/media/rover.webp',
     alt: 'AI Rover Challenge mission simulator with a rover map, telemetry and ordered control rules',
     logo: '/showcase-assets/logos/ai-rover.webp',
-    accent: '#FFC36D',
-    featured: true,
     role: 'Simulation, learning tools and interfaces',
     scope: 'Independent STEM learning project',
-    independent: true,
     stack: ['React', 'TypeScript', 'Phaser', 'Zustand', 'Vitest / Playwright'],
-    contribution: 'Built the virtual rover workflow and interfaces for configuring components, teaching a classifier, programming rules and inspecting decisions.',
+    contribution: 'I built the simulator, the five missions, and the tools for choosing components, teaching the classifier and writing rules.',
     outcome: 'Students can step through five browser missions and see which rule made their rover move, turn or stop.',
-    previewCaption: 'Step through a sample obstacle-avoidance route and inspect the decision at each turn.',
     links: [
       { label: 'Try the challenge', href: 'https://seaboiii.github.io/amd_robotics/' },
       { label: 'View source', href: 'https://github.com/SeaBoiii/amd_robotics' },
@@ -252,109 +164,47 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: 'classility',
-    title: 'Classility',
-    category: 'Interaction design / Identity',
-    discipline: 'Interactive',
-    summary: 'A personality quiz that becomes a fantasy character, with an illustrated card worth keeping.',
+    slug: 'train-a-tiny-ai',
+    title: 'Train a Tiny AI',
+    category: 'Machine learning in the browser',
+    summary: 'A hands-on lesson where visitors draw a few examples, label them, and test what the model learned. Once installed, it runs without a connection.',
     year: '2026',
-    image: '/showcase-assets/media/classility.webp',
-    alt: 'Classility’s fantasy-styled interface and illustrated RPG class result',
-    logo: '/showcase-assets/logos/classility.webp',
-    accent: '#9ED1FF',
-    featured: true,
-    role: 'Quiz logic, visual experience and card export',
-    scope: 'Independent web project',
-    independent: true,
-    stack: ['React', 'TypeScript', 'Vite', 'React Router', 'html-to-image'],
-    contribution: 'Built the question flow, weighted scoring and conditional class matching, result presentation and downloadable card experience.',
-    outcome: 'The quiz turns twenty answers into an illustrated, downloadable card for one of twenty fantasy archetypes.',
-    previewCaption: 'Inspect an original result card and see how the quiz matches answers to an archetype.',
-    links: [
-      { label: 'Discover your class', href: 'https://seaboiii.github.io/classility/' },
-      { label: 'View source', href: 'https://github.com/SeaBoiii/classility' },
-    ],
+    image: '/showcase-assets/media/tiny-ai.webp',
+    alt: 'Train a Tiny AI interface with a drawing canvas, labelled examples and live prediction controls',
+    logo: '/showcase-assets/logos/train-a-tiny-ai.webp',
+    role: 'Interactive workflow and local inference',
+    scope: 'Independent STEM learning project',
+    stack: ['React', 'TypeScript', 'ONNX Runtime Web', 'WebNN / WebGPU', 'Python'],
+    contribution: 'I built the drawing, teaching and prediction flow, integrated the ONNX model, and packaged the model and runtime so nothing depends on a server.',
+    outcome: 'Learners can train a classifier in their browser, test a new example and see which class it predicts.',
+    links: [{ label: 'View source', href: 'https://github.com/SeaBoiii/amd_trainatinyai' }],
     sections: [
       {
-        heading: 'Turn a result into a character.',
+        heading: 'Let people teach the model themselves.',
         body: [
-          'Classility takes a familiar personality-quiz structure and gives it a fantasy vocabulary. Twenty questions map choices to RPG archetypes such as Paladin, Druid and Spellblade. The experience is playful: a way to explore identity, rather than a clinical assessment.',
-          'A result includes more than a class name. Lore, personality traits, a party role and a growth quest make each archetype feel like a character someone might want to inhabit.',
+          'Machine learning is easier to understand when a learner can change the examples and see the effect. I built Train a Tiny AI for a STEM-booth setting, where visitors draw shapes or symbols, label their examples and test new drawings.',
+          'The app is designed to run offline after a one-time installation. That makes the lesson practical in a booth setting and keeps its central interaction independent of a cloud service.',
         ],
       },
       {
-        heading: 'Consistent logic beneath the atmosphere.',
+        heading: 'Two pathways, two different lessons.',
         body: [
-          'Answers contribute weighted scores across six dimensions: Power, Faith, Arcana, Nature, Guard and Tactics. Conditional rules then select a class, with priorities handling overlapping matches. The same answers produce the same result.',
-          'My contribution covers the quiz flow, scoring and result presentation. Data defines questions, dimensions and archetypes, keeping the content separate from the interface and making matching behaviour inspectable.',
+          'The teachable pathway uses a small nearest-neighbour classifier built from the visitor’s drawings. A separate pretrained ONNX Shape Sorter recognises circles, triangles, squares and stars. The first makes training tangible; the second introduces how an existing model can run on available hardware.',
+          'My work connects the canvas, examples and predictions into a clear learning flow. I also integrated ONNX Runtime Web and the locally packaged model and runtime files, so inference does not require a CDN.',
         ],
       },
       {
-        heading: 'The result has a life beyond the quiz.',
+        heading: 'Detect capability, then use it.',
         body: [
-          'Illustrated cards combine a class sprite, equipment and party-role crest into a downloadable PNG. A dedicated card renderer also supports repeatable exports, while protected result routes avoid presenting an incomplete quiz as a finished profile.',
-          'Hash-based routing keeps the experience compatible with static GitHub Pages hosting. The mobile layout carries the same question and result flow onto a smaller screen.',
+          'Accelerator availability depends on the browser, hardware and runtime. The application attempts available WebNN and WebGPU backends, verifies a usable session, and falls back to the CPU when acceleration cannot run.',
+          'The active backend is shown in the interface. The model running on an accelerator is the pretrained Shape Sorter; the visitor-trained classifier is a separate pathway. Making that distinction explicit keeps the demonstration understandable.',
         ],
       },
       {
-        heading: 'A complete, shareable experience.',
+        heading: 'A small interface for a big idea.',
         body: [
-          'The live project offers twenty archetypes, a card gallery and a reference for its scoring dimensions. Its source also includes tools for examining whether classes can be reached and how results are distributed.',
-          'Classility demonstrates how I connect deterministic behaviour with an expressive interface: the underlying system stays consistent while the result feels personal.',
-        ],
-      },
-    ],
-  },
-  {
-    slug: 'novels-library',
-    title: 'Novels Library',
-    category: 'Content systems / Writing',
-    discipline: 'Stories',
-    summary: 'An expanding collection of fictional worlds, with a reading experience designed to let the story take over.',
-    year: 'Ongoing',
-    image: '/showcase-assets/media/novels-archive.webp',
-    alt: 'The current dark novel library with its three-dimensional collection of Aleem’s actual book covers',
-    previewCaption: 'Choose a cover to enter the story, or open the library to browse the full catalogue.',
-    logo: '/showcase-assets/logos/novels-library.webp',
-    accent: '#EDD3A1',
-    featured: true,
-    role: 'Writing, content workflow and reader development',
-    scope: 'Independent publishing project',
-    independent: true,
-    stack: ['Next.js', 'TypeScript', 'Markdown', 'Python', 'Static export'],
-    contribution: 'Write the stories and develop the publishing workflow, searchable library and dedicated chapter reader that present them.',
-    outcome: 'Readers can find a story by genre, choose an ending where available and pick up at their saved place.',
-    links: [
-      { label: 'Find a story', href: '/novel/' },
-      { label: 'View reader source', href: 'https://github.com/SeaBoiii/seaboiii.github.io/tree/main/web' },
-    ],
-    sections: [
-      {
-        heading: 'Make room for the story.',
-        body: [
-          'Writing is another way I explore how people make choices and how systems shape their lives. The library brings contemporary romance, speculative thrillers and fantasy into one place, while giving each story its own cover, description and chapter index.',
-          'As the collection grew, the publishing problem became a software problem too: how to organise chapters consistently, help readers choose a story and preserve a comfortable place to read.',
-        ],
-      },
-      {
-        heading: 'A content workflow with a clear source of truth.',
-        body: [
-          'Stories and chapter metadata live in Markdown. The reader builds static pages from that source, with titles, genres, series relationships and chapter ordering carried into the library. Python utilities support authoring and image preparation.',
-          'My contribution combines the writing with the tools around it. Keeping the source separate from its presentation lets the library grow without manually rebuilding each chapter’s navigation.',
-        ],
-      },
-      {
-        heading: 'Discovery outside. Focus inside.',
-        body: [
-          'The library supports text search, genre and status filters, series grouping and sorting. Inside a chapter, readers have font and layout settings, a theme choice, a table of contents and keyboard navigation.',
-          'Progress and bookmarks are stored locally, so readers can return to a chapter on the same browser. Stories with branching epilogues present a choice of endings and a way to visit the alternatives.',
-        ],
-      },
-      {
-        heading: 'An ongoing publishing practice.',
-        body: [
-          'The result is a growing library with a dedicated reader, rather than a collection of disconnected files. The portfolio presents a few starting points; the full library holds the broader collection.',
-          'The work shows a different side of the same engineering instinct: understand the content, give it a reliable structure and let the person using it concentrate on what matters.',
+          'The result is a local drawing-and-prediction experience with a reproducible offline setup and a Python tool for regenerating the shape model. Learners can compare examples and predictions rather than simply watching a prepared animation.',
+          'This is an independent public learning project with an AMD theme. It illustrates machine-learning concepts and browser inference; it is separate from my semiconductor product development work.',
         ],
       },
     ],
@@ -362,21 +212,16 @@ export const projects: Project[] = [
   {
     slug: 'crosswinds-in-sapa',
     title: 'Crosswinds in Sapa',
-    category: 'Interactive fiction / Narrative systems',
-    discipline: 'Stories',
-    summary: 'A story that remembers your choices. Relationships become state, and state becomes an ending.',
+    category: 'Interactive fiction',
+    summary: 'A visual novel about an engineer, five relationships and one decision. It remembers every choice, and the ending depends on all of them.',
     year: 'Ongoing',
     image: '/showcase-assets/media/crosswinds-prologue.webp',
     alt: 'Original Crosswinds prologue artwork depicting five relationships and the mountains of Sapa',
-    previewCaption: 'Read the opening choice from the prologue, then follow it into the next scene.',
     logo: '/showcase-assets/logos/crosswinds-in-sapa.webp',
-    accent: '#C6ACF3',
-    featured: true,
     role: 'Narrative experience, game engine and authoring tools',
     scope: 'Independent interactive fiction',
-    independent: true,
     stack: ['JavaScript', 'HTML / CSS', 'JSON', 'Python', 'GitHub Pages'],
-    contribution: 'Connected branching scenes and relationship state to a browser story player, with a node-based editor for developing and testing routes.',
+    contribution: 'I built the story player that tracks relationships across branching scenes, and a node-based editor for writing and testing them.',
     outcome: 'The story tracks decisions across five relationships and uses their accumulated effects to choose an ending.',
     links: [
       { label: 'Play the story', href: 'https://seaboiii.github.io/visual_novel/' },
@@ -415,92 +260,65 @@ export const projects: Project[] = [
   },
 ];
 
-export const experiments: Experiment[] = [
+/** The library belongs to the fiction chapter; its case study keeps its own page. */
+export const library: Project =
   {
-    slug: 'potionality',
-    title: 'Potionality',
-    category: 'Interfaces',
-    description: 'A reflective personality quiz told through eight forces and a potion of your own.',
-    href: 'https://seaboiii.github.io/potionality/',
-    code: 'https://github.com/SeaBoiii/potionality',
-    logo: '/showcase-assets/logos/potionality.webp',
-    accent: '#F0D88E',
-    image: '/showcase-assets/media/potionality.webp',
-  },
-  {
-    slug: 'chip-challenge',
-    title: 'AMD Chip Challenge',
-    category: 'Learning',
-    description: 'An independent learning experiment about component budgets and hardware trade-offs.',
-    href: 'https://github.com/SeaBoiii/amd_buildapc',
-    code: 'https://github.com/SeaBoiii/amd_buildapc',
-    logo: '/showcase-assets/logos/chip-challenge.webp',
-    accent: '#FF8366',
-  },
-  {
-    slug: 'silicon-self',
-    title: 'silicon·self',
-    category: 'Interfaces',
-    description: 'An independent AMD-themed personality quiz with silicon-inspired archetypes.',
-    href: 'https://seaboiii.github.io/amd_personality/',
-    code: 'https://github.com/SeaBoiii/amd_personality',
-    logo: '/showcase-assets/logos/silicon-self.webp',
-    accent: '#ED1C24',
-  },
-  {
-    slug: 'age-of-war',
-    title: 'Age of War',
-    category: 'Games',
-    description: 'A browser strategy experiment inspired by the classic game.',
-    href: 'https://seaboiii.github.io/age_of_war/',
-    code: 'https://github.com/SeaBoiii/age_of_war',
-    logo: '/showcase-assets/logos/age-of-war.webp',
-    accent: '#F1B86B',
-    image: '/showcase-assets/media/age-of-war.webp',
-  },
-  {
-    slug: 'nizam',
-    title: 'Nizam',
-    category: 'Games',
-    description: 'An experimental browser world inspired by campaign strategy.',
-    href: 'https://seaboiii.github.io/nizam/',
-    code: 'https://github.com/SeaBoiii/nizam',
-    logo: '/showcase-assets/logos/nizam.webp',
-    accent: '#F0D88E',
-    image: '/showcase-assets/media/nizam.webp',
-  },
-  {
-    slug: 'tetris',
-    title: 'Tetris',
-    category: 'Games',
-    description: 'A familiar game loop, rebuilt for a quick browser session.',
-    href: 'https://seaboiii.github.io/tetris/',
-    code: 'https://github.com/SeaBoiii/tetris',
-    logo: '/showcase-assets/logos/tetris.webp',
-    accent: '#69BBF3',
-    image: '/showcase-assets/media/tetris.webp',
-  },
-];
+    slug: 'novels-library',
+    title: 'Novels Library',
+    category: 'Writing and publishing',
+    summary: 'The website that publishes my fiction: a searchable catalogue and a reader that remembers your page.',
+    year: 'Ongoing',
+    image: '/showcase-assets/media/novels-archive.webp',
+    alt: 'The current dark novel library with its three-dimensional collection of Aleem’s actual book covers',
+    logo: '/showcase-assets/logos/novels-library.webp',
+    role: 'Writing, content workflow and reader development',
+    scope: 'Independent publishing project',
+    stack: ['Next.js', 'TypeScript', 'Markdown', 'Python', 'Static export'],
+    contribution: 'I write the stories, and I built the publishing workflow, the library and the chapter reader around them.',
+    outcome: 'Readers can find a story by genre, choose an ending where available and pick up at their saved place.',
+    links: [
+      { label: 'Find a story', href: '/novel/' },
+      { label: 'View reader source', href: 'https://github.com/SeaBoiii/seaboiii.github.io/tree/main/web' },
+    ],
+    sections: [
+      {
+        heading: 'Make room for the story.',
+        body: [
+          'Writing is another way I explore how people make choices and how systems shape their lives. The library brings contemporary romance, speculative thrillers and fantasy into one place, while giving each story its own cover, description and chapter index.',
+          'As the collection grew, the publishing problem became a software problem too: how to organise chapters consistently, help readers choose a story and preserve a comfortable place to read.',
+        ],
+      },
+      {
+        heading: 'A content workflow with a clear source of truth.',
+        body: [
+          'Stories and chapter metadata live in Markdown. The reader builds static pages from that source, with titles, genres, series relationships and chapter ordering carried into the library. Python utilities support authoring and image preparation.',
+          'My contribution combines the writing with the tools around it. Keeping the source separate from its presentation lets the library grow without manually rebuilding each chapter’s navigation.',
+        ],
+      },
+      {
+        heading: 'Discovery outside. Focus inside.',
+        body: [
+          'The library supports text search, genre and status filters, series grouping and sorting. Inside a chapter, readers have font and layout settings, a theme choice, a table of contents and keyboard navigation.',
+          'Progress and bookmarks are stored locally, so readers can return to a chapter on the same browser. Stories with branching epilogues present a choice of endings and a way to visit the alternatives.',
+        ],
+      },
+      {
+        heading: 'An ongoing publishing practice.',
+        body: [
+          'The result is a growing library with a dedicated reader, rather than a collection of disconnected files. The portfolio presents a few starting points; the full library holds the broader collection.',
+          'The work shows a different side of the same engineering instinct: understand the content, give it a reliable structure and let the person using it concentrate on what matters.',
+        ],
+      },
+    ],
+  };
+
+/** Everything with a page under /work/. */
+export const caseStudies: Project[] = [...projects, library];
 
 const bookSelections = [
-  {
-    slug: 'crossroads-of-the-heart',
-    title: 'Crossroads of the Heart',
-    genre: 'Contemporary romance',
-    description: 'Two colleagues navigate friendship, faith and the risk of admitting what they feel.',
-  },
-  {
-    slug: 'second-skin',
-    title: 'Second Skin',
-    genre: 'Speculative thriller',
-    description: 'A full-sensory virtual world unsettles the boundary between a chosen identity and a life outside it.',
-  },
-  {
-    slug: 'the-ledger-of-ash',
-    title: 'The Ledger of Ash',
-    genre: 'Dark fantasy',
-    description: 'An overlooked girl discovers a power to shift burdens, and turns it against a guild built on control.',
-  },
+  { slug: 'the-ledger-of-ash', title: 'The Ledger of Ash', genre: 'Dark fantasy' },
+  { slug: 'second-skin', title: 'Second Skin', genre: 'Speculative thriller' },
+  { slug: 'crossroads-of-the-heart', title: 'Crossroads of the Heart', genre: 'Contemporary romance' },
 ];
 
 // Read the same Markdown metadata as the reader at build time. Never ship Node
@@ -519,24 +337,45 @@ function readBookMetadata(filename: string | undefined): Record<string, unknown>
     : {};
 }
 
+/** The novel's own first lines, so the sample can never drift from the text. */
+function readOpening(filename: string | undefined): string {
+  if (!filename || !fs.existsSync(filename)) return '';
+  const body = fs.readFileSync(filename, 'utf8').replace(/^\uFEFF?---\r?\n[\s\S]*?\r?\n---\r?\n/, '');
+  const paragraph = body.split(/\r?\n\s*\r?\n/).map(text => text.trim()).find(text => text && !/^[#*_-]/.test(text)) ?? '';
+  const prose = paragraph.replace(/\s+/g, ' ').replace(/\s*--\s*/g, '—').replace(/[*_]/g, '').replace(/'/g, '’');
+  const sentences = prose.match(/[^.!?]+[.!?]+[”"]?\s*/g) ?? [prose];
+  let opening = '';
+  for (const sentence of sentences) {
+    if (opening && opening.length + sentence.length > 260) break;
+    opening += sentence;
+  }
+  return opening.trim();
+}
+
 export const books: Book[] = bookSelections.map((selection) => {
   const directory = novelRoot ? path.join(novelRoot, selection.slug) : undefined;
-  const metadataFile = directory ? path.join(directory, 'index.md') : undefined;
-  const metadata = readBookMetadata(metadataFile);
+  const metadata = readBookMetadata(directory && path.join(directory, 'index.md'));
   const title = typeof metadata.Title === 'string' ? metadata.Title.trim() || selection.title : selection.title;
-  const sourceGenre = typeof metadata.genre === 'string' ? metadata.genre.split(',')[0].trim() : '';
-  const genre = sourceGenre ? sourceGenre.replace(/^./, (letter: string) => letter.toUpperCase()) : selection.genre;
-  const chapterCount = directory && fs.existsSync(directory)
-    ? fs.readdirSync(directory).filter((filename: string) => /^(Chapter\d+|Epilogue.*)\.md$/i.test(filename)).length
-    : 0;
   return {
     ...selection,
     title,
-    genre,
-    chapterCount,
-    status: typeof metadata.status === 'string' ? metadata.status.trim() || 'Complete' : 'Complete',
+    opening: readOpening(directory && path.join(directory, 'Chapter1.md')),
     href: `/novel/${selection.slug}/`,
+    firstChapter: `/novel/${selection.slug}/Chapter1/`,
     image: `/images/${selection.slug}-cover-640.webp`,
-    alt: `Cover of ${title}`,
   };
 });
+
+const novelSlugs = novelRoot
+  ? fs.readdirSync(novelRoot, { withFileTypes: true })
+      .filter(entry => entry.isDirectory() && fs.existsSync(path.join(novelRoot, entry.name, 'index.md')))
+      .map(entry => entry.name)
+  : [];
+export const novelCount = novelSlugs.length;
+
+/** Covers for the wall in the fiction chapter, spread so neighbours differ. */
+const imageRoot = novelRoot ? path.resolve(novelRoot, '../images') : '';
+const covers = novelSlugs.filter(slug => fs.existsSync(path.join(imageRoot, `${slug}-cover-320.webp`)));
+export const coverRows = [0, 1, 2].map(row => covers
+  .filter((_, index) => index % 3 === row)
+  .map(slug => `/images/${slug}-cover-320.webp`));

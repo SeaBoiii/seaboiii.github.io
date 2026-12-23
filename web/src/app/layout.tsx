@@ -21,6 +21,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        {/* Inline and first: the browser decides on the fade to and from the portfolio before the stylesheets arrive. */}
+        <style dangerouslySetInnerHTML={{ __html: "@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }" }} />
         <link rel="icon" href="/favicon.ico" />
         <ThemeBootScript />
       </head>

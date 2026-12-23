@@ -1,0 +1,26 @@
+---
+import { shapes } from '../scripts/shape-model';
+---
+<div class="sketch-demo" data-sketch>
+  <div class="sketch-pad">
+    <canvas width="600" height="600" data-pad role="img" aria-label="Drawing pad. Draw with a mouse, finger or pen, or use the buttons to have a shape drawn for you."></canvas>
+    <p class="sketch-hint" data-hint>Draw a circle, triangle or square</p>
+    <button type="button" class="button button-quiet sketch-clear" data-clear>Clear</button>
+  </div>
+  <div class="sketch-side">
+    <p class="sketch-guess" role="status"><span data-guess-label>It has seen nine drawings</span><strong data-guess>What will you draw?</strong></p>
+    <div class="sketch-set" aria-label="Labelled examples" role="group">
+      {shapes.map(shape => <div class="sketch-class" data-class={shape}>
+        <span class="sketch-name">{shape}</span>
+        <span class="sketch-examples" data-examples></span>
+        <button type="button" class="button button-quiet" data-draw={shape} aria-label={`Draw a ${shape.toLowerCase()} for me`}>Draw one</button>
+        <button type="button" class="button" data-teach={shape} disabled aria-label={`Teach it that this drawing is a ${shape.toLowerCase()}`}>Teach</button>
+      </div>)}
+    </div>
+    <p class="demo-status" data-sketch-note>There are no stars in its examples yet. Draw one and see what it says, then teach it.</p>
+  </div>
+</div>
+<script>
+  import { initializeSketch } from '../scripts/sketch';
+  initializeSketch();
+</script>

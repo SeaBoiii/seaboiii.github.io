@@ -17,10 +17,14 @@ export default function Header({ rightSlot, className = "", showThemeToggle = tr
           <Link href="/novel/#new">New releases</Link>
           <Link href="/novel/#series">Series</Link>
           <Link href="/novel/#collection">All novels</Link>
-          <Link href="/" className="site-nav-portfolio">Portfolio</Link>
         </nav>
         <div className="site-header-tools">
           <HeaderSearch />
+          {/* The portfolio is a separate site build, so this must be a full page load. */}
+          <a href="/" className="header-portfolio" aria-label="Portfolio of Aleem Siddique">
+            <svg viewBox="0 0 32 32" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="16" cy="16" r="10" /><circle cx="16" cy="16" r="4.6" /></svg>
+            <span>Portfolio</span>
+          </a>
           <Link href="/novel/#collection" className="header-icon-button header-browse" aria-label="Browse and search all novels">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 4.5 4.5" strokeLinecap="round" /></svg>
           </Link>

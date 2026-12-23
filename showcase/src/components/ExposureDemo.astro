@@ -1,0 +1,29 @@
+---
+import Assembly from './Assembly.astro';
+interface Props { eager?: boolean }
+const { eager = false } = Astro.props;
+---
+<div class="exposure" data-exposure>
+  <picture class="exposure-poster">
+    <source media="(max-width: 700px)" srcset="/showcase-assets/media/exposure-poster-small.webp" />
+    <img src="/showcase-assets/media/exposure-poster.webp" alt="City lights drawn into streaks by a zooming lens during a long exposure" width="1600" height="900" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  </picture>
+  <canvas class="exposure-film" aria-hidden="true"></canvas>
+  <slot />
+  <div class="exposure-dock">
+    <Assembly object="camera" class="exposure-camera" eager={eager} />
+    <div class="exposure-controls" data-needs-js>
+      <p id="shutter-label">Move the lens while the shutter is open</p>
+      <div class="shutter-row" role="group" aria-labelledby="shutter-label">
+        <button type="button" class="button" data-shutter="zoom">Zoom</button>
+        <button type="button" class="button" data-shutter="focus">Focus</button>
+        <button type="button" class="button" data-shutter="both">Both</button>
+      </div>
+      <p class="exposure-status" data-exposure-status role="status"></p>
+    </div>
+  </div>
+</div>
+<script>
+  import { initializeExposure } from '../scripts/exposure';
+  initializeExposure();
+</script>

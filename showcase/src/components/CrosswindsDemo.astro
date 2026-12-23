@@ -1,0 +1,15 @@
+---
+interface Props { image: string; launch: string; eager?: boolean }
+const { image, launch, eager = false } = Astro.props;
+---
+<div class="crosswinds-demo">
+  <img class="crosswinds-art" src={image} alt="Painted prologue scene: five relationships drifting through cloud above the mountains of Sapa" width="1280" height="512" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  <div class="crosswinds-box">
+    <p class="crosswinds-scene">Prologue: Memory Load</p>
+    <blockquote>Your phone is face-down, but you can feel the weight of it — five names pressing into one night. You try to sleep.</blockquote>
+    <details class="crosswinds-choice">
+      <summary>Let the memories come without trying to control the order.</summary>
+      <div><p class="crosswinds-scene">The Five Rooms</p><p>You don’t fall asleep. You drift.</p><p>Which room do you step into next?</p><a class="button button-primary" href={launch}>Continue in the game</a></div>
+    </details>
+  </div>
+</div>

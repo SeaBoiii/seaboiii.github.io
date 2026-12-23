@@ -63,7 +63,7 @@ export default function NovelLandingPage() {
             <p className="eyebrow">About the author</p>
             <h2 id="about-heading" className="section-title">Written by Aleem Siddique</h2>
             <p>An engineer’s curiosity. A storyteller’s heart. Novels about the lives we imagine, and the things that make us human. Every story here is free to read, with your place saved on this device.</p>
-            <Link href="/" className="text-link">Visit the portfolio <span aria-hidden="true">↗</span></Link>
+            <a href="/" className="text-link">Visit the portfolio <span aria-hidden="true">↗</span></a>
           </div>
           <dl className="library-stats">
             <div><dt>Novels</dt><dd>{novels.length}</dd></div>
