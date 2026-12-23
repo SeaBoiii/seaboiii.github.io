@@ -8,11 +8,11 @@ The December 2026 page reuses this artwork and adds no generated media:
 - `exposure-poster.webp` and `exposure-poster-small.webp` are frames of the page’s own long-exposure demo. They stand in for it before it runs and without JavaScript.
 - `social-card.jpg` and `novels-archive.webp` are captures of the current homepage and library, made by `scripts/social-card.mjs` and `scripts/capture-library-preview.mjs`.
 
-Recordings, posters and marks of projects that left the showcase are still in the folder but no page uses them. The sections below are the history of earlier revisions.
+The images, recordings and marks of Classility, Potionality, Chip Challenge, silicon·self, Age of War, Nizam and Tetris were deleted when those projects left the showcase. They remain in the Git history before that change. The sections below are the history of earlier revisions and still mention them.
 
 OpenAI Image Generation produced four transparent product sheets for the camera, processor package, book binding and twelve miniature project marks. The book sheet received a second image-generation pass to isolate its parts. The chapter presents the camera and chip as conceptual assemblies and the novel as an imagined clothbound edition. The reader uses its original covers.
 
-`scripts/prepare-study-art.mjs` crops the three component cells, creates mobile and desktop WebP sheets under `public/showcase-assets/assemblies/`, and exports the twelve square WebP marks. CSS supplies depth and native scrolling controls the poses. The camera comparison uses the original hardware photo and photographic result. The colour classifier and rover route are small portfolio examples. Classility, the library and Crosswinds use original illustrations, covers and story text. The generation and recording notes below document previous revisions.
+`scripts/prepare-study-art.mjs` crops the three component cells, creates mobile and desktop WebP sheets under `public/showcase-assets/assemblies/`, and exports the square WebP marks of the projects on the site. CSS supplies depth and native scrolling controls the poses. The camera comparison uses the original hardware photo and photographic result. The colour classifier and rover route are small portfolio examples. Classility, the library and Crosswinds use original illustrations, covers and story text. The generation and recording notes below document previous revisions.
 
 ## Higgsfield facets revision — 15 November 2026
 
@@ -65,7 +65,7 @@ cd showcase/qa/tiny-source
 npm ci --ignore-scripts
 node node_modules/vite/bin/vite.js --host 127.0.0.1 --port 4188
 # In a second terminal at the repository root:
-node showcase/scripts/media-projects.mjs classility rover tiny-ai
+node showcase/scripts/media-projects.mjs rover tiny-ai
 node showcase/scripts/media-check.mjs
 ```
 

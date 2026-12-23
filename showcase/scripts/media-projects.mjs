@@ -37,19 +37,6 @@ async function poster(page, name) {
 }
 try {
   const names = process.argv.slice(2);
-  if (!names.length || names.includes('classility')) await record('classility', 'https://seaboiii.github.io/classility/', async (page) => {
-    await poster(page, 'classility');
-    await page.waitForTimeout(1800);
-    await page.getByRole('button').first().click();
-    await page.waitForTimeout(1100);
-    for (let i = 0; i < 20; i++) {
-      const options = page.getByRole('button').filter({ hasNotText: /^Back$/i });
-      await options.nth([2, 1, 2, 0][i % 4]).click();
-      await page.waitForTimeout(650);
-    }
-    await page.waitForTimeout(4500);
-    console.log((await page.locator('body').innerText()).slice(0, 300));
-  });
   if (!names.length || names.includes('rover')) await record('rover', 'https://seaboiii.github.io/amd_robotics/', async (page) => {
     await page.waitForTimeout(1200);
     await page.getByRole('button', { name: /start new mission/i }).click();
