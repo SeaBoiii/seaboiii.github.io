@@ -28,7 +28,6 @@
   color-scheme: dark;
 }
 @media (prefers-reduced-motion: no-preference) {
-  @view-transition { navigation: auto; }
   ::view-transition-group(*) { animation-duration: 420ms; animation-timing-function: var(--ease); }
 }
 

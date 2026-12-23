@@ -39,7 +39,7 @@ function group(name,action) {
       if(init) await context.addInitScript(init);
       const page = await context.newPage();
       page.setDefaultTimeout(15000);
-      page.on('pageerror',error => report.pageErrors.push({ url:page.url(),message:error.message }));
+      page.on('pageerror',error => report.pageErrors.push({ group:name,url:page.url(),message:error.message }));
       return { context,page };
     };
     const started = Date.now();
@@ -310,12 +310,28 @@ try {
     check(await page.locator('html').getAttribute('data-motion') === 'off','The choice carries over to the next page');
     await press(page,'[data-motion-toggle]');
     check(await page.locator('html').getAttribute('data-motion') === 'on','Motion can be resumed');
+    // Pausing also ends whatever a demo is in the middle of, with its result in place.
+    const running = await newPage();
+    await home(running.page);
+    for(const [name,area,start,limit,settled] of [
+      ['exposure','[data-exposure]','[data-shutter="zoom"]',1500,() => document.querySelector('[data-exposure]').dataset.state === 'done' && document.querySelector('[data-shutter="zoom"]').getAttribute('aria-pressed') === 'true'],
+      ['rover','[data-rover]','[data-rover-run]',150,() => document.querySelector('[data-rover]').dataset.outcome === 'flag' && document.querySelector('[data-rover-run]').textContent === 'Run mission'],
+      ['shape','[data-sketch]','[data-draw="Square"]',150,() => document.querySelector('[data-guess]').textContent === 'Square'],
+    ]) {
+      await reveal(running.page,area);
+      await running.page.click(start);
+      await running.page.waitForTimeout(80);
+      await press(running.page,'[data-motion-toggle]');
+      const stopped = await running.page.waitForFunction(settled,null,{ timeout:limit }).then(() => true,() => false);
+      check(stopped,'Pausing motion finishes a running '+name+' at once');
+      await press(running.page,'[data-motion-toggle]');
+    }
     const reduced = await newPage({ reducedMotion:'reduce' });
     await home(reduced.page);
     check(await reduced.page.locator('html').getAttribute('data-motion') === 'off' && await openness(reduced.page,'.silicon-chip .assembly') === 1,'Reduced motion shows the chip already open');
     await reveal(reduced.page,'[data-exposure]');
-    const running = await reduced.page.evaluate(() => document.getAnimations().filter(animation => animation.playState === 'running').length);
-    check(running === 0,'Nothing animates by itself with reduced motion',running);
+    const animations = await reduced.page.evaluate(() => document.getAnimations().filter(animation => animation.playState === 'running').length);
+    check(animations === 0,'Nothing animates by itself with reduced motion',animations);
     await reduced.page.click('[data-shutter="zoom"]');
     await reduced.page.waitForFunction(() => document.querySelector('[data-exposure]').dataset.state === 'done');
     check(true,'Demos still give a result with reduced motion');

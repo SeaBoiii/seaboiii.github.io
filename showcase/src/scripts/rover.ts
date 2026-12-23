@@ -1,4 +1,4 @@
-import { motionEnabled } from './motion';
+import { motionEnabled, onPause } from './motion';
 import { plan, columns, rows, start, crates } from './rover-rules';
 
 function mount(root: HTMLElement) {
@@ -65,10 +65,12 @@ function mount(root: HTMLElement) {
     status.textContent = 'Mission running.';
   }
 
+  const complete = () => { while (position < mission.steps.length) advance(); };
+  onPause(() => { if (timer) complete(); });
   run.addEventListener('click', () => {
     if (timer) { halt(); status.textContent = 'Paused.'; return; }
     begin();
-    if (!motionEnabled()) { while (position < mission.steps.length) advance(); return; }
+    if (!motionEnabled()) { complete(); return; }
     run.textContent = 'Pause';
     advance();
     timer = window.setInterval(advance, 360);

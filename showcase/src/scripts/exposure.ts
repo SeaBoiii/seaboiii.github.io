@@ -1,4 +1,4 @@
-import { motionEnabled } from './motion';
+import { motionEnabled, onPause } from './motion';
 
 /**
  * A long exposure of a small night city. Every light is a point; while the
@@ -84,6 +84,9 @@ function mount(root: HTMLElement) {
   let frame = 0;
   let opening = 0;
   let last: Movement | undefined;
+  let current: Movement | undefined;
+  /** Skip to the finished photograph instead of showing it build up. */
+  let hurry = false;
   let started = false;
   const glows = palette.map(colour => {
     const glow = document.createElement('canvas');
@@ -190,16 +193,19 @@ function mount(root: HTMLElement) {
 
   function finish(movement: Movement) {
     last = movement;
+    current = undefined;
     root.dataset.state = 'done';
     buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.shutter === movement)));
     status.textContent = { zoom: 'The zoom ring turned. Each light became a streak.', focus: 'The focus ring turned. Each light opened into a disc.', both: 'Four short zooms, then a focus pull.' }[movement];
   }
 
   function expose(movement: Movement, animate = motionEnabled()) {
+    hurry = !animate;
     cancelAnimationFrame(frame);
     clearTimeout(opening);
     resize();
     started = true;
+    current = movement;
     root.dataset.state = 'exposing';
     root.dataset.live = 'true';
     buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.shutter === movement)));
@@ -210,16 +216,17 @@ function mount(root: HTMLElement) {
     let previous = poseAt(movement, 0);
     const begin = performance.now();
     const advance = (now: number) => {
-      const goal = animate ? Math.min(steps, Math.floor((now - begin) / exposureTime * steps)) : Math.min(steps, step + 40);
+      const goal = hurry ? Math.min(steps, step + 40) : Math.min(steps, Math.floor((now - begin) / exposureTime * steps));
       while (step < goal) {
         step++;
         const pose = poseAt(movement, step / steps);
         gather(previous, pose, 1);
         previous = pose;
       }
-      if (animate || step >= steps) develop();
+      if (!hurry || step >= steps) develop();
       const travel = Math.min(1, (previous.zoom - 1) / 1.1 + previous.blur * .8);
-      camera?.style.setProperty('--open', (animate ? travel : step >= steps ? .6 : 0).toFixed(3));
+      if (!hurry) camera?.style.setProperty('--open', travel.toFixed(3));
+      else if (step >= steps) camera?.style.setProperty('--open', '.6');
       if (step < steps) frame = requestAnimationFrame(advance);
       else finish(movement);
     };
@@ -227,10 +234,14 @@ function mount(root: HTMLElement) {
   }
 
   buttons.forEach(button => button.addEventListener('click', () => expose(button.dataset.shutter as Movement)));
+  onPause(() => {
+    if (root.dataset.state === 'exposing') hurry = true;
+    else if (current) expose(current, false);
+  });
   resize();
   new ResizeObserver(() => {
     if (!resize() || !started) return;
-    expose(last ?? 'both', false);
+    expose(current ?? last ?? 'both', false);
   }).observe(root);
   new IntersectionObserver((entries, observer) => {
     if (!entries.some(entry => entry.isIntersecting)) return;
@@ -241,6 +252,7 @@ function mount(root: HTMLElement) {
     started = true;
     still();
     root.dataset.live = 'true';
+    current = 'both';
     opening = window.setTimeout(() => expose('both'), 500);
   }, { threshold: .45 }).observe(root);
   root.dataset.ready = 'true';

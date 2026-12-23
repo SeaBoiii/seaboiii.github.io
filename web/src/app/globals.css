@@ -43,7 +43,6 @@
 }
 /* Moving between the library and the portfolio keeps the header in place and fades the rest. */
 @media (prefers-reduced-motion: no-preference) {
-  @view-transition { navigation: auto; }
   ::view-transition-group(*) { animation-duration: 420ms; animation-timing-function: cubic-bezier(.2, .75, .2, 1); }
 }
 html { scrollbar-gutter: stable; scroll-padding-top: 5.5rem; }

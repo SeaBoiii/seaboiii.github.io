@@ -1,4 +1,4 @@
-import { motionEnabled } from './motion';
+import { motionEnabled, onPause } from './motion';
 import { describe, nearest, shapes, sketch, type Example, type Stroke } from './shape-model';
 
 const space = 200;
@@ -31,6 +31,7 @@ function mount(root: HTMLElement) {
   let strokes: Stroke[] = [];
   let pointer: number | undefined;
   let playback = 0;
+  let drawing: Stroke[] | undefined;
 
   function paint() {
     const scale = pad.width / space;
@@ -69,6 +70,7 @@ function mount(root: HTMLElement) {
 
   function clear() {
     cancelAnimationFrame(playback);
+    drawing = undefined;
     strokes = [];
     paint();
     hint.hidden = false;
@@ -83,17 +85,28 @@ function mount(root: HTMLElement) {
     clear();
     hint.hidden = true;
     const finished = sketch(shape);
-    if (!motionEnabled()) { strokes = finished; paint(); classify(); return; }
+    const complete = () => { drawing = undefined; strokes = finished; paint(); classify(); };
+    if (!motionEnabled()) { complete(); return; }
+    drawing = finished;
     const total = finished[0].length;
     const begin = performance.now();
     const step = (now: number) => {
       const shown = Math.min(total, Math.ceil((now - begin) / 620 * total) + 1);
       strokes = [finished[0].slice(0, shown)];
       paint();
-      if (shown < total) playback = requestAnimationFrame(step); else classify();
+      if (shown < total) playback = requestAnimationFrame(step); else complete();
     };
     playback = requestAnimationFrame(step);
   }
+
+  onPause(() => {
+    if (!drawing) return;
+    cancelAnimationFrame(playback);
+    strokes = drawing;
+    drawing = undefined;
+    paint();
+    classify();
+  });
 
   const locate = (event: PointerEvent) => {
     const box = pad.getBoundingClientRect();
@@ -102,6 +115,7 @@ function mount(root: HTMLElement) {
   pad.addEventListener('pointerdown', event => {
     if (event.button !== 0 || pointer !== undefined) return;
     cancelAnimationFrame(playback);
+    drawing = undefined;
     pointer = event.pointerId;
     pad.setPointerCapture(pointer);
     hint.hidden = true;

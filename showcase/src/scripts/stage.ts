@@ -1,3 +1,5 @@
+import { announcePause } from './motion';
+
 const clamp = (value: number) => Math.max(0, Math.min(1, value));
 
 /**
@@ -103,6 +105,7 @@ export function initializeStage() {
     if (!enabled) tracked.forEach(element => element.style.removeProperty('--progress'));
     measure();
     update();
+    if (!enabled) announcePause();
   }
   toggle?.addEventListener('click', () => {
     setMotion(!moving());

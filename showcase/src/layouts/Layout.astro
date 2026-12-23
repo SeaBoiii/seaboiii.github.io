@@ -11,6 +11,8 @@ const nav = [['experience', 'AMD'], ['work', 'Projects'], ['fiction', 'Fiction']
 <html lang="en" data-scene={scene} data-page={home ? 'home' : 'case'}>
   <head>
     <meta charset="utf-8" />
+    {/* Inline and first: the browser decides on the fade before the stylesheets arrive. */}
+    <style is:inline>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#0c0e13" />
     <title>{title}</title>
