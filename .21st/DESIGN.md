@@ -15,7 +15,7 @@ The page scrolls one way. Only the chip section holds still, and only on large s
 
 ## Novels
 
-The library uses real covers for atmosphere: a daily featured book, new releases, series and a searchable catalogue. Its header carries a Portfolio button in the same place as the portfolio’s Novel library button.
+The library uses real covers for atmosphere: a daily featured book, new releases, visual novels, series and a searchable catalogue. Visual novels are never mistaken for books: they carry a label, a framed cover without a spine, and a play time. Its header carries a Portfolio button in the same place as the portfolio’s Novel library button.
 
 Book pages establish the story with full synopsis, actual chapter contents, relationships and existing illustration galleries. Quiet reading pages use comfortable left-aligned prose, selectable themes and typography, native contents/settings dialogs and paragraph-relative local resume. Native scrolling, reduced motion and static HTML retain all content. No paid assets or framework migration are part of this direction. The separate comparison runs on port 4175.
 

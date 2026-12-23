@@ -1,5 +1,9 @@
 # Changes
 
+## Visual novels in the library — December 2026
+
+Crosswinds in Sapa and Return to Me now stand beside the novels. They are stories, so they belong in the library, but they are played rather than read. They have a shelf of their own and are in the catalogue, each with a label, a framed cover without a book's spine, and a play time in place of a word count. A format filter shows either kind. Both have a new cover, painted from the game's own art.
+
 ## Ridgefront, and the new Crosswinds — December 2026
 
 **Ridgefront.** The game joins as the second project. A picture of a battle says little about commanding one, so the panel runs the game's own engine: three short battlefields, four kinds of soldier, and the switch from general to single soldier that sets the game apart. The battles were tuned by letting the computer play them, so that attacking wins whichever soldiers a visitor picks. The engine waits until someone presses the button; the page itself gains only pictures.

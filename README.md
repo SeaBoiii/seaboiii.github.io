@@ -27,7 +27,7 @@ For portfolio development alone, run `npm --prefix showcase run dev`. Astro’s 
 | --- | --- |
 | `showcase/` | Astro portfolio, in-page demos, case studies and media |
 | `web/` | Next.js static-export novel library and chapter reader |
-| `novel/` | Markdown stories, chapter metadata and legacy indexes |
+| `novel/` | Markdown stories, chapter metadata, legacy indexes and the list of visual novels |
 | `index.html` | Original portfolio homepage, retained for comparison |
 | `images/`, `img/`, `assets/`, `css/`, `js/` | Existing covers, photographs and static-page resources |
 | `tools/` | Novel authoring, metadata and image utilities |

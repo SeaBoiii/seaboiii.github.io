@@ -110,6 +110,48 @@ The files in `public/showcase-assets/crosswinds/` come from the game at source c
 
 The author made the paintings with an image model; the prompts are in the game's repository. No new media was generated for the portfolio. The words in `CrosswindsDemo.astro` are quoted from scenes `p_pass` and `p_lift`, so check them if those scenes change. The painting used before, `crosswinds-prologue.webp`, belonged to the previous version of the game and is in the Git history.
 
+### Visual novel covers
+
+`images/crosswinds-in-sapa-cover.png` and `images/return-to-me-cover.png` are the library's covers for the two games in `novel/visual-novels.json`. They were painted on 23 December 2026 with the image tool in Codex CLI, on the author's ChatGPT plan, so there was no separate charge. The smaller WebP and JPG files have the same sizes and settings as the novels' covers. The lettering is part of the paintings.
+
+Both prompts began with this line, and the pictures named below were attached with `-i`:
+
+> $imagegen Make exactly one image with the built-in image generation tool, using the attached pictures as references, then stop. Don't write code, don't edit files, don't make variations.
+
+**Crosswinds in Sapa.** Attached, from the game's repository: `tools/art/sheets/cast.webp`, `assets/art/places/terraces_clear.webp` and `assets/icons/share.jpg`.
+
+> The front cover of a visual novel called "Crosswinds in Sapa". The first picture is its approved cast: five fictional women drawn by one artist. The second is the place. The third is the game's title screen, which shows the lettering.
+>
+> Portrait 2:3, 1024 by 1536, a finished book cover that fills the whole picture edge to edge.
+>
+> The five women stand together on a grassy ledge above the rice terraces of Sapa at sunrise, arranged as a cover rather than a line-up: a close group at two heights, overlapping at the shoulders, no face covered. Dasha (olive hooded parka, rust-red jumper, rucksack) is at the front left, nearest to us. Kira (long wine-red hair, navy blazer, white shirt, red pen) stands behind her to the right. Xin Yi (chestnut hair with a fringe, burnt-orange jumper) is in the middle. Suhaila (ivory-white hijab, teal nurse's tunic with a fob watch) is behind on the right. Jannah (dusty-rose hijab with a silver butterfly brooch, blue blouse, honey-yellow apron) is at the front right. Each one looks at us as if she is waiting for an answer: warm, amused, patient or guarded, in her own way. A crosswind blows from the left: it lifts loose hair, the ends of the hijabs, the parka's hood strings and a few blossom petals across the picture, and draws the last fog out of the valley. The two hijabs still cover all the hair, ears and neck.
+>
+> Keep every woman's face, features, skin tone, hair or hijab and clothes exactly as in the cast picture. Keep the drawing too: elegant modern webtoon and otome-game illustration, thin clean dark-brown linework, soft two-step cel shading, a slightly muted warm palette, one soft warm light from the upper left, muted plum shadows, and a thin pale warm-white rim light on the right. The terraces, the wooden house and the blue mountains are painted as in the second picture. All five are clearly adults in their thirties, tasteful and fully dressed.
+>
+> The title is part of the cover, in the sky above their heads, in the heavy, wide, rounded-corner poster capitals of the third picture: "CROSSWINDS" in cream across almost the full width, and "IN SAPA" smaller beneath it in deep pine green. Spell it exactly: CROSSWINDS IN SAPA. Keep the title clear of every head and at least a twentieth of the width from each edge. It must be easy to read when the cover is only 200 pixels wide.
+>
+> No other text anywhere, no author's name, no logo, no border, no buttons or game interface.
+
+**Return to Me.** Attached: an earlier attempt that isn't used, and `public/assets/art/cg/cg-graduation-promise.webp` from the game's repository. The earlier attempt was painted from `cg-kallang-confession.webp` and the same school picture. Nobody's face is shown, because the story is inspired by real people.
+
+> The front cover of a reflective visual novel called "Return to Me". The first picture is an earlier attempt: keep its drawing style, its sunset colours, its riverside, the man's clothes and the lettering of the title. The second picture, from the game, shows the school uniform. All the characters are drawn, fictionalised people.
+>
+> What was wrong with the first attempt: the boy looked as if he was standing in the river. There must be no person in the water. This time the boy is only a mirror reflection on the surface.
+>
+> Portrait 2:3, 1024 by 1536, a finished book cover that fills the whole picture edge to edge.
+>
+> The composition is a vertical mirror. The camera is low and level, straight behind the man, looking out over the Kallang River in Singapore at sunset. In the middle of the picture a young man in his late twenties stands upright on a narrow, wet stone ledge at the waterline, seen from directly behind: short black hair, the arms of his glasses just visible, cream shirt with rolled sleeves, dark trousers, pale shoes, arms relaxed, head slightly bowed. His whole figure is in the upper half of the picture, below the title.
+>
+> Directly below him, joined at the soles of his shoes, the glassy shallow water in front of us holds his reflection, upside down, its head towards the bottom edge of the picture, exactly as a real mirror reflection falls. But the reflection is the boy he used to be: the primary schoolboy of the second picture, also seen from behind, upside down, with short black hair, a pale blue uniform shirt, navy trousers and a school backpack on both shoulders. He is a little smaller than the man. He is flat on the water, made of its colours, crossed by a few thin horizontal ripples, with soft edges and the same sunset light. The sky, the lamps and the far bank are reflected upside down around him in the same water, so that it's clear at a glance that everything in the lower half is a reflection.
+>
+> On the right, further along the bank and small, a woman in a dusty-rose hijab, long cream top and brown skirt waits by a railing under a lamp that has just come on, turned towards him; her face is too far away to make out. Low trees and distant apartment blocks stand along the far bank under a sky of coral, rose and violet.
+>
+> Keep the mood quiet, hopeful and tender, with simple shapes and plenty of calm sky and water, so that it reads at a small size.
+>
+> The title is part of the cover, in the open sky at the top, in the same graceful high-contrast book serif and soft cream as the first picture, on two lines: "Return" and then "to Me", with the word "to" in italics. Spell it exactly: Return to Me. Keep it clear of his head and at least a twentieth of the width from each edge. It must be easy to read when the cover is only 200 pixels wide.
+>
+> No other text anywhere, no author's name, no logo, no border, no buttons or game interface.
+
 ### Ridgefront
 
 The files in `public/showcase-assets/ridgefront/` and `logos/ridgefront.webp` come from [the game](https://github.com/SeaBoiii/ridgefront), made by `scripts/prepare-ridgefront.mjs` from a local clone. `source.json` names the commit.

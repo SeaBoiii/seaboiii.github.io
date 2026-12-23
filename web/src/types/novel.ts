@@ -62,6 +62,30 @@ export interface Novel {
 /** Card data sent to the browser; galleries stay on book pages. */
 export type NovelSummary = Omit<Novel, "gallery">;
 
+/** An illustrated game with its own site. It has no chapters or book page here. */
+export interface VisualNovel {
+  format: "visual";
+  slug: string;
+  title: string;
+  /** Where the game is played. */
+  url: string;
+  status: string;
+  blurb: string;
+  genre?: string[];
+  tone?: string[];
+  setting?: string[];
+  cover?: undefined;
+  seriesId?: undefined;
+  seriesLabel?: undefined;
+  highlights: string[];
+  /** Length of one playthrough, so the length filter and sort treat both formats alike. */
+  readingMinutes: number;
+  releaseOrder: number;
+}
+
+/** Anything the catalogue lists. */
+export type LibraryEntry = NovelSummary | VisualNovel;
+
 export interface SeriesSummary {
   id: string;
   name: string;

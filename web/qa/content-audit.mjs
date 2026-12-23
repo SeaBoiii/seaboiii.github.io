@@ -19,7 +19,7 @@ const check = (message, callback) => {
 };
 
 try {
-  for (const name of ["paths", "chapters", "series", "novels", "daily"]) {
+  for (const name of ["paths", "chapters", "series", "novels", "visual-novels", "daily"]) {
     const source = fs.readFileSync(path.join(webRoot, "src/lib", `${name}.ts`), "utf8");
     const compiled = ts.transpileModule(source, {
       compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ES2022 },
@@ -31,6 +31,7 @@ try {
     fs.writeFileSync(path.join(scratch, `${name}.mjs`), compiled);
   }
   const { getAllNovels, getAllSeries, getNovel, getNovelReadingSequence } = await import(pathToFileURL(path.join(scratch, "novels.mjs")));
+  const { getVisualNovels } = await import(pathToFileURL(path.join(scratch, "visual-novels.mjs")));
   const { dailyPicks } = await import(pathToFileURL(path.join(scratch, "daily.mjs")));
   const { getChapterList, getChapter, allChapterParams, getBranchChoicesAfter } = await import(pathToFileURL(path.join(scratch, "chapters.mjs")));
   const novels = getAllNovels();
@@ -52,6 +53,17 @@ try {
     assert.deepEqual(novels.map((novel) => novel.releaseOrder), novels.map((_, index) => novels.length - index));
     assert.deepEqual(novels.filter((novel) => novel.isNew).map((novel) => novel.slug), novels.slice(0, 3).map((novel) => novel.slug));
     assert.ok(novels.every((novel) => !Object.hasOwn(novel, "lastChapterMtime")));
+  });
+  check("Visual novels are complete, have covers and sit between the novels by release", () => {
+    const visual = getVisualNovels();
+    assert.equal(visual.length, 2);
+    assert.deepEqual(visual.map((item) => item.releaseOrder), visual.map((item) => item.releaseOrder).sort((a, b) => b - a));
+    for (const item of visual) {
+      assert.ok(!getNovel(item.slug), `${item.slug} is also a text novel`);
+      assert.ok(new URL(item.url).protocol === "https:" && item.url.endsWith("/"));
+      assert.ok(item.title && item.blurb && item.genre?.length && item.tone?.length && item.highlights.length && item.readingMinutes > 0);
+      for (const file of [`${item.slug}-cover.png`, ...[320, 640, 960].map((width) => `${item.slug}-cover-${width}.webp`)]) assert.ok(fs.existsSync(path.join(repoRoot, "images", file)), `missing images/${file}`);
+    }
   });
   check("Daily spotlight changes every day and features every novel", () => {
     const id = (novel) => novel.slug;

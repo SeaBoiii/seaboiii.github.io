@@ -1,0 +1,28 @@
+[
+  {
+    "slug": "crosswinds-in-sapa",
+    "title": "Crosswinds in Sapa",
+    "url": "https://seaboiii.github.io/visual_novel/",
+    "status": "Complete",
+    "blurb": "Five women have asked you a question. You answered every one of them with “maybe”, and they’ve given you until Friday. The week runs from an office at 2 am to a hawker centre, a children’s ward and a gala, and the people in it remember what you choose.",
+    "genre": "contemporary romance, workplace romance, travel romance",
+    "tone": "playful, tender, tense",
+    "setting": "Singapore, Vietnam",
+    "playMinutes": 25,
+    "highlights": ["15 endings"],
+    "releasedAfter": "mirror-sync-beyond-the-glass"
+  },
+  {
+    "slug": "return-to-me",
+    "title": "Return to Me",
+    "url": "https://seaboiii.github.io/return_to_me/",
+    "status": "Complete",
+    "blurb": "From school corridors to a sunset by the Kallang River, follow Aleem through love, disappointment, faith and a new beginning with Nurul. A reflective story inspired by real events, with names and details fictionalised.",
+    "genre": "contemporary romance, coming-of-age, faith romance, slice of life",
+    "tone": "reflective, tender, hopeful",
+    "setting": "Singapore, Makkah, Madinah",
+    "playMinutes": 150,
+    "highlights": ["14 chapters", "Fully voiced"],
+    "releasedAfter": "the-last-stranger"
+  }
+]

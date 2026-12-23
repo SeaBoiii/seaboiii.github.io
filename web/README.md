@@ -23,7 +23,16 @@ The independent worktree is `C:/Users/seabo/Documents/GitHub/seaboiii.github.io-
 
 ## Design and content
 
-The library home opens with **Today's spotlight**: one featured novel and two companion picks. **New releases**, **Series of the day** and the complete catalogue follow. The catalogue has search, nine broad genre chips, and mood, series and length filters. Filters are kept in the address. Each book page keeps its full synopsis, contents, relationships and illustration gallery, and recommends similar books. Reading time is an estimate calculated at 220 words per minute.
+The library home opens with **Today's spotlight**: one featured novel and two companion picks. **New releases**, **Visual novels**, **Series of the day** and the complete catalogue follow. The catalogue has search, nine broad genre chips, and format, mood, series and length filters. Filters are kept in the address. Each book page keeps its full synopsis, contents, relationships and illustration gallery, and recommends similar books. Reading time is an estimate calculated at 220 words per minute.
+
+### Visual novels
+
+Crosswinds in Sapa and Return to Me are games with their own repositories and sites. `novel/visual-novels.json` describes them; there is no folder, chapter or book page for them here. They have a shelf on the library home and sit in the catalogue among the novels, where a **Visual novel** label, a framed cover without a spine and a play time tell them apart. Their links open the game.
+
+- `releasedAfter` names the novel published just before the game's current version. It decides where the game sits when the catalogue is sorted by date.
+- `playMinutes` is one playthrough, and feeds the length filter and sort.
+- Covers follow the novels' naming: `images/<slug>-cover.png` and its 320, 640 and 960 variants.
+- Counts of novels, the daily spotlight and new releases cover text novels only.
 
 ### Ordering and daily picks
 
@@ -55,8 +64,10 @@ npm --prefix showcase run test:site
 
 The novel suite checks exported content routes, discovery, book contents, ending navigation, saved progress, preference changes, keyboard and dialog behaviour, accessibility, 320px layouts and fallbacks. Reports and screenshots are written to `web/qa/artifacts/`. Performance numbers are local lab measurements, not field results.
 
+Verified on 23 December 2026 after the visual novels joined: both production builds, 1,057 content checks, 139 novels checks, the reader-state groups and the combined site suite passed, with no automated accessibility violations or browser JavaScript errors.
+
 Verified on 20 December 2026 after the library redesign: both production builds, 996 content checks, 117 novels checks, nine reader-state groups and the combined site's 20 novel and reader checks passed, with no automated accessibility violations or browser JavaScript errors. The cold-cache mobile library measured LCP 1.0s / CLS 0.004 under the profile below.
 
 Earlier, on 7 October 2026: both production builds passed, along with 889 content checks, 316 combined site checks, 102 novels checks and nine reader-state regression groups. The tested pages had no automated accessibility violations or browser JavaScript errors. Cold-cache Chromium measurements at 390px, 4× CPU slowdown, 1.6Mbps and 80ms latency gave library LCP 1.17s / CLS 0.013 and reader LCP 0.63s / CLS 0.022.
 
-Existing covers and gallery assets supply the redesign. No paid generation is used.
+Existing covers and gallery assets supply the redesign. The covers of the two visual novels were painted for the library; [ASSETS.md](../showcase/ASSETS.md#visual-novel-covers) has their prompts.

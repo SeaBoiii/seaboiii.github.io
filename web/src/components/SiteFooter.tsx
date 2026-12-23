@@ -10,6 +10,7 @@ export default function SiteFooter() {
         </div>
         <nav aria-label="Footer" className="site-footer-links">
           <Link href="/novel/#new">New releases</Link>
+          <Link href="/novel/#visual-novels">Visual novels</Link>
           <Link href="/novel/#series">Series</Link>
           <Link href="/novel/#collection">All novels</Link>
           <a href="/">Portfolio</a>
