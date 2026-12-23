@@ -1,35 +1,18 @@
-/** Reproducible, authentic user-flow recordings. No simulated project screenshots. */
-import fs from 'node:fs/promises';
+/** Posters photographed from the real projects in use. No simulated project screenshots. */
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import sharp from 'sharp';
-import ffmpeg from 'ffmpeg-static';
-import { spawn } from 'node:child_process';
 const base = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const media = path.join(base, 'public/showcase-assets/media');
-const raw = path.join(base, 'qa/media-raw');
-await fs.mkdir(raw, { recursive: true });
 const browser = await chromium.launch({ headless: true });
-const encode = (args) => new Promise((resolve, reject) => {
-  const proc = spawn(ffmpeg, ['-hide_banner', '-loglevel', 'error', ...args], { windowsHide: true, stdio: ['ignore', 'ignore', 'pipe'] });
-  let stderr = ''; proc.stderr.on('data', (c) => { stderr += c; });
-  proc.on('exit', (code) => code === 0 ? resolve() : reject(new Error(stderr)));
-});
-async function record(name, url, action) {
-  const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, recordVideo: { dir: raw, size: { width: 1280, height: 800 } } });
+async function visit(name, url, action) {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
   const page = await context.newPage();
   await page.goto(url, { waitUntil: 'networkidle' });
-  const start = Date.now();
   await action(page);
-  const video = page.video();
   await context.close();
-  const source = await video.path();
-  for (const format of ['mp4', 'webm']) {
-    const codec = format === 'mp4' ? ['-c:v', 'libx264', '-crf', '24', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-movflags', '+faststart'] : ['-c:v', 'libvpx-vp9', '-crf', '35', '-b:v', '0', '-cpu-used', '4', '-row-mt', '1'];
-    await encode(['-y', '-ss', '1', '-i', source, '-an', '-vf', 'fps=24', ...codec, path.join(media, `${name}-demo.${format}`)]);
-  }
-  console.log(JSON.stringify({ name, source: url, duration_ms: Date.now() - start, files: [`${name}-demo.mp4`, `${name}-demo.webm`] }));
+  console.log(JSON.stringify({ name, source: url, file: `${name}.webp` }));
 }
 async function poster(page, name) {
   const png = await page.screenshot();
@@ -37,7 +20,7 @@ async function poster(page, name) {
 }
 try {
   const names = process.argv.slice(2);
-  if (!names.length || names.includes('rover')) await record('rover', 'https://seaboiii.github.io/amd_robotics/', async (page) => {
+  if (!names.length || names.includes('rover')) await visit('rover', 'https://seaboiii.github.io/amd_robotics/', async (page) => {
     await page.waitForTimeout(1200);
     await page.getByRole('button', { name: /start new mission/i }).click();
     await page.getByPlaceholder('e.g. Circuit Breakers').pressSequentially('Curiosity Crew', { delay: 70 });
@@ -60,7 +43,7 @@ try {
     if (await pause.count()) await pause.click();
     await page.waitForTimeout(1500);
   });
-  if (!names.length || names.includes('tiny-ai')) await record('tiny-ai', process.env.TINY_AI_CAPTURE_URL || 'http://127.0.0.1:4188', async (page) => {
+  if (!names.length || names.includes('tiny-ai')) await visit('tiny-ai', process.env.TINY_AI_CAPTURE_URL || 'http://127.0.0.1:4188', async (page) => {
     await page.waitForTimeout(1500);
     await page.getByRole('button', { name: /start training/i }).click();
     await page.waitForTimeout(1000);

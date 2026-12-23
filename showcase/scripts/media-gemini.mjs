@@ -39,8 +39,11 @@ async function main() { try {
   // This run reserves US$5, safely below both US$30 total and SGD$28 Gemini limits.
   await fs.mkdir(outDir, { recursive: true });
   const file = path.join(outDir, 'workbench-film.mp4');
-  try { await fs.access(file); throw new Error('Output exists; refusing duplicate generation.'); }
-  catch (e) { if (e.code !== 'ENOENT') throw e; }
+  // The film itself was deleted from the site, so the committed usage record also marks the paid run as done.
+  for (const done of [file, path.join(dir, 'scripts/media-usage.json')]) {
+    try { await fs.access(done); throw new Error('Already generated; refusing duplicate generation.'); }
+    catch (e) { if (e.code !== 'ENOENT') throw e; }
+  }
   const attempt = path.join(dir, 'qa/gemini-attempt.json');
   await fs.writeFile(attempt, JSON.stringify({ model, date: '2026-10-07', reservation_usd: 5, requests: 1, note: 'No automatic retry. Check billing before any intentional subsequent generation.' }, null, 2), { flag: 'wx' });
   const prompt = 'Create an eight-second seamless silent 16:9 loop in a single continuous unbroken scene, no scene cuts. A refined creative engineering workbench on a cool off-white cyclorama (#F7F9FC): three distinct objects arranged in a spacious sculptural still life, a graphite camera lens with finely ribbed focusing ring and blue coated glass, a teal printed circuit module with silver traces and a small blank graphite compute chip, and a slim cobalt-blue clothbound book with cream pages and no text. Realistic materials and beautifully restrained product visualization, soft daylight, subtle shadows, white studio mood. Camera makes one very slow tiny clockwise orbit and returns to its starting position by the end. Objects remain perfectly rigid and still. No people, no hands, no letters, no logos, no interface, no extra objects. No dialogue, no music, no sound effects.';
