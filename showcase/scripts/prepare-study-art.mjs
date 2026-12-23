@@ -34,9 +34,12 @@ for (const [name, source, edges] of [
   }
 }
 
+// The order of the marks on the sheet. Only those on the site are exported.
+const published = new Set(['icm-buddy', 'train-a-tiny-ai', 'ai-rover', 'novels-library', 'crosswinds-in-sapa']);
 const names = ['icm-buddy', 'train-a-tiny-ai', 'ai-rover', 'classility', 'novels-library', 'crosswinds-in-sapa',
   'potionality', 'chip-challenge', 'silicon-self', 'age-of-war', 'nizam', 'tetris'];
 for (const [i, name] of names.entries()) {
+  if (!published.has(name)) continue;
   const size = 362;
   const input = await cut(icons, { left: i % 4 * size, top: Math.floor(i / 4) * size, width: size, height: size }, 180);
   await sharp(input).webp({ quality: 85 }).toFile(join(root, 'logos', name + '.webp'));

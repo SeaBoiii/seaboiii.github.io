@@ -4,15 +4,17 @@
 
 The December 2026 page reuses this artwork and adds no generated media:
 
-- `icm-photograph.webp` is the photograph inside `icm-light-study.webp`, cropped to remove the white mat. Nothing in the picture was altered.
+- `icm-photograph.webp` is the photograph inside `icm-light-study.webp` (now only in the Git history), cropped to remove the white mat. Nothing in the picture was altered.
 - `exposure-poster.webp` and `exposure-poster-small.webp` are frames of the page’s own long-exposure demo. They stand in for it before it runs and without JavaScript.
 - `social-card.jpg` and `novels-archive.webp` are captures of the current homepage and library, made by `scripts/social-card.mjs` and `scripts/capture-library-preview.mjs`.
 
-Recordings, posters and marks of projects that left the showcase are still in the folder but no page uses them. The sections below are the history of earlier revisions.
+The images, recordings and marks of Classility, Potionality, Chip Challenge, silicon·self, Age of War, Nizam and Tetris were deleted when those projects left the showcase. The demo recordings, the workbench film and render, the `studies/` animations, `aleem.webp` and `icm-light-study.webp` followed, because no page used them. All of them remain in the Git history. The sections below are the history of earlier revisions and still mention them.
+
+`media-gemini.mjs`, `media-omni-optimize.mjs` and `render-studies.py` made deleted files and are kept as a record.
 
 OpenAI Image Generation produced four transparent product sheets for the camera, processor package, book binding and twelve miniature project marks. The book sheet received a second image-generation pass to isolate its parts. The chapter presents the camera and chip as conceptual assemblies and the novel as an imagined clothbound edition. The reader uses its original covers.
 
-`scripts/prepare-study-art.mjs` crops the three component cells, creates mobile and desktop WebP sheets under `public/showcase-assets/assemblies/`, and exports the twelve square WebP marks. CSS supplies depth and native scrolling controls the poses. The camera comparison uses the original hardware photo and photographic result. The colour classifier and rover route are small portfolio examples. Classility, the library and Crosswinds use original illustrations, covers and story text. The generation and recording notes below document previous revisions.
+`scripts/prepare-study-art.mjs` crops the three component cells, creates mobile and desktop WebP sheets under `public/showcase-assets/assemblies/`, and exports the square WebP marks of the projects on the site. CSS supplies depth and native scrolling controls the poses. The camera comparison uses the original hardware photo and photographic result. The colour classifier and rover route are small portfolio examples. Classility, the library and Crosswinds use original illustrations, covers and story text. The generation and recording notes below document previous revisions.
 
 ## Higgsfield facets revision — 15 November 2026
 
@@ -59,19 +61,17 @@ Run scripts from the repository root after installing the `showcase` dependencie
 
 ```powershell
 node showcase/scripts/media-optimize.mjs
-node showcase/scripts/media-omni-optimize.mjs
 node showcase/scripts/media-tiny-source.mjs
 cd showcase/qa/tiny-source
 npm ci --ignore-scripts
 node node_modules/vite/bin/vite.js --host 127.0.0.1 --port 4188
 # In a second terminal at the repository root:
-node showcase/scripts/media-projects.mjs classility rover tiny-ai
-node showcase/scripts/media-check.mjs
+node showcase/scripts/media-projects.mjs rover tiny-ai
 ```
 
 `media-tiny-source.mjs` downloads only public source/config/model files into ignored QA scratch space. It records the source commit and does not deploy this separate application. Project recordings use actual controls and native keyboard interactions. Browser captures are silent, 1280×800 at 24fps, with H.264/VP9 and posters; generated footage is 1280×720 at 24fps. No background music was added.
 
-The Gemini generator is offline only. It requires an explicit `--key-file <local-path>` and `--generate` flag, reads the file solely as credential data, uses headers rather than a credential URL, and prints only safe statuses and usage. A generation marker prevents accidental repeat requests. Any future new paid run needs a deliberate budget review and removal of the marker/output; there is no automatic retry.
+The Gemini generator is offline only. It requires an explicit `--key-file <local-path>` and `--generate` flag, reads the file solely as credential data, uses headers rather than a credential URL, and prints only safe statuses and usage. The committed usage record and a local generation marker prevent accidental repeat requests. Any future new paid run needs a deliberate budget review and removal of both; there is no automatic retry.
 
 The final OpenAI prompt is saved in `scripts/media-workbench-prompt.txt` (not used because authentication failed). The successful Gemini prompt is saved alongside sanitized usage in `scripts/media-usage.json`.
 

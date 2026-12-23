@@ -17,7 +17,7 @@ await fs.mkdir(path.join(base, 'qa'), { recursive: true });
 const results = [];
 for (const directory of ['media', 'studies']) {
   const dir = path.join(assets, directory);
-  const clips = (await fs.readdir(dir)).filter(file => /\.(mp4|webm)$/.test(file));
+  const clips = (await fs.readdir(dir).catch(() => [])).filter(file => /\.(mp4|webm)$/.test(file));
   for (const file of clips) {
     const source = path.join(dir, file);
     await run(['-i', source, '-f', 'null', '-']);
