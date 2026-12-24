@@ -1,5 +1,9 @@
 # Changes
 
+## Set Point joins the visual novels — December 2026
+
+Set Point, a visual novel about twelve weeks in Seoul in 2058, is the third game on the shelf. Its cover is the game's own title painting. Three panels left a gap in a grid of two, so an odd one out now goes first and takes the full width, which suits the newest game anyway.
+
 ## Visual novels in the library — December 2026
 
 Crosswinds in Sapa and Return to Me now stand beside the novels. They are stories, so they belong in the library, but they are played rather than read. They have a shelf of their own and are in the catalogue, each with a label, a framed cover without a book's spine, and a play time in place of a word count. A format filter shows either kind. Both have a new cover, painted from the game's own art.

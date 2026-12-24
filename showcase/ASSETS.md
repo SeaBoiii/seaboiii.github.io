@@ -112,9 +112,11 @@ The author made the paintings with an image model; the prompts are in the game's
 
 ### Visual novel covers
 
-`images/crosswinds-in-sapa-cover.png` and `images/return-to-me-cover.png` are the library's covers for the two games in `novel/visual-novels.json`. They were painted on 23 December 2026 with the image tool in Codex CLI, on the author's ChatGPT plan, so there was no separate charge. The smaller WebP and JPG files have the same sizes and settings as the novels' covers. The lettering is part of the paintings.
+`images/crosswinds-in-sapa-cover.png`, `images/return-to-me-cover.png` and `images/set-point-cover.png` are the library's covers for the games in `novel/visual-novels.json`. The first two were painted on 23 December 2026 with the image tool in Codex CLI, on the author's ChatGPT plan, so there was no separate charge. The smaller WebP and JPG files have the same sizes and settings as the novels' covers. The lettering is part of the paintings.
 
-Both prompts began with this line, and the pictures named below were attached with `-i`:
+**Set Point.** The game's own title screen: the skyline, the three starting characters and the lettering. It was captured from [the game](https://github.com/SeaBoiii/set_point) at 512 × 768 and twice the pixels, without its menu. A cable and a drone behind the lettering were painted out. The paintings were made with Codex CLI for the game, and nothing new was generated for the library.
+
+The prompts for the other two began with this line, and the pictures named below were attached with `-i`:
 
 > $imagegen Make exactly one image with the built-in image generation tool, using the attached pictures as references, then stop. Don't write code, don't edit files, don't make variations.
 
