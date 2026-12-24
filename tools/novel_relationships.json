@@ -1,4 +1,11 @@
 {
+  "a-man-with-considerable-shelving": {
+    "reading_order": 5,
+    "related_to": "my-childhood-friend-became-the-nations-idol",
+    "relation_type": "companion",
+    "series_id": "three-steps-away",
+    "series_label": "Three Steps Away"
+  },
   "a-polite-distance": {
     "reading_order": 2,
     "related_to": "my-childhood-friend-became-the-nations-idol",
