@@ -37,8 +37,8 @@ try {
   const novels = getAllNovels();
   const params = allChapterParams();
   check("Complete route inventory", () => {
-    assert.equal(novels.length, 59);
-    assert.equal(params.length, 976);
+    assert.equal(novels.length, 60);
+    assert.equal(params.length, 993);
     assert.equal(new Set(params.map(({ slug, chapter }) => `/novel/${slug}/${chapter}/`)).size, params.length);
     for (const { slug, chapter } of params) assert.ok(fs.existsSync(path.join(repoRoot, "novel", slug, `${chapter}.md`)));
   });
@@ -138,13 +138,16 @@ try {
     assert.deepEqual(novels.filter((novel) => getChapterList(novel.slug).some((chapter) => chapter.epilogueType === "branching")).map((novel) => novel.slug).sort(), ["as-if-you-never-left", "umrah-of-mercy"]);
   });
   check("Known series and standalone sequel order", () => {
-    assert.deepEqual(getNovelReadingSequence(getNovel("the-heiress-who-couldnt-marry")).map((novel) => novel.slug), ["my-childhood-friend-became-the-nations-idol", "a-polite-distance", "the-man-with-the-orange-towel", "the-heiress-who-couldnt-marry"]);
+    assert.deepEqual(getNovelReadingSequence(getNovel("the-heiress-who-couldnt-marry")).map((novel) => novel.slug), ["my-childhood-friend-became-the-nations-idol", "a-polite-distance", "the-man-with-the-orange-towel", "the-heiress-who-couldnt-marry", "a-man-with-considerable-shelving"]);
+    assert.equal(getChapterList("a-man-with-considerable-shelving").length, 17);
+    assert.equal(getNovel("a-man-with-considerable-shelving").gallery.length, 34);
+    assert.equal(getChapterList("a-man-with-considerable-shelving").at(-1).slug, "Epilogue");
     assert.equal(getChapterList("the-heiress-who-couldnt-marry").length, 21);
     assert.deepEqual(getNovelReadingSequence(getNovel("two-seats-closer")).map((novel) => novel.slug), ["two-seats-apart", "two-seats-closer", "two-seats-reserved"]);
     assert.deepEqual(getNovelReadingSequence(getNovel("the-silk-of-fate")).map((novel) => novel.slug), ["crossroads-of-the-heart", "the-silk-of-fate"]);
     assert.deepEqual(getNovelReadingSequence(getNovel("where-we-learned-to-stay")).map((novel) => novel.slug), ["the-seats-we-left-empty", "where-we-learned-to-stay"]);
     assert.deepEqual(getNovelReadingSequence(getNovel("echoes-of-us")).slice(0, 2).map((novel) => novel.slug), ["the-abix-chronicle", "echoes-of-us"]);
-    assert.deepEqual(getNovelReadingSequence(getNovel("a-polite-distance")).map((novel) => novel.slug), ["my-childhood-friend-became-the-nations-idol", "a-polite-distance", "the-man-with-the-orange-towel", "the-heiress-who-couldnt-marry"]);
+    assert.deepEqual(getNovelReadingSequence(getNovel("a-polite-distance")).map((novel) => novel.slug), ["my-childhood-friend-became-the-nations-idol", "a-polite-distance", "the-man-with-the-orange-towel", "the-heiress-who-couldnt-marry", "a-man-with-considerable-shelving"]);
     assert.equal(getChapterList("a-polite-distance").length, 16);
   });
 

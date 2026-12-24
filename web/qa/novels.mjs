@@ -116,7 +116,7 @@ await group('Exported routes and optimized assets', async () => {
     }
   }
   for (const { slug } of visualNovels) for (const width of [320,640,960]) routes.push('/images/' + slug + '-cover-' + width + '.webp');
-  check(directories.length === 59 && chapters === 976, 'All 59 novels and 976 chapter and ending routes retained', { books: directories.length, chapters });
+  check(directories.length === 60 && chapters === 993, 'All 60 novels and 993 chapter and ending routes retained', { books: directories.length, chapters });
   check(missing.length === 0, 'Responsive cover variants exist', missing);
   const queue = [...routes];
   const failures = [];
