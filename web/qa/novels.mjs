@@ -191,7 +191,7 @@ await group('Visual novels are listed, and told apart from the books', async () 
   check(await visitor.locator(visualCards + ' .book-card-stats').evaluateAll(items => items.every(item => /play/.test(item.textContent) && !/read/.test(item.textContent))), 'Their length is play time, not reading time');
   await visitor.locator('#visual-novels').scrollIntoViewIfNeeded();
   await visitor.waitForFunction(() => [...document.querySelectorAll('.visual-cover img')].every(image => image.complete && image.naturalWidth > 0));
-  check(true, 'Both covers load');
+  check(true, 'Every cover loads');
   await visitor.locator('#visual-novels').screenshot({ path: resolve(out, 'visual-novels-shelf.png'), animations: 'disabled' });
   const format = visitor.getByRole('combobox', {name:/^Format/});
   await format.selectOption('visual');

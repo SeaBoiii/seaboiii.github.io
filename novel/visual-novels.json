@@ -24,5 +24,18 @@
     "playMinutes": 150,
     "highlights": ["14 chapters", "Fully voiced"],
     "releasedAfter": "the-last-stranger"
+  },
+  {
+    "slug": "set-point",
+    "title": "Set Point",
+    "url": "https://seaboiii.github.io/set_point/",
+    "status": "Complete",
+    "blurb": "Seoul, 2058. Your body has stopped making hormones, so a small implant listens to how you live, and makes what it thinks you mean. Every choice, outfit and night out moves your testosterone and your estrogen. You have twelve weeks, a city to get lost in and six people to fall for before it closes.",
+    "genre": "speculative romance, slice of life, life simulation",
+    "tone": "playful, warm, reflective",
+    "setting": "Seoul, South Korea",
+    "playMinutes": 60,
+    "highlights": ["19 endings", "For adults"],
+    "releasedAfter": "a-man-with-considerable-shelving"
   }
 ]

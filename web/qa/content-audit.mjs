@@ -56,7 +56,7 @@ try {
   });
   check("Visual novels are complete, have covers and sit between the novels by release", () => {
     const visual = getVisualNovels();
-    assert.equal(visual.length, 2);
+    assert.equal(visual.length, 3);
     assert.deepEqual(visual.map((item) => item.releaseOrder), visual.map((item) => item.releaseOrder).sort((a, b) => b - a));
     for (const item of visual) {
       assert.ok(!getNovel(item.slug), `${item.slug} is also a text novel`);
