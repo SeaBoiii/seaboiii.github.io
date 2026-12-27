@@ -101,6 +101,13 @@
     "series_id": "red-string",
     "series_label": "Red String"
   },
+  "the-things-we-never-recorded": {
+    "reading_order": 6,
+    "related_to": "my-childhood-friend-became-the-nations-idol",
+    "relation_type": "companion",
+    "series_id": "three-steps-away",
+    "series_label": "Three Steps Away"
+  },
   "two-seats-apart": {
     "reading_order": 1,
     "series_id": "two-seats",
