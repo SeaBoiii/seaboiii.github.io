@@ -1,19 +1,727 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Three Steps Away · Character Atlas</title>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three Steps Away · Universe &amp; Character Atlas</title>
+<meta name="description" content="Explore the full Three Steps Away universe: character portraits, 1-to-3-step ripple maps, shortest-path tracing, and every canon connection across all published novels.">
+<script>
+(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
 <style>
-:root{color-scheme:light;--ink:#28312d;--muted:#6b746e;--paper:#faf8f3;--panel:#fffefa;--line:#e5e1d7;--green:#3a6556;--rose:#bc6375;--blue:#6386ad;--gold:#ad7c3d;--purple:#8b75b6;--gray:#85938a;--past:#b08760}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit}button,select,input{border:1px solid var(--line);border-radius:10px;background:#fffefa;color:var(--ink);padding:9px 12px}button{cursor:pointer}button:hover{background:#eef3ed}button.active{background:#34604e;color:#fff;border-color:#34604e}button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #9fc4b1;outline-offset:2px}header{max-width:1450px;margin:auto;padding:32px 28px 12px;display:flex;gap:28px;align-items:end;justify-content:space-between}h1,h2,h3,p{margin:0}h1{font:700 clamp(34px,5vw,56px)/1.06 Georgia,serif;letter-spacing:-2px}h2{font:700 25px/1.2 Georgia,serif}h3{font:700 18px/1.2 Georgia,serif}header .backlink{display:inline-block;margin-bottom:12px;font-size:13px;font-weight:650;text-decoration:none} header p{color:var(--muted);margin-top:12px;max-width:760px}.eyebrow{color:var(--green);font-weight:720;text-transform:uppercase;letter-spacing:.16em;font-size:11px;margin-bottom:9px}.statline{display:flex;gap:15px;flex-wrap:wrap;justify-content:flex-end}.statline div{min-width:74px;text-align:center}.statline strong{font:700 30px Georgia,serif;display:block}.statline span{font-size:11px;color:var(--muted)}main{max-width:1450px;margin:auto;padding:16px 28px 50px}.notice{background:#f4eee1;border:1px solid #e3d6be;border-radius:12px;padding:10px 15px;font-size:13px;margin-bottom:16px}.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.toolbar .search{flex:1;min-width:170px}.toolbar select{max-width:100%;min-width:160px}.workspace{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:14px;align-items:start}.graphpanel,.side,.section{border:1px solid var(--line);background:var(--panel);border-radius:15px;overflow:hidden;box-shadow:0 4px 20px #5c5b4510}.graphhead{display:flex;justify-content:space-between;align-items:start;gap:12px;padding:16px 17px 8px}.graphhead .sub{font-size:12px;color:var(--muted);margin-top:5px}.zoom{display:flex;gap:5px;white-space:nowrap}.zoom button{padding:3px 10px;min-width:35px}.legend{display:flex;gap:4px 14px;flex-wrap:wrap;padding:3px 17px 13px;font-size:12px;color:var(--muted);align-items:center}.legend button{font-size:11px;display:flex;align-items:center;gap:6px;border:0;background:none;padding:4px 2px;text-align:left}.legend button.off{opacity:.34;text-decoration:line-through}.swatch{width:22px;height:3px;border-radius:3px;display:inline-block}.graphscroll{overflow:auto;height:min(68vh,660px);min-height:350px;position:relative;background-color:#f6f6f0;background-image:radial-gradient(#dadcd1 0.7px,transparent .7px);background-size:19px 19px;border-top:1px solid var(--line);cursor:grab}.graphscroll:active{cursor:grabbing}svg{display:block;overflow:visible;touch-action:pan-x pan-y}.edge{fill:none;pointer-events:stroke}.node{cursor:pointer}.node rect{stroke-width:1.5;transition:stroke-width .15s}.node:hover rect,.node.active rect{stroke-width:3}.node text{pointer-events:none}.node.dim{opacity:.23}.edge.dim{opacity:.11}.side{padding:19px;min-height:330px;position:sticky;top:12px}.side .booktag{font-size:11px;text-transform:uppercase;letter-spacing:.09em;font-weight:700;color:var(--green);margin-bottom:8px}.side h2{margin-bottom:5px}.side .role{color:var(--muted);font-size:13px;margin-bottom:13px}.side .desc{font-size:14px;margin:8px 0 14px}.small{font-size:12px;color:var(--muted)}.side .list{display:grid;gap:7px;margin-top:10px;max-height:325px;overflow:auto}.personlink{display:flex;flex-direction:column;width:100%;text-align:left;padding:9px 10px;font-size:13px}.personlink span{color:var(--muted);font-size:11px}.personlink strong{font-size:14px}.idea{border-left:3px solid #81a68f;background:#edf4eb;padding:10px 12px;margin:14px 0;font-size:13px}.side .focus{width:100%;margin-top:9px}.section{margin-top:18px;padding:18px}.section .secthead{display:flex;gap:8px;align-items:end;justify-content:space-between;margin-bottom:13px}.secthead p{font-size:13px;color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:12px}.story{border:1px solid var(--line);padding:14px;border-radius:10px;background:#fffefa;display:flex;flex-direction:column;gap:6px}.story p{font-size:13px;color:var(--muted)}.story button{margin-top:auto;text-align:left;font-size:12px}.bookgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px}.book{border:1px solid var(--line);border-left:4px solid var(--book);padding:11px 12px;border-radius:9px;background:#fffefa;cursor:pointer;display:flex;flex-direction:column;text-align:left}.book b{font:700 16px/1.25 Georgia,serif}.book small{font-size:11px;color:var(--muted);margin:3px 0}.book a{font-size:11px;color:var(--green);text-decoration:none;width:fit-content}.directory{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:7px}.directory button{text-align:left;display:flex;gap:7px;align-items:center;min-height:52px}.dot{width:10px;height:10px;border-radius:50%;flex:none}.directory b{font-size:13px}.directory small{display:block;color:var(--muted);font-size:11px;line-height:1.3}.directory button:hover{background:#eef3ed}footer{max-width:1450px;margin:auto;padding:0 28px 25px;color:var(--muted);font-size:12px}a{color:var(--green)}.badge{color:#936b34;background:#f5e9d3;border-radius:5px;padding:1px 5px;font-size:10px}.help{padding:12px 0;color:var(--muted);font-size:13px}
-@media(max-width:900px){.workspace{grid-template-columns:1fr}.side{position:static}.graphscroll{height:51vh;min-height:340px}header{align-items:start;flex-direction:column;gap:12px}.statline{justify-content:flex-start}.side .list{max-height:220px}}@media(max-width:550px){header{padding:25px 14px 5px}main{padding:12px 12px 30px}.toolbar{gap:6px}.toolbar button,.toolbar select{padding:8px 10px;font-size:12px}.toolbar .search{flex:1 1 100%}.graphhead{padding:13px 12px 6px}.legend{padding:3px 12px 10px;gap:0 10px}.section{padding:14px}.side{padding:16px}.statline strong{font-size:26px}.graphhead h2{font-size:20px}.secthead{flex-wrap:wrap}}
+:root{
+  color-scheme:dark;
+  --bg:#0c0e13;
+  --bg-2:#11141b;
+  --surface:#171b23;
+  --surface-2:#1f242e;
+  --surface-3:#262d3a;
+  --ink:#f1eee7;
+  --muted:#a7aebc;
+  --muted-2:#7d8596;
+  --line:#2b3240;
+  --line-strong:#3a4354;
+  --accent:#e8bc6e;
+  --accent-strong:#f4d294;
+  --accent-soft:rgba(232,188,110,.14);
+  --on-accent:#1a140a;
+  --canvas-bg:#0f1218;
+  --canvas-dot:rgba(167,174,188,.14);
+  --node-bg:#181d26;
+  --node-bg-active:#242936;
+  --node-ring:#131720;
+  --zone-fill:rgba(255,255,255,.022);
+  --zone-stroke:rgba(167,174,188,.16);
+  --prequel-fill:rgba(198,148,89,.07);
+  --prequel-stroke:rgba(198,148,89,.42);
+  --pill-bg:#141821;
+  --shadow:0 18px 46px rgba(0,0,0,.44);
+  --lamp:radial-gradient(62% 110% at 18% 0%,rgba(139,62,84,.26),transparent 70%),radial-gradient(48% 85% at 86% 6%,rgba(232,188,110,.11),transparent 72%);
+  --serif:"Literata","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --page-w:1520px;
+}
+:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#f9f7f2;
+  --bg-2:#f1ede5;
+  --surface:#ffffff;
+  --surface-2:#f4f0e8;
+  --surface-3:#eae4d9;
+  --ink:#1b1d23;
+  --muted:#575d6a;
+  --muted-2:#777e8c;
+  --line:#ded8cd;
+  --line-strong:#c9c1b3;
+  --accent:#9c5816;
+  --accent-strong:#7d440e;
+  --accent-soft:rgba(156,88,22,.11);
+  --on-accent:#ffffff;
+  --canvas-bg:#f4f1ea;
+  --canvas-dot:rgba(95,88,74,.18);
+  --node-bg:#fffefa;
+  --node-bg-active:#fdf4e4;
+  --node-ring:#f2ede2;
+  --zone-fill:rgba(27,29,35,.025);
+  --zone-stroke:rgba(95,88,74,.2);
+  --prequel-fill:rgba(198,148,89,.1);
+  --prequel-stroke:rgba(176,125,62,.48);
+  --pill-bg:#fffefa;
+  --shadow:0 14px 36px rgba(60,44,20,.1);
+  --lamp:radial-gradient(62% 110% at 18% 0%,rgba(182,106,129,.12),transparent 70%),radial-gradient(48% 85% at 86% 6%,rgba(198,148,89,.1),transparent 72%);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  background-image:var(--lamp);
+  background-repeat:no-repeat;
+  color:var(--ink);
+  font:15px/1.55 var(--sans);
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+}
+h1,h2,h3,h4,p{margin:0}
+h1{font:600 clamp(30px,4vw,50px)/1.06 var(--serif);letter-spacing:-.03em}
+h2{font:600 22px/1.2 var(--serif);letter-spacing:-.015em}
+h3{font:600 17px/1.25 var(--serif)}
+a{color:var(--accent);text-underline-offset:.2em}
+a:hover{color:var(--accent-strong)}
+button,input,select{font:inherit;color:inherit}
+button,select,input{
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:var(--surface);
+  color:var(--ink);
+  padding:8px 12px;
+  transition:background-color .15s ease,border-color .15s ease,color .15s ease,transform .12s ease;
+}
+button{cursor:pointer}
+button:hover{background:var(--surface-2);border-color:var(--line-strong)}
+button:active{transform:translateY(1px)}
+button.primary,button.active{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:600}
+button.primary:hover,button.active:hover{background:var(--accent-strong);border-color:var(--accent-strong)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,[tabindex]:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:2px;
+}
 
-body:not(.atlas-ready) .toolbar,body:not(.atlas-ready) .zoom,body:not(.atlas-ready) #detail{display:none}body:not(.atlas-ready) .workspace{grid-template-columns:minmax(0,1fr)}.atlas-ready .atlas-fallback{display:none}body:not(.atlas-ready) #graph{display:block;width:100%;height:auto;min-width:740px}.static-person{border:1px solid var(--line);border-radius:9px;background:var(--panel);padding:10px 12px;align-self:start;overflow-wrap:anywhere}.static-person summary{cursor:pointer;font-weight:700}.static-person summary small{display:block;color:var(--muted);font-weight:400}.static-person p,.static-person ul{font-size:13px;margin:8px 0}.static-person ul{padding-left:18px}.static-person li+li{margin-top:6px}.static-person[open]{grid-column:1/-1}.static-person[open] ul{columns:2;column-gap:24px}.static-person li{break-inside:avoid}@media(max-width:550px){.static-person[open] ul{columns:1}}
-</style></head><body>
-<header><div><a class="backlink" href="/novel/">← Aleem’s Novels</a><div class="eyebrow">The character atlas · <span id="reviewedDate">__ATLAS_DATE__</span></div><h1>Three Steps Away</h1><p>Explore the connections across the novels, trace familiar faces, and discover which stories might be waiting to be told.</p></div><div class="statline"><div><strong id="countBooks">__ATLAS_BOOK_COUNT__</strong><span>books</span></div><div><strong id="countNodes">__ATLAS_NODE_COUNT__</strong><span>cast entries</span></div><div><strong id="countLinks">__ATLAS_LINK_COUNT__</strong><span>connections</span></div></div></header>
-<main><div class="notice atlas-fallback">The core chart and every character profile are available below. Scroll the chart to explore, or open an entry in the complete cast directory. Interactive filtering requires JavaScript.</div><div class="notice"><strong>Spoilers throughout.</strong> This atlas follows the published story canon. Potential spin-offs are labelled as ideas, not established events. All fictionalised real-person details are story canon only.</div>
-<div class="toolbar"><button id="core" class="active">Core network</button><button id="all">Full cast</button><select id="book" aria-label="Filter by book"><option value="">Choose a book / branch</option></select><input class="search" id="search" placeholder="Find a character, job or nickname…" type="search" aria-label="Search character directory"><button id="reset">Reset filters</button></div>
-<div class="workspace"><div class="graphpanel"><div class="graphhead"><div><h2 id="graphTitle">Core network</h2><div class="sub" id="graphSub">Central romances and the established crossover paths.</div></div><div class="zoom"><button id="minus" aria-label="Zoom out">−</button><button id="fit" aria-label="Fit graph">Fit</button><button id="plus" aria-label="Zoom in">+</button></div></div><div class="legend" id="legend">__ATLAS_LEGEND__</div><div class="graphscroll" id="graphscroll" tabindex="0" aria-label="Scrollable relationship graph"><svg id="graph" role="group" aria-label="Interactive character relationship network" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 __ATLAS_GRAPH_HEIGHT__" width="1300" height="__ATLAS_GRAPH_HEIGHT__">__ATLAS_GRAPH__</svg></div></div>
-<aside class="side" id="detail"><div class="booktag">Character inspector</div><h2>Select anyone</h2><p class="desc">Tap a character on the map or in the directory to inspect their role, established relationships, book references and possible spin-off direction.</p><p class="small">Solid links are established canon; dashed links represent previous or provisional relationships (labelled in the inspector). Filter by connection type using the legend.</p><div class="idea"><strong>Start with the core.</strong><br>Ryuseong and Jimin anchor the earliest connections. Aeri bridges the music and Japanese corporate worlds. Yuna's prequel opens the earlier workplace timeline.</div></aside></div>
-<section class="section"><div class="secthead"><div><h2>Expansion opportunities</h2><p>Provisional ideas, not canon. No assumption that an unpaired character is single.</p></div></div><div class="cards" id="ideas">__ATLAS_IDEAS__</div></section>
-<section class="section"><div class="secthead"><div><h2>Books and branches</h2><p>Select a branch to see its primary cast and connected characters.</p></div></div><div class="bookgrid" id="bookgrid">__ATLAS_BOOKS__</div></section>
-<section class="section" id="dirSection"><div class="secthead"><div><h2>Complete cast directory</h2><p id="dircount">__ATLAS_DIR_COUNT__</p></div></div><div class="directory" id="directory">__ATLAS_DIRECTORY__</div></section>
-<section class="section"><h2>Continuity notes</h2><div class="help"><p><strong>Scope:</strong> identified protagonists, named supporting characters and continuity-relevant unnamed people/family groups from the published novels. Includes a few important named pets, not every passing background extra. Some minor family/group entries represent multiple people. Counts are atlas entries, not necessarily distinct individual headcount.</p><p style="margin-top:8px"><strong>Sources:</strong> the published Markdown chapters in the <a href="https://github.com/SeaBoiii/seaboiii.github.io" rel="noopener" target="_blank">novel repository</a>, the series guide and continuity notes. Each book has a source revision review; the chart is rebuilt from the maintained structured canon data. Relationships are shown at the latest point each book establishes; epilogues occur at different relative dates, not a single snapshot.</p><p style="margin-top:8px"><strong>Identity traps:</strong> Book I's badminton Mr/Mrs Lim are not merged with the Lim family of Book III. The three Hyejins, two Fujitas, Seungho/Seungwoo, and unrelated Baek/Han families remain separate. Director Kim in Book V is an object nickname (not a human character). Unclear forms such as Kok Seng and Mei Ling are marked likely, not immutable identity facts. No new romances are added.</p></div></section>
-</main><footer>Aleem’s <em>Three Steps Away</em> fictional universe · Relationship reference based on published canon.</footer>
+/* Sticky Top Navigation */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  border-bottom:1px solid var(--line);
+  background:color-mix(in srgb,var(--bg) 86%,transparent);
+  -webkit-backdrop-filter:blur(14px) saturate(1.25);
+  backdrop-filter:blur(14px) saturate(1.25);
+}
+.topbar-inner{
+  max-width:var(--page-w);margin:auto;
+  padding:10px clamp(14px,3vw,28px);
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+}
+.backlink{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:7px 13px;border:1px solid var(--line);border-radius:999px;
+  background:var(--surface);color:var(--ink);text-decoration:none;
+  font-size:13px;font-weight:600;white-space:nowrap;
+}
+.backlink:hover{background:var(--surface-2);color:var(--ink);border-color:var(--line-strong)}
+.topbar-brand{display:flex;align-items:center;gap:8px;font:600 15px/1 var(--serif);color:var(--ink);white-space:nowrap}
+.topbar-brand span{color:var(--muted);font:500 12px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase}
+.topbar-tools{display:flex;align-items:center;gap:8px;margin-left:auto;flex:1 1 320px;justify-content:flex-end}
+.search-wrap{position:relative;flex:1 1 220px;max-width:340px}
+.search-wrap input{
+  width:100%;padding:8px 34px 8px 34px;border-radius:999px;
+  background:var(--surface);border:1px solid var(--line);font-size:13.5px;
+}
+.search-wrap input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);outline:none}
+.search-ico{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none;font-size:13px}
+.search-kbd{
+  position:absolute;right:10px;top:50%;transform:translateY(-50%);
+  font-size:11px;color:var(--muted);border:1px solid var(--line);
+  border-radius:5px;padding:1px 5px;pointer-events:none;background:var(--surface-2);
+}
+.search-drop{
+  position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:80;
+  background:var(--surface);border:1px solid var(--line-strong);border-radius:14px;
+  box-shadow:var(--shadow);max-height:360px;overflow:auto;display:none;padding:6px;
+}
+.search-drop.open{display:block}
+.search-item{
+  width:100%;display:flex;align-items:center;gap:10px;text-align:left;
+  border:0;border-radius:10px;padding:7px 9px;background:transparent;
+}
+.search-item:hover,.search-item.hi{background:var(--surface-2)}
+.search-item img{width:34px;height:34px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--book,var(--line))}
+.search-item strong{display:block;font-size:13px;line-height:1.25}
+.search-item small{display:block;font-size:11.5px;color:var(--muted)}
+.spoiler-select{
+  border-radius:999px;padding:7px 12px;font-size:12.5px;max-width:190px;
+  background:var(--surface);color:var(--ink);
+}
+.theme-btn{
+  width:38px;height:38px;border-radius:50%;padding:0;
+  display:inline-flex;align-items:center;justify-content:center;flex:none;
+}
+
+/* Editorial Hero */
+.hero{
+  max-width:var(--page-w);margin:auto;
+  padding:26px clamp(14px,3vw,28px) 16px;
+  display:flex;gap:24px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;
+}
+.eyebrow{
+  color:var(--accent);font-weight:700;text-transform:uppercase;
+  letter-spacing:.15em;font-size:11px;margin-bottom:8px;
+}
+.hero-copy p{color:var(--muted);margin-top:10px;max-width:68ch;font-size:15px}
+.hero-stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat-pill{
+  padding:10px 15px;border:1px solid var(--line);border-radius:14px;
+  background:var(--surface);min-width:96px;text-align:center;
+}
+.stat-pill strong{display:block;font:600 24px/1.1 var(--serif);color:var(--ink);font-variant-numeric:tabular-nums}
+.stat-pill span{font-size:11px;color:var(--muted);letter-spacing:.04em}
+
+main{max-width:var(--page-w);margin:auto;padding:8px clamp(14px,3vw,28px) 56px}
+
+.notice{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 32%,var(--line));
+  border-radius:12px;padding:9px 14px;font-size:12.5px;margin-bottom:16px;color:var(--ink);
+}
+.notice strong{color:var(--accent)}
+
+/* 8-Book Cover Ribbon */
+.ribbon-wrap{margin-bottom:16px}
+.ribbon-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
+.ribbon-head .small{font-size:12px;color:var(--muted)}
+.book-ribbon{
+  display:grid;grid-template-columns:repeat(var(--book-count,9),minmax(138px,1fr));gap:7px;
+  overflow-x:auto;padding-bottom:6px;scrollbar-width:thin;
+}
+.book-card{
+  position:relative;display:grid;grid-template-columns:34px minmax(0,1fr);gap:7px;align-items:center;
+  padding:7px 7px;border:1px solid var(--line);border-top:3px solid var(--book);
+  border-radius:12px;background:var(--surface);cursor:pointer;text-align:left;
+  transition:transform .16s ease,border-color .16s ease,background-color .16s ease,box-shadow .16s ease;
+}
+.book-card:hover{transform:translateY(-2px);background:var(--surface-2);border-color:var(--book)}
+.book-card.active{
+  background:color-mix(in srgb,var(--book) 14%,var(--surface));
+  border-color:var(--book);
+  box-shadow:0 0 0 2px color-mix(in srgb,var(--book) 42%,transparent);
+}
+.book-card.locked{opacity:.38;filter:grayscale(.7)}
+.book-cover-thumb{width:34px;height:51px;object-fit:cover;border-radius:4px 6px 6px 4px;box-shadow:0 4px 12px rgba(0,0,0,.35);flex:none}
+.book-card-body{min-width:0;display:flex;flex-direction:column;gap:2px}
+.book-card-meta{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:9.5px;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+.book-num{color:var(--book);font-weight:700}
+.book-cast-count{color:var(--muted-2)}
+.book-card-title{
+  font:600 12.5px/1.22 var(--serif);color:var(--ink);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.book-card-summary{display:none}
+.book-card-foot{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-top:4px}
+.book-lead-stack{display:flex;align-items:center}
+.book-lead-avatar{
+  width:22px;height:22px;border-radius:50%;object-fit:cover;
+  border:1.5px solid var(--surface);margin-left:-5px;background:var(--surface-2);
+}
+.book-lead-avatar:first-child{margin-left:0}
+.book-read-link{font-size:11px;font-weight:600;text-decoration:none;white-space:nowrap}
+.book-read-link:hover{text-decoration:underline}
+
+/* Mode & Control Bar */
+.modebar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  margin-bottom:12px;
+}
+.mode-tabs{
+  display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line);
+  border-radius:999px;background:var(--surface);flex-wrap:wrap;
+}
+.mode-tabs button{
+  border:0;border-radius:999px;padding:7px 14px;background:transparent;
+  font-size:13px;font-weight:500;color:var(--muted);display:inline-flex;align-items:center;gap:6px;
+}
+.mode-tabs button:hover{color:var(--ink);background:var(--surface-2)}
+.mode-tabs button.active{background:var(--accent);color:var(--on-accent);font-weight:650}
+.quick-toggles{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.chip-toggle{
+  border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:500;
+  background:var(--surface);color:var(--muted);border:1px solid var(--line);
+}
+.chip-toggle:hover{color:var(--ink);background:var(--surface-2)}
+.chip-toggle.on{
+  background:var(--accent-soft);color:var(--accent);
+  border-color:color-mix(in srgb,var(--accent) 55%,var(--line));font-weight:600;
+}
+
+/* Contextual Sub-bars (Ripple depth / Path tracer) */
+.subbar{
+  display:none;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:11px 14px;margin-bottom:12px;
+  border:1px solid var(--line);border-radius:14px;background:var(--surface);
+}
+.subbar.open{display:flex}
+.subbar-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--accent)}
+.depth-group{display:inline-flex;gap:4px;background:var(--surface-2);padding:3px;border-radius:999px;border:1px solid var(--line)}
+.depth-group button{border:0;border-radius:999px;padding:5px 12px;font-size:12.5px;background:transparent;color:var(--muted)}
+.depth-group button.active{background:var(--accent);color:var(--on-accent);font-weight:650}
+.path-picker{display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:1}
+.path-picker select{min-width:200px;flex:1 1 200px;max-width:290px;border-radius:999px;padding:7px 12px;font-size:13px}
+.swap-btn{border-radius:50%;width:36px;height:36px;padding:0;display:inline-flex;align-items:center;justify-content:center}
+.preset-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;width:100%;padding-top:6px;border-top:1px solid var(--line)}
+.preset-btn{border-radius:999px;padding:4px 10px;font-size:11.5px;background:var(--surface-2);color:var(--muted)}
+.preset-btn:hover{color:var(--ink);border-color:var(--accent)}
+
+/* Main Interactive Workspace */
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:14px;align-items:start}
+.graphpanel,.side,.section{
+  border:1px solid var(--line);background:var(--surface);
+  border-radius:16px;overflow:hidden;box-shadow:var(--shadow);
+}
+.graphhead{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+  padding:14px 16px 8px;
+}
+.graphhead h2{font-size:20px}
+.graphhead .sub{font-size:12.5px;color:var(--muted);margin-top:3px}
+.zoom{display:flex;align-items:center;gap:5px;white-space:nowrap}
+.zoom button{padding:5px 10px;min-width:34px;font-size:12.5px;border-radius:8px}
+.zoom-pct{font-size:11.5px;color:var(--muted);min-width:42px;text-align:center;font-variant-numeric:tabular-nums}
+
+.legend{
+  display:flex;gap:4px 10px;flex-wrap:wrap;align-items:center;
+  padding:4px 16px 12px;font-size:12px;color:var(--muted);
+}
+.legend button{
+  font-size:11.5px;display:inline-flex;align-items:center;gap:6px;
+  border:1px solid transparent;border-radius:999px;background:transparent;
+  padding:4px 9px;color:var(--ink);
+}
+.legend button:hover{background:var(--surface-2);border-color:var(--line)}
+.legend button.off{opacity:.35;text-decoration:line-through}
+.legend-count{font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.legend-note{margin-left:auto;font-size:11px;color:var(--muted-2)}
+.legend-static{display:inline-flex;align-items:center;gap:6px}
+.swatch{width:18px;height:3px;border-radius:3px;display:inline-block}
+
+.canvas-stage{position:relative;border-top:1px solid var(--line)}
+.graphscroll{
+  overflow:auto;height:min(72vh,720px);min-height:420px;position:relative;
+  background-color:var(--canvas-bg);
+  background-image:radial-gradient(var(--canvas-dot) 1px,transparent 1px);
+  background-size:22px 22px;
+  cursor:grab;
+}
+.graphscroll:active{cursor:grabbing}
+svg#graph{display:block;overflow:visible;touch-action:pan-x pan-y;user-select:none}
+.edge{fill:none;pointer-events:stroke;transition:opacity .18s ease,stroke-width .18s ease}
+.edge.dim{opacity:.07!important}
+.edge.lit{opacity:.96!important}
+.edge.path-edge{filter:drop-shadow(0 0 6px rgba(232,188,110,.55))}
+.node{cursor:pointer;transition:opacity .18s ease}
+.node rect.card-bg{stroke-width:1.6;transition:stroke-width .15s ease,fill .15s ease,filter .15s ease}
+.node:hover rect.card-bg,.node.active rect.card-bg{stroke-width:2.8}
+.node.active rect.card-bg{filter:drop-shadow(0 0 12px rgba(232,188,110,.32))}
+.node circle.medallion-ring{transition:stroke-width .15s ease,filter .15s ease}
+.node:hover circle.medallion-ring,.node.active circle.medallion-ring{stroke-width:3.2;filter:drop-shadow(0 0 10px rgba(232,188,110,.45))}
+.node text{pointer-events:none}
+.node.dim{opacity:.17}
+.node.hop2{opacity:.82}
+
+/* Floating Hover Card */
+.hover-card{
+  position:absolute;z-index:30;pointer-events:none;
+  width:265px;padding:11px 12px;border-radius:14px;
+  background:color-mix(in srgb,var(--surface) 96%,transparent);
+  border:1px solid var(--line-strong);box-shadow:var(--shadow);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  opacity:0;transform:translateY(4px);transition:opacity .12s ease,transform .12s ease;
+  display:flex;gap:10px;align-items:center;
+}
+.hover-card.show{opacity:1;transform:translateY(0)}
+.hover-card img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid var(--book,var(--accent));flex:none;background:var(--surface-2)}
+.hover-card strong{display:block;font-size:13.5px;line-height:1.2}
+.hover-card .hc-role{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+.hover-card .hc-reach{display:block;font-size:11px;color:var(--accent);margin-top:4px;font-weight:600}
+
+/* Sticky Impact Inspector */
+.side{
+  padding:18px;min-height:420px;max-height:calc(100vh - 88px);
+  overflow-y:auto;position:sticky;top:74px;
+}
+.inspector-hero{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.inspector-portrait{
+  width:78px;height:78px;border-radius:50%;object-fit:cover;flex:none;
+  border:3px solid var(--book,var(--accent));
+  box-shadow:0 8px 24px rgba(0,0,0,.35);background:var(--surface-2);
+}
+.inspector-portrait.is-placeholder{border-style:dashed}
+.booktag{
+  font-size:11px;text-transform:uppercase;letter-spacing:.1em;
+  font-weight:700;color:var(--book,var(--accent));margin-bottom:4px;
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+}
+.booktag a{font-weight:600;text-transform:none;letter-spacing:0;font-size:11.5px;margin-left:auto;text-decoration:none}
+.booktag a:hover{text-decoration:underline}
+.side h2{font-size:21px;line-height:1.18}
+.side .role{color:var(--muted);font-size:13px;margin-top:3px}
+.portrait-note{
+  display:inline-flex;align-items:center;gap:5px;margin-top:5px;
+  padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:600;
+  background:var(--surface-2);color:var(--muted);border:1px solid var(--line);
+}
+.side .desc{font-size:13.5px;line-height:1.6;margin:10px 0 12px;color:var(--ink)}
+.small{font-size:12px;color:var(--muted)}
+
+/* Reach Metrics & Book Impact Strip */
+.impact-box{
+  padding:11px 12px;border:1px solid var(--line);border-radius:12px;
+  background:var(--surface-2);margin:12px 0;
+}
+.impact-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:8px}
+.reach-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+.reach-btn{
+  padding:7px 6px;border-radius:10px;text-align:center;
+  background:var(--surface);border:1px solid var(--line);
+}
+.reach-btn:hover{border-color:var(--accent)}
+.reach-btn strong{display:block;font:600 18px/1.1 var(--serif);color:var(--accent)}
+.reach-btn span{font-size:10.5px;color:var(--muted)}
+.book-impact-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(24px,1fr));gap:4px}
+.bi-pill{
+  padding:4px 0;border-radius:6px;text-align:center;font-size:10.5px;font-weight:700;
+  border:1px solid var(--line);background:var(--surface);color:var(--muted-2);opacity:.38;
+}
+.bi-pill.d0,.bi-pill.d1{opacity:1;background:var(--book);color:#fff;border-color:var(--book)}
+.bi-pill.d2{opacity:.95;background:color-mix(in srgb,var(--book) 28%,var(--surface));color:var(--ink);border-color:var(--book)}
+.bi-pill.d3{opacity:.8;background:var(--surface);color:var(--ink);border-color:color-mix(in srgb,var(--book) 65%,var(--line));border-style:dashed}
+
+.action-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.action-row button{padding:8px 10px;font-size:12.5px;border-radius:10px;font-weight:600}
+
+/* Inspector Sub-tabs */
+.insp-tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:14px 0 10px;padding-bottom:6px}
+.insp-tabs button{
+  border:0;background:transparent;padding:5px 10px;border-radius:8px;
+  font-size:12px;font-weight:600;color:var(--muted);
+}
+.insp-tabs button:hover{background:var(--surface-2);color:var(--ink)}
+.insp-tabs button.active{background:var(--accent-soft);color:var(--accent)}
+
+.conn-group{margin-bottom:12px}
+.conn-group-title{
+  font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;
+  color:var(--muted);margin-bottom:6px;display:flex;align-items:center;gap:6px;
+}
+.conn-list{display:grid;gap:6px}
+.personlink{
+  display:flex;align-items:center;gap:10px;width:100%;text-align:left;
+  padding:8px 9px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line);
+  border-left:3px solid var(--edge-c,var(--line));
+}
+.personlink:hover{background:var(--surface-3);border-color:var(--line-strong);border-left-color:var(--edge-c,var(--accent))}
+.personlink img{width:34px;height:34px;border-radius:50%;object-fit:cover;flex:none;border:1.5px solid var(--book,var(--line));background:var(--surface)}
+.personlink-body{min-width:0;flex:1}
+.personlink strong{display:block;font-size:13px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.personlink span{display:block;color:var(--muted);font-size:11.5px;line-height:1.35}
+
+/* Path Chain inside Inspector */
+.path-chain{display:grid;gap:8px;margin-top:10px}
+.path-step-card{
+  display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:12px;
+  background:var(--surface-2);border:1px solid var(--line);cursor:pointer;text-align:left;width:100%;
+}
+.path-step-card:hover{border-color:var(--accent)}
+.path-step-card img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid var(--book,var(--accent));flex:none}
+.path-connector{
+  margin-left:20px;padding:3px 0 3px 14px;border-left:2px solid var(--edge-c,var(--accent));
+  font-size:12px;color:var(--muted);
+}
+.path-connector strong{color:var(--ink)}
+
+/* Featured Universe Journeys (empty inspector) */
+.journey-list{display:grid;gap:8px;margin-top:12px}
+.journey-btn{
+  display:flex;flex-direction:column;gap:3px;text-align:left;padding:10px 12px;
+  border-radius:12px;background:var(--surface-2);border:1px solid var(--line);
+}
+.journey-btn:hover{border-color:var(--accent);background:var(--surface-3)}
+.journey-btn strong{font-size:13px;color:var(--ink)}
+.journey-btn span{font-size:11.5px;color:var(--muted)}
+
+.idea{
+  border-left:3px solid var(--accent);background:var(--accent-soft);
+  padding:10px 12px;border-radius:0 10px 10px 0;margin:12px 0;font-size:12.5px;
+}
+
+/* Below-fold Sections */
+.section{margin-top:20px;padding:20px}
+.secthead{display:flex;gap:12px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}
+.secthead p{font-size:13px;color:var(--muted);margin-top:3px}
+.dir-filters{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.dir-filters button{border-radius:999px;padding:6px 12px;font-size:12px}
+
+.directory{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:9px}
+.dir-card{
+  text-align:left;display:flex;gap:10px;align-items:center;padding:9px 11px;
+  border-radius:12px;background:var(--surface-2);border:1px solid var(--line);
+  border-left:3px solid var(--book,var(--line));
+}
+.dir-card:hover{background:var(--surface-3);border-color:var(--line-strong);border-left-color:var(--book)}
+.dir-avatar{
+  width:42px;height:42px;border-radius:50%;object-fit:cover;flex:none;
+  border:2px solid var(--book,var(--line));background:var(--surface);
+}
+.dir-avatar.is-placeholder{border-style:dashed;opacity:.92}
+.dir-meta{min-width:0;flex:1}
+.dir-meta strong{display:block;font-size:13px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dir-meta small{display:block;color:var(--muted);font-size:11.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dir-badge{
+  font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;
+  background:var(--surface);color:var(--muted);border:1px solid var(--line);flex:none;
+}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.story{
+  border:1px solid var(--line);border-top:3px solid var(--book,var(--accent));
+  padding:14px;border-radius:12px;background:var(--surface-2);
+  display:flex;flex-direction:column;gap:10px;
+}
+.story-head{display:flex;align-items:center;gap:10px}
+.story-avatar{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--book,var(--accent));flex:none}
+.story p{font-size:13px;color:var(--muted);line-height:1.55}
+.story button{margin-top:auto;text-align:left;font-size:12px;border-radius:9px}
+
+.help{color:var(--muted);font-size:13.5px;line-height:1.65;max-width:96ch}
+.help p+p{margin-top:10px}
+.help strong{color:var(--ink)}
+
+footer{
+  max-width:var(--page-w);margin:auto;
+  padding:0 clamp(14px,3vw,28px) 32px;color:var(--muted);font-size:12.5px;
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;
+}
+
+/* No-JS Progressive Enhancement Fallback */
+body:not(.atlas-ready) .topbar-tools,
+body:not(.atlas-ready) .modebar,
+body:not(.atlas-ready) .subbar,
+body:not(.atlas-ready) .zoom,
+body:not(.atlas-ready) .dir-filters,
+body:not(.atlas-ready) #detail{display:none}
+body:not(.atlas-ready) .workspace{grid-template-columns:minmax(0,1fr)}
+.atlas-ready .atlas-fallback{display:none}
+body:not(.atlas-ready) #graph{display:block;width:100%;height:auto;min-width:920px}
+.static-person{
+  border:1px solid var(--line);border-left:3px solid var(--book,var(--line));
+  border-radius:12px;background:var(--surface-2);padding:10px 12px;align-self:start;overflow-wrap:anywhere;
+}
+.static-person summary{cursor:pointer;display:flex;align-items:center;gap:10px;list-style:none}
+.static-person summary::-webkit-details-marker{display:none}
+.static-person p,.static-person ul{font-size:13px;margin:8px 0}
+.static-person ul{padding-left:18px}
+.static-person li+li{margin-top:5px}
+.static-person[open]{grid-column:1/-1}
+.static-person[open] ul{columns:2;column-gap:24px}
+.static-person li{break-inside:avoid}
+
+@media(max-width:1080px){
+  .workspace{grid-template-columns:1fr}
+  .side{position:static;max-height:none}
+  .graphscroll{height:58vh;min-height:380px}
+}
+@media(max-width:700px){
+  .topbar-brand span{display:none}
+  .topbar-tools{flex:1 1 100%;flex-wrap:wrap}
+  .search-wrap{flex:1 1 100%;max-width:none}
+  .spoiler-select{flex:1 1 auto;max-width:none}
+  .hero{padding-top:16px;gap:14px}
+  .hero-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+  .mode-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;border-radius:14px}
+  .mode-tabs button{justify-content:center}
+  .graphscroll{height:52vh;min-height:340px}
+  .section{padding:15px}
+  .static-person[open] ul{columns:1}
+  .legend-note{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:0s!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<nav class="topbar" aria-label="Atlas navigation">
+  <div class="topbar-inner">
+    <a class="backlink" href="/novel/">← Aleem’s Novels</a>
+    <div class="topbar-brand">Three Steps Away <span>Universe Atlas</span></div>
+    <div class="topbar-tools">
+      <div class="search-wrap">
+        <span class="search-ico" aria-hidden="true">⌕</span>
+        <input id="search" type="search" placeholder="Find any character, role or city…" aria-label="Search characters" autocomplete="off">
+        <span class="search-kbd" aria-hidden="true">/</span>
+        <div class="search-drop" id="searchDrop" role="listbox" aria-label="Matching characters"></div>
+      </div>
+      <select id="spoilerCap" class="spoiler-select" aria-label="Spoiler filter by reading progress">
+        <option value="99">All __ATLAS_BOOK_COUNT__ books (full canon)</option>
+      </select>
+      <button id="themeToggle" class="theme-btn" type="button" aria-label="Toggle light and dark theme" title="Toggle theme">☀</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow">Interactive Universe Map · Canon reviewed <span id="reviewedDate">__ATLAS_DATE__</span></div>
+    <h1>Three Steps Away</h1>
+    <p>See every face, trace how two characters connect across the series, and explore how a single person’s ripple reaches across the entire universe.</p>
+  </div>
+  <div class="hero-stats" aria-label="Universe statistics">
+    <div class="stat-pill"><strong id="countBooks">__ATLAS_BOOK_COUNT__</strong><span>Books</span></div>
+    <div class="stat-pill"><strong id="countNodes">__ATLAS_NODE_COUNT__</strong><span>Characters</span></div>
+    <div class="stat-pill"><strong id="countLinks">__ATLAS_LINK_COUNT__</strong><span>Connections</span></div>
+    <div class="stat-pill"><strong id="countPortraits">__ATLAS_PORTRAIT_COUNT__</strong><span>Portraits</span></div>
+  </div>
+</header>
+
+<main>
+  <div class="notice atlas-fallback">The core portrait chart and all character profiles are available below. Scroll the chart or open any entry in the complete cast directory. Interactive universe views require JavaScript.</div>
+  <div class="notice">
+    <div><strong>Spoilers throughout.</strong> Follows published canon through the latest release. Use the <em>reading progress</em> filter above to hide later books. Unpictured minor characters use demographic <strong>?</strong> placeholders.</div>
+  </div>
+
+  <section class="ribbon-wrap" aria-label="Books in the series">
+    <div class="ribbon-head">
+      <div class="small"><strong>Jump to a book branch</strong> · click any novel to inspect its cast and cross-book bridges</div>
+      <div class="small" id="activeBookHint"></div>
+    </div>
+    <div class="book-ribbon" id="bookgrid" style="--book-count:__ATLAS_BOOK_COUNT__">__ATLAS_BOOKS__</div>
+  </section>
+
+  <div class="modebar">
+    <div class="mode-tabs" role="tablist" aria-label="Graph view mode">
+      <button id="modeCore" class="active" role="tab" aria-selected="true" type="button">✦ Core Web</button>
+      <button id="modeUniverse" role="tab" aria-selected="false" type="button">◎ Full Universe</button>
+      <button id="modeRipple" role="tab" aria-selected="false" type="button">◉ Ripple View</button>
+      <button id="modePath" role="tab" aria-selected="false" type="button">⇢ Trace Path</button>
+    </div>
+    <div class="quick-toggles">
+      <button id="toggleCrossOnly" class="chip-toggle" type="button" aria-pressed="false">Cross-book bridges only</button>
+      <button id="togglePicturedOnly" class="chip-toggle" type="button" aria-pressed="false">Pictured cast only</button>
+      <button id="reset" type="button">Reset</button>
+    </div>
+  </div>
+
+  <div class="subbar" id="rippleBar" aria-label="Ripple depth controls">
+    <span class="subbar-label">Universe Ripple</span>
+    <span class="small" id="rippleSummary">Pick anyone to see who is 1, 2 or 3 steps away</span>
+    <div class="depth-group" role="group" aria-label="Ripple step depth">
+      <button data-depth="1" type="button">1 Step</button>
+      <button data-depth="2" class="active" type="button">2 Steps</button>
+      <button data-depth="3" type="button">3 Steps</button>
+    </div>
+    <select id="rippleSelect" aria-label="Select character for ripple view" style="min-width:210px;border-radius:999px;padding:6px 12px;font-size:13px"></select>
+  </div>
+
+  <div class="subbar" id="pathBar" aria-label="Shortest path finder">
+    <span class="subbar-label">Trace Connection</span>
+    <div class="path-picker">
+      <select id="pathFrom" aria-label="Starting character"></select>
+      <button id="pathSwap" class="swap-btn" type="button" aria-label="Swap characters" title="Swap characters">⇄</button>
+      <select id="pathTo" aria-label="Target character"></select>
+    </div>
+    <div class="preset-row">
+      <span class="small">Try:</span>
+      <button class="preset-btn" data-path="somin,tachibanaren" type="button">Somin → Tachibana Ren</button>
+      <button class="preset-btn" data-path="hyun,mali" type="button">Hyunjun → Mali</button>
+      <button class="preset-btn" data-path="mugi,jimin" type="button">Mugi → Jimin</button>
+      <button class="preset-btn" data-path="jun,mirei" type="button">Jun Wei → Mirei</button>
+      <button class="preset-btn" data-path="winter,ijun" type="button">Winter → Ijun</button>
+    </div>
+  </div>
+
+  <div class="workspace">
+    <div class="graphpanel">
+      <div class="graphhead">
+        <div>
+          <h2 id="graphTitle">Core Web · Main Characters</h2>
+          <div class="sub" id="graphSub">All central romances and how their worlds intersect. Hover to preview ripples; click anyone to inspect.</div>
+        </div>
+        <div class="zoom">
+          <button id="minus" type="button" aria-label="Zoom out">−</button>
+          <span class="zoom-pct" id="zoomPct">100%</span>
+          <button id="plus" type="button" aria-label="Zoom in">+</button>
+          <button id="fit" type="button">Fit</button>
+        </div>
+      </div>
+      <div class="legend" id="legend">__ATLAS_LEGEND__</div>
+      <div class="canvas-stage">
+        <div class="graphscroll" id="graphscroll" tabindex="0" aria-label="Interactive character relationship canvas">
+          <svg id="graph" role="group" aria-label="Interactive character relationship network" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 __ATLAS_GRAPH_WIDTH__ __ATLAS_GRAPH_HEIGHT__" width="__ATLAS_GRAPH_WIDTH__" height="__ATLAS_GRAPH_HEIGHT__">__ATLAS_GRAPH__</svg>
+        </div>
+        <div class="hover-card" id="hoverCard" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <aside class="side" id="detail" aria-live="polite">
+      <div class="booktag">Universe Inspector</div>
+      <h2>Explore the ripple</h2>
+      <p class="desc">Click any portrait on the map or search above to see how a character connects across books — directly, 2 steps away, and 3 steps away.</p>
+    </aside>
+  </div>
+
+  <section class="section" id="dirSection">
+    <div class="secthead">
+      <div>
+        <h2>Complete Cast Gallery</h2>
+        <p id="dircount">__ATLAS_DIR_COUNT__</p>
+      </div>
+      <div class="dir-filters" role="group" aria-label="Filter cast gallery">
+        <button data-dirfilter="all" class="active" type="button">All Cast</button>
+        <button data-dirfilter="main" type="button">Main Leads</button>
+        <button data-dirfilter="pictured" type="button">Pictured Only</button>
+        <button data-dirfilter="idea" type="button">Spin-off Ideas ★</button>
+      </div>
+    </div>
+    <div class="directory" id="directory">__ATLAS_DIRECTORY__</div>
+  </section>
+
+  <section class="section">
+    <div class="secthead">
+      <div>
+        <h2>Expansion Opportunities</h2>
+        <p>Provisional spin-off threads, not established canon. No assumption that an unpaired character is single.</p>
+      </div>
+    </div>
+    <div class="cards" id="ideas">__ATLAS_IDEAS__</div>
+  </section>
+
+  <section class="section">
+    <div class="secthead">
+      <div>
+        <h2>Continuity Notes</h2>
+        <p>Scope, sources, and identity boundaries maintained across the series.</p>
+      </div>
+    </div>
+    <div class="help">
+      <p><strong>Scope:</strong> identified protagonists, named supporting characters and continuity-relevant unnamed people/family groups from the published novels. Includes a few important named pets, not every passing background extra. Some minor family/group entries represent multiple people. Counts are atlas entries, not necessarily distinct individual headcount.</p>
+      <p><strong>Sources:</strong> the published Markdown chapters in the <a href="https://github.com/SeaBoiii/seaboiii.github.io" rel="noopener" target="_blank">novel repository</a>, the series guide and continuity notes. Each book has a source revision review; the chart is rebuilt from the maintained structured canon data. Relationships are shown at the latest point each book establishes; epilogues occur at different relative dates, not a single snapshot.</p>
+      <p><strong>Identity traps:</strong> Book I’s badminton Mr/Mrs Lim are not merged with the Lim family of Book III. The three Hyejins, two Fujitas, Seungho/Seungwoo, and unrelated Baek/Han families remain separate. Director Kim in Book V is an object nickname (not a human character). Unclear forms such as Kok Seng and Mei Ling are marked likely, not immutable identity facts. No new romances are added.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>Aleem’s <em>Three Steps Away</em> fictional universe · Relationship reference based on published canon.</span>
+  <span>Tip: press <strong>/</strong> to search · drag canvas to pan · Ctrl + scroll to zoom</span>
+</footer>
+
 <script type="application/json" id="atlas">__ATLAS_DATA__</script>
-<script defer src="atlas.js?v=__ATLAS_SCRIPT_HASH__"></script></body></html>
+<script defer src="atlas.js?v=__ATLAS_SCRIPT_HASH__"></script>
+</body>
+</html>

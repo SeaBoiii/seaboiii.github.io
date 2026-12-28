@@ -558,7 +558,9 @@
       "main": true,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/jimin.webp",
+      "portraitType": "portrait"
     },
     {
       "id": "ryu",
@@ -570,7 +572,9 @@
       "main": true,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/ryu.webp",
+      "portraitType": "portrait"
     },
     {
       "id": "winter",
@@ -582,7 +586,9 @@
       "main": true,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/winter.webp",
+      "portraitType": "portrait"
     },
     {
       "id": "minjae",
@@ -594,7 +600,9 @@
       "main": true,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/minjae.webp",
+      "portraitType": "portrait"
     },
     {
       "id": "ning",
@@ -606,7 +614,9 @@
       "main": true,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/ning.webp",
+      "portraitType": "portrait"
     },
     {
       "id": "jun",
@@ -618,7 +628,9 @@
       "main": true,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/jun.webp",
+      "portraitType": "portrait"
     },
     {
       "id": "aeri",
@@ -630,7 +642,9 @@
       "main": true,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/aeri.webp",
+      "portraitType": "portrait"
     },
     {
       "id": "mirei",
@@ -642,7 +656,9 @@
       "main": true,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/mirei.webp",
+      "portraitType": "portrait"
     },
     {
       "id": "chae",
@@ -654,7 +670,9 @@
       "main": true,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/chae.webp",
+      "portraitType": "portrait"
     },
     {
       "id": "itsuki",
@@ -666,7 +684,9 @@
       "main": true,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/itsuki.webp",
+      "portraitType": "portrait"
     },
     {
       "id": "mina",
@@ -678,7 +698,9 @@
       "main": true,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/mina.webp",
+      "portraitType": "portrait"
     },
     {
       "id": "ijun",
@@ -690,7 +712,9 @@
       "main": true,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/ijun.webp",
+      "portraitType": "portrait"
     },
     {
       "id": "yuna",
@@ -702,7 +726,9 @@
       "main": true,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/yuna.webp",
+      "portraitType": "portrait"
     },
     {
       "id": "hyun",
@@ -714,7 +740,9 @@
       "main": true,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/hyun.webp",
+      "portraitType": "portrait"
     },
     {
       "id": "somin",
@@ -726,7 +754,9 @@
       "main": true,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/somin.webp",
+      "portraitType": "portrait"
     },
     {
       "id": "eunji",
@@ -738,7 +768,9 @@
       "main": false,
       "idea": "A workplace story about the woman who supports everyone else, with her own career stakes. Relationship status not established.",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "choi",
@@ -750,7 +782,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-male-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "choikid",
@@ -762,7 +796,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-female-teen.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "seung",
@@ -774,7 +810,9 @@
       "main": false,
       "idea": "A manager's own off-duty life and difficult boundary between care and work.",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-male-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "seungbro",
@@ -786,7 +824,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-male-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "directoroh",
@@ -798,7 +838,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "parkdad",
@@ -810,7 +852,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-male-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "parkmum",
@@ -822,7 +866,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "parksis",
@@ -834,7 +880,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "parknep",
@@ -846,7 +894,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-male-child.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "yoodad",
@@ -858,7 +908,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-male-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "yoomum",
@@ -870,7 +922,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "yoosis",
@@ -882,7 +936,9 @@
       "main": false,
       "idea": "A sister's independent story outside Jimin's fame; name and current relationship unconfirmed.",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "yooaunt",
@@ -894,7 +950,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "clerk",
@@ -906,7 +964,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-male-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "clerkwife",
@@ -918,7 +978,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "clerkgrand",
@@ -930,7 +992,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-female-child.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "mrhan",
@@ -942,7 +1006,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "handaughter",
@@ -954,7 +1020,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "badlim",
@@ -966,7 +1034,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-male-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "badlimwife",
@@ -978,7 +1048,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "seungho",
@@ -990,7 +1062,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-male-teen.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "schoolhye",
@@ -1002,7 +1076,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-female-teen.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "minfather",
@@ -1014,7 +1090,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-male-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "minmother",
@@ -1026,7 +1104,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "wintermum",
@@ -1038,7 +1118,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "limdad",
@@ -1050,7 +1132,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-male-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "limmum",
@@ -1062,7 +1146,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "jia",
@@ -1074,7 +1160,9 @@
       "main": false,
       "idea": "Early-career romance or coming-of-age with her existing boyfriend; preserve that relationship.",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/jia.webp",
+      "portraitType": "portrait"
     },
     {
       "id": "jiabf",
@@ -1086,7 +1174,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-male-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "marcus",
@@ -1098,7 +1188,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-male-child.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "marcusparents",
@@ -1110,7 +1202,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-group.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "limgrand",
@@ -1122,7 +1216,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "ningmum",
@@ -1134,7 +1230,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "ningdad",
@@ -1146,7 +1244,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-male-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "mrsoh",
@@ -1158,7 +1258,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "ren",
@@ -1170,7 +1272,9 @@
       "main": true,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/ren.webp",
+      "portraitType": "portrait"
     },
     {
       "id": "reiko",
@@ -1182,7 +1286,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/reiko.webp",
+      "portraitType": "portrait"
     },
     {
       "id": "masanori",
@@ -1194,7 +1300,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-male-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "akihiko",
@@ -1206,7 +1314,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-male-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "emi",
@@ -1218,7 +1328,9 @@
       "main": false,
       "idea": "A standalone story about rebuilding after being hidden; do not revive the old relationship without approval.",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "sota",
@@ -1230,7 +1342,9 @@
       "main": false,
       "idea": "A prequel showing seven years of choosing Kana, with a different emotional journey from Mirei's.",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-male-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "kana",
@@ -1242,7 +1356,9 @@
       "main": false,
       "idea": "A parallel romance about escaping restrictive employment and building a life on her own terms with Sōta.",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "shirdad",
@@ -1254,7 +1370,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-male-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "shirmum",
@@ -1266,7 +1384,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "morita",
@@ -1278,7 +1398,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-male-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "fujita4",
@@ -1290,7 +1412,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-male-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "kato",
@@ -1302,7 +1426,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "yamada",
@@ -1314,7 +1440,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-male-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "yoko",
@@ -1326,7 +1454,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "ono",
@@ -1338,7 +1468,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "seki",
@@ -1350,7 +1482,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-male-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "ishida",
@@ -1362,7 +1496,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "ishidakid",
@@ -1374,7 +1510,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-male-child.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "chie",
@@ -1386,7 +1524,9 @@
       "main": false,
       "idea": "An arts worker's life behind the stage, balancing parenthood and career.",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "chieson",
@@ -1398,7 +1538,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-male-child.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "nao",
@@ -1410,7 +1552,9 @@
       "main": false,
       "idea": "A new artist's coming-of-age romance around her first album and creative control.",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/nao.webp",
+      "portraitType": "portrait"
     },
     {
       "id": "naomum",
@@ -1422,7 +1566,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "naodad",
@@ -1434,7 +1580,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-male-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "naomanager",
@@ -1446,7 +1594,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-male-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "sunhee",
@@ -1458,7 +1608,9 @@
       "main": false,
       "idea": "A professional sound-world story linking Nao's sessions and the future recording network.",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "hoshino",
@@ -1470,7 +1622,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "kanda",
@@ -1482,7 +1636,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "michi",
@@ -1494,7 +1650,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "endo",
@@ -1506,7 +1664,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-male-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "aerimom",
@@ -1518,7 +1678,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "fumi",
@@ -1530,7 +1692,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "pet"
+      "kind": "pet",
+      "portrait": "portraits/generic-pet.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "hyejin",
@@ -1542,7 +1706,9 @@
       "main": false,
       "idea": "A creative mentor's own romance, or a story about keeping the studio alive.",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "myeongja",
@@ -1554,7 +1720,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/myeongja.webp",
+      "portraitType": "portrait"
     },
     {
       "id": "junseok",
@@ -1566,7 +1734,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-male-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "junskids",
@@ -1578,7 +1748,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-female-child.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "dongsu",
@@ -1590,7 +1762,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-male-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "seonmi",
@@ -1602,7 +1776,9 @@
       "main": false,
       "idea": "A bilingual professional caught between cultures; natural links to both Korea and Japan.",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "hara",
@@ -1614,7 +1790,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "chaegma",
@@ -1626,7 +1804,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "mrsim",
@@ -1638,7 +1818,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "nakano",
@@ -1650,7 +1832,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "mugi",
@@ -1662,7 +1846,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "pet"
+      "kind": "pet",
+      "portrait": "portraits/mugi.webp",
+      "portraitType": "portrait"
     },
     {
       "id": "sana",
@@ -1674,7 +1860,9 @@
       "main": true,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/sana.webp",
+      "portraitType": "portrait"
     },
     {
       "id": "jang",
@@ -1686,7 +1874,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "fumika",
@@ -1698,7 +1888,9 @@
       "main": false,
       "idea": "A lyricist who writes other people's feelings but has her own story.",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/fumika.webp",
+      "portraitType": "portrait"
     },
     {
       "id": "haneul",
@@ -1710,7 +1902,9 @@
       "main": false,
       "idea": "A young musician's creative career and original romance; avoid assuming a partner.",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "sato",
@@ -1722,7 +1916,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-male-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "fujita6",
@@ -1734,7 +1930,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-male-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "mskang",
@@ -1746,7 +1944,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "ijunfather",
@@ -1758,7 +1958,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-male-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "ijunmother",
@@ -1770,7 +1972,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "ohhye",
@@ -1782,7 +1986,9 @@
       "main": false,
       "idea": "A mentor's life after leaving Seryun.",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/ohhye.webp",
+      "portraitType": "portrait"
     },
     {
       "id": "sungho",
@@ -1794,7 +2000,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/sungho.webp",
+      "portraitType": "portrait"
     },
     {
       "id": "jaeuk",
@@ -1806,7 +2014,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-male-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "muyeol",
@@ -1818,7 +2028,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-male-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "dongpil",
@@ -1830,7 +2042,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-male-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "areum",
@@ -1842,7 +2056,9 @@
       "main": false,
       "idea": "An independent investigator's next case, with distinct personal stakes.",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "sora",
@@ -1854,7 +2070,9 @@
       "main": false,
       "idea": "A professional adviser balancing discretion, ethics and personal intimacy.",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "dabin",
@@ -1866,7 +2084,9 @@
       "main": false,
       "idea": "A younger analyst's first major assignment and independent personal arc.",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/dabin.webp",
+      "portraitType": "portrait"
     },
     {
       "id": "misook",
@@ -1878,7 +2098,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "gyeong",
@@ -1890,7 +2112,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "tachibanaren",
@@ -1902,7 +2126,9 @@
       "main": true,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/tachibanaren.webp",
+      "portraitType": "portrait"
     },
     {
       "id": "mali",
@@ -1914,7 +2140,9 @@
       "main": true,
       "idea": "Future independent performances and mentorship.",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/mali.webp",
+      "portraitType": "portrait"
     },
     {
       "id": "renhaein",
@@ -1926,7 +2154,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "masato",
@@ -1938,7 +2168,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-male-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "chamira",
@@ -1950,7 +2182,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "parkhaejin",
@@ -1962,7 +2196,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "leesuah",
@@ -1974,7 +2210,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "sanamanager",
@@ -1986,7 +2224,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "renmother",
@@ -1998,7 +2238,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "renfather",
@@ -2010,7 +2252,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-male-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "malioldfriend",
@@ -2022,7 +2266,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/malioldfriend.webp",
+      "portraitType": "portrait"
     },
     {
       "id": "malimother",
@@ -2034,7 +2280,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/malimother.webp",
+      "portraitType": "portrait"
     },
     {
       "id": "pim",
@@ -2046,7 +2294,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/pim.webp",
+      "portraitType": "portrait"
     },
     {
       "id": "leedaeun",
@@ -2058,7 +2308,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "natt",
@@ -2070,7 +2322,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-male-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "jiwoo",
@@ -2082,7 +2336,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "kimsoyeon",
@@ -2094,7 +2350,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "parkyohan",
@@ -2106,7 +2364,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-male-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "suthida",
@@ -2118,7 +2378,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "unclenoi",
@@ -2130,7 +2392,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/generic-male-adult.webp",
+      "portraitType": "placeholder"
     },
     {
       "id": "dao",
@@ -2142,7 +2406,9 @@
       "main": false,
       "idea": "",
       "draft": false,
-      "kind": "person"
+      "kind": "person",
+      "portrait": "portraits/dao.webp",
+      "portraitType": "portrait"
     }
   ],
   "links": [

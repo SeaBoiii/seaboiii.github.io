@@ -103,10 +103,18 @@ for (const book of data.books) {
   for (const node of data.nodes.filter(n => n.book === book.id)) expect(book.cast?.includes(node.id), book.slug + ": primary-book cast missing " + node.id);
   expect(/^\d{4}-\d{2}-\d{2}$/.test(book.reviewed ?? "") && isText(book.reviewNote), book.slug + ": review date and note required");
 }
+const outputDir = path.dirname(output);
+const portraitPattern = /^portraits\/[a-z0-9-]+\.webp$/;
+const portraitTypes = new Set(["portrait", "placeholder"]);
 for (const node of data.nodes) {
   expect(isText(node.id) && isText(node.name) && isText(node.role) && isText(node.desc) && isText(node.refs), "Incomplete character: " + node.id);
   expect(bookIds.has(node.book), "Character points to unknown primary book: " + node.id);
   expect(node.draft !== true, "Provisional character cannot be published as canon: " + node.id);
+  expect(typeof node.portrait === "string" && portraitPattern.test(node.portrait), "Character missing valid portrait path: " + node.id);
+  expect(portraitTypes.has(node.portraitType), "Character missing valid portraitType: " + node.id);
+  if (typeof node.portrait === "string" && portraitPattern.test(node.portrait)) {
+    expect(fs.existsSync(path.join(outputDir, node.portrait)), "Missing portrait asset for " + node.id + ": " + node.portrait);
+  }
 }
 for (const edge of data.links) {
   expect(nodeIds.has(edge.a) && nodeIds.has(edge.b) && edge.a !== edge.b, "Dangling/self relationship: " + edge.a + " — " + edge.b);
