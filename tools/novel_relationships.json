@@ -160,5 +160,12 @@
     "relation_type": "companion",
     "series_id": "three-steps-away",
     "series_label": "Three Steps Away"
+  },
+  "the-steps-nobody-counted": {
+    "reading_order": 10,
+    "related_to": "the-name-i-chose",
+    "relation_type": "companion",
+    "series_id": "three-steps-away",
+    "series_label": "Three Steps Away"
   }
 }

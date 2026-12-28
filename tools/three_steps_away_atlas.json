@@ -545,6 +545,70 @@
         "tachibanaren",
         "unclenoi"
       ]
+    },
+    {
+      "id": "X",
+      "title": "The Steps Nobody Counted",
+      "slug": "the-steps-nobody-counted",
+      "color": "#507e70",
+      "summary": "Momo explores her own choreographic voice and builds a cross-border love with Melbourne veterinarian Noah Bennet.",
+      "order": 10,
+      "status": "published",
+      "leads": [
+        "momo",
+        "noah"
+      ],
+      "reviewed": "2026-12-28",
+      "reviewNote": "Reviewed all 20 chapters and epilogue against Books IV, VI, VIII and IX; recorded the full named cast including Priya, artistic collaborations, animal-care relationships, private engagement and marriage, retained cross-border careers, preserved distinct Rens and Mali's completed arc. Matched illustrations to chapter scenes.",
+      "cast": [
+        "aeri",
+        "ayu",
+        "chloepark",
+        "daniel",
+        "elena",
+        "esther",
+        "gracehusband",
+        "ijun",
+        "joseph",
+        "mali",
+        "mina",
+        "momo",
+        "momoparents",
+        "momosohee",
+        "noah",
+        "noahgrace",
+        "noahhelen",
+        "noahpeter",
+        "pickle",
+        "priya",
+        "sana",
+        "tachibanaren",
+        "tessa",
+        "toast"
+      ],
+      "chapterSources": {
+        "Chapter1.md": "2ee5a4d7ff29b2830a64e8ab86942793f2cb8f05",
+        "Chapter10.md": "e1d03b8b20ed96835dee464f55e9ca69b9ea40bf",
+        "Chapter11.md": "c1e8f109aadb8908951f7c14dd2bc28b39013e58",
+        "Chapter12.md": "6583bc6f7e8534d0da6d4cbb3b61dcf950c13e18",
+        "Chapter13.md": "ab64d6c1f04fe35bc34ef8689c3b8ccf6e9556d2",
+        "Chapter14.md": "6960acfbfb9e30bbe3f6a30fa50db341f84dafc9",
+        "Chapter15.md": "201e351038d8fd4e041936043dfec187ffe47763",
+        "Chapter16.md": "05ea1ab0a40b251dfe30c7c81bbd249ef10bf9d7",
+        "Chapter17.md": "d01b782a0783ac5beb28bce01a375e2f4f9e409b",
+        "Chapter18.md": "579a091eeb7a159d1b229e519f5fb97e1a69a459",
+        "Chapter19.md": "e558436542fc2e6674c18aefff301d0230434090",
+        "Chapter2.md": "4ba77f85f18c840de726b5e21c829aa612dfb5bb",
+        "Chapter20.md": "0d42f5541ac315e9691f503f1ab1150f78820493",
+        "Chapter3.md": "0d03bb0bbc4c08600668f79a31eb0a666696f8c3",
+        "Chapter4.md": "1772106b12362589ee30c7d2d423450b7c878b45",
+        "Chapter5.md": "0d7903ccce1847b389084c8cd6f6439fb4f6b1b9",
+        "Chapter6.md": "ca219f63aaaaf9bb9e62dc80fbbaf4de4a2fbbae",
+        "Chapter7.md": "8f61d9dd9bb7788d441af3fec32ca2074d527390",
+        "Chapter8.md": "8aa9341109f393170aaf1ac7c8a840a4eac5a6d3",
+        "Chapter9.md": "a774c6e60661c2b098dbf19a3345eb9b396f17dd",
+        "Epilogue.md": "0dfa3902be160f8fe93281b1967beda3d5b6c49b"
+      }
     }
   ],
   "nodes": [
@@ -638,7 +702,7 @@
       "book": "IV",
       "role": "Idol / independent producer",
       "desc": "Mirei's fiancée; develops her production career and opens the creative route to Mina's story.",
-      "refs": "IV 1–20 & ep.; VI 1–17; VIII 7–8; IX 11–12,19,23",
+      "refs": "IV 1–20 & ep.; VI 1–17; VIII 7–8; IX 11–12,19,23; X 1–2,9,11,13,15–16,19",
       "main": true,
       "idea": "",
       "draft": false,
@@ -694,7 +758,7 @@
       "book": "VI",
       "role": "Idol / singer / co-writer",
       "desc": "Mina and Ijun grow close through Aeri's collaborative music collection. Committed and sharing a home by the epilogue; no marriage established.",
-      "refs": "VI 1–18 & ep.; VIII 3,8,20",
+      "refs": "VI 1–18 & ep.; VIII 3,8,20; X 1–2,4,8–12,15,19 & ep.",
       "main": true,
       "idea": "",
       "draft": false,
@@ -708,7 +772,7 @@
       "book": "VI",
       "role": "Recording engineer",
       "desc": "Independent audio preservation studio owner by the epilogue; continues professional work while building a shared home with Mina.",
-      "refs": "VI 1–18 & ep.; VIII 7–10,20",
+      "refs": "VI 1–18 & ep.; VIII 7–10,20; X 1,12 & ep.",
       "main": true,
       "idea": "",
       "draft": false,
@@ -1856,7 +1920,7 @@
       "book": "VIII",
       "role": "Idol / creative collaborator",
       "desc": "Mina’s trusted friend, who develops the audience exhibition A Room for Everyone. Builds a privately committed relationship with Tachibana Ren while pursuing her own creative work.",
-      "refs": "VI 5,6,13; VIII 1–20 & ep.; IX 2,11,20,22",
+      "refs": "VI 5,6,13; VIII 1–20 & ep.; IX 2,11,20,22; X 1–2,7–10,12,14,19–20 & ep.",
       "main": true,
       "idea": "",
       "draft": false,
@@ -2122,7 +2186,7 @@
       "book": "VIII",
       "role": "Independent exhibition designer",
       "desc": "Japanese-Korean design studio partner in Osaka. Collaborates with Sana on A Room for Everyone; their romance grows through honest communication and remains privately committed.",
-      "refs": "VIII 1–20 & ep.; IX 22",
+      "refs": "VIII 1–20 & ep.; IX 22; X 1,12,14",
       "main": true,
       "idea": "",
       "draft": false,
@@ -2136,7 +2200,7 @@
       "book": "IX",
       "role": "Thai solo idol / performance creator",
       "desc": "Sana's friend and Lantern Winter Exchange participant. After an involuntary outing, she rebuilds Room to Move on her own terms, publicly identifies as a transgender artist, develops a committed romance with Kurosawa Ren and mentors younger artists.",
-      "refs": "VIII 2,5,15,18 & ep.; IX 1–24 & ep.",
+      "refs": "VIII 2,5,15,18 & ep.; IX 1–24 & ep.; X 2,8–13,15–16,19–20",
       "main": true,
       "idea": "",
       "draft": false,
@@ -2409,6 +2473,258 @@
       "kind": "person",
       "portrait": "portraits/dao.webp",
       "portraitType": "portrait"
+    },
+    {
+      "id": "momo",
+      "name": "Hirai Momo",
+      "book": "X",
+      "role": "Idol / dancer / choreographer",
+      "desc": "A Japanese idol and dancer who develops her own choreographic voice during a Melbourne residency. Meets Noah Bennet through Pickle, pursues a private long-distance relationship, proposes to him, and marries him while continuing her artistic career.",
+      "refs": "X 1–20 & ep.",
+      "main": true,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/momo.webp",
+      "portraitType": "portrait"
+    },
+    {
+      "id": "noah",
+      "name": "Noah Bennet",
+      "book": "X",
+      "role": "Veterinary surgeon",
+      "desc": "Australian veterinarian based in Melbourne; attentive, dryly funny and committed to animal welfare and community outreach. Builds a relationship with Momo across borders and careers; accepts her proposal and is her husband by the epilogue.",
+      "refs": "X 3–20 & ep.",
+      "main": true,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/noah.webp",
+      "portraitType": "portrait"
+    },
+    {
+      "id": "momosohee",
+      "name": "Sohee",
+      "book": "X",
+      "role": "Choreographic assistant / collaborator",
+      "desc": "Momo’s practical, meticulous assistant and creative collaborator, supporting rehearsals, footage and the development of her independent performances.",
+      "refs": "X 1–2,5–9,11–13,15–16,19–20 & ep.",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "chloepark",
+      "name": "Chloe Park",
+      "book": "X",
+      "role": "Choreographer",
+      "desc": "Korean-Australian Melbourne choreographer; becomes Momo’s friend and colleague during the residency, and cares for elderly greyhound Pickle with cousin Esther.",
+      "refs": "X 3–7,9–11,13,16–18,20 & ep.",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "esther",
+      "name": "Esther",
+      "book": "X",
+      "role": "Chloe’s cousin / housemate",
+      "desc": "Fosters and later adopts Pickle with Chloe; the two make his end-of-life care decision together.",
+      "refs": "X 3–5,7,9–10,16–18 & ep.",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "elena",
+      "name": "Elena",
+      "book": "X",
+      "role": "Artistic director",
+      "desc": "Director of Melbourne’s Southern Movement Residency, encouraging responsive movement, individual choice and collaborative artistic growth.",
+      "refs": "X 3,5–10,15–18 & ep.",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "tessa",
+      "name": "Tessa",
+      "book": "X",
+      "role": "Residency coordinator",
+      "desc": "Coordinates arrivals and logistics at the Southern Movement Residency.",
+      "refs": "X 2–3",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "joseph",
+      "name": "Joseph",
+      "book": "X",
+      "role": "Contemporary dancer",
+      "desc": "Auckland-based dancer who collaborates with Momo and Chloe on movement studies.",
+      "refs": "X 3,6–7,9,11,13,16",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-male-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "ayu",
+      "name": "Ayu",
+      "book": "X",
+      "role": "Choreographer",
+      "desc": "Indonesian choreographer exploring movement and memory at the Melbourne residency.",
+      "refs": "X 3,6",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "daniel",
+      "name": "Daniel",
+      "book": "X",
+      "role": "Movement / community-theatre artist",
+      "desc": "Perth artist associated with the residency’s movement and community-theatre practice.",
+      "refs": "X 3,5–6",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-male-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "noahhelen",
+      "name": "Helen",
+      "book": "X",
+      "role": "Noah’s mother",
+      "desc": "Former library worker living north of Melbourne; welcomes Momo into the family.",
+      "refs": "X 15,17",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "noahpeter",
+      "name": "Peter",
+      "book": "X",
+      "role": "Noah’s father",
+      "desc": "Former farm-machinery worker; Noah’s father and part of his family north of Melbourne.",
+      "refs": "X 15,17",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-male-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "noahgrace",
+      "name": "Grace",
+      "book": "X",
+      "role": "Noah’s younger sister",
+      "desc": "Works with primary-school children; married and supports Noah’s relationship with Momo.",
+      "refs": "X 5,7–8,15,17,20",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "gracehusband",
+      "name": "Grace’s husband",
+      "book": "X",
+      "role": "Noah’s brother-in-law",
+      "desc": "Unnamed husband of Grace; part of the family circle Momo comes to know.",
+      "refs": "X 15,17",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-male-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "momoparents",
+      "name": "Momo’s parents",
+      "book": "X",
+      "role": "Family",
+      "desc": "Momo’s unnamed parents receive Noah during the couple’s visit to Japan.",
+      "refs": "X 15,18",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "group",
+      "portrait": "portraits/generic-group.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "pickle",
+      "name": "Pickle",
+      "book": "X",
+      "role": "Elderly rescue greyhound",
+      "desc": "A brindle greyhound fostered and then adopted by Chloe and Esther. His paw injury provides the first meeting between Momo and Noah; his photograph remains in their shared home after his death.",
+      "refs": "X 3–5,7–10,11,15–18,20 & ep.",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "pet",
+      "portrait": "portraits/pickle.webp",
+      "portraitType": "portrait"
+    },
+    {
+      "id": "toast",
+      "name": "Toast",
+      "book": "X",
+      "role": "Rescue dog",
+      "desc": "Floppy-eared adult rescue dog adopted by Momo and Noah after they establish a sustainable home and animal-care routine.",
+      "refs": "X ep.",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "pet",
+      "portrait": "portraits/toast.webp",
+      "portraitType": "portrait"
+    },
+    {
+      "id": "priya",
+      "name": "Priya",
+      "book": "X",
+      "role": "Esther’s friend",
+      "desc": "Joins the Melbourne lunch gathering with Momo, Noah and the others, bringing a salad and trying the very hot sauce.",
+      "refs": "X 5",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
     }
   ],
   "links": [
@@ -4138,6 +4454,334 @@
       "type": "crossover",
       "label": "Sana’s partner attends Room to Move",
       "ref": "IX 22",
+      "draft": false
+    },
+    {
+      "a": "momo",
+      "b": "noah",
+      "type": "romance",
+      "label": "Fall in love across Melbourne and Seoul; she proposes, and they marry privately",
+      "ref": "X 3–20 & ep.",
+      "draft": false
+    },
+    {
+      "a": "momo",
+      "b": "mina",
+      "type": "friend",
+      "label": "Trusted TWICE colleague and friend; receives creative and personal support",
+      "ref": "X 1–2,9,12,19",
+      "draft": false
+    },
+    {
+      "a": "momo",
+      "b": "ijun",
+      "type": "crossover",
+      "label": "Visits his recording studio and introduces Noah",
+      "ref": "X 1,12",
+      "draft": false
+    },
+    {
+      "a": "momo",
+      "b": "sana",
+      "type": "friend",
+      "label": "Close colleague and friend; honest advice about love and rest",
+      "ref": "X 1,7,12,14,20",
+      "draft": false
+    },
+    {
+      "a": "momo",
+      "b": "tachibanaren",
+      "type": "crossover",
+      "label": "Shares meals with Sana’s partner and introduces Noah",
+      "ref": "X 1,12",
+      "draft": false
+    },
+    {
+      "a": "momo",
+      "b": "aeri",
+      "type": "work",
+      "label": "Aeri recommends Melbourne residency and helps develop an artistic project",
+      "ref": "X 1,9,11,13,15–16,19",
+      "draft": false
+    },
+    {
+      "a": "momo",
+      "b": "mali",
+      "type": "work",
+      "label": "Creative collaboration focused on performance, choice and individual movement",
+      "ref": "X 2,9,11,13,15–16,19",
+      "draft": false
+    },
+    {
+      "a": "momo",
+      "b": "momosohee",
+      "type": "work",
+      "label": "Assistant and collaborator on independent choreography",
+      "ref": "X 1–2,9,13,19",
+      "draft": false
+    },
+    {
+      "a": "momo",
+      "b": "chloepark",
+      "type": "friend",
+      "label": "Melbourne colleague and trusted friend; meets Noah through Pickle",
+      "ref": "X 3–10,16–17",
+      "draft": false
+    },
+    {
+      "a": "momo",
+      "b": "esther",
+      "type": "friend",
+      "label": "Meets Chloe’s cousin through Pickle and their shared circle",
+      "ref": "X 3–5,9,17",
+      "draft": false
+    },
+    {
+      "a": "momo",
+      "b": "elena",
+      "type": "work",
+      "label": "Residency director and creative mentor",
+      "ref": "X 3,6,9,15–18",
+      "draft": false
+    },
+    {
+      "a": "momo",
+      "b": "tessa",
+      "type": "work",
+      "label": "Residency logistics and arrival support",
+      "ref": "X 2–3",
+      "draft": false
+    },
+    {
+      "a": "momo",
+      "b": "joseph",
+      "type": "work",
+      "label": "Co-develop movement studies at residency",
+      "ref": "X 3,6–7,9,13,16",
+      "draft": false
+    },
+    {
+      "a": "momo",
+      "b": "ayu",
+      "type": "work",
+      "label": "Fellow residency choreographer",
+      "ref": "X 3,6",
+      "draft": false
+    },
+    {
+      "a": "momo",
+      "b": "daniel",
+      "type": "work",
+      "label": "Fellow residency artist",
+      "ref": "X 3,5–6",
+      "draft": false
+    },
+    {
+      "a": "chloepark",
+      "b": "esther",
+      "type": "family",
+      "label": "Cousins and housemates who care for Pickle together",
+      "ref": "X 3–5,9,17",
+      "draft": false
+    },
+    {
+      "a": "chloepark",
+      "b": "pickle",
+      "type": "family",
+      "label": "Foster carer and later adoptive owner",
+      "ref": "X 3–5,9,17",
+      "draft": false
+    },
+    {
+      "a": "esther",
+      "b": "pickle",
+      "type": "family",
+      "label": "Foster carer and later adoptive owner",
+      "ref": "X 3–5,9,17",
+      "draft": false
+    },
+    {
+      "a": "noah",
+      "b": "pickle",
+      "type": "work",
+      "label": "Veterinary care following Pickle’s paw injury",
+      "ref": "X 3",
+      "draft": false
+    },
+    {
+      "a": "momo",
+      "b": "pickle",
+      "type": "friend",
+      "label": "Finds affection and a lasting connection through the elderly greyhound",
+      "ref": "X 3–10,17,20 & ep.",
+      "draft": false
+    },
+    {
+      "a": "chloepark",
+      "b": "joseph",
+      "type": "work",
+      "label": "Collaborators in Melbourne dance residency",
+      "ref": "X 3,6,9,13,16",
+      "draft": false
+    },
+    {
+      "a": "noah",
+      "b": "mina",
+      "type": "crossover",
+      "label": "Meets his partner’s close friend during Seoul visit",
+      "ref": "X 12",
+      "draft": false
+    },
+    {
+      "a": "noah",
+      "b": "ijun",
+      "type": "friend",
+      "label": "Meets in Seoul and bonds over careful equipment storage",
+      "ref": "X 12",
+      "draft": false
+    },
+    {
+      "a": "noah",
+      "b": "sana",
+      "type": "crossover",
+      "label": "Introduced through his relationship with Momo",
+      "ref": "X 12",
+      "draft": false
+    },
+    {
+      "a": "noah",
+      "b": "tachibanaren",
+      "type": "crossover",
+      "label": "Introduced through Sana and Momo",
+      "ref": "X 12",
+      "draft": false
+    },
+    {
+      "a": "noah",
+      "b": "noahhelen",
+      "type": "family",
+      "label": "Mother and son",
+      "ref": "X 15,17",
+      "draft": false
+    },
+    {
+      "a": "noah",
+      "b": "noahpeter",
+      "type": "family",
+      "label": "Father and son",
+      "ref": "X 15,17",
+      "draft": false
+    },
+    {
+      "a": "noahhelen",
+      "b": "noahpeter",
+      "type": "family",
+      "label": "Noah and Grace’s parents",
+      "ref": "X 15,17",
+      "draft": false
+    },
+    {
+      "a": "noah",
+      "b": "noahgrace",
+      "type": "family",
+      "label": "Brother and younger sister",
+      "ref": "X 5,7–8,15,17,20",
+      "draft": false
+    },
+    {
+      "a": "noahgrace",
+      "b": "gracehusband",
+      "type": "romance",
+      "label": "Married couple",
+      "ref": "X 15,17",
+      "draft": false
+    },
+    {
+      "a": "noahhelen",
+      "b": "noahgrace",
+      "type": "family",
+      "label": "Mother and daughter",
+      "ref": "X 15,17",
+      "draft": false
+    },
+    {
+      "a": "noahpeter",
+      "b": "noahgrace",
+      "type": "family",
+      "label": "Father and daughter",
+      "ref": "X 15,17",
+      "draft": false
+    },
+    {
+      "a": "momo",
+      "b": "noahhelen",
+      "type": "family",
+      "label": "Introduced by video and later welcomed into Noah’s family",
+      "ref": "X 15,17",
+      "draft": false
+    },
+    {
+      "a": "momo",
+      "b": "noahpeter",
+      "type": "family",
+      "label": "Meets Noah’s family north of Melbourne",
+      "ref": "X 15,17",
+      "draft": false
+    },
+    {
+      "a": "momo",
+      "b": "noahgrace",
+      "type": "family",
+      "label": "Meets Noah’s sister as the couple develops a shared life",
+      "ref": "X 15,17",
+      "draft": false
+    },
+    {
+      "a": "momo",
+      "b": "momoparents",
+      "type": "family",
+      "label": "Daughter; she retains her ties to family in Japan",
+      "ref": "X 15,18",
+      "draft": false
+    },
+    {
+      "a": "noah",
+      "b": "momoparents",
+      "type": "family",
+      "label": "Meets Momo’s family in Japan before their private wedding",
+      "ref": "X 18 & ep.",
+      "draft": false
+    },
+    {
+      "a": "momo",
+      "b": "toast",
+      "type": "family",
+      "label": "Adopts rescue dog with Noah after establishing shared home",
+      "ref": "X ep.",
+      "draft": false
+    },
+    {
+      "a": "noah",
+      "b": "toast",
+      "type": "family",
+      "label": "Shares responsibility and home with Momo and their rescue dog",
+      "ref": "X ep.",
+      "draft": false
+    },
+    {
+      "a": "esther",
+      "b": "priya",
+      "type": "friend",
+      "label": "Friends; shares a Melbourne lunch with the group",
+      "ref": "X 5",
+      "draft": false
+    },
+    {
+      "a": "momo",
+      "b": "priya",
+      "type": "crossover",
+      "label": "Meets at the shared Melbourne lunch",
+      "ref": "X 5",
       "draft": false
     }
   ],
