@@ -428,6 +428,61 @@
         "sungho",
         "yuna"
       ]
+    },
+    {
+      "id": "VIII",
+      "title": "The Girl Who Made Everyone Smile",
+      "slug": "the-girl-who-made-everyone-smile",
+      "color": "#b66a81",
+      "summary": "Sana’s creative project and an earned romance",
+      "order": 8,
+      "status": "published",
+      "leads": [
+        "sana",
+        "tachibanaren"
+      ],
+      "reviewed": "2026-12-28",
+      "reviewNote": "Reviewed complete story and epilogue; added Sana and Ren's relationship, Mali's introduction and all shared creative-project connections.",
+      "chapterSources": {
+        "Chapter1.md": "83be7e2ce98bc62da383bdbc68b9f054533bba78",
+        "Chapter2.md": "1fad2d639a96274a239b8936299ced8620982267",
+        "Chapter3.md": "833aeebfc2376a47466cd7495775f768401899b3",
+        "Chapter4.md": "f492ee8fa3bb9fdb90d47ecf20326eb57646976d",
+        "Chapter5.md": "ad984f0bcdbf6a2b448ef72aadc97fb505b7d344",
+        "Chapter6.md": "5e56ddfdf6032baec7e735f27f4384cefd4996bb",
+        "Chapter7.md": "a5760dca5795cc8bf9c5afe2485612a76d429dc2",
+        "Chapter8.md": "ac7cc72c1df9662f6df9fd6c0f7d80124846513e",
+        "Chapter9.md": "d148a9940bb4deed3f6730b96b17b16e7008baaa",
+        "Chapter10.md": "15228dad380df7e35f5577482a5fdb998dfbe549",
+        "Chapter11.md": "7e73d0534facf6410ecc97db5d4326e5503e48f0",
+        "Chapter12.md": "0f1b80ec74a333196a9ecc71a386ddd6c165888b",
+        "Chapter13.md": "2d9655cf240b1ba6c672ed0754c3b5f03d2eb56e",
+        "Chapter14.md": "6e15accb7855209961139db444ec127b1c01cf82",
+        "Chapter15.md": "5e5c30764578e0579fc8be063dcca4a945fd157f",
+        "Chapter16.md": "569de1ce59a1c3ca82994e0a260eaf9a46673ab0",
+        "Chapter17.md": "03ef1b88a234d16a42fa96da8f5afc4098cae0de",
+        "Chapter18.md": "9135e9249cf7e79ed53db0006deb2ef1dedc6dfa",
+        "Chapter19.md": "3ba2ffb8211225c9fe2fdfbaf583496f586b9756",
+        "Chapter20.md": "20ccf85102f60f173e337a03fb2c9cf8c71101b7",
+        "Epilogue.md": "7a3c3b60f2947f91dc80304c930ed80fe4c9b31c"
+      },
+      "cast": [
+        "aeri",
+        "chamira",
+        "ijun",
+        "leesuah",
+        "mali",
+        "malioldfriend",
+        "masato",
+        "mina",
+        "parkhaejin",
+        "renfather",
+        "renhaein",
+        "renmother",
+        "sana",
+        "sanamanager",
+        "tachibanaren"
+      ]
     }
   ],
   "nodes": [
@@ -509,7 +564,7 @@
       "book": "IV",
       "role": "Idol / independent producer",
       "desc": "Mirei's fiancée; develops her production career and opens the creative route to Mina's story.",
-      "refs": "IV 1–20 & ep.; VI 1–17",
+      "refs": "IV 1–20 & ep.; VI 1–17; VIII 7–8",
       "main": true,
       "idea": "",
       "draft": false,
@@ -557,7 +612,7 @@
       "book": "VI",
       "role": "Idol / singer / co-writer",
       "desc": "Mina and Ijun grow close through Aeri's collaborative music collection. Committed and sharing a home by the epilogue; no marriage established.",
-      "refs": "VI 1–18 & ep.",
+      "refs": "VI 1–18 & ep.; VIII 3,8,20",
       "main": true,
       "idea": "",
       "draft": false,
@@ -569,7 +624,7 @@
       "book": "VI",
       "role": "Recording engineer",
       "desc": "Independent audio preservation studio owner by the epilogue; continues professional work while building a shared home with Mina.",
-      "refs": "VI 1–18 & ep.",
+      "refs": "VI 1–18 & ep.; VIII 7–10,20",
       "main": true,
       "idea": "",
       "draft": false,
@@ -1549,13 +1604,13 @@
     },
     {
       "id": "sana",
-      "name": "Sana",
+      "name": "Minatozaki Sana",
       "book": "VI",
-      "role": "Idol / Mina’s confidante",
-      "desc": "Trusted friend who encourages Mina's ambitions and helps her articulate feelings for Ijun. No romance established.",
-      "refs": "VI 5,6,13",
-      "main": false,
-      "idea": "Most natural new idol-centred branch, with a new love interest and an independent personal goal.",
+      "role": "Idol / creative collaborator",
+      "desc": "Mina’s trusted friend, who develops the audience exhibition A Room for Everyone. Builds a privately committed relationship with Tachibana Ren while pursuing her own creative work.",
+      "refs": "VI 5,6,13; VIII 1–20 & ep.",
+      "main": true,
+      "idea": "",
       "draft": false,
       "kind": "person"
     },
@@ -1774,6 +1829,138 @@
       "idea": "",
       "draft": false,
       "kind": "person"
+    },
+    {
+      "id": "tachibanaren",
+      "name": "Tachibana Ren",
+      "book": "VIII",
+      "role": "Independent exhibition designer",
+      "desc": "Japanese-Korean design studio partner in Osaka. Collaborates with Sana on A Room for Everyone; their romance grows through honest communication and remains privately committed.",
+      "refs": "VIII 1–20 & ep.",
+      "main": true,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "mali",
+      "name": "Mali",
+      "book": "VIII",
+      "role": "Thai solo idol / artist",
+      "desc": "Sana's friend and fellow Lantern Winter Exchange participant. Develops a performance introduction and her own independent creative project in Bangkok.",
+      "refs": "VIII 2,5,15,18 & ep.",
+      "main": false,
+      "idea": "Mali's own creative project, friendships and life in Bangkok.",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "renhaein",
+      "name": "Yoon Haein",
+      "book": "VIII",
+      "role": "Exhibition studio partner",
+      "desc": "Ren's practical, humorous business partner responsible for material development and studio coordination.",
+      "refs": "VIII 3–7,9–14,16–17,19–20 & ep.",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "masato",
+      "name": "Masato",
+      "book": "VIII",
+      "role": "Freelance model-maker",
+      "desc": "Collaborates with Ren and Haein on exhibition prototypes.",
+      "refs": "VIII 4,6",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "chamira",
+      "name": "Chae Mira",
+      "book": "VIII",
+      "role": "Exchange creative director",
+      "desc": "Coordinates scope, creative priorities and exhibition credits for the Lantern Winter Exchange.",
+      "refs": "VIII 1–3,7–8,11,14–15,17–18,20",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "parkhaejin",
+      "name": "Park Haejin",
+      "book": "VIII",
+      "role": "Audience operations coordinator",
+      "desc": "Coordinates visitor circulation, admission, staffing and operating procedures.",
+      "refs": "VIII 3,6,8–9,14–15,17–20",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "leesuah",
+      "name": "Lee Suah",
+      "book": "VIII",
+      "role": "Publicity film producer",
+      "desc": "Collaborates with the artists on an opt-in, controlled film demonstration.",
+      "refs": "VIII 8,11,15,17,20",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "sanamanager",
+      "name": "Manager Lee",
+      "book": "VIII",
+      "role": "Sana’s manager",
+      "desc": "Coordinates Sana's commitments and travel for the Exchange.",
+      "refs": "VIII 1,3,8,10–12,14–15,17–19",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "renmother",
+      "name": "Ren’s mother",
+      "book": "VIII",
+      "role": "Ren’s family",
+      "desc": "Korean mother who lives in Japan and keeps family connections in Seoul.",
+      "refs": "VIII 7,9,16,20",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "renfather",
+      "name": "Ren’s father",
+      "book": "VIII",
+      "role": "Ren’s family",
+      "desc": "Japanese father; introduced Ren to a favourite Osaka restaurant.",
+      "refs": "VIII 10",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "malioldfriend",
+      "name": "Mali’s old friend",
+      "book": "VIII",
+      "role": "Longstanding friend in Thailand",
+      "desc": "An unnamed friend Mali hopes to speak with regarding a future independent project.",
+      "refs": "VIII 5,15 & ep.",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
     }
   ],
   "links": [
@@ -1933,8 +2120,8 @@
       "a": "mina",
       "b": "sana",
       "type": "friend",
-      "label": "Trusted friend and confidante",
-      "ref": "VI 5,6,13",
+      "label": "Mutual trusted friends and confidantes",
+      "ref": "VI 5,6,13; VIII 3,20",
       "draft": false
     },
     {
@@ -3264,9 +3451,121 @@
       "label": "Review testimony and accountability",
       "ref": "VII 1–21",
       "draft": false
+    },
+    {
+      "a": "sana",
+      "b": "tachibanaren",
+      "type": "romance",
+      "label": "Collaborators to privately committed couple",
+      "ref": "VIII 1–20 & ep.",
+      "draft": false
+    },
+    {
+      "a": "sana",
+      "b": "mali",
+      "type": "friend",
+      "label": "Fellow artists and trusted friends",
+      "ref": "VIII 2,5,15 & ep.",
+      "draft": false
+    },
+    {
+      "a": "tachibanaren",
+      "b": "renhaein",
+      "type": "work",
+      "label": "Osaka design studio partners",
+      "ref": "VIII 4–20 & ep.",
+      "draft": false
+    },
+    {
+      "a": "tachibanaren",
+      "b": "masato",
+      "type": "work",
+      "label": "Exhibition prototype collaborators",
+      "ref": "VIII 4,6",
+      "draft": false
+    },
+    {
+      "a": "sana",
+      "b": "chamira",
+      "type": "work",
+      "label": "Exchange creative project",
+      "ref": "VIII 1–3,8,14,17–18",
+      "draft": false
+    },
+    {
+      "a": "tachibanaren",
+      "b": "parkhaejin",
+      "type": "work",
+      "label": "Exhibition operations and visitor access",
+      "ref": "VIII 3,6,8–9,17–18",
+      "draft": false
+    },
+    {
+      "a": "sana",
+      "b": "leesuah",
+      "type": "work",
+      "label": "Consent-led publicity film",
+      "ref": "VIII 8,15,17",
+      "draft": false
+    },
+    {
+      "a": "sana",
+      "b": "sanamanager",
+      "type": "work",
+      "label": "Scheduling and artist representation",
+      "ref": "VIII 1,8,10–12,14–19",
+      "draft": false
+    },
+    {
+      "a": "mali",
+      "b": "chamira",
+      "type": "work",
+      "label": "Performance preparation for the Exchange",
+      "ref": "VIII 15,17–18",
+      "draft": false
+    },
+    {
+      "a": "mali",
+      "b": "malioldfriend",
+      "type": "friend",
+      "label": "Longstanding friendship in Thailand",
+      "ref": "VIII 5,15 & ep.",
+      "draft": false
+    },
+    {
+      "a": "tachibanaren",
+      "b": "renmother",
+      "type": "family",
+      "label": "Mother and son",
+      "ref": "VIII 7,9,16,20",
+      "draft": false
+    },
+    {
+      "a": "tachibanaren",
+      "b": "renfather",
+      "type": "family",
+      "label": "Father and son",
+      "ref": "VIII 10",
+      "draft": false
+    },
+    {
+      "a": "ijun",
+      "b": "tachibanaren",
+      "type": "work",
+      "label": "Authorised exhibition sound consultation",
+      "ref": "VIII 7–9",
+      "draft": false
+    },
+    {
+      "a": "aeri",
+      "b": "sana",
+      "type": "crossover",
+      "label": "Professional referral and creative advice",
+      "ref": "VIII 7–8",
+      "draft": false
     }
   ],
   "schemaVersion": 1,
   "reviewedAt": "2026-12-28",
-  "sourceCommit": "a9d0793f39aec42d46ba71a8eb37d57f64f089f2"
+  "sourceCommit": "83d6f6f82977636466320ccfb624d2494441a121"
 }

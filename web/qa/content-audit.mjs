@@ -37,8 +37,8 @@ try {
   const novels = getAllNovels();
   const params = allChapterParams();
   check("Complete route inventory", () => {
-    assert.equal(novels.length, 60);
-    assert.equal(params.length, 993);
+    assert.equal(novels.length, 63);
+    assert.equal(params.length, 1060);
     assert.equal(new Set(params.map(({ slug, chapter }) => `/novel/${slug}/${chapter}/`)).size, params.length);
     for (const { slug, chapter } of params) assert.ok(fs.existsSync(path.join(repoRoot, "novel", slug, `${chapter}.md`)));
   });
@@ -138,7 +138,7 @@ try {
     assert.deepEqual(novels.filter((novel) => getChapterList(novel.slug).some((chapter) => chapter.epilogueType === "branching")).map((novel) => novel.slug).sort(), ["as-if-you-never-left", "umrah-of-mercy"]);
   });
   check("Known series and standalone sequel order", () => {
-    assert.deepEqual(getNovelReadingSequence(getNovel("the-heiress-who-couldnt-marry")).map((novel) => novel.slug), ["my-childhood-friend-became-the-nations-idol", "a-polite-distance", "the-man-with-the-orange-towel", "the-heiress-who-couldnt-marry", "a-man-with-considerable-shelving"]);
+    assert.deepEqual(getNovelReadingSequence(getNovel("the-heiress-who-couldnt-marry")).map((novel) => novel.slug), ["my-childhood-friend-became-the-nations-idol", "a-polite-distance", "the-man-with-the-orange-towel", "the-heiress-who-couldnt-marry", "a-man-with-considerable-shelving", "the-things-we-never-recorded", "the-names-they-erased", "the-girl-who-made-everyone-smile"]);
     assert.equal(getChapterList("a-man-with-considerable-shelving").length, 17);
     assert.equal(getNovel("a-man-with-considerable-shelving").gallery.length, 34);
     assert.equal(getChapterList("a-man-with-considerable-shelving").at(-1).slug, "Epilogue");
@@ -147,8 +147,16 @@ try {
     assert.deepEqual(getNovelReadingSequence(getNovel("the-silk-of-fate")).map((novel) => novel.slug), ["crossroads-of-the-heart", "the-silk-of-fate"]);
     assert.deepEqual(getNovelReadingSequence(getNovel("where-we-learned-to-stay")).map((novel) => novel.slug), ["the-seats-we-left-empty", "where-we-learned-to-stay"]);
     assert.deepEqual(getNovelReadingSequence(getNovel("echoes-of-us")).slice(0, 2).map((novel) => novel.slug), ["the-abix-chronicle", "echoes-of-us"]);
-    assert.deepEqual(getNovelReadingSequence(getNovel("a-polite-distance")).map((novel) => novel.slug), ["my-childhood-friend-became-the-nations-idol", "a-polite-distance", "the-man-with-the-orange-towel", "the-heiress-who-couldnt-marry", "a-man-with-considerable-shelving"]);
+    assert.deepEqual(getNovelReadingSequence(getNovel("a-polite-distance")).map((novel) => novel.slug), ["my-childhood-friend-became-the-nations-idol", "a-polite-distance", "the-man-with-the-orange-towel", "the-heiress-who-couldnt-marry", "a-man-with-considerable-shelving", "the-things-we-never-recorded", "the-names-they-erased", "the-girl-who-made-everyone-smile"]);
     assert.equal(getChapterList("a-polite-distance").length, 16);
+    const smile = getNovel("the-girl-who-made-everyone-smile");
+    const smileChapters = getChapterList(smile.slug);
+    assert.equal(smile.readingOrder, 8);
+    assert.equal(smileChapters.length, 21);
+    assert.equal(smile.gallery.length, 21);
+    assert.equal(smileChapters.at(-1).slug, "Epilogue");
+    assert.ok(smileChapters.every((chapter) => chapter.wordCount >= 2000));
+    for (const image of smile.gallery) assert.ok(fs.existsSync(path.join(repoRoot, image.url.replace(/^\//, ""))), "missing " + image.url);
   });
 
   // Compare every chapter with its original renderer. Only a redundant leading H1
