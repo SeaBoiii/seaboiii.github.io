@@ -1,4 +1,4 @@
-/** Render a complete, accessible, portrait-rich atlas even when JavaScript is disabled. */
+/** Render a complete, accessible, portrait-rich encyclopedia even when JavaScript is disabled. */
 import crypto from 'node:crypto';
 
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({
@@ -6,12 +6,12 @@ const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({
 }[c]));
 
 const colors = {
-  romance: '#e27b8f',
-  family: '#6fa4dc',
-  friend: '#79be87',
-  work: '#a98fe0',
-  crossover: '#e8bc6e',
-  past: '#b59272'
+  romance: '#c9536d',
+  family: '#3d74b8',
+  friend: '#3f8a5b',
+  work: '#7a5fb5',
+  crossover: '#b87d28',
+  past: '#8f6d4f'
 };
 
 const labels = {
@@ -31,7 +31,13 @@ export function renderAtlas(template, data, script) {
   const core = nodes.filter(n => coreIds.has(n.id));
   const picturedCount = nodes.filter(n => n.portraitType === 'portrait').length;
 
-  // Curated 19-character Core Constellation (1600 x 840) — all 9 couples + Somin cleanly arranged
+  const deg = new Map(nodes.map(n => [n.id, 0]));
+  for (const e of links) {
+    deg.set(e.a, (deg.get(e.a) || 0) + 1);
+    deg.set(e.b, (deg.get(e.b) || 0) + 1);
+  }
+
+  // Curated 19-character Core Constellation (1600 x 840) — all 9 couples + Somin
   const pos = {
     winter: [160, 148],
     jimin: [420, 148],
@@ -69,18 +75,18 @@ export function renderAtlas(template, data, script) {
   const zones =
     '<g class="zone-layer">' +
     '<rect x="30" y="54" width="1540" height="370" rx="24" fill="var(--zone-fill)" stroke="var(--zone-stroke)"/>' +
-    '<text x="52" y="82" fill="var(--muted)" font-size="11.5" font-weight="700" letter-spacing="1.6">THE IDOL, ENGINEER &amp; CREATIVE CONSTELLATION · BOOKS I–IV, VI &amp; VIII</text>' +
+    '<text x="52" y="82" fill="var(--muted)" font-size="11.5" font-weight="700" letter-spacing="1.5">IDOL, ENGINEER &amp; CREATIVE CONSTELLATION · BOOKS I–IV, VI &amp; VIII</text>' +
     '<rect x="30" y="492" width="520" height="314" rx="24" fill="var(--prequel-fill)" stroke="var(--prequel-stroke)" stroke-dasharray="6 5"/>' +
-    '<text x="52" y="520" fill="var(--muted)" font-size="11.5" font-weight="700" letter-spacing="1.5">BOOK VII · THE SERYUN PREQUEL</text>' +
+    '<text x="52" y="520" fill="var(--muted)" font-size="11.5" font-weight="700" letter-spacing="1.4">BOOK VII · THE SERYUN PREQUEL</text>' +
     '<rect x="572" y="492" width="478" height="190" rx="24" fill="var(--zone-fill)" stroke="var(--zone-stroke)"/>' +
-    '<text x="594" y="520" fill="var(--muted)" font-size="11.5" font-weight="700" letter-spacing="1.5">BOOK V · HAEDAM LANE</text>' +
+    '<text x="594" y="520" fill="var(--muted)" font-size="11.5" font-weight="700" letter-spacing="1.4">BOOK V · HAEDAM LANE</text>' +
     '<rect x="1068" y="492" width="502" height="190" rx="24" fill="var(--zone-fill)" stroke="var(--zone-stroke)"/>' +
-    '<text x="1090" y="520" fill="var(--muted)" font-size="11.5" font-weight="700" letter-spacing="1.5">BOOK IX · THE NAME I CHOSE</text>' +
+    '<text x="1090" y="520" fill="var(--muted)" font-size="11.5" font-weight="700" letter-spacing="1.4">BOOK IX · THE NAME I CHOSE</text>' +
     '</g>';
 
   const edgesSvg = pairs.map(e => {
     const [x1, y1] = pos[e.a], [x2, y2] = pos[e.b];
-    return `<line class="edge" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${colors[e.type]}" stroke-width="${e.type === 'romance' ? 3.5 : 1.8}" stroke-dasharray="${e.draft || e.type === 'past' ? '5 5' : 'none'}" opacity="${e.type === 'romance' ? '.9' : '.55'}"><title>${esc(byId.get(e.a).name + ' — ' + e.label + ' — ' + byId.get(e.b).name)}</title></line>`;
+    return `<line class="edge" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${colors[e.type]}" stroke-width="${e.type === 'romance' ? 3.5 : 1.8}" stroke-dasharray="${e.draft || e.type === 'past' ? '5 5' : 'none'}" opacity="${e.type === 'romance' ? '.9' : '.52'}"><title>${esc(byId.get(e.a).name + ' — ' + e.label + ' — ' + byId.get(e.b).name)}</title></line>`;
   }).join('');
 
   const nodesSvg = core.map(n => {
@@ -98,17 +104,31 @@ export function renderAtlas(template, data, script) {
 
   const graph = defs + '<g>' + zones + edgesSvg + nodesSvg + '</g>';
 
-  const bookRibbon = books.map(b => {
+  const leadsHtml = core.map(n => {
+    const b = byBook.get(n.book);
+    return `<article class="lead-card" style="--book:${esc(b.color)}">` +
+      `<div class="lead-photo-wrap">` +
+      `<img src="${esc(n.portrait)}" alt="${esc(n.name)}" width="220" height="220" loading="lazy" decoding="async">` +
+      `<span class="lead-book-tag">Book ${esc(n.book)}</span>` +
+      `</div>` +
+      `<div class="lead-card-body">` +
+      `<strong>${esc(n.name)}</strong>` +
+      `<span>${esc(n.role)}</span>` +
+      `<div class="lead-card-meta">${deg.get(n.id)} connections</div>` +
+      `</div></article>`;
+  }).join('');
+
+  const volumesHtml = books.map(b => {
     const leadThumbs = (b.leads || []).map(id => byId.get(id)).filter(Boolean).map(lead =>
-      `<img class="book-lead-avatar" src="${esc(lead.portrait)}" alt="${esc(lead.name)}" width="24" height="24" loading="lazy" decoding="async">`
+      `<img src="${esc(lead.portrait)}" alt="${esc(lead.name)}" width="28" height="28" loading="lazy" decoding="async">`
     ).join('');
-    return `<article class="book-card" data-book="${esc(b.id)}" style="--book:${esc(b.color)}">` +
-      `<img class="book-cover-thumb" src="/images/${esc(b.slug)}-cover-320.webp" alt="" width="34" height="51" loading="lazy" decoding="async">` +
-      `<div class="book-card-body">` +
-      `<div class="book-card-meta"><span class="book-num">Book ${esc(b.id)}</span><span class="book-cast-count">${b.cast.length} cast</span></div>` +
-      `<strong class="book-card-title">${esc(b.title)}</strong>` +
-      `<span class="book-card-summary">${esc(b.summary)}</span>` +
-      `<div class="book-card-foot"><div class="book-lead-stack">${leadThumbs}</div><a class="book-read-link" href="/novel/${esc(b.slug)}/">Read →</a></div>` +
+    return `<article class="volume-card" data-book="${esc(b.id)}" style="--book:${esc(b.color)}">` +
+      `<img class="volume-cover" src="/images/${esc(b.slug)}-cover-320.webp" alt="" width="72" height="108" loading="lazy" decoding="async">` +
+      `<div>` +
+      `<div class="volume-meta"><span class="volume-num">Volume ${esc(b.id)}</span><span class="volume-count">${b.cast.length} cast</span></div>` +
+      `<strong class="volume-title">${esc(b.title)}</strong>` +
+      `<span class="volume-summary">${esc(b.summary)}</span>` +
+      `<div class="volume-foot"><div class="avatar-stack">${leadThumbs}</div><a class="volume-open-label" href="/novel/${esc(b.slug)}/">Read novel →</a></div>` +
       `</div></article>`;
   }).join('');
 
@@ -117,25 +137,14 @@ export function renderAtlas(template, data, script) {
     const rels = links.filter(e => e.a === n.id || e.b === n.id);
     return `<details class="static-person" style="--book:${esc(b.color)}">` +
       `<summary>` +
-      `<img class="dir-avatar${n.portraitType === 'placeholder' ? ' is-placeholder' : ''}" src="${esc(n.portrait)}" alt="" width="42" height="42" loading="lazy" decoding="async">` +
-      `<span class="dir-meta"><strong>${esc(n.name)}${n.idea ? ' ★' : ''}</strong><small>${esc('Book ' + n.book + ' · ' + n.role)} · ${rels.length} ${rels.length === 1 ? 'link' : 'links'}</small></span>` +
+      `<img class="entry-avatar${n.portraitType === 'placeholder' ? ' is-placeholder' : ''}" src="${esc(n.portrait)}" alt="" width="56" height="56" loading="lazy" decoding="async">` +
+      `<span class="entry-body"><strong>${esc(n.name)}${n.idea ? ' ★' : ''}</strong><span class="entry-role">${esc('Book ' + n.book + ' · ' + n.role)} · ${rels.length} ${rels.length === 1 ? 'link' : 'links'}</span></span>` +
       `</summary>` +
       `<p>${esc(n.desc)}</p>` +
-      `<p class="small"><strong>References:</strong> ${esc(n.refs)}</p>` +
+      `<p><strong>Citations:</strong> ${esc(n.refs)}</p>` +
       `<ul>${rels.map(e => `<li><strong>${esc(byId.get(e.a === n.id ? e.b : e.a).name)}</strong> — ${esc(e.label)}${e.draft ? ' (provisional)' : ''} <small>(${esc(e.ref)})</small></li>`).join('')}</ul>` +
-      (n.idea ? `<p class="idea"><strong>Provisional expansion:</strong> ${esc(n.idea)}</p>` : '') +
+      (n.idea ? `<p><strong>Provisional expansion:</strong> ${esc(n.idea)}</p>` : '') +
       `</details>`;
-  }).join('');
-
-  const ideas = nodes.filter(n => n.idea).map(n => {
-    const b = byBook.get(n.book);
-    return `<article class="story" style="--book:${esc(b.color)}">` +
-      `<div class="story-head">` +
-      `<img class="story-avatar${n.portraitType === 'placeholder' ? ' is-placeholder' : ''}" src="${esc(n.portrait)}" alt="" width="46" height="46" loading="lazy" decoding="async">` +
-      `<div><div class="small">BOOK ${esc(n.book)}</div><h3>${esc(n.name)}</h3></div>` +
-      `</div>` +
-      `<p>${esc(n.idea)}</p>` +
-      `</article>`;
   }).join('');
 
   const slots = {
@@ -149,12 +158,11 @@ export function renderAtlas(template, data, script) {
     GRAPH_WIDTH: width,
     GRAPH_HEIGHT: height,
     GRAPH: graph,
-    LEGEND: Object.keys(colors).map(t => `<span class="legend-static"><i class="swatch" style="background:${colors[t]}"></i> ${labels[t]}</span>`).join('') +
-      '<span class="legend-note">★ expansion lead · dashed = past</span>',
-    IDEAS: ideas,
-    BOOKS: bookRibbon,
+    LEGEND: Object.keys(colors).map(t => `<span style="display:inline-flex;align-items:center;gap:6px"><i class="swatch" style="background:${colors[t]}"></i> ${labels[t]}</span>`).join(''),
+    LEADS: leadsHtml,
+    BOOKS: volumesHtml,
     DIRECTORY: directory,
-    DIR_COUNT: nodes.length + ' entries · expand any character for connections',
+    DIR_COUNT: nodes.length + ' entries across ' + books.length + ' volumes',
     DATA: JSON.stringify(data).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026'),
     SCRIPT_HASH: crypto.createHash('sha256').update(script).digest('hex').slice(0, 12),
   };
@@ -164,7 +172,6 @@ export function renderAtlas(template, data, script) {
     return slots[key];
   });
 
-  // Fail the build if a template edit drops the static chart, directory, or script.
   if (
     (result.match(/class="node static-node"/g) || []).length !== core.length ||
     (result.match(/class="static-person"/g) || []).length !== nodes.length ||

@@ -2,553 +2,685 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Three Steps Away · Universe &amp; Character Atlas</title>
-<meta name="description" content="Explore the full Three Steps Away universe: character portraits, 1-to-3-step ripple maps, shortest-path tracing, and every canon connection across all published novels.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Three Steps Away · The Character Encyclopedia</title>
+<meta name="description" content="An illustrated, searchable character encyclopedia for the Three Steps Away novel series: portraits, biographies, universe ripples, connection tracing, and an interactive map across every published volume.">
 <script>
-(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+(function(){try{var t=localStorage.getItem('tsa_atlas_theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
 </script>
 <style>
 :root{
-  color-scheme:dark;
-  --bg:#0c0e13;
-  --bg-2:#11141b;
-  --surface:#171b23;
-  --surface-2:#1f242e;
-  --surface-3:#262d3a;
-  --ink:#f1eee7;
-  --muted:#a7aebc;
-  --muted-2:#7d8596;
-  --line:#2b3240;
-  --line-strong:#3a4354;
-  --accent:#e8bc6e;
-  --accent-strong:#f4d294;
-  --accent-soft:rgba(232,188,110,.14);
-  --on-accent:#1a140a;
-  --canvas-bg:#0f1218;
-  --canvas-dot:rgba(167,174,188,.14);
-  --node-bg:#181d26;
-  --node-bg-active:#242936;
-  --node-ring:#131720;
-  --zone-fill:rgba(255,255,255,.022);
-  --zone-stroke:rgba(167,174,188,.16);
-  --prequel-fill:rgba(198,148,89,.07);
-  --prequel-stroke:rgba(198,148,89,.42);
-  --pill-bg:#141821;
-  --shadow:0 18px 46px rgba(0,0,0,.44);
-  --lamp:radial-gradient(62% 110% at 18% 0%,rgba(139,62,84,.26),transparent 70%),radial-gradient(48% 85% at 86% 6%,rgba(232,188,110,.11),transparent 72%);
+  color-scheme:light;
+  --paper:#f7f4ec;
+  --paper-2:#efeae0;
+  --card:#ffffff;
+  --card-2:#faf8f2;
+  --ink:#1b1a17;
+  --ink-2:#36332e;
+  --muted:#625d55;
+  --muted-2:#867f75;
+  --rule:#e3dccf;
+  --rule-strong:#cfc6b6;
+  --emerald:#1d594b;
+  --emerald-hover:#154439;
+  --emerald-soft:rgba(29,89,75,.09);
+  --terracotta:#a65e28;
+  --terracotta-soft:rgba(166,94,40,.11);
+  --gold:#b57b2a;
+  --on-primary:#ffffff;
+  --canvas-bg:#f2eee4;
+  --canvas-dot:rgba(98,93,85,.2);
+  --node-bg:#ffffff;
+  --node-bg-active:#fbf4e6;
+  --node-ring:#f2ede2;
+  --zone-fill:rgba(27,26,23,.024);
+  --zone-stroke:rgba(98,93,85,.22);
+  --prequel-fill:rgba(181,123,42,.08);
+  --prequel-stroke:rgba(181,123,42,.45);
+  --pill-bg:#ffffff;
+  --shadow-sm:0 2px 10px rgba(32,26,16,.05);
+  --shadow:0 12px 34px rgba(32,26,16,.09);
+  --shadow-lg:0 24px 60px rgba(32,26,16,.16);
   --serif:"Literata","Iowan Old Style","Palatino Linotype",Georgia,serif;
   --sans:"IBM Plex Sans",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  --page-w:1520px;
+  --max-w:1280px;
+  --gutter:clamp(14px,3.2vw,32px);
+  --nav-h:62px;
+  --bottom-nav-h:66px;
 }
-:root[data-theme="light"]{
-  color-scheme:light;
-  --bg:#f9f7f2;
-  --bg-2:#f1ede5;
-  --surface:#ffffff;
-  --surface-2:#f4f0e8;
-  --surface-3:#eae4d9;
-  --ink:#1b1d23;
-  --muted:#575d6a;
-  --muted-2:#777e8c;
-  --line:#ded8cd;
-  --line-strong:#c9c1b3;
-  --accent:#9c5816;
-  --accent-strong:#7d440e;
-  --accent-soft:rgba(156,88,22,.11);
-  --on-accent:#ffffff;
-  --canvas-bg:#f4f1ea;
-  --canvas-dot:rgba(95,88,74,.18);
-  --node-bg:#fffefa;
-  --node-bg-active:#fdf4e4;
-  --node-ring:#f2ede2;
-  --zone-fill:rgba(27,29,35,.025);
-  --zone-stroke:rgba(95,88,74,.2);
-  --prequel-fill:rgba(198,148,89,.1);
-  --prequel-stroke:rgba(176,125,62,.48);
-  --pill-bg:#fffefa;
-  --shadow:0 14px 36px rgba(60,44,20,.1);
-  --lamp:radial-gradient(62% 110% at 18% 0%,rgba(182,106,129,.12),transparent 70%),radial-gradient(48% 85% at 86% 6%,rgba(198,148,89,.1),transparent 72%);
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#101217;
+  --paper-2:#161922;
+  --card:#191d27;
+  --card-2:#202533;
+  --ink:#f2eee6;
+  --ink-2:#d9d4c9;
+  --muted:#a5abb8;
+  --muted-2:#7a8191;
+  --rule:#2a303f;
+  --rule-strong:#3b4356;
+  --emerald:#e5b96b;
+  --emerald-hover:#f2cc85;
+  --emerald-soft:rgba(229,185,107,.14);
+  --terracotta:#e29a63;
+  --terracotta-soft:rgba(226,154,99,.14);
+  --gold:#e5b96b;
+  --on-primary:#19140b;
+  --canvas-bg:#12151d;
+  --canvas-dot:rgba(165,171,184,.16);
+  --node-bg:#1b202b;
+  --node-bg-active:#272d3d;
+  --node-ring:#141821;
+  --zone-fill:rgba(255,255,255,.024);
+  --zone-stroke:rgba(165,171,184,.18);
+  --prequel-fill:rgba(229,185,107,.07);
+  --prequel-stroke:rgba(229,185,107,.4);
+  --pill-bg:#161a24;
+  --shadow-sm:0 2px 10px rgba(0,0,0,.24);
+  --shadow:0 16px 40px rgba(0,0,0,.42);
+  --shadow-lg:0 28px 70px rgba(0,0,0,.58);
 }
+
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{
   margin:0;
-  background:var(--bg);
-  background-image:var(--lamp);
-  background-repeat:no-repeat;
+  background:var(--paper);
   color:var(--ink);
-  font:15px/1.55 var(--sans);
+  font:16px/1.65 var(--sans);
   -webkit-font-smoothing:antialiased;
   min-height:100vh;
 }
 h1,h2,h3,h4,p{margin:0}
-h1{font:600 clamp(30px,4vw,50px)/1.06 var(--serif);letter-spacing:-.03em}
-h2{font:600 22px/1.2 var(--serif);letter-spacing:-.015em}
-h3{font:600 17px/1.25 var(--serif)}
-a{color:var(--accent);text-underline-offset:.2em}
-a:hover{color:var(--accent-strong)}
+h1{font:600 clamp(30px,4.5vw,52px)/1.08 var(--serif);letter-spacing:-.025em}
+h2{font:600 clamp(22px,2.6vw,30px)/1.2 var(--serif);letter-spacing:-.018em}
+h3{font:600 18px/1.3 var(--serif);letter-spacing:-.01em}
+a{color:var(--emerald);text-underline-offset:.2em}
+a:hover{color:var(--emerald-hover)}
 button,input,select{font:inherit;color:inherit}
 button,select,input{
-  border:1px solid var(--line);
+  border:1px solid var(--rule);
   border-radius:10px;
-  background:var(--surface);
+  background:var(--card);
   color:var(--ink);
-  padding:8px 12px;
-  transition:background-color .15s ease,border-color .15s ease,color .15s ease,transform .12s ease;
+  transition:background-color .15s ease,border-color .15s ease,color .15s ease,box-shadow .15s ease,transform .12s ease;
 }
-button{cursor:pointer}
-button:hover{background:var(--surface-2);border-color:var(--line-strong)}
+button{cursor:pointer;touch-action:manipulation}
+button:hover{background:var(--card-2);border-color:var(--rule-strong)}
 button:active{transform:translateY(1px)}
-button.primary,button.active{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:600}
-button.primary:hover,button.active:hover{background:var(--accent-strong);border-color:var(--accent-strong)}
-button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,[tabindex]:focus-visible{
-  outline:2px solid var(--accent);
-  outline-offset:2px;
+button.primary{background:var(--emerald);color:var(--on-primary);border-color:var(--emerald);font-weight:600}
+button.primary:hover{background:var(--emerald-hover);border-color:var(--emerald-hover)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{
+  outline:2px solid var(--emerald);outline-offset:2px;
 }
 
-/* Sticky Top Navigation */
-.topbar{
-  position:sticky;top:0;z-index:50;
-  border-bottom:1px solid var(--line);
-  background:color-mix(in srgb,var(--bg) 86%,transparent);
-  -webkit-backdrop-filter:blur(14px) saturate(1.25);
-  backdrop-filter:blur(14px) saturate(1.25);
+/* ==================== TOP ARCHIVAL HEADER ==================== */
+.masthead-nav{
+  position:sticky;top:0;z-index:60;
+  background:color-mix(in srgb,var(--paper) 92%,transparent);
+  border-bottom:1px solid var(--rule);
+  -webkit-backdrop-filter:blur(14px) saturate(1.2);
+  backdrop-filter:blur(14px) saturate(1.2);
 }
-.topbar-inner{
-  max-width:var(--page-w);margin:auto;
-  padding:10px clamp(14px,3vw,28px);
-  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+.masthead-inner{
+  max-width:var(--max-w);margin:auto;
+  min-height:var(--nav-h);
+  padding:8px var(--gutter);
+  display:flex;align-items:center;gap:14px;
 }
-.backlink{
-  display:inline-flex;align-items:center;gap:6px;
-  padding:7px 13px;border:1px solid var(--line);border-radius:999px;
-  background:var(--surface);color:var(--ink);text-decoration:none;
+.brand-group{display:flex;align-items:center;gap:10px;min-width:0;flex-shrink:0}
+.back-pill{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:7px 12px;border:1px solid var(--rule);border-radius:999px;
+  background:var(--card);color:var(--ink);text-decoration:none;
   font-size:13px;font-weight:600;white-space:nowrap;
 }
-.backlink:hover{background:var(--surface-2);color:var(--ink);border-color:var(--line-strong)}
-.topbar-brand{display:flex;align-items:center;gap:8px;font:600 15px/1 var(--serif);color:var(--ink);white-space:nowrap}
-.topbar-brand span{color:var(--muted);font:500 12px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase}
-.topbar-tools{display:flex;align-items:center;gap:8px;margin-left:auto;flex:1 1 320px;justify-content:flex-end}
-.search-wrap{position:relative;flex:1 1 220px;max-width:340px}
-.search-wrap input{
-  width:100%;padding:8px 34px 8px 34px;border-radius:999px;
-  background:var(--surface);border:1px solid var(--line);font-size:13.5px;
+.back-pill:hover{background:var(--card-2);border-color:var(--rule-strong);color:var(--ink)}
+.brand-title{
+  display:flex;align-items:baseline;gap:8px;border:0;background:transparent;
+  padding:4px 6px;border-radius:8px;text-align:left;
 }
-.search-wrap input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);outline:none}
-.search-ico{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none;font-size:13px}
-.search-kbd{
+.brand-title:hover{background:var(--paper-2)}
+.brand-title strong{font:600 17px/1 var(--serif);color:var(--ink);white-space:nowrap}
+.brand-title span{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--emerald);white-space:nowrap}
+
+/* Desktop Section Tabs in Topbar */
+.desk-tabs{
+  display:flex;align-items:center;gap:3px;
+  padding:3px;border:1px solid var(--rule);border-radius:999px;
+  background:var(--paper-2);margin-left:6px;
+}
+.desk-tabs button{
+  border:0;border-radius:999px;padding:6px 14px;background:transparent;
+  font-size:13.5px;font-weight:550;color:var(--muted);white-space:nowrap;
+}
+.desk-tabs button:hover{color:var(--ink);background:var(--card)}
+.desk-tabs button.active{
+  background:var(--card);color:var(--ink);font-weight:650;
+  box-shadow:var(--shadow-sm);
+}
+
+.nav-tools{display:flex;align-items:center;gap:8px;margin-left:auto;min-width:0}
+.search-box{position:relative;width:250px}
+.search-box input{
+  width:100%;height:40px;padding:0 32px 0 36px;border-radius:999px;
+  background:var(--card);border:1px solid var(--rule);font-size:14px;
+}
+.search-box input:focus{border-color:var(--emerald);box-shadow:0 0 0 3px var(--emerald-soft);outline:none}
+.search-box .ico{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none;font-size:14px}
+.search-box .kbd{
   position:absolute;right:10px;top:50%;transform:translateY(-50%);
-  font-size:11px;color:var(--muted);border:1px solid var(--line);
-  border-radius:5px;padding:1px 5px;pointer-events:none;background:var(--surface-2);
+  font-size:11px;color:var(--muted);border:1px solid var(--rule);
+  border-radius:5px;padding:1px 5px;background:var(--card-2);pointer-events:none;
 }
-.search-drop{
-  position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:80;
-  background:var(--surface);border:1px solid var(--line-strong);border-radius:14px;
-  box-shadow:var(--shadow);max-height:360px;overflow:auto;display:none;padding:6px;
+.search-results{
+  position:absolute;right:0;top:calc(100% + 8px);width:min(360px,calc(100vw - 28px));
+  z-index:90;background:var(--card);border:1px solid var(--rule-strong);
+  border-radius:16px;box-shadow:var(--shadow-lg);
+  max-height:420px;overflow-y:auto;display:none;padding:6px;
 }
-.search-drop.open{display:block}
-.search-item{
-  width:100%;display:flex;align-items:center;gap:10px;text-align:left;
-  border:0;border-radius:10px;padding:7px 9px;background:transparent;
+.search-results.open{display:block}
+.sr-item{
+  width:100%;display:flex;align-items:center;gap:11px;text-align:left;
+  border:0;border-radius:11px;padding:8px 10px;background:transparent;
 }
-.search-item:hover,.search-item.hi{background:var(--surface-2)}
-.search-item img{width:34px;height:34px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--book,var(--line))}
-.search-item strong{display:block;font-size:13px;line-height:1.25}
-.search-item small{display:block;font-size:11.5px;color:var(--muted)}
-.spoiler-select{
-  border-radius:999px;padding:7px 12px;font-size:12.5px;max-width:190px;
-  background:var(--surface);color:var(--ink);
+.sr-item:hover{background:var(--paper-2)}
+.sr-item img{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--book,var(--rule))}
+.sr-item strong{display:block;font-size:14px;line-height:1.25;color:var(--ink)}
+.sr-item small{display:block;font-size:12px;color:var(--muted)}
+
+.spoiler-pick{
+  height:40px;padding:0 12px;border-radius:999px;font-size:13px;
+  max-width:175px;background:var(--card);cursor:pointer;
 }
-.theme-btn{
-  width:38px;height:38px;border-radius:50%;padding:0;
-  display:inline-flex;align-items:center;justify-content:center;flex:none;
+.icon-btn{
+  width:40px;height:40px;border-radius:50%;padding:0;flex:none;
+  display:inline-flex;align-items:center;justify-content:center;font-size:16px;
 }
 
-/* Editorial Hero */
-.hero{
-  max-width:var(--page-w);margin:auto;
-  padding:26px clamp(14px,3vw,28px) 16px;
-  display:flex;gap:24px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;
+/* ==================== PAGE CONTAINER & VIEWS ==================== */
+.page-shell{
+  max-width:var(--max-w);margin:auto;
+  padding:clamp(20px,3vw,36px) var(--gutter) 72px;
 }
-.eyebrow{
-  color:var(--accent);font-weight:700;text-transform:uppercase;
-  letter-spacing:.15em;font-size:11px;margin-bottom:8px;
-}
-.hero-copy p{color:var(--muted);margin-top:10px;max-width:68ch;font-size:15px}
-.hero-stats{display:flex;gap:10px;flex-wrap:wrap}
-.stat-pill{
-  padding:10px 15px;border:1px solid var(--line);border-radius:14px;
-  background:var(--surface);min-width:96px;text-align:center;
-}
-.stat-pill strong{display:block;font:600 24px/1.1 var(--serif);color:var(--ink);font-variant-numeric:tabular-nums}
-.stat-pill span{font-size:11px;color:var(--muted);letter-spacing:.04em}
+.view-pane{display:none}
+.view-pane.active{display:block}
 
-main{max-width:var(--page-w);margin:auto;padding:8px clamp(14px,3vw,28px) 56px}
-
-.notice{
+/* Editorial Eyebrows, Dividers, Chips */
+.kicker{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;
+  color:var(--emerald);margin-bottom:10px;
+}
+.kicker-dot{width:6px;height:6px;border-radius:50%;background:var(--terracotta)}
+.subtle-banner{
   display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
-  background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 32%,var(--line));
-  border-radius:12px;padding:9px 14px;font-size:12.5px;margin-bottom:16px;color:var(--ink);
+  padding:11px 16px;border-radius:14px;margin-bottom:24px;
+  background:var(--terracotta-soft);border:1px solid color-mix(in srgb,var(--terracotta) 28%,var(--rule));
+  font-size:13.5px;color:var(--ink-2);
 }
-.notice strong{color:var(--accent)}
+.subtle-banner strong{color:var(--terracotta)}
+.section-block{margin-top:clamp(32px,4.5vw,52px)}
+.section-head{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;
+  padding-bottom:14px;border-bottom:1px solid var(--rule);margin-bottom:20px;
+}
+.section-head p{color:var(--muted);font-size:14.5px;margin-top:4px;max-width:60ch}
+.chip-row{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.chip{
+  padding:7px 14px;border-radius:999px;font-size:13.5px;font-weight:550;
+  background:var(--card);color:var(--muted);border:1px solid var(--rule);min-height:38px;
+}
+.chip:hover{color:var(--ink);border-color:var(--rule-strong);background:var(--card-2)}
+.chip.active{background:var(--ink);color:var(--paper);border-color:var(--ink);font-weight:600}
 
-/* 8-Book Cover Ribbon */
-.ribbon-wrap{margin-bottom:16px}
-.ribbon-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
-.ribbon-head .small{font-size:12px;color:var(--muted)}
-.book-ribbon{
-  display:grid;grid-template-columns:repeat(var(--book-count,9),minmax(138px,1fr));gap:7px;
-  overflow-x:auto;padding-bottom:6px;scrollbar-width:thin;
+/* ==================== VIEW 1: ENCYCLOPEDIA HOME (BROWSE) ==================== */
+.encyc-hero{
+  display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,1fr);
+  gap:24px 40px;align-items:center;
+  padding:clamp(22px,3.2vw,36px);
+  border:1px solid var(--rule);border-radius:24px;
+  background:linear-gradient(135deg,var(--card) 0%,var(--card-2) 100%);
+  box-shadow:var(--shadow);margin-bottom:22px;
 }
-.book-card{
-  position:relative;display:grid;grid-template-columns:34px minmax(0,1fr);gap:7px;align-items:center;
-  padding:7px 7px;border:1px solid var(--line);border-top:3px solid var(--book);
-  border-radius:12px;background:var(--surface);cursor:pointer;text-align:left;
-  transition:transform .16s ease,border-color .16s ease,background-color .16s ease,box-shadow .16s ease;
+.encyc-hero p.lead{
+  margin-top:12px;color:var(--ink-2);font-size:clamp(15.5px,1.5vw,17.5px);
+  line-height:1.65;max-width:54ch;
 }
-.book-card:hover{transform:translateY(-2px);background:var(--surface-2);border-color:var(--book)}
-.book-card.active{
-  background:color-mix(in srgb,var(--book) 14%,var(--surface));
-  border-color:var(--book);
-  box-shadow:0 0 0 2px color-mix(in srgb,var(--book) 42%,transparent);
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.hero-actions button{padding:11px 18px;border-radius:999px;font-size:14.5px;min-height:44px}
+.hero-facts{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:10px;
 }
-.book-card.locked{opacity:.38;filter:grayscale(.7)}
-.book-cover-thumb{width:34px;height:51px;object-fit:cover;border-radius:4px 6px 6px 4px;box-shadow:0 4px 12px rgba(0,0,0,.35);flex:none}
-.book-card-body{min-width:0;display:flex;flex-direction:column;gap:2px}
-.book-card-meta{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:9.5px;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
-.book-num{color:var(--book);font-weight:700}
-.book-cast-count{color:var(--muted-2)}
-.book-card-title{
-  font:600 12.5px/1.22 var(--serif);color:var(--ink);
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+.fact-tile{
+  padding:16px 18px;border-radius:16px;
+  background:var(--paper);border:1px solid var(--rule);
 }
-.book-card-summary{display:none}
-.book-card-foot{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-top:4px}
-.book-lead-stack{display:flex;align-items:center}
-.book-lead-avatar{
-  width:22px;height:22px;border-radius:50%;object-fit:cover;
-  border:1.5px solid var(--surface);margin-left:-5px;background:var(--surface-2);
-}
-.book-lead-avatar:first-child{margin-left:0}
-.book-read-link{font-size:11px;font-weight:600;text-decoration:none;white-space:nowrap}
-.book-read-link:hover{text-decoration:underline}
+.fact-tile strong{display:block;font:600 30px/1.05 var(--serif);color:var(--ink);font-variant-numeric:tabular-nums}
+.fact-tile span{display:block;margin-top:4px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
 
-/* Mode & Control Bar */
-.modebar{
+/* Featured Main Leads Strip (Horizontal swipe on mobile, crisp gallery on desktop) */
+.leads-rail{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:14px;
+}
+.lead-card{
+  display:flex;flex-direction:column;text-align:left;padding:0;overflow:hidden;
+  border:1px solid var(--rule);border-radius:18px;background:var(--card);
+  box-shadow:var(--shadow-sm);
+}
+.lead-card:hover{transform:translateY(-3px);border-color:var(--book,var(--emerald));box-shadow:var(--shadow)}
+.lead-photo-wrap{
+  position:relative;aspect-ratio:1/1;width:100%;overflow:hidden;background:var(--paper-2);
+}
+.lead-photo-wrap img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s ease}
+.lead-card:hover .lead-photo-wrap img{transform:scale(1.03)}
+.lead-book-tag{
+  position:absolute;top:10px;left:10px;
+  padding:3px 9px;border-radius:999px;font-size:10.5px;font-weight:700;
+  letter-spacing:.07em;text-transform:uppercase;
+  background:var(--book);color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.28);
+}
+.lead-card-body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:3px;flex:1}
+.lead-card-body strong{font:600 15.5px/1.25 var(--serif);color:var(--ink)}
+.lead-card-body span{font-size:12.5px;color:var(--muted);line-height:1.35}
+.lead-card-meta{
+  margin-top:auto;padding-top:8px;font-size:11.5px;font-weight:600;color:var(--emerald);
+}
+
+/* Volumes Grid (9 Archival Book Volumes) */
+.volumes-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px;
+}
+.volume-card{
+  display:grid;grid-template-columns:72px minmax(0,1fr);gap:15px;align-items:start;
+  padding:15px;border:1px solid var(--rule);border-left:4px solid var(--book);
+  border-radius:18px;background:var(--card);text-align:left;
+  box-shadow:var(--shadow-sm);cursor:pointer;
+}
+.volume-card:hover{transform:translateY(-2px);border-color:var(--book);box-shadow:var(--shadow)}
+.volume-card.locked{opacity:.45;filter:grayscale(.75)}
+.volume-cover{
+  width:72px;height:108px;object-fit:cover;border-radius:4px 8px 8px 4px;
+  box-shadow:0 8px 20px rgba(0,0,0,.22);background:var(--paper-2);
+}
+.volume-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.09em}
+.volume-num{color:var(--book)}
+.volume-count{color:var(--muted-2)}
+.volume-title{display:block;margin-top:4px;font:600 17px/1.25 var(--serif);color:var(--ink)}
+.volume-summary{display:block;margin-top:5px;font-size:13.5px;color:var(--muted);line-height:1.45}
+.volume-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:11px}
+.avatar-stack{display:flex;align-items:center}
+.avatar-stack img{
+  width:28px;height:28px;border-radius:50%;object-fit:cover;
+  border:2px solid var(--card);margin-left:-7px;background:var(--paper-2);
+}
+.avatar-stack img:first-child{margin-left:0}
+.volume-open-label{font-size:12.5px;font-weight:650;color:var(--emerald)}
+
+/* Complete Character Index Cards */
+.index-toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.index-toolbar select{height:40px;padding:0 14px;border-radius:999px;font-size:13.5px}
+.index-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px;
+}
+.entry-card{
+  display:flex;align-items:center;gap:13px;padding:12px 14px;text-align:left;
+  border:1px solid var(--rule);border-left:4px solid var(--book);
+  border-radius:16px;background:var(--card);box-shadow:var(--shadow-sm);
+}
+.entry-card:hover{background:var(--card-2);border-color:var(--book);transform:translateY(-1px)}
+.entry-avatar{
+  width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none;
+  border:2px solid var(--book);background:var(--paper-2);
+}
+.entry-avatar.is-placeholder{border-style:dashed}
+.entry-body{min-width:0;flex:1}
+.entry-top{display:flex;align-items:center;gap:6px}
+.entry-body strong{
+  font:600 15.5px/1.25 var(--serif);color:var(--ink);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.entry-role{
+  display:block;font-size:13px;color:var(--muted);margin-top:2px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.entry-tags{display:flex;align-items:center;gap:8px;margin-top:5px;font-size:11.5px;color:var(--muted-2)}
+.entry-pill{
+  padding:1px 7px;border-radius:999px;font-weight:650;
+  background:color-mix(in srgb,var(--book) 14%,transparent);color:var(--book);
+}
+
+/* ==================== VIEW 2: CHARACTER DOSSIER / VOLUME PAGE ==================== */
+.breadcrumb-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin-bottom:20px;
+}
+.crumb-btn{
+  display:inline-flex;align-items:center;gap:6px;padding:8px 14px;
+  border-radius:999px;font-size:13.5px;font-weight:600;background:var(--card);
+}
+.dossier-hero{
+  display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px 30px;align-items:center;
+  padding:clamp(20px,3vw,34px);
+  border:1px solid var(--rule);border-top:5px solid var(--book,var(--emerald));
+  border-radius:24px;background:var(--card);box-shadow:var(--shadow);
+}
+.dossier-portrait{
+  width:150px;height:150px;border-radius:24px;object-fit:cover;
+  border:3px solid var(--book,var(--emerald));
+  box-shadow:0 14px 30px rgba(0,0,0,.16);background:var(--paper-2);
+}
+.dossier-portrait.is-placeholder{border-style:dashed}
+.dossier-badges{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.badge{
+  display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:999px;
+  font-size:12px;font-weight:650;background:var(--paper-2);color:var(--ink-2);border:1px solid var(--rule);
+}
+.badge-book{background:var(--book);color:#fff;border-color:var(--book)}
+.dossier-role{font-size:16px;color:var(--muted);margin-top:4px;font-weight:500}
+.dossier-bio{font:400 17px/1.75 var(--serif);color:var(--ink);margin-top:14px;max-width:68ch}
+.dossier-refs{margin-top:12px;font-size:13.5px;color:var(--muted)}
+.dossier-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.dossier-actions button,.dossier-actions a.action-link{
+  display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;
+  font-size:14px;font-weight:600;min-height:42px;text-decoration:none;
+  border:1px solid var(--rule);background:var(--card-2);color:var(--ink);
+}
+.dossier-actions a.action-link:hover{border-color:var(--rule-strong);background:var(--paper-2)}
+.dossier-actions button.primary{background:var(--emerald);color:var(--on-primary);border-color:var(--emerald)}
+
+/* Two-column editorial body for Dossier */
+.dossier-grid{
+  display:grid;grid-template-columns:minmax(0,1.45fr) minmax(300px,1fr);
+  gap:22px;margin-top:22px;align-items:start;
+}
+.folio-card{
+  padding:clamp(18px,2.5vw,26px);border:1px solid var(--rule);
+  border-radius:20px;background:var(--card);box-shadow:var(--shadow-sm);
+}
+.folio-card + .folio-card{margin-top:18px}
+.folio-card h3{margin-bottom:6px}
+.folio-sub{font-size:13.5px;color:var(--muted);margin-bottom:16px}
+
+/* Ripple Summary Box inside Dossier */
+.ripple-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.kpi-box{
+  padding:12px 8px;border-radius:14px;text-align:center;
+  background:var(--paper);border:1px solid var(--rule);
+}
+.kpi-box strong{display:block;font:600 24px/1.1 var(--serif);color:var(--emerald)}
+.kpi-box span{display:block;margin-top:3px;font-size:11.5px;color:var(--muted)}
+.book-reach-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:6px;margin-top:10px;
+}
+.br-pill{
+  padding:7px 4px;border-radius:10px;text-align:center;
+  border:1px solid var(--rule);background:var(--paper);
+  font-size:11px;line-height:1.25;opacity:.42;
+}
+.br-pill b{display:block;font-size:12.5px}
+.br-pill.d0,.br-pill.d1{opacity:1;background:var(--book);color:#fff;border-color:var(--book)}
+.br-pill.d2{opacity:1;background:color-mix(in srgb,var(--book) 18%,var(--card));border-color:var(--book);color:var(--ink)}
+.br-pill.d3{opacity:.9;border-color:var(--book);border-style:dashed;color:var(--ink)}
+
+/* Connection Cards inside Dossier */
+.rel-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px;border-bottom:1px solid var(--rule);padding-bottom:12px}
+.rel-group{margin-bottom:20px}
+.rel-group:last-child{margin-bottom:0}
+.rel-group-head{
+  display:flex;align-items:center;gap:8px;margin-bottom:10px;
+  font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);
+}
+.swatch{width:14px;height:4px;border-radius:4px;display:inline-block;flex:none}
+.rel-cards{display:grid;gap:9px}
+.rel-card{
+  display:flex;align-items:center;gap:13px;width:100%;text-align:left;
+  padding:11px 13px;border-radius:14px;background:var(--card-2);
+  border:1px solid var(--rule);border-left:4px solid var(--edge-c,var(--rule));
+}
+.rel-card:hover{background:var(--paper-2);border-color:var(--rule-strong);border-left-color:var(--edge-c)}
+.rel-card img{
+  width:48px;height:48px;border-radius:50%;object-fit:cover;flex:none;
+  border:2px solid var(--book,var(--rule));background:var(--paper);
+}
+.rel-card-text{min-width:0;flex:1}
+.rel-card-name{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rel-card-name strong{font:600 15.5px/1.25 var(--serif);color:var(--ink)}
+.rel-card-book{font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;background:color-mix(in srgb,var(--book) 15%,transparent);color:var(--book)}
+.rel-card-desc{display:block;font-size:13.5px;color:var(--ink-2);margin-top:2px;line-height:1.4}
+.rel-card-cite{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+
+.local-web-wrap{
+  border:1px solid var(--rule);border-radius:16px;overflow:hidden;
+  background:var(--canvas-bg);background-image:radial-gradient(var(--canvas-dot) 1px,transparent 1px);
+  background-size:18px 18px;
+}
+.local-web-wrap svg{display:block;width:100%;height:auto}
+
+.idea-callout{
+  margin-top:16px;padding:14px 16px;border-radius:14px;
+  border-left:4px solid var(--terracotta);background:var(--terracotta-soft);
+  font-size:14px;color:var(--ink-2);
+}
+.idea-callout strong{color:var(--terracotta);display:block;margin-bottom:3px;font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+
+/* ==================== VIEW 3: CONNECTIONS & RIPPLE TRACER ==================== */
+.tracer-panel{
+  padding:clamp(18px,3vw,30px);border:1px solid var(--rule);
+  border-radius:24px;background:var(--card);box-shadow:var(--shadow);
+}
+.tracer-controls{
+  display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  gap:12px;align-items:end;margin-top:18px;
+}
+.field-group{display:flex;flex-direction:column;gap:6px}
+.field-group label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--muted)}
+.field-group select{height:46px;padding:0 14px;border-radius:12px;font-size:15px;width:100%}
+.swap-circle{
+  height:46px;width:46px;border-radius:50%;padding:0;
+  display:inline-flex;align-items:center;justify-content:center;font-size:18px;
+}
+.preset-strip{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid var(--rule)}
+.preset-pill{
+  padding:6px 12px;border-radius:999px;font-size:13px;background:var(--paper);
+  border:1px solid var(--rule);color:var(--ink-2);
+}
+.preset-pill:hover{border-color:var(--emerald);color:var(--emerald);background:var(--emerald-soft)}
+
+/* Illustrated Story Chain (100% phone-native & editorial!) */
+.story-chain{margin-top:26px;max-width:780px;margin-inline:auto}
+.chain-summary{
+  text-align:center;padding:16px 20px;border-radius:16px;
+  background:var(--emerald-soft);border:1px solid color-mix(in srgb,var(--emerald) 26%,var(--rule));
+  margin-bottom:24px;
+}
+.chain-summary strong{font:600 20px/1.3 var(--serif);color:var(--ink);display:block}
+.chain-summary span{font-size:14px;color:var(--muted)}
+.chain-node{
+  display:flex;align-items:center;gap:16px;width:100%;text-align:left;
+  padding:15px 18px;border-radius:18px;background:var(--card);
+  border:1px solid var(--rule);border-left:5px solid var(--book);box-shadow:var(--shadow-sm);
+}
+.chain-node:hover{border-color:var(--book);transform:translateY(-1px);box-shadow:var(--shadow)}
+.chain-node img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none;border:2.5px solid var(--book)}
+.chain-step-badge{
+  display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700;
+  text-transform:uppercase;letter-spacing:.08em;background:var(--paper-2);color:var(--muted);margin-bottom:4px;
+}
+.chain-node.is-end .chain-step-badge{background:var(--emerald);color:var(--on-primary)}
+.chain-node strong{display:block;font:600 18px/1.25 var(--serif);color:var(--ink)}
+.chain-node small{display:block;font-size:13.5px;color:var(--muted);margin-top:2px}
+.chain-link{
+  display:flex;align-items:center;gap:14px;margin:4px 0 4px 32px;
+  padding:12px 16px;border-left:3px solid var(--edge-c);
+}
+.chain-link-pill{
+  padding:7px 14px;border-radius:12px;background:var(--paper);
+  border:1px solid color-mix(in srgb,var(--edge-c) 45%,var(--rule));
+  font-size:14px;color:var(--ink);
+}
+.chain-link-pill span{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+
+/* Ripple Explorer Readable List */
+.ripple-step-section{margin-top:22px}
+.ripple-step-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 14px;border-radius:12px;background:var(--paper-2);margin-bottom:12px;
+}
+.ripple-step-head strong{font:600 16px/1.2 var(--serif)}
+.ripple-step-head span{font-size:13px;color:var(--muted)}
+
+/* ==================== VIEW 4: FULL-BLEED INTERACTIVE VISUAL MAP ==================== */
+.map-shell{
+  border:1px solid var(--rule);border-radius:22px;background:var(--card);
+  box-shadow:var(--shadow);overflow:hidden;
+}
+.map-toolbar{
   display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
-  margin-bottom:12px;
+  padding:14px 18px;border-bottom:1px solid var(--rule);background:var(--card);
 }
-.mode-tabs{
-  display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line);
-  border-radius:999px;background:var(--surface);flex-wrap:wrap;
+.map-legend{
+  display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;
+  padding:10px 18px;border-bottom:1px solid var(--rule);background:var(--card-2);font-size:12.5px;
 }
-.mode-tabs button{
-  border:0;border-radius:999px;padding:7px 14px;background:transparent;
-  font-size:13px;font-weight:500;color:var(--muted);display:inline-flex;align-items:center;gap:6px;
+.map-legend button{
+  border:1px solid transparent;border-radius:999px;padding:4px 10px;
+  background:transparent;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;
 }
-.mode-tabs button:hover{color:var(--ink);background:var(--surface-2)}
-.mode-tabs button.active{background:var(--accent);color:var(--on-accent);font-weight:650}
-.quick-toggles{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-.chip-toggle{
-  border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:500;
-  background:var(--surface);color:var(--muted);border:1px solid var(--line);
-}
-.chip-toggle:hover{color:var(--ink);background:var(--surface-2)}
-.chip-toggle.on{
-  background:var(--accent-soft);color:var(--accent);
-  border-color:color-mix(in srgb,var(--accent) 55%,var(--line));font-weight:600;
-}
-
-/* Contextual Sub-bars (Ripple depth / Path tracer) */
-.subbar{
-  display:none;align-items:center;gap:10px;flex-wrap:wrap;
-  padding:11px 14px;margin-bottom:12px;
-  border:1px solid var(--line);border-radius:14px;background:var(--surface);
-}
-.subbar.open{display:flex}
-.subbar-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--accent)}
-.depth-group{display:inline-flex;gap:4px;background:var(--surface-2);padding:3px;border-radius:999px;border:1px solid var(--line)}
-.depth-group button{border:0;border-radius:999px;padding:5px 12px;font-size:12.5px;background:transparent;color:var(--muted)}
-.depth-group button.active{background:var(--accent);color:var(--on-accent);font-weight:650}
-.path-picker{display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:1}
-.path-picker select{min-width:200px;flex:1 1 200px;max-width:290px;border-radius:999px;padding:7px 12px;font-size:13px}
-.swap-btn{border-radius:50%;width:36px;height:36px;padding:0;display:inline-flex;align-items:center;justify-content:center}
-.preset-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;width:100%;padding-top:6px;border-top:1px solid var(--line)}
-.preset-btn{border-radius:999px;padding:4px 10px;font-size:11.5px;background:var(--surface-2);color:var(--muted)}
-.preset-btn:hover{color:var(--ink);border-color:var(--accent)}
-
-/* Main Interactive Workspace */
-.workspace{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:14px;align-items:start}
-.graphpanel,.side,.section{
-  border:1px solid var(--line);background:var(--surface);
-  border-radius:16px;overflow:hidden;box-shadow:var(--shadow);
-}
-.graphhead{
-  display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
-  padding:14px 16px 8px;
-}
-.graphhead h2{font-size:20px}
-.graphhead .sub{font-size:12.5px;color:var(--muted);margin-top:3px}
-.zoom{display:flex;align-items:center;gap:5px;white-space:nowrap}
-.zoom button{padding:5px 10px;min-width:34px;font-size:12.5px;border-radius:8px}
-.zoom-pct{font-size:11.5px;color:var(--muted);min-width:42px;text-align:center;font-variant-numeric:tabular-nums}
-
-.legend{
-  display:flex;gap:4px 10px;flex-wrap:wrap;align-items:center;
-  padding:4px 16px 12px;font-size:12px;color:var(--muted);
-}
-.legend button{
-  font-size:11.5px;display:inline-flex;align-items:center;gap:6px;
-  border:1px solid transparent;border-radius:999px;background:transparent;
-  padding:4px 9px;color:var(--ink);
-}
-.legend button:hover{background:var(--surface-2);border-color:var(--line)}
-.legend button.off{opacity:.35;text-decoration:line-through}
-.legend-count{font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums}
-.legend-note{margin-left:auto;font-size:11px;color:var(--muted-2)}
-.legend-static{display:inline-flex;align-items:center;gap:6px}
-.swatch{width:18px;height:3px;border-radius:3px;display:inline-block}
-
-.canvas-stage{position:relative;border-top:1px solid var(--line)}
+.map-legend button:hover{background:var(--card);border-color:var(--rule)}
+.map-legend button.off{opacity:.35;text-decoration:line-through}
+.map-stage{position:relative}
 .graphscroll{
-  overflow:auto;height:min(72vh,720px);min-height:420px;position:relative;
+  overflow:auto;height:min(74vh,740px);min-height:420px;position:relative;
   background-color:var(--canvas-bg);
   background-image:radial-gradient(var(--canvas-dot) 1px,transparent 1px);
-  background-size:22px 22px;
-  cursor:grab;
+  background-size:22px 22px;cursor:grab;
 }
 .graphscroll:active{cursor:grabbing}
 svg#graph{display:block;overflow:visible;touch-action:pan-x pan-y;user-select:none}
-.edge{fill:none;pointer-events:stroke;transition:opacity .18s ease,stroke-width .18s ease}
+.edge{fill:none;pointer-events:stroke;transition:opacity .16s ease}
 .edge.dim{opacity:.07!important}
 .edge.lit{opacity:.96!important}
-.edge.path-edge{filter:drop-shadow(0 0 6px rgba(232,188,110,.55))}
-.node{cursor:pointer;transition:opacity .18s ease}
-.node rect.card-bg{stroke-width:1.6;transition:stroke-width .15s ease,fill .15s ease,filter .15s ease}
-.node:hover rect.card-bg,.node.active rect.card-bg{stroke-width:2.8}
-.node.active rect.card-bg{filter:drop-shadow(0 0 12px rgba(232,188,110,.32))}
-.node circle.medallion-ring{transition:stroke-width .15s ease,filter .15s ease}
-.node:hover circle.medallion-ring,.node.active circle.medallion-ring{stroke-width:3.2;filter:drop-shadow(0 0 10px rgba(232,188,110,.45))}
-.node text{pointer-events:none}
+.node{cursor:pointer;transition:opacity .16s ease}
 .node.dim{opacity:.17}
 .node.hop2{opacity:.82}
+.node text{pointer-events:none}
 
-/* Floating Hover Card */
-.hover-card{
-  position:absolute;z-index:30;pointer-events:none;
-  width:265px;padding:11px 12px;border-radius:14px;
-  background:color-mix(in srgb,var(--surface) 96%,transparent);
-  border:1px solid var(--line-strong);box-shadow:var(--shadow);
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
-  opacity:0;transform:translateY(4px);transition:opacity .12s ease,transform .12s ease;
-  display:flex;gap:10px;align-items:center;
+/* Floating Preview Card / Bottom Sheet on the Map */
+.map-preview{
+  position:absolute;right:18px;bottom:18px;z-index:25;
+  width:min(360px,calc(100% - 36px));
+  padding:16px;border-radius:18px;
+  background:color-mix(in srgb,var(--card) 96%,transparent);
+  border:1px solid var(--rule-strong);box-shadow:var(--shadow-lg);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  display:none;
 }
-.hover-card.show{opacity:1;transform:translateY(0)}
-.hover-card img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid var(--book,var(--accent));flex:none;background:var(--surface-2)}
-.hover-card strong{display:block;font-size:13.5px;line-height:1.2}
-.hover-card .hc-role{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
-.hover-card .hc-reach{display:block;font-size:11px;color:var(--accent);margin-top:4px;font-weight:600}
+.map-preview.open{display:block}
+.mp-head{display:flex;align-items:center;gap:12px}
+.mp-head img{width:54px;height:54px;border-radius:50%;object-fit:cover;border:2.5px solid var(--book);flex:none}
+.mp-close{margin-left:auto;width:34px;height:34px;border-radius:50%;padding:0;display:inline-flex;align-items:center;justify-content:center}
+.mp-bio{font-size:13.5px;color:var(--ink-2);margin:10px 0 12px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.mp-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mp-actions button{padding:9px 10px;border-radius:10px;font-size:13px;font-weight:600}
 
-/* Sticky Impact Inspector */
-.side{
-  padding:18px;min-height:420px;max-height:calc(100vh - 88px);
-  overflow-y:auto;position:sticky;top:74px;
+/* Continuity Footer Notes */
+.notes-card{
+  margin-top:40px;padding:22px 24px;border:1px solid var(--rule);
+  border-radius:20px;background:var(--card);color:var(--muted);font-size:14px;line-height:1.7;
 }
-.inspector-hero{display:flex;gap:14px;align-items:center;margin-bottom:14px}
-.inspector-portrait{
-  width:78px;height:78px;border-radius:50%;object-fit:cover;flex:none;
-  border:3px solid var(--book,var(--accent));
-  box-shadow:0 8px 24px rgba(0,0,0,.35);background:var(--surface-2);
-}
-.inspector-portrait.is-placeholder{border-style:dashed}
-.booktag{
-  font-size:11px;text-transform:uppercase;letter-spacing:.1em;
-  font-weight:700;color:var(--book,var(--accent));margin-bottom:4px;
-  display:flex;align-items:center;gap:6px;flex-wrap:wrap;
-}
-.booktag a{font-weight:600;text-transform:none;letter-spacing:0;font-size:11.5px;margin-left:auto;text-decoration:none}
-.booktag a:hover{text-decoration:underline}
-.side h2{font-size:21px;line-height:1.18}
-.side .role{color:var(--muted);font-size:13px;margin-top:3px}
-.portrait-note{
-  display:inline-flex;align-items:center;gap:5px;margin-top:5px;
-  padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:600;
-  background:var(--surface-2);color:var(--muted);border:1px solid var(--line);
-}
-.side .desc{font-size:13.5px;line-height:1.6;margin:10px 0 12px;color:var(--ink)}
-.small{font-size:12px;color:var(--muted)}
+.notes-card h2{color:var(--ink);margin-bottom:10px;font-size:20px}
+.notes-card p+p{margin-top:10px}
+.notes-card strong{color:var(--ink)}
 
-/* Reach Metrics & Book Impact Strip */
-.impact-box{
-  padding:11px 12px;border:1px solid var(--line);border-radius:12px;
-  background:var(--surface-2);margin:12px 0;
-}
-.impact-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:8px}
-.reach-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
-.reach-btn{
-  padding:7px 6px;border-radius:10px;text-align:center;
-  background:var(--surface);border:1px solid var(--line);
-}
-.reach-btn:hover{border-color:var(--accent)}
-.reach-btn strong{display:block;font:600 18px/1.1 var(--serif);color:var(--accent)}
-.reach-btn span{font-size:10.5px;color:var(--muted)}
-.book-impact-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(24px,1fr));gap:4px}
-.bi-pill{
-  padding:4px 0;border-radius:6px;text-align:center;font-size:10.5px;font-weight:700;
-  border:1px solid var(--line);background:var(--surface);color:var(--muted-2);opacity:.38;
-}
-.bi-pill.d0,.bi-pill.d1{opacity:1;background:var(--book);color:#fff;border-color:var(--book)}
-.bi-pill.d2{opacity:.95;background:color-mix(in srgb,var(--book) 28%,var(--surface));color:var(--ink);border-color:var(--book)}
-.bi-pill.d3{opacity:.8;background:var(--surface);color:var(--ink);border-color:color-mix(in srgb,var(--book) 65%,var(--line));border-style:dashed}
-
-.action-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
-.action-row button{padding:8px 10px;font-size:12.5px;border-radius:10px;font-weight:600}
-
-/* Inspector Sub-tabs */
-.insp-tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:14px 0 10px;padding-bottom:6px}
-.insp-tabs button{
-  border:0;background:transparent;padding:5px 10px;border-radius:8px;
-  font-size:12px;font-weight:600;color:var(--muted);
-}
-.insp-tabs button:hover{background:var(--surface-2);color:var(--ink)}
-.insp-tabs button.active{background:var(--accent-soft);color:var(--accent)}
-
-.conn-group{margin-bottom:12px}
-.conn-group-title{
-  font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;
-  color:var(--muted);margin-bottom:6px;display:flex;align-items:center;gap:6px;
-}
-.conn-list{display:grid;gap:6px}
-.personlink{
-  display:flex;align-items:center;gap:10px;width:100%;text-align:left;
-  padding:8px 9px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line);
-  border-left:3px solid var(--edge-c,var(--line));
-}
-.personlink:hover{background:var(--surface-3);border-color:var(--line-strong);border-left-color:var(--edge-c,var(--accent))}
-.personlink img{width:34px;height:34px;border-radius:50%;object-fit:cover;flex:none;border:1.5px solid var(--book,var(--line));background:var(--surface)}
-.personlink-body{min-width:0;flex:1}
-.personlink strong{display:block;font-size:13px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.personlink span{display:block;color:var(--muted);font-size:11.5px;line-height:1.35}
-
-/* Path Chain inside Inspector */
-.path-chain{display:grid;gap:8px;margin-top:10px}
-.path-step-card{
-  display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:12px;
-  background:var(--surface-2);border:1px solid var(--line);cursor:pointer;text-align:left;width:100%;
-}
-.path-step-card:hover{border-color:var(--accent)}
-.path-step-card img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid var(--book,var(--accent));flex:none}
-.path-connector{
-  margin-left:20px;padding:3px 0 3px 14px;border-left:2px solid var(--edge-c,var(--accent));
-  font-size:12px;color:var(--muted);
-}
-.path-connector strong{color:var(--ink)}
-
-/* Featured Universe Journeys (empty inspector) */
-.journey-list{display:grid;gap:8px;margin-top:12px}
-.journey-btn{
-  display:flex;flex-direction:column;gap:3px;text-align:left;padding:10px 12px;
-  border-radius:12px;background:var(--surface-2);border:1px solid var(--line);
-}
-.journey-btn:hover{border-color:var(--accent);background:var(--surface-3)}
-.journey-btn strong{font-size:13px;color:var(--ink)}
-.journey-btn span{font-size:11.5px;color:var(--muted)}
-
-.idea{
-  border-left:3px solid var(--accent);background:var(--accent-soft);
-  padding:10px 12px;border-radius:0 10px 10px 0;margin:12px 0;font-size:12.5px;
-}
-
-/* Below-fold Sections */
-.section{margin-top:20px;padding:20px}
-.secthead{display:flex;gap:12px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}
-.secthead p{font-size:13px;color:var(--muted);margin-top:3px}
-.dir-filters{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.dir-filters button{border-radius:999px;padding:6px 12px;font-size:12px}
-
-.directory{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:9px}
-.dir-card{
-  text-align:left;display:flex;gap:10px;align-items:center;padding:9px 11px;
-  border-radius:12px;background:var(--surface-2);border:1px solid var(--line);
-  border-left:3px solid var(--book,var(--line));
-}
-.dir-card:hover{background:var(--surface-3);border-color:var(--line-strong);border-left-color:var(--book)}
-.dir-avatar{
-  width:42px;height:42px;border-radius:50%;object-fit:cover;flex:none;
-  border:2px solid var(--book,var(--line));background:var(--surface);
-}
-.dir-avatar.is-placeholder{border-style:dashed;opacity:.92}
-.dir-meta{min-width:0;flex:1}
-.dir-meta strong{display:block;font-size:13px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dir-meta small{display:block;color:var(--muted);font-size:11.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dir-badge{
-  font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;
-  background:var(--surface);color:var(--muted);border:1px solid var(--line);flex:none;
-}
-
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
-.story{
-  border:1px solid var(--line);border-top:3px solid var(--book,var(--accent));
-  padding:14px;border-radius:12px;background:var(--surface-2);
-  display:flex;flex-direction:column;gap:10px;
-}
-.story-head{display:flex;align-items:center;gap:10px}
-.story-avatar{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--book,var(--accent));flex:none}
-.story p{font-size:13px;color:var(--muted);line-height:1.55}
-.story button{margin-top:auto;text-align:left;font-size:12px;border-radius:9px}
-
-.help{color:var(--muted);font-size:13.5px;line-height:1.65;max-width:96ch}
-.help p+p{margin-top:10px}
-.help strong{color:var(--ink)}
-
-footer{
-  max-width:var(--page-w);margin:auto;
-  padding:0 clamp(14px,3vw,28px) 32px;color:var(--muted);font-size:12.5px;
+footer.site-foot{
+  max-width:var(--max-w);margin:auto;
+  padding:0 var(--gutter) 44px;
+  color:var(--muted);font-size:13px;
   display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;
 }
 
-/* No-JS Progressive Enhancement Fallback */
-body:not(.atlas-ready) .topbar-tools,
-body:not(.atlas-ready) .modebar,
-body:not(.atlas-ready) .subbar,
-body:not(.atlas-ready) .zoom,
-body:not(.atlas-ready) .dir-filters,
-body:not(.atlas-ready) #detail{display:none}
-body:not(.atlas-ready) .workspace{grid-template-columns:minmax(0,1fr)}
-.atlas-ready .atlas-fallback{display:none}
-body:not(.atlas-ready) #graph{display:block;width:100%;height:auto;min-width:920px}
-.static-person{
-  border:1px solid var(--line);border-left:3px solid var(--book,var(--line));
-  border-radius:12px;background:var(--surface-2);padding:10px 12px;align-self:start;overflow-wrap:anywhere;
+/* ==================== MOBILE STICKY BOTTOM NAV ==================== */
+.mobile-nav{
+  display:none;
+  position:fixed;left:0;right:0;bottom:0;z-index:70;
+  height:calc(var(--bottom-nav-h) + env(safe-area-inset-bottom,0px));
+  padding:6px 8px env(safe-area-inset-bottom,6px);
+  background:color-mix(in srgb,var(--card) 96%,transparent);
+  border-top:1px solid var(--rule);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  grid-template-columns:repeat(4,1fr);gap:4px;
 }
-.static-person summary{cursor:pointer;display:flex;align-items:center;gap:10px;list-style:none}
-.static-person summary::-webkit-details-marker{display:none}
-.static-person p,.static-person ul{font-size:13px;margin:8px 0}
-.static-person ul{padding-left:18px}
-.static-person li+li{margin-top:5px}
-.static-person[open]{grid-column:1/-1}
-.static-person[open] ul{columns:2;column-gap:24px}
-.static-person li{break-inside:avoid}
+.mobile-nav button{
+  border:0;border-radius:12px;background:transparent;padding:6px 4px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  color:var(--muted);font-size:11px;font-weight:600;
+}
+.mobile-nav button .m-ico{width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center}
+.mobile-nav button .m-ico svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mobile-nav button.active{color:var(--emerald);background:var(--emerald-soft)}
 
-@media(max-width:1080px){
-  .workspace{grid-template-columns:1fr}
-  .side{position:static;max-height:none}
-  .graphscroll{height:58vh;min-height:380px}
+/* ==================== NO-JS STATIC FALLBACK ==================== */
+body:not(.atlas-ready) .desk-tabs,
+body:not(.atlas-ready) .nav-tools,
+body:not(.atlas-ready) .mobile-nav,
+body:not(.atlas-ready) .hero-actions,
+body:not(.atlas-ready) .index-toolbar,
+body:not(.atlas-ready) .map-toolbar,
+body:not(.atlas-ready) #viewDossier,
+body:not(.atlas-ready) #viewTrace{display:none}
+body:not(.atlas-ready) #viewBrowse,
+body:not(.atlas-ready) #viewMap{display:block;margin-top:24px}
+.atlas-ready .atlas-fallback{display:none}
+body:not(.atlas-ready) #graph{display:block;width:100%;height:auto;min-width:900px}
+.static-person{
+  border:1px solid var(--rule);border-left:4px solid var(--book,var(--rule));
+  border-radius:14px;background:var(--card);padding:11px 14px;align-self:start;overflow-wrap:anywhere;
 }
-@media(max-width:700px){
-  .topbar-brand span{display:none}
-  .topbar-tools{flex:1 1 100%;flex-wrap:wrap}
-  .search-wrap{flex:1 1 100%;max-width:none}
-  .spoiler-select{flex:1 1 auto;max-width:none}
-  .hero{padding-top:16px;gap:14px}
-  .hero-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
-  .mode-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;border-radius:14px}
-  .mode-tabs button{justify-content:center}
-  .graphscroll{height:52vh;min-height:340px}
-  .section{padding:15px}
-  .static-person[open] ul{columns:1}
-  .legend-note{display:none}
+.static-person summary{cursor:pointer;display:flex;align-items:center;gap:12px;list-style:none}
+.static-person summary::-webkit-details-marker{display:none}
+.static-person p,.static-person ul{font-size:14px;margin:10px 0}
+.static-person ul{padding-left:18px}
+.static-person[open]{grid-column:1/-1}
+
+/* ==================== RESPONSIVE BREAKPOINTS (TABLET & PHONE) ==================== */
+@media(max-width:1040px){
+  .desk-tabs{display:none}
+  .mobile-nav{display:grid}
+  body{padding-bottom:calc(var(--bottom-nav-h) + 12px)}
+  .encyc-hero{grid-template-columns:1fr}
+  .dossier-grid{grid-template-columns:1fr}
+}
+@media(max-width:720px){
+  .masthead-inner{flex-wrap:wrap;gap:8px;padding-block:8px}
+  .brand-title span{display:none}
+  .nav-tools{flex:1 1 100%;margin-left:0}
+  .search-box{flex:1 1 auto;width:auto}
+  .search-box .kbd{display:none}
+  .spoiler-pick{max-width:136px;font-size:12.5px;padding:0 9px}
+  .encyc-hero{padding:18px;border-radius:18px}
+  .fact-tile{padding:12px 14px}
+  .fact-tile strong{font-size:24px}
+  /* Horizontal swipeable rail for Featured Leads on phone! */
+  .leads-rail{
+    display:grid;grid-auto-flow:column;grid-template-columns:none;
+    grid-auto-columns:156px;overflow-x:auto;scroll-snap-type:x mandatory;
+    margin-inline:calc(var(--gutter) * -1);padding:2px var(--gutter) 12px;
+    scrollbar-width:none;
+  }
+  .leads-rail::-webkit-scrollbar{display:none}
+  .lead-card{scroll-snap-align:start}
+  .volumes-grid{grid-template-columns:1fr}
+  .index-grid{grid-template-columns:1fr}
+  .dossier-hero{grid-template-columns:1fr;text-align:center;justify-items:center;padding:20px 16px}
+  .dossier-portrait{width:118px;height:118px;border-radius:50%}
+  .dossier-badges,.dossier-actions{justify-content:center}
+  .dossier-bio{text-align:left;font-size:16px}
+  .tracer-controls{grid-template-columns:1fr}
+  .swap-circle{justify-self:center;transform:rotate(90deg)}
+  .graphscroll{height:60vh;min-height:360px}
+  .map-preview{position:fixed;left:10px;right:10px;bottom:calc(var(--bottom-nav-h) + 10px);z-index:68;width:auto}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:0s!important;scroll-behavior:auto!important}
@@ -556,170 +688,215 @@ body:not(.atlas-ready) #graph{display:block;width:100%;height:auto;min-width:920
 </style>
 </head>
 <body>
-<nav class="topbar" aria-label="Atlas navigation">
-  <div class="topbar-inner">
-    <a class="backlink" href="/novel/">← Aleem’s Novels</a>
-    <div class="topbar-brand">Three Steps Away <span>Universe Atlas</span></div>
-    <div class="topbar-tools">
-      <div class="search-wrap">
-        <span class="search-ico" aria-hidden="true">⌕</span>
-        <input id="search" type="search" placeholder="Find any character, role or city…" aria-label="Search characters" autocomplete="off">
-        <span class="search-kbd" aria-hidden="true">/</span>
-        <div class="search-drop" id="searchDrop" role="listbox" aria-label="Matching characters"></div>
-      </div>
-      <select id="spoilerCap" class="spoiler-select" aria-label="Spoiler filter by reading progress">
-        <option value="99">All __ATLAS_BOOK_COUNT__ books (full canon)</option>
-      </select>
-      <button id="themeToggle" class="theme-btn" type="button" aria-label="Toggle light and dark theme" title="Toggle theme">☀</button>
-    </div>
-  </div>
-</nav>
 
-<header class="hero">
-  <div class="hero-copy">
-    <div class="eyebrow">Interactive Universe Map · Canon reviewed <span id="reviewedDate">__ATLAS_DATE__</span></div>
-    <h1>Three Steps Away</h1>
-    <p>See every face, trace how two characters connect across the series, and explore how a single person’s ripple reaches across the entire universe.</p>
-  </div>
-  <div class="hero-stats" aria-label="Universe statistics">
-    <div class="stat-pill"><strong id="countBooks">__ATLAS_BOOK_COUNT__</strong><span>Books</span></div>
-    <div class="stat-pill"><strong id="countNodes">__ATLAS_NODE_COUNT__</strong><span>Characters</span></div>
-    <div class="stat-pill"><strong id="countLinks">__ATLAS_LINK_COUNT__</strong><span>Connections</span></div>
-    <div class="stat-pill"><strong id="countPortraits">__ATLAS_PORTRAIT_COUNT__</strong><span>Portraits</span></div>
+<header class="masthead-nav">
+  <div class="masthead-inner">
+    <div class="brand-group">
+      <a class="back-pill" href="/novel/">← Novels</a>
+      <button type="button" class="brand-title" id="brandHome" aria-label="Go to encyclopedia home">
+        <strong>Three Steps Away</strong>
+        <span>Encyclopedia</span>
+      </button>
+    </div>
+
+    <nav class="desk-tabs" aria-label="Encyclopedia sections">
+      <button type="button" data-tab="browse" class="active">Encyclopedia</button>
+      <button type="button" data-tab="volumes">Volumes</button>
+      <button type="button" data-tab="trace">Connections</button>
+      <button type="button" data-tab="map">Visual Map</button>
+    </nav>
+
+    <div class="nav-tools">
+      <div class="search-box">
+        <span class="ico" aria-hidden="true">⌕</span>
+        <input id="search" type="search" placeholder="Search characters…" aria-label="Search characters" autocomplete="off">
+        <span class="kbd" aria-hidden="true">/</span>
+        <div class="search-results" id="searchResults" role="listbox" aria-label="Matching characters"></div>
+      </div>
+      <select id="spoilerCap" class="spoiler-pick" aria-label="Spoiler filter by reading progress">
+        <option value="99">All __ATLAS_BOOK_COUNT__ books</option>
+      </select>
+      <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle paper and midnight theme" title="Toggle theme">☾</button>
+    </div>
   </div>
 </header>
 
-<main>
-  <div class="notice atlas-fallback">The core portrait chart and all character profiles are available below. Scroll the chart or open any entry in the complete cast directory. Interactive universe views require JavaScript.</div>
-  <div class="notice">
-    <div><strong>Spoilers throughout.</strong> Follows published canon through the latest release. Use the <em>reading progress</em> filter above to hide later books. Unpictured minor characters use demographic <strong>?</strong> placeholders.</div>
+<div class="page-shell">
+  <div class="subtle-banner atlas-fallback">
+    <div><strong>Static edition.</strong> All featured character portraits, volumes, and every character entry are readable below. Interactive search, path tracing, and full-universe filtering require JavaScript.</div>
   </div>
 
-  <section class="ribbon-wrap" aria-label="Books in the series">
-    <div class="ribbon-head">
-      <div class="small"><strong>Jump to a book branch</strong> · click any novel to inspect its cast and cross-book bridges</div>
-      <div class="small" id="activeBookHint"></div>
+  <!-- ==================== VIEW 1: ENCYCLOPEDIA HOME ==================== -->
+  <section id="viewBrowse" class="view-pane active" aria-label="Encyclopedia home">
+    <div class="subtle-banner">
+      <div><strong>Canon Encyclopedia (spoilers included).</strong> Reviewed <span id="reviewedDate">__ATLAS_DATE__</span>. Use the <em>All books</em> selector above to hide later volumes while reading. Unpictured minor characters use demographic <strong>?</strong> silhouettes.</div>
     </div>
-    <div class="book-ribbon" id="bookgrid" style="--book-count:__ATLAS_BOOK_COUNT__">__ATLAS_BOOKS__</div>
-  </section>
-
-  <div class="modebar">
-    <div class="mode-tabs" role="tablist" aria-label="Graph view mode">
-      <button id="modeCore" class="active" role="tab" aria-selected="true" type="button">✦ Core Web</button>
-      <button id="modeUniverse" role="tab" aria-selected="false" type="button">◎ Full Universe</button>
-      <button id="modeRipple" role="tab" aria-selected="false" type="button">◉ Ripple View</button>
-      <button id="modePath" role="tab" aria-selected="false" type="button">⇢ Trace Path</button>
-    </div>
-    <div class="quick-toggles">
-      <button id="toggleCrossOnly" class="chip-toggle" type="button" aria-pressed="false">Cross-book bridges only</button>
-      <button id="togglePicturedOnly" class="chip-toggle" type="button" aria-pressed="false">Pictured cast only</button>
-      <button id="reset" type="button">Reset</button>
-    </div>
-  </div>
-
-  <div class="subbar" id="rippleBar" aria-label="Ripple depth controls">
-    <span class="subbar-label">Universe Ripple</span>
-    <span class="small" id="rippleSummary">Pick anyone to see who is 1, 2 or 3 steps away</span>
-    <div class="depth-group" role="group" aria-label="Ripple step depth">
-      <button data-depth="1" type="button">1 Step</button>
-      <button data-depth="2" class="active" type="button">2 Steps</button>
-      <button data-depth="3" type="button">3 Steps</button>
-    </div>
-    <select id="rippleSelect" aria-label="Select character for ripple view" style="min-width:210px;border-radius:999px;padding:6px 12px;font-size:13px"></select>
-  </div>
-
-  <div class="subbar" id="pathBar" aria-label="Shortest path finder">
-    <span class="subbar-label">Trace Connection</span>
-    <div class="path-picker">
-      <select id="pathFrom" aria-label="Starting character"></select>
-      <button id="pathSwap" class="swap-btn" type="button" aria-label="Swap characters" title="Swap characters">⇄</button>
-      <select id="pathTo" aria-label="Target character"></select>
-    </div>
-    <div class="preset-row">
-      <span class="small">Try:</span>
-      <button class="preset-btn" data-path="somin,tachibanaren" type="button">Somin → Tachibana Ren</button>
-      <button class="preset-btn" data-path="hyun,mali" type="button">Hyunjun → Mali</button>
-      <button class="preset-btn" data-path="mugi,jimin" type="button">Mugi → Jimin</button>
-      <button class="preset-btn" data-path="jun,mirei" type="button">Jun Wei → Mirei</button>
-      <button class="preset-btn" data-path="winter,ijun" type="button">Winter → Ijun</button>
-    </div>
-  </div>
-
-  <div class="workspace">
-    <div class="graphpanel">
-      <div class="graphhead">
-        <div>
-          <h2 id="graphTitle">Core Web · Main Characters</h2>
-          <div class="sub" id="graphSub">All central romances and how their worlds intersect. Hover to preview ripples; click anyone to inspect.</div>
-        </div>
-        <div class="zoom">
-          <button id="minus" type="button" aria-label="Zoom out">−</button>
-          <span class="zoom-pct" id="zoomPct">100%</span>
-          <button id="plus" type="button" aria-label="Zoom in">+</button>
-          <button id="fit" type="button">Fit</button>
+    <div class="encyc-hero">
+      <div>
+        <div class="kicker"><span class="kicker-dot"></span> Illustrated Series Compendium</div>
+        <h1>Three Steps Away</h1>
+        <p class="lead">Meet every character across the interconnected novels, open any person’s dossier to see how their choices ripple across books, or trace the exact chain connecting any two people.</p>
+        <div class="hero-actions">
+          <button type="button" class="primary" id="heroTraceBtn">⇢ Trace Any Two Characters</button>
+          <button type="button" id="heroMapBtn">◎ Open Full Universe Map</button>
         </div>
       </div>
-      <div class="legend" id="legend">__ATLAS_LEGEND__</div>
-      <div class="canvas-stage">
-        <div class="graphscroll" id="graphscroll" tabindex="0" aria-label="Interactive character relationship canvas">
+      <div class="hero-facts" aria-label="Universe statistics">
+        <div class="fact-tile"><strong id="countBooks">__ATLAS_BOOK_COUNT__</strong><span>Volumes</span></div>
+        <div class="fact-tile"><strong id="countNodes">__ATLAS_NODE_COUNT__</strong><span>Characters</span></div>
+        <div class="fact-tile"><strong id="countLinks">__ATLAS_LINK_COUNT__</strong><span>Connections</span></div>
+        <div class="fact-tile"><strong id="countPortraits">__ATLAS_PORTRAIT_COUNT__</strong><span>Portraits</span></div>
+      </div>
+    </div>
+
+    <div class="section-block">
+      <div class="section-head">
+        <div>
+          <div class="kicker">Start Here</div>
+          <h2>Main Cast &amp; Central Leads</h2>
+          <p>The core figures anchoring every volume in the series. Tap any portrait to open their full encyclopedia entry.</p>
+        </div>
+      </div>
+      <div class="leads-rail" id="leadsRail">__ATLAS_LEADS__</div>
+    </div>
+
+    <div class="section-block" id="volumesSection">
+      <div class="section-head">
+        <div>
+          <div class="kicker">Nine Published Novels</div>
+          <h2>Browse by Volume</h2>
+          <p>Open any volume to read its lead cast, supporting characters, and cross-book crossovers.</p>
+        </div>
+      </div>
+      <div class="volumes-grid" id="volumesGrid">__ATLAS_BOOKS__</div>
+    </div>
+
+    <div class="section-block" id="indexSection">
+      <div class="section-head">
+        <div>
+          <div class="kicker">Complete A–Z Archive</div>
+          <h2>All Characters</h2>
+          <p id="indexCount">__ATLAS_DIR_COUNT__</p>
+        </div>
+      </div>
+      <div class="index-toolbar">
+        <div class="chip-row" role="group" aria-label="Filter character index">
+          <button type="button" class="chip active" data-idxfilter="all">All Cast</button>
+          <button type="button" class="chip" data-idxfilter="main">Main Leads</button>
+          <button type="button" class="chip" data-idxfilter="pictured">Pictured Only</button>
+          <button type="button" class="chip" data-idxfilter="idea">Spin-off Threads ★</button>
+        </div>
+        <select id="indexBookFilter" aria-label="Filter directory by book">
+          <option value="">Every volume</option>
+        </select>
+      </div>
+      <div class="index-grid" id="directory">__ATLAS_DIRECTORY__</div>
+    </div>
+
+    <div class="notes-card">
+      <h2>Archival &amp; Continuity Notes</h2>
+      <p><strong>Scope:</strong> identified protagonists, named supporting characters and continuity-relevant unnamed people/family groups from the published novels. Includes a few important named pets, not every passing background extra. Some minor family/group entries represent multiple people.</p>
+      <p><strong>Sources:</strong> the published Markdown chapters in the <a href="https://github.com/SeaBoiii/seaboiii.github.io" rel="noopener" target="_blank">novel repository</a>, the series guide and continuity notes. Relationships are shown at the latest point each book establishes; epilogues occur at different relative dates, not a single snapshot.</p>
+      <p><strong>Identity boundaries:</strong> Book I’s badminton Mr/Mrs Lim are not merged with the Lim family of Book III. The three Hyejins, two Fujitas, two Rens (Kurosawa Ren &amp; Tachibana Ren), Seungho/Seungwoo, and unrelated Baek/Han families remain separate. Director Kim in Book V is an object nickname, not a human character. Provisional expansion ideas are clearly labelled and are not canon.</p>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 2: DOSSIER / VOLUME PAGE ==================== -->
+  <section id="viewDossier" class="view-pane" aria-label="Encyclopedia entry" aria-live="polite"></section>
+
+  <!-- ==================== VIEW 3: CONNECTIONS & RIPPLE TRACER ==================== -->
+  <section id="viewTrace" class="view-pane" aria-label="Connection tracer and ripple explorer">
+    <div class="tracer-panel">
+      <div class="kicker"><span class="kicker-dot"></span> Three Steps Away</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+        <div>
+          <h2>How Are Characters Connected?</h2>
+          <p style="color:var(--muted);margin-top:4px">Trace the shortest canon path between any two people, or inspect everyone affected within 1, 2, or 3 steps of a single character.</p>
+        </div>
+        <div class="chip-row" role="tablist" aria-label="Connection tool">
+          <button type="button" class="chip active" id="subTracePath">⇢ Trace Two People</button>
+          <button type="button" class="chip" id="subTraceRipple">◉ Ripple by Steps</button>
+        </div>
+      </div>
+
+      <div id="tracePathControls">
+        <div class="tracer-controls">
+          <div class="field-group">
+            <label for="pathFrom">Starting character</label>
+            <select id="pathFrom"></select>
+          </div>
+          <button type="button" class="swap-circle" id="pathSwap" aria-label="Swap characters" title="Swap">⇄</button>
+          <div class="field-group">
+            <label for="pathTo">Connected to</label>
+            <select id="pathTo"></select>
+          </div>
+        </div>
+        <div class="preset-strip">
+          <span style="font-size:12.5px;color:var(--muted);font-weight:600">Popular chains:</span>
+          <button type="button" class="preset-pill" data-path="somin,tachibanaren">Baek Somin → Tachibana Ren</button>
+          <button type="button" class="preset-pill" data-path="hyun,mali">Baek Hyunjun → Mali</button>
+          <button type="button" class="preset-pill" data-path="mugi,jimin">Mugi → Yoo Jimin</button>
+          <button type="button" class="preset-pill" data-path="jun,ren">Lim Jun Wei → Kurosawa Ren</button>
+          <button type="button" class="preset-pill" data-path="winter,ijun">Winter → Seo Ijun</button>
+        </div>
+      </div>
+
+      <div id="traceRippleControls" style="display:none;margin-top:18px">
+        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:end">
+          <div class="field-group" style="flex:1 1 240px;max-width:360px">
+            <label for="rippleSelect">Center character</label>
+            <select id="rippleSelect"></select>
+          </div>
+          <div class="chip-row" role="group" aria-label="Maximum steps">
+            <button type="button" class="chip" data-rdepth="1">1 Step (Direct)</button>
+            <button type="button" class="chip active" data-rdepth="2">Up to 2 Steps</button>
+            <button type="button" class="chip" data-rdepth="3">Up to 3 Steps</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="traceOutput"></div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 4: FULL-WIDTH INTERACTIVE VISUAL MAP ==================== -->
+  <section id="viewMap" class="view-pane" aria-label="Interactive visual universe map">
+    <div class="map-shell">
+      <div class="map-toolbar">
+        <div class="chip-row" role="group" aria-label="Map layout">
+          <button type="button" class="chip active" id="mapCore">✦ Core Constellation</button>
+          <button type="button" class="chip" id="mapUniverse">◎ Full Universe (All Cast)</button>
+          <button type="button" class="chip" id="mapCross">⇄ Cross-Book Bridges Only</button>
+        </div>
+        <div class="chip-row">
+          <button type="button" class="chip" id="zoomOut" aria-label="Zoom out">−</button>
+          <span id="zoomPct" style="font-size:13px;color:var(--muted);min-width:44px;text-align:center;font-variant-numeric:tabular-nums">100%</span>
+          <button type="button" class="chip" id="zoomIn" aria-label="Zoom in">+</button>
+          <button type="button" class="chip" id="zoomFit">Fit</button>
+        </div>
+      </div>
+      <div class="map-legend" id="legend">__ATLAS_LEGEND__</div>
+      <div class="map-stage">
+        <div class="graphscroll" id="graphscroll" tabindex="0" aria-label="Scrollable relationship map">
           <svg id="graph" role="group" aria-label="Interactive character relationship network" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 __ATLAS_GRAPH_WIDTH__ __ATLAS_GRAPH_HEIGHT__" width="__ATLAS_GRAPH_WIDTH__" height="__ATLAS_GRAPH_HEIGHT__">__ATLAS_GRAPH__</svg>
         </div>
-        <div class="hover-card" id="hoverCard" aria-hidden="true"></div>
+        <div class="map-preview" id="mapPreview" aria-live="polite"></div>
       </div>
-    </div>
-
-    <aside class="side" id="detail" aria-live="polite">
-      <div class="booktag">Universe Inspector</div>
-      <h2>Explore the ripple</h2>
-      <p class="desc">Click any portrait on the map or search above to see how a character connects across books — directly, 2 steps away, and 3 steps away.</p>
-    </aside>
-  </div>
-
-  <section class="section" id="dirSection">
-    <div class="secthead">
-      <div>
-        <h2>Complete Cast Gallery</h2>
-        <p id="dircount">__ATLAS_DIR_COUNT__</p>
-      </div>
-      <div class="dir-filters" role="group" aria-label="Filter cast gallery">
-        <button data-dirfilter="all" class="active" type="button">All Cast</button>
-        <button data-dirfilter="main" type="button">Main Leads</button>
-        <button data-dirfilter="pictured" type="button">Pictured Only</button>
-        <button data-dirfilter="idea" type="button">Spin-off Ideas ★</button>
-      </div>
-    </div>
-    <div class="directory" id="directory">__ATLAS_DIRECTORY__</div>
-  </section>
-
-  <section class="section">
-    <div class="secthead">
-      <div>
-        <h2>Expansion Opportunities</h2>
-        <p>Provisional spin-off threads, not established canon. No assumption that an unpaired character is single.</p>
-      </div>
-    </div>
-    <div class="cards" id="ideas">__ATLAS_IDEAS__</div>
-  </section>
-
-  <section class="section">
-    <div class="secthead">
-      <div>
-        <h2>Continuity Notes</h2>
-        <p>Scope, sources, and identity boundaries maintained across the series.</p>
-      </div>
-    </div>
-    <div class="help">
-      <p><strong>Scope:</strong> identified protagonists, named supporting characters and continuity-relevant unnamed people/family groups from the published novels. Includes a few important named pets, not every passing background extra. Some minor family/group entries represent multiple people. Counts are atlas entries, not necessarily distinct individual headcount.</p>
-      <p><strong>Sources:</strong> the published Markdown chapters in the <a href="https://github.com/SeaBoiii/seaboiii.github.io" rel="noopener" target="_blank">novel repository</a>, the series guide and continuity notes. Each book has a source revision review; the chart is rebuilt from the maintained structured canon data. Relationships are shown at the latest point each book establishes; epilogues occur at different relative dates, not a single snapshot.</p>
-      <p><strong>Identity traps:</strong> Book I’s badminton Mr/Mrs Lim are not merged with the Lim family of Book III. The three Hyejins, two Fujitas, Seungho/Seungwoo, and unrelated Baek/Han families remain separate. Director Kim in Book V is an object nickname (not a human character). Unclear forms such as Kok Seng and Mei Ling are marked likely, not immutable identity facts. No new romances are added.</p>
     </div>
   </section>
-</main>
+</div>
 
-<footer>
-  <span>Aleem’s <em>Three Steps Away</em> fictional universe · Relationship reference based on published canon.</span>
-  <span>Tip: press <strong>/</strong> to search · drag canvas to pan · Ctrl + scroll to zoom</span>
+<footer class="site-foot">
+  <span>Aleem’s <em>Three Steps Away</em> Character Encyclopedia · Published Canon Reference</span>
+  <span>Press <strong>/</strong> to search anywhere · Click any portrait to open their full entry</span>
 </footer>
+
+<nav class="mobile-nav" aria-label="Mobile navigation">
+  <button type="button" data-tab="browse" class="active"><span class="m-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span>Explore</span></button>
+  <button type="button" data-tab="volumes"><span class="m-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h4v14H4zM10 5h4v14h-4zM16 5l4 1-2.5 13.5-4-1z"/></svg></span><span>Volumes</span></button>
+  <button type="button" data-tab="trace"><span class="m-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.3 11l9.4-4M7.3 13l9.4 4"/></svg></span><span>Connect</span></button>
+  <button type="button" data-tab="map"><span class="m-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polygon points="16.2 7.8 14.1 14.1 7.8 16.2 9.9 9.9 16.2 7.8"/></svg></span><span>Map</span></button>
+</nav>
 
 <script type="application/json" id="atlas">__ATLAS_DATA__</script>
 <script defer src="atlas.js?v=__ATLAS_SCRIPT_HASH__"></script>
