@@ -74,6 +74,7 @@ export default function SeriesShowcase({ series, buildDay }: { series: SeriesSum
           <div className="button-row">
             <Link href={startHref} prefetch={false} className="btn btn-primary">Start the series</Link>
             <a href={`/novel/?series=${encodeURIComponent(active.id)}#collection`} className="btn btn-secondary" onClick={showInCatalogue}>Show in catalogue</a>
+            {active.id === "three-steps-away" && <a href="/novel/three-steps-away/relationships/" className="text-link">Character atlas (spoilers) <span aria-hidden="true">↗</span></a>}
           </div>
         </div>
         <ol className="series-books" aria-label={`${active.name} reading order`}>

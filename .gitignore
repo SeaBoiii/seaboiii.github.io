@@ -26,3 +26,6 @@ __pycache__/
 /portfolio/qa/artifacts/
 /portfolio/tsconfig.tsbuildinfo
 /portfolio/public/portfolio-assets/
+
+# Generated Three Steps Away atlas (recreated by the Next prebuild)
+/web/public/novel/three-steps-away/relationships/index.html

@@ -1,0 +1,3272 @@
+{
+  "books": [
+    {
+      "id": "I",
+      "title": "My Childhood Friend Became the Nation’s Idol",
+      "slug": "my-childhood-friend-became-the-nations-idol",
+      "color": "#cb7f89",
+      "summary": "Childhood neighbours → marriage",
+      "order": 1,
+      "status": "published",
+      "leads": [
+        "jimin",
+        "ryu"
+      ],
+      "reviewed": "2026-12-28",
+      "reviewNote": "Reviewed childhood, families, workplace and engagement crossovers.",
+      "chapterSources": {
+        "Chapter1.md": "64a29653d687cf5a8a8da85a5fdac1acfcb0398d",
+        "Chapter2.md": "0202a87718b138cbd09204858e2ada157562e64f",
+        "Chapter3.md": "8fad8284f3c0441ee11b8056ccd53df9748d53a0",
+        "Chapter4.md": "57409acfc2c99d2f7398a469a74f2b0eb72f4dcf",
+        "Chapter5.md": "f9b72d2b8d4b38bb0db107748ce52bd2ebed9e1e",
+        "Chapter6.md": "2879631fedf07768ae7e052ba9b419e978bcaa43",
+        "Chapter7.md": "40923f7ae83c0c7a37405d8b6e51d8033c897809",
+        "Chapter8.md": "d93cc964c036be79771d11f5656dc15933ccd656",
+        "Chapter9.md": "292c97abceb050a89a04a1e211f8b8a13c192db2",
+        "Chapter10.md": "dc440995cae2d940883f327180e1d6305c65cc9a",
+        "Chapter11.md": "8325f24b65eba4358d826db3e0bce3d43e46f63a",
+        "Chapter12.md": "d617c9b9f752f482e42a60f3aec16038ad7e9f11",
+        "Chapter13.md": "80ea79ce359dbf2320986376d2a8c4ac7092a30f",
+        "Chapter14.md": "722881737d2f80c570fa7fe68e102826cd90bb2b",
+        "Chapter15.md": "a83b72ec88891b00b2a70ca28b90519fe4b21154",
+        "Epilogue.md": "9231368645df6f3e82f4512ffff26730ef2af404"
+      },
+      "cast": [
+        "aeri",
+        "badlim",
+        "badlimwife",
+        "chae",
+        "chaegma",
+        "choi",
+        "choikid",
+        "clerk",
+        "clerkgrand",
+        "clerkwife",
+        "directoroh",
+        "eunji",
+        "handaughter",
+        "jimin",
+        "jun",
+        "minjae",
+        "mrhan",
+        "ning",
+        "parkdad",
+        "parkmum",
+        "parknep",
+        "parksis",
+        "ryu",
+        "schoolhye",
+        "seung",
+        "seungbro",
+        "seungho",
+        "winter",
+        "yooaunt",
+        "yoodad",
+        "yoomum",
+        "yoosis",
+        "yuna"
+      ]
+    },
+    {
+      "id": "II",
+      "title": "A Polite Distance",
+      "slug": "a-polite-distance",
+      "color": "#709eb7",
+      "summary": "From fan and confidante to partners",
+      "order": 2,
+      "status": "published",
+      "leads": [
+        "winter",
+        "minjae"
+      ],
+      "reviewed": "2026-12-28",
+      "reviewNote": "Reviewed couple, family, university and Table Seven connections.",
+      "chapterSources": {
+        "Chapter1.md": "802ffbddf7a3d389b6953c962d750d0001461b4e",
+        "Chapter2.md": "aee6217e8b04bdaa919354be22ee767c0280ac64",
+        "Chapter3.md": "36b05739bb33b015265ad9e214d30bf8fffa5554",
+        "Chapter4.md": "abd56f030084bee0b1560fce857b30506d18a3b9",
+        "Chapter5.md": "8ec835554f7edeace488d815d773435dfeda5d93",
+        "Chapter6.md": "62017666e64339099613f1fa2e35f23c3da7e02a",
+        "Chapter7.md": "c62821a63b357d442010fbac3d23fef9f4d007ee",
+        "Chapter8.md": "eb31065e3768517d30e6ab443be7704cfeae1364",
+        "Chapter9.md": "ce5ba56db69bb07b3653cf9ff4145bf737af6281",
+        "Chapter10.md": "39e3f06c1bc19e5fd6856585215a619c847f02ac",
+        "Chapter11.md": "db2994294ebe3c5345d2dee6a8bf709f9c4b228c",
+        "Chapter12.md": "f335fc14d0cbc884608939165961f78111e94c2e",
+        "Chapter13.md": "70876391334e5a94b3ff8c57a2b3241307a9514f",
+        "Chapter14.md": "f717e4c67a9075503b5416bda248233067bcb347",
+        "Chapter15.md": "666c6eeba2e3366d3c952969afc61f359a47b1b6",
+        "Epilogue.md": "0897504ee2676f16e8b75df9c946b0196743bf64"
+      },
+      "cast": [
+        "choi",
+        "clerk",
+        "clerkgrand",
+        "directoroh",
+        "eunji",
+        "jimin",
+        "minfather",
+        "minjae",
+        "minmother",
+        "parkdad",
+        "ryu",
+        "seung",
+        "seungbro",
+        "somin",
+        "winter",
+        "wintermum",
+        "yoodad",
+        "yoomum",
+        "yoosis",
+        "yuna"
+      ]
+    },
+    {
+      "id": "III",
+      "title": "The Man with the Orange Towel",
+      "slug": "the-man-with-the-orange-towel",
+      "color": "#d99a4a",
+      "summary": "Korea–Malaysia long-distance romance",
+      "order": 3,
+      "status": "published",
+      "leads": [
+        "ning",
+        "jun"
+      ],
+      "reviewed": "2026-12-28",
+      "reviewNote": "Reviewed Lim family, proposal photograph and wedding crossovers.",
+      "chapterSources": {
+        "Chapter1.md": "66665d8e63aab05cadf18d18afc5905c17592618",
+        "Chapter2.md": "00dd9050c382f3866fd83f63c3c0dab9a60d34fa",
+        "Chapter3.md": "b57ce6046f72dcd6a242fb803fecf35c802001e9",
+        "Chapter4.md": "fd408d2e7d9bd6d462b4e0d55fe2b5b4ad5b406a",
+        "Chapter5.md": "c6e302bff740ab9d5a6b02f77bc61524959b7a3d",
+        "Chapter6.md": "8d2d10a528e27d48d0eb72e8809bb05c02395efb",
+        "Chapter7.md": "da75a224542ad7135edd48b36250d1d05084ddb1",
+        "Chapter8.md": "ec14b80faf69392e2daf2c5459cde0dd2ba538c3",
+        "Chapter9.md": "edb9cf002dcbbeee2fa69e18377c92aa7c327e23",
+        "Chapter10.md": "0916b31bee6582c328e40fe6ccf7d40f00c31868",
+        "Chapter11.md": "1b3cbd219aa188a68d90438c1e508df4a9219052",
+        "Chapter12.md": "dd205a430639f65e3b0fdaf2edffff04c0f6adec",
+        "Chapter13.md": "0dcda9aaf92c921545bfcf7b366c20ad3671437e",
+        "Chapter14.md": "49ccd844d94e21d1c475ef4de8c37a2c2ce54453",
+        "Chapter15.md": "c9614744bb2cca2ad58645edc201546562a0a1ba",
+        "Epilogue.md": "bb3ed892fe4e169c826ceead0a52b9f5bf754cca"
+      },
+      "cast": [
+        "choi",
+        "clerk",
+        "clerkgrand",
+        "jia",
+        "jiabf",
+        "jimin",
+        "jun",
+        "limdad",
+        "limgrand",
+        "limmum",
+        "marcus",
+        "marcusparents",
+        "mrsoh",
+        "ning",
+        "ningdad",
+        "ningmum",
+        "ryu",
+        "seung",
+        "somin",
+        "yooaunt",
+        "yuna"
+      ]
+    },
+    {
+      "id": "IV",
+      "title": "The Heiress Who Couldn’t Marry",
+      "slug": "the-heiress-who-couldnt-marry",
+      "color": "#957bc5",
+      "summary": "Creative collaboration and corporate succession",
+      "order": 4,
+      "status": "published",
+      "leads": [
+        "aeri",
+        "mirei"
+      ],
+      "reviewed": "2026-12-28",
+      "reviewNote": "Reviewed corporate families, music collaborators, venue workers and wedding-year crossovers.",
+      "chapterSources": {
+        "Chapter1.md": "ce53f896afb2b809fdbdd03b257af08b7416872d",
+        "Chapter2.md": "1f5ad394f2ffdb2143c27cb86e0b3ce4cfaf1e25",
+        "Chapter3.md": "66249c84ed34e9bea1c995089837d17c5d727952",
+        "Chapter4.md": "b1268847fc8c96b5e29f3b209cb17c8014f3790d",
+        "Chapter5.md": "792f41dcc1d6123801d30e993f5f25183218519c",
+        "Chapter6.md": "8c1908643f4b34acdb8aaa895ef8349628891fb9",
+        "Chapter7.md": "a74bbb8f2fe5964dca0bab05ed618fba9e652ae8",
+        "Chapter8.md": "3ff2ab7433825f30bc2eebe469aeb72b8b8f0b16",
+        "Chapter9.md": "befc9224253556087f567f1595eaeda7cd2c27e7",
+        "Chapter10.md": "ab76a0a5e7bf9c455a32bf68ed95d441d6327b93",
+        "Chapter11.md": "d2ad638231159683f6d85bb4229492681e8735b1",
+        "Chapter12.md": "d952dbe04584090615cc151fd49669dadb92215d",
+        "Chapter13.md": "494432df84bdad4a08db00c5a7cf819c22835723",
+        "Chapter14.md": "688f80e000f491f3f57ea2a6519ee9abff006452",
+        "Chapter15.md": "e3c1d7d1f676f516681dbde0ec45bce44531b605",
+        "Chapter16.md": "b9ba575c4eadbb0e3576ce9629351c7bfcfdad22",
+        "Chapter17.md": "6ec09b34d1fe7013c8f9e4a1e4e2c77853513de5",
+        "Chapter18.md": "0ee943483c8ac54932addcff823bec792930e807",
+        "Chapter19.md": "150678c4937a62309e3c43ea9071dda659a361e5",
+        "Chapter20.md": "b77e69b2d1ffe7e4cebf1140eee3f8257a3776ae",
+        "Epilogue.md": "c1564ea86ffc519b2c8c4c73f085237700845838"
+      },
+      "cast": [
+        "aeri",
+        "aerimom",
+        "akihiko",
+        "chie",
+        "chieson",
+        "emi",
+        "endo",
+        "fujita4",
+        "fumi",
+        "hoshino",
+        "ishida",
+        "ishidakid",
+        "itsuki",
+        "jimin",
+        "jun",
+        "kana",
+        "kanda",
+        "kato",
+        "masanori",
+        "michi",
+        "minjae",
+        "mirei",
+        "morita",
+        "nao",
+        "naodad",
+        "naomanager",
+        "naomum",
+        "ning",
+        "ono",
+        "reiko",
+        "ren",
+        "ryu",
+        "seki",
+        "seung",
+        "shirdad",
+        "shirmum",
+        "sota",
+        "sunhee",
+        "winter",
+        "yamada",
+        "yoko"
+      ]
+    },
+    {
+      "id": "V",
+      "title": "A Man with Considerable Shelving",
+      "slug": "a-man-with-considerable-shelving",
+      "color": "#75a58c",
+      "summary": "Haedam Lane and a miniature neighbourhood",
+      "order": 5,
+      "status": "published",
+      "leads": [
+        "chae",
+        "itsuki"
+      ],
+      "reviewed": "2026-12-28",
+      "reviewNote": "Reviewed Chaewon and Itsuki, family, Haedam Lane, studio and dog connections.",
+      "chapterSources": {
+        "Chapter1.md": "edef644a7e2eeb1ee49421f07ea0735bd0819cfd",
+        "Chapter2.md": "bea1b605afe6ca3ba399cc65f2b314da693c652b",
+        "Chapter3.md": "08410b839b2601b6c9c9a2298d94e129c491ca97",
+        "Chapter4.md": "d769e49f6fe1d034a6e5f57e581138b486023991",
+        "Chapter5.md": "6180a2df70a4c4cb55af6aecffe55e8a06d6a49f",
+        "Chapter6.md": "c854d475310417f151e1c9403a138478fb708d37",
+        "Chapter7.md": "6ef46638d5c7468202f51152058bf3ad286c4020",
+        "Chapter8.md": "59f2d21bd0f2a7073992a923f0ece06c96bc4add",
+        "Chapter9.md": "1e1a20452700bce34bc0f291a69c5e484ed3d0d8",
+        "Chapter10.md": "7b93dbd66cec3a8e6e655212292d8d9ca7bff383",
+        "Chapter11.md": "07e73d050e14029ed7ae35ba376c87c37f82009d",
+        "Chapter12.md": "c2a71a2db519fcd0cc74279f24bda84889fac594",
+        "Chapter13.md": "475d4fc091bc60ca981bcf2c812044ebba831013",
+        "Chapter14.md": "d7476c6dc01b4f34a043e3dec9c85650380ae2bf",
+        "Chapter15.md": "4d3d3091b87e9a67fa2dcc2c2a4638c27fdd6bc6",
+        "Chapter16.md": "c578cf8bdc85bc925c67a157b430f9ebab911362",
+        "Epilogue.md": "228b459830b93a447786f09cc23512ce98b43219"
+      },
+      "cast": [
+        "chae",
+        "chaegma",
+        "dongsu",
+        "eunji",
+        "hara",
+        "hyejin",
+        "itsuki",
+        "jimin",
+        "junseok",
+        "junskids",
+        "kana",
+        "mrsim",
+        "mugi",
+        "myeongja",
+        "nakano",
+        "ryu",
+        "seonmi",
+        "sota"
+      ]
+    },
+    {
+      "id": "VI",
+      "title": "The Things We Never Recorded",
+      "slug": "the-things-we-never-recorded",
+      "color": "#5b9f9c",
+      "summary": "Music, privacy and audio preservation",
+      "order": 6,
+      "status": "published",
+      "leads": [
+        "mina",
+        "ijun"
+      ],
+      "reviewed": "2026-12-28",
+      "reviewNote": "Reviewed Mina and Ijun, studio and creative collaborators, and release gathering.",
+      "chapterSources": {
+        "Chapter1.md": "e88c2de3e5be7f4662baa47ddd0f0de7f4e86a59",
+        "Chapter2.md": "1608d7b452235a0b1c6fc9dc9f713de572d8549d",
+        "Chapter3.md": "ea0d75b82c50f6ec531a1b8428c01e4bb27afea5",
+        "Chapter4.md": "e5ff837e61c18288e1f2454e285b0f2e1215cdf5",
+        "Chapter5.md": "b09eecf453d26afca467e3d9e99d9be951f0170a",
+        "Chapter6.md": "13cdba45913fc1eb340089643c1d8d543db954a2",
+        "Chapter7.md": "7cb1915b774b6cb5c2b2b374cc4879856e83b808",
+        "Chapter8.md": "40ef22e9da68d8444002a744cb9ba448a0f00588",
+        "Chapter9.md": "cba899235d1761e16b698d5a621974b70fafda08",
+        "Chapter10.md": "a46fef5ef1da9a8cfd89ac3a7af8368f980add54",
+        "Chapter11.md": "7dc80d2fbb84987b4821db16118e2004b9ddbc90",
+        "Chapter12.md": "3bb91d4b5a840e66ac662e8060342bb371f45b1a",
+        "Chapter13.md": "a22188b35d9de6878bacef238fe0636fc299d64b",
+        "Chapter14.md": "bfb57aef24dc86f705349987aa5ae0dc6bf525d3",
+        "Chapter15.md": "c7cfeb540a2e9f93ee9085eac4904b9e598d3e6e",
+        "Chapter16.md": "40461eabd48125852f19c6eb788f2189c1a6e696",
+        "Chapter17.md": "31b7b62ac8a28bcdd2075e9ab7ec4f4a99b75386",
+        "Chapter18.md": "121714410c2bbee272838c0a344a6d58b5a87a88",
+        "Epilogue.md": "cc52ee9fe67919a4de0bb84cecd53395964ef591"
+      },
+      "cast": [
+        "aeri",
+        "fujita6",
+        "fumika",
+        "haneul",
+        "ijun",
+        "ijunfather",
+        "ijunmother",
+        "jang",
+        "jimin",
+        "jun",
+        "mina",
+        "mirei",
+        "mskang",
+        "ning",
+        "ryu",
+        "sana",
+        "sato"
+      ]
+    },
+    {
+      "id": "VII",
+      "title": "The Names They Erased",
+      "slug": "the-names-they-erased",
+      "color": "#c69459",
+      "summary": "Prequel investigation and family origins",
+      "order": 7,
+      "status": "published",
+      "leads": [
+        "yuna",
+        "hyun"
+      ],
+      "reviewed": "2026-12-28",
+      "reviewNote": "All 27 published files reviewed against the manuscript continuity record; confirmed names, investigation cast, marriage and Somin.",
+      "chapterSources": {
+        "Chapter0.md": "a1a7a28d77693774dc556f932c67b33f5d5e4930",
+        "Chapter1.md": "168990357615ba4bf5db1fd51e20567d26b43692",
+        "Chapter2.md": "fa4341c6d10fcd5772e185d52e56386ada36c5b6",
+        "Chapter3.md": "77ca1b2952a9b9b7bccc9ba94ac70dc33c247a2c",
+        "Chapter4.md": "508291db0b799b65dfbec677c114c0e239275cd3",
+        "Chapter5.md": "35dd8abfc302a73cee1b0920b6f1214b17b3b236",
+        "Chapter6.md": "9ab8c19484ca53a2ac16d4359f3768d5e967a9f9",
+        "Chapter7.md": "398189e245a38a5f465ba1017559ed4700985ac9",
+        "Chapter8.md": "b13fef60ad395e1fb3c6fc0cedb23f21ee1661af",
+        "Chapter9.md": "7c2f2a3d0f1fba63217bbf854fe2fcff46e95424",
+        "Chapter10.md": "f62b5e6de0c63c3be48c0e651ccba2b0d3a084ab",
+        "Chapter11.md": "03cba614a3cf78fd090f3f74a4a0a8f6c6b71d39",
+        "Chapter12.md": "677d019d658b594b36e7fb6994e63f85ad229873",
+        "Chapter13.md": "0ab9e6abb5209a3f765042f05792a928c94cb7cf",
+        "Chapter14.md": "e78d62e7aaff3742c2a2a15e4eda09ea586b7ad0",
+        "Chapter15.md": "6b5f6b5ac70ec22fcc7d77bbdb12f1ae94aaff33",
+        "Chapter16.md": "2e60544fe18b744694af2c381c6b3cb5c2b0df60",
+        "Chapter17.md": "391725602ddf53725c67df34322292fe223948a9",
+        "Chapter18.md": "6b3c226ab5f33b0392c498b1f97df50e17f9722c",
+        "Chapter19.md": "05a30dfe328a21949acce1801823d0c2b722749e",
+        "Chapter20.md": "68abf2a9b70d47dd981607f7baec6c846e385d75",
+        "Chapter21.md": "9f32fba87e951e5acc1a79d8e675d8e5d376dbe6",
+        "Chapter22.md": "7e41c1bc60c0b3db34075d7142cfd5b8f7ad6617",
+        "Chapter23.md": "2d8898f353f05fe851c7c4e19a169bdc494cac2b",
+        "Chapter24.md": "0c4a7e9f03d94a21b6ef5f576d5cafe17374e7a6",
+        "Chapter25.md": "edd36fa10180f668d54434d914f3ecc8ab240575",
+        "Epilogue.md": "4e262c9cce8060498c25540590f18074135ce1f4"
+      },
+      "cast": [
+        "areum",
+        "dabin",
+        "dongpil",
+        "gyeong",
+        "hyun",
+        "jaeuk",
+        "misook",
+        "muyeol",
+        "ohhye",
+        "ryu",
+        "somin",
+        "sora",
+        "sungho",
+        "yuna"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "jimin",
+      "name": "Yoo Jimin · Karina",
+      "book": "I",
+      "role": "Idol / aespa leader",
+      "desc": "Ryuseong's childhood neighbour, one year younger; now married to him. Independent career and close friendship with the other three members.",
+      "refs": "I 1–15, IV 20; VI 17",
+      "main": true,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "ryu",
+      "name": "Park Ryuseong",
+      "book": "I",
+      "role": "Semiconductor engineer",
+      "desc": "Samsung quality/yield engineer; thin glasses, left-arm burn scar, childhood history with Jimin. Minjae's former flatmate and trusted friend.",
+      "refs": "I 1–15 & ep.; II 9; IV 20",
+      "main": true,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "winter",
+      "name": "Kim Minjeong · Winter",
+      "book": "II",
+      "role": "Idol / aespa",
+      "desc": "Jimin's confidante and Minjae's committed partner. No marriage or public disclosure established.",
+      "refs": "II 1–15 & ep.",
+      "main": true,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "minjae",
+      "name": "Kang Minjae",
+      "book": "II",
+      "role": "Semiconductor engineer",
+      "desc": "Ryuseong's university friend, former flatmate and colleague; once a Winter fan, now her partner.",
+      "refs": "II 8–15 & ep.",
+      "main": true,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "ning",
+      "name": "Ning Yizhuo · Ningning",
+      "book": "III",
+      "role": "Idol / aespa",
+      "desc": "Jun Wei's committed partner; continues her own career while navigating Korea and Malaysia.",
+      "refs": "III 1–15 & ep.; VI 7,17",
+      "main": true,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "jun",
+      "name": "Lim Jun Wei",
+      "book": "III",
+      "role": "Malaysian professional",
+      "desc": "Met Ningning on a family coastal holiday; photographed Jimin and Ryuseong's engagement before discovering the connection. Longer Seoul work placement offered.",
+      "refs": "III 2–15 & ep.; VI 17",
+      "main": true,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "aeri",
+      "name": "Uchinaga Aeri · Giselle",
+      "book": "IV",
+      "role": "Idol / independent producer",
+      "desc": "Mirei's fiancée; develops her production career and opens the creative route to Mina's story.",
+      "refs": "IV 1–20 & ep.; VI 1–17",
+      "main": true,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "mirei",
+      "name": "Kurosawa Mirei",
+      "book": "IV",
+      "role": "Corporate executive",
+      "desc": "Kurosawa Holdings successor; formerly in a strategic marriage arrangement with Itsuki; engaged to Aeri, garden ceremony not confirmed.",
+      "refs": "IV 2,7,15,19 & ep.",
+      "main": true,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "chae",
+      "name": "Lee Chaewon",
+      "book": "V",
+      "role": "Procurement / miniature maker",
+      "desc": "Two dates with Ryuseong, never a couple. Builds a life with Itsuki in Suwon; married by the later epilogue.",
+      "refs": "I 8,12; V 1–16 & ep.",
+      "main": true,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "itsuki",
+      "name": "Shiraishi Itsuki",
+      "book": "V",
+      "role": "Transport executive",
+      "desc": "Mirei's former intended fiancé; Chaewon's husband by Book V epilogue; younger brother Sōta and rescue dog Mugi.",
+      "refs": "IV 2,15; V 1–16 & ep.",
+      "main": true,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "mina",
+      "name": "Myoui Mina",
+      "book": "VI",
+      "role": "Idol / singer / co-writer",
+      "desc": "Mina and Ijun grow close through Aeri's collaborative music collection. Committed and sharing a home by the epilogue; no marriage established.",
+      "refs": "VI 1–18 & ep.",
+      "main": true,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "ijun",
+      "name": "Seo Ijun",
+      "book": "VI",
+      "role": "Recording engineer",
+      "desc": "Independent audio preservation studio owner by the epilogue; continues professional work while building a shared home with Mina.",
+      "refs": "VI 1–18 & ep.",
+      "main": true,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "yuna",
+      "name": "Kwon Yuna",
+      "book": "VII",
+      "role": "Samsung technician",
+      "desc": "Samsung technician and mother in Book I. Book VII establishes her earlier Seryun employment, partnership with Hyunjun in correcting the record, and marriage to him.",
+      "refs": "I 3,8; II ep.; III 15; VII 0,1,22–25 & ep.",
+      "main": true,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "hyun",
+      "name": "Baek Hyunjun",
+      "book": "VII",
+      "role": "Reliability engineer / investigator",
+      "desc": "Loses employment amid the Seryun qualification controversy; returns seven years later and works with Yuna to correct the record. Becomes her husband.",
+      "refs": "VII 1–25 & ep.",
+      "main": true,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "somin",
+      "name": "Baek Somin",
+      "book": "VII",
+      "role": "Child",
+      "desc": "Yuna and Hyunjun's daughter. Attends Jimin and Ryuseong's wedding with Yuna and befriends the retired clerk's granddaughter at Table Seven.",
+      "refs": "II ep.; III 15; VII 25 & ep.",
+      "main": true,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "eunji",
+      "name": "Eunji",
+      "book": "I",
+      "role": "Senior Samsung colleague",
+      "desc": "Trained Ryuseong and Minjae, Chaewon's friend, arranged the two dates. Discreet and direct; supports Chaewon in Book V.",
+      "refs": "I 8,11,12; II ep.; V",
+      "main": false,
+      "idea": "A workplace story about the woman who supports everyone else, with her own career stakes. Relationship status not established.",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "choi",
+      "name": "Mr Choi",
+      "book": "I",
+      "role": "Samsung team lead",
+      "desc": "Leads Ryuseong and colleagues; has a daughter and protects staff privacy.",
+      "refs": "I 3,11; II ep.; III 15",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "choikid",
+      "name": "Mr Choi’s daughter",
+      "book": "I",
+      "role": "Family",
+      "desc": "His daughter is an idol fan; name not established.",
+      "refs": "I 3,11",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "seung",
+      "name": "Han Seungwoo",
+      "book": "I",
+      "role": "aespa manager",
+      "desc": "Handles schedules, transport and guest arrangements; involved across the idol circle. Has a brother.",
+      "refs": "I 3–15; II; III; IV",
+      "main": false,
+      "idea": "A manager's own off-duty life and difficult boundary between care and work.",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "seungbro",
+      "name": "Seungwoo’s brother",
+      "book": "I",
+      "role": "Family",
+      "desc": "Mentioned in Book II; name and life not established.",
+      "refs": "II 2",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "directoroh",
+      "name": "Director Oh",
+      "book": "I",
+      "role": "Agency director",
+      "desc": "Handles agency responses and protects the couple's choices/privacy.",
+      "refs": "I 11,15; II",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "parkdad",
+      "name": "Mr Park",
+      "book": "I",
+      "role": "Optician",
+      "desc": "Ryuseong's father; quietly supportive; made prescription lenses for Minjae's father.",
+      "refs": "I 1,13; II 8",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "parkmum",
+      "name": "Mrs Park",
+      "book": "I",
+      "role": "Family",
+      "desc": "Ryuseong's mother, long-time friend and neighbour of Mrs Yoo; kept Jimin's confidence.",
+      "refs": "I 1 & ep.",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "parksis",
+      "name": "Ryuseong’s older sister",
+      "book": "I",
+      "role": "Family",
+      "desc": "Has a young son, whose picture causes office gossip.",
+      "refs": "I 4,11,12",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "parknep",
+      "name": "Ryuseong’s nephew",
+      "book": "I",
+      "role": "Child",
+      "desc": "Older sister's young son; name not established.",
+      "refs": "I 4,11,12",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "yoodad",
+      "name": "Mr Yoo",
+      "book": "I",
+      "role": "Family",
+      "desc": "Jimin's father; eager to sing at the wedding.",
+      "refs": "I 1 & ep.; II ep.",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "yoomum",
+      "name": "Mrs Yoo",
+      "book": "I",
+      "role": "Family",
+      "desc": "Jimin's mother and Mrs Park's long-time friend.",
+      "refs": "I 1 & ep.; II ep.",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "yoosis",
+      "name": "Jimin’s older sister",
+      "book": "I",
+      "role": "Family",
+      "desc": "Owns the flat and bookcase that lead to the Han River outing.",
+      "refs": "I 7; II 3",
+      "main": false,
+      "idea": "A sister's independent story outside Jimin's fame; name and current relationship unconfirmed.",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "yooaunt",
+      "name": "Jimin’s east-coast aunt",
+      "book": "I",
+      "role": "Family",
+      "desc": "Her seaside home frames the hardware-shop photograph and laundrette proposal; friend of Mrs Oh.",
+      "refs": "I 15 & ep.; III 1",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "clerk",
+      "name": "Retired night clerk",
+      "book": "I",
+      "role": "Neighbourhood witness",
+      "desc": "Unnamed former convenience-store clerk who knew the children and attended Jimin's concert.",
+      "refs": "I 2,13,15; II ep.; III 15",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "clerkwife",
+      "name": "Clerk’s wife",
+      "book": "I",
+      "role": "Family",
+      "desc": "Predicted the two childhood neighbours would become a couple.",
+      "refs": "I 13",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "clerkgrand",
+      "name": "Clerk’s granddaughter",
+      "book": "I",
+      "role": "Child",
+      "desc": "Attended the concert, later Table Seven; played with Yuna's daughter.",
+      "refs": "I 15; II ep.; III 15",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "mrhan",
+      "name": "Mrs Han",
+      "book": "I",
+      "role": "Former neighbour",
+      "desc": "Lived below the Park/Yoo flats; later moved to Busan.",
+      "refs": "I 2,13",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "handaughter",
+      "name": "Mrs Han’s daughter",
+      "book": "I",
+      "role": "Neighbour",
+      "desc": "Recognised at Building 105 after her mother's move.",
+      "refs": "I 13",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "badlim",
+      "name": "Mr Lim (badminton)",
+      "book": "I",
+      "role": "Badminton friend",
+      "desc": "Ryuseong's badminton acquaintance; not established as Jun Wei's father.",
+      "refs": "I 4,7,8",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "badlimwife",
+      "name": "Mrs Lim (badminton)",
+      "book": "I",
+      "role": "Family / acquaintance",
+      "desc": "Mr Lim's wife; distinct from Jun Wei's mother unless a future story establishes otherwise.",
+      "refs": "I 7",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "seungho",
+      "name": "Seungho",
+      "book": "I",
+      "role": "Childhood classmate",
+      "desc": "One of the boys who teased Ryuseong about Jimin; not Han Seungwoo.",
+      "refs": "I 1,11",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "schoolhye",
+      "name": "Hyejin (school)",
+      "book": "I",
+      "role": "School acquaintance",
+      "desc": "Mentioned during a school-days conversation; do not merge with Seo Hyejin or Oh Hyejin.",
+      "refs": "I 1",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "minfather",
+      "name": "Minjae’s father",
+      "book": "II",
+      "role": "Retired print-shop consultant",
+      "desc": "Recovered after a cardiac scare; gardening in Daejeon. Ryuseong helped Minjae reach him.",
+      "refs": "II 8–9",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "minmother",
+      "name": "Minjae’s mother",
+      "book": "II",
+      "role": "Family",
+      "desc": "Called Minjae about his father's emergency.",
+      "refs": "II 9",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "wintermum",
+      "name": "Minjeong’s mother",
+      "book": "II",
+      "role": "Family",
+      "desc": "Lives in Yangsan; helps with Minjeong's performance clothes and sends food.",
+      "refs": "II 3,10,13",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "limdad",
+      "name": "Mr Lim · Kok Seng (likely)",
+      "book": "III",
+      "role": "Jun Wei’s father",
+      "desc": "Family-holiday enthusiast; addressed as Kok Seng in Ch.13 context. Distinct from Book I badminton acquaintance unless canon confirms otherwise.",
+      "refs": "III 3,13,15 & ep.",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "limmum",
+      "name": "Mrs Lim · Mei Ling (likely)",
+      "book": "III",
+      "role": "Jun Wei’s mother",
+      "desc": "Often organises family trips and food; she becomes friends with Yizhuo's mother. Mei Ling is named in the family group-chat context.",
+      "refs": "III 3,14,15 & ep.",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "jia",
+      "name": "Lim Jia Xin",
+      "book": "III",
+      "role": "Accountancy graduate",
+      "desc": "Jun Wei's sister; has a boyfriend by Chapter 15. Developing her first independent adult life.",
+      "refs": "III 3–5,15 & ep.",
+      "main": false,
+      "idea": "Early-career romance or coming-of-age with her existing boyfriend; preserve that relationship.",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "jiabf",
+      "name": "Jia Xin’s boyfriend",
+      "book": "III",
+      "role": "Partner",
+      "desc": "Takes the Lim family doorway portrait; name and background not established.",
+      "refs": "III 15",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "marcus",
+      "name": "Marcus",
+      "book": "III",
+      "role": "Child / Lim extended family",
+      "desc": "Young family member who borrows Ningning's hat; precise branch of the extended family not assigned here.",
+      "refs": "III 3–5,10,14",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "marcusparents",
+      "name": "Marcus’s parents",
+      "book": "III",
+      "role": "Extended Lim family",
+      "desc": "Present on the trip; father and mother not named here.",
+      "refs": "III 3,14",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "limgrand",
+      "name": "Lim grandmother",
+      "book": "III",
+      "role": "Extended family",
+      "desc": "Present at family gathering; exact family branch not fixed here.",
+      "refs": "III 3",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "ningmum",
+      "name": "Yizhuo’s mother",
+      "book": "III",
+      "role": "Family",
+      "desc": "From her Harbin family circle; friendship with Jun Wei's mother develops.",
+      "refs": "III 13 & ep.",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "ningdad",
+      "name": "Yizhuo’s father",
+      "book": "III",
+      "role": "Family",
+      "desc": "Part of Yizhuo's family; name not established.",
+      "refs": "III 13–15",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "mrsoh",
+      "name": "Mrs Oh (coast)",
+      "book": "III",
+      "role": "Holiday-house owner",
+      "desc": "Friend of Jimin's aunt; lets Ningning stay next to Lim family.",
+      "refs": "III 1–5",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "ren",
+      "name": "Kurosawa Ren",
+      "book": "IV",
+      "role": "Corporate executive",
+      "desc": "Mirei's older brother and succession rival. Later remains in the company working with her; no romantic status established.",
+      "refs": "IV 2,7,10,19 & ep.",
+      "main": false,
+      "idea": "Sibling-rival perspective: ambition, family trust, and an independent romantic arc.",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "reiko",
+      "name": "Kurosawa Reiko",
+      "book": "IV",
+      "role": "Mirei’s mother",
+      "desc": "Mirei and Ren's mother; eventually introduces Aeri openly as Mirei's partner.",
+      "refs": "IV 2,7,15 & ep.",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "masanori",
+      "name": "Kurosawa Masanori",
+      "book": "IV",
+      "role": "Former chairman / father",
+      "desc": "Mirei and Ren's father; recovery and succession pressures shape family dynamics.",
+      "refs": "IV 7,13,15,19",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "akihiko",
+      "name": "Kurosawa Akihiko",
+      "book": "IV",
+      "role": "Uncle / board figure",
+      "desc": "Mirei and Ren's uncle; involved in the damaging disclosure and board scrutiny.",
+      "refs": "IV 2,10,16,19",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "emi",
+      "name": "Emi",
+      "book": "IV",
+      "role": "Mirei’s former partner",
+      "desc": "They lived together for three years; secrecy and family expectations strained the relationship. The relationship ended before Aeri.",
+      "refs": "IV 2,4,7",
+      "main": false,
+      "idea": "A standalone story about rebuilding after being hidden; do not revive the old relationship without approval.",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "sota",
+      "name": "Shiraishi Sōta",
+      "book": "IV",
+      "role": "Itsuki’s younger brother",
+      "desc": "Long-standing relationship with Kana; father once suggested him as a match for Mirei. Later helps Itsuki with Mugi.",
+      "refs": "IV 2,13,15; V 2,5,12",
+      "main": false,
+      "idea": "A prequel showing seven years of choosing Kana, with a different emotional journey from Mirei's.",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "kana",
+      "name": "Kana",
+      "book": "IV",
+      "role": "Shiraishi family connection",
+      "desc": "Sōta's established long-term partner; formerly employed by their father. No new marriage assumption.",
+      "refs": "IV 2,13,15; V 2,5,12",
+      "main": false,
+      "idea": "A parallel romance about escaping restrictive employment and building a life on her own terms with Sōta.",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "shirdad",
+      "name": "Mr Shiraishi",
+      "book": "IV",
+      "role": "Transport family patriarch",
+      "desc": "Father of Itsuki and Sōta; promoted strategic marriage arrangements.",
+      "refs": "IV 2,13,15",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "shirmum",
+      "name": "Mrs Shiraishi",
+      "book": "IV",
+      "role": "Family",
+      "desc": "Itsuki and Sōta's mother; extended family mentioned around Christmas.",
+      "refs": "IV 13",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "morita",
+      "name": "Morita",
+      "book": "IV",
+      "role": "Kurosawa board figure",
+      "desc": "Knew Mirei since age twelve and taught her fishing; participates in succession review.",
+      "refs": "IV 2,19",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "fujita4",
+      "name": "Fujita (Shiraishi)",
+      "book": "IV",
+      "role": "Corporate director",
+      "desc": "Shiraishi-linked director; involved in governance and arrangement. Not Fujita-san the pianist.",
+      "refs": "IV 10,13,15,19",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "kato",
+      "name": "Kato",
+      "book": "IV",
+      "role": "Corporate director",
+      "desc": "Another Shiraishi-linked director; provides professional input on accessibility and transport.",
+      "refs": "IV 13,15,19",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "yamada",
+      "name": "Yamada",
+      "book": "IV",
+      "role": "Mirei’s secretary",
+      "desc": "Coordinates correspondence and scheduling.",
+      "refs": "IV 10,13,17",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "yoko",
+      "name": "Yoko",
+      "book": "IV",
+      "role": "Reiko’s oldest friend",
+      "desc": "Meets Aeri at the gala; Reiko introduces her as Mirei's partner.",
+      "refs": "IV ep.",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "ono",
+      "name": "Mrs Ono",
+      "book": "IV",
+      "role": "Retired accountant",
+      "desc": "Provides her account regarding the disclosure; interacts with Aeri.",
+      "refs": "IV 16,19",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "seki",
+      "name": "Mr Seki",
+      "book": "IV",
+      "role": "Arts venue staff",
+      "desc": "Works at the halls; knowledgeable about equipment and the people using them.",
+      "refs": "IV 3,19",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "ishida",
+      "name": "Mrs Ishida",
+      "book": "IV",
+      "role": "Hoshikawa community member",
+      "desc": "Her grandson's school seeks a July concert at the hall.",
+      "refs": "IV 2,13,19",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "ishidakid",
+      "name": "Mrs Ishida’s grandson",
+      "book": "IV",
+      "role": "Child",
+      "desc": "Student whose school concert matters to the hall's community.",
+      "refs": "IV 19",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "chie",
+      "name": "Chie",
+      "book": "IV",
+      "role": "Lighting crew / mother",
+      "desc": "Works three nights a week; raises crew travel and expense problems, has a small son.",
+      "refs": "IV 3,18",
+      "main": false,
+      "idea": "An arts worker's life behind the stage, balancing parenthood and career.",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "chieson",
+      "name": "Chie’s son",
+      "book": "IV",
+      "role": "Child",
+      "desc": "Small son mentioned by Chie.",
+      "refs": "IV 3",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "nao",
+      "name": "Nao",
+      "book": "IV",
+      "role": "Emerging singer / creative collaborator",
+      "desc": "23 when introduced; works on songs and a film series with Aeri; first full album by the epilogue.",
+      "refs": "IV 1–20 & ep.",
+      "main": false,
+      "idea": "A new artist's coming-of-age romance around her first album and creative control.",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "naomum",
+      "name": "Nao’s mother",
+      "book": "IV",
+      "role": "Family",
+      "desc": "Appears with Nao; family figures in the song and her creative life.",
+      "refs": "IV 1,17 & ep.",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "naodad",
+      "name": "Nao’s father",
+      "book": "IV",
+      "role": "Family",
+      "desc": "Sends chestnuts with Nao on her trip.",
+      "refs": "IV 14",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "naomanager",
+      "name": "Nao’s manager",
+      "book": "IV",
+      "role": "Artist manager",
+      "desc": "Gives business advice for live performances; unnamed.",
+      "refs": "IV 5,14",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "sunhee",
+      "name": "Sunhee",
+      "book": "IV",
+      "role": "Recording engineer",
+      "desc": "Aeri's engineer during Nao's recording work; distinct from Ijun.",
+      "refs": "IV 5,8,14",
+      "main": false,
+      "idea": "A professional sound-world story linking Nao's sessions and the future recording network.",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "hoshino",
+      "name": "Hoshino",
+      "book": "IV",
+      "role": "Japanese publicist",
+      "desc": "Aeri's publicist; has two school-aged children; handles difficult industry situations.",
+      "refs": "IV 1,3,8,14 & ep.",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "kanda",
+      "name": "Kanda",
+      "book": "IV",
+      "role": "Music production / engineering mentor",
+      "desc": "Collaborates with and inspires Aeri's approach to recording.",
+      "refs": "IV 1 & ep.",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "michi",
+      "name": "Michi",
+      "book": "IV",
+      "role": "Singer / Aeri’s inspiration",
+      "desc": "Aeri once waited for her autograph and later met her backstage.",
+      "refs": "IV 3,9,16",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "endo",
+      "name": "Endo",
+      "book": "IV",
+      "role": "Venue worker / painter",
+      "desc": "Applied paint to a venue door; minor named connection.",
+      "refs": "IV 3",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "aerimom",
+      "name": "Aeri’s mother",
+      "book": "IV",
+      "role": "Family",
+      "desc": "Mentioned supporting Aeri during a Japan visit; name not fixed here.",
+      "refs": "IV 3",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "fumi",
+      "name": "Fumi",
+      "book": "IV",
+      "role": "Past dog",
+      "desc": "Itsuki's earlier greyhound, remembered by Mirei and Itsuki.",
+      "refs": "IV 9,13",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "pet"
+    },
+    {
+      "id": "hyejin",
+      "name": "Seo Hyejin",
+      "book": "V",
+      "role": "Pottery studio owner",
+      "desc": "Helps Chaewon sculpt and build her miniature; distinct from Book I Hyejin and Book VII Oh Hyejin.",
+      "refs": "V 1,4,6",
+      "main": false,
+      "idea": "A creative mentor's own romance, or a story about keeping the studio alive.",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "myeongja",
+      "name": "Oh Myeongja",
+      "book": "V",
+      "role": "Alterations shop owner",
+      "desc": "Knew Chaewon's grandmother and shared the premises before the move; helps correct the miniature archive.",
+      "refs": "V 1,3,7,8,16",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "junseok",
+      "name": "Junseok",
+      "book": "V",
+      "role": "Used-car salesman",
+      "desc": "Myeongja's family member (her son in context); has two young daughters.",
+      "refs": "V 8,16",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "junskids",
+      "name": "Junseok’s daughters",
+      "book": "V",
+      "role": "Children",
+      "desc": "Two girls with matching glasses.",
+      "refs": "V 8,16",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "dongsu",
+      "name": "Baek Dongsu",
+      "book": "V",
+      "role": "Delivery driver",
+      "desc": "Raises real constraints of market relocation; works with Itsuki on practical alternatives. No established kinship with Hyunjun.",
+      "refs": "V 2,7,9,15",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "seonmi",
+      "name": "Han Seonmi",
+      "book": "V",
+      "role": "Interpreter",
+      "desc": "Bridges communication between Itsuki and market stakeholders.",
+      "refs": "V 7,9,15",
+      "main": false,
+      "idea": "A bilingual professional caught between cultures; natural links to both Korea and Japan.",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "hara",
+      "name": "Mrs Hara",
+      "book": "V",
+      "role": "Miniature artist",
+      "desc": "Artist Chaewon admires; meets the couple in Nagano.",
+      "refs": "V 12",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "chaegma",
+      "name": "Chaewon’s grandmother",
+      "book": "V",
+      "role": "Former sock-shop owner",
+      "desc": "Her old shop and memories motivate Chaewon's miniature project.",
+      "refs": "I 8; V 1,8",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "mrsim",
+      "name": "Mrs Im",
+      "book": "V",
+      "role": "Dry cleaner",
+      "desc": "Haedam Lane neighbour and customer of the community's shops.",
+      "refs": "V 8",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "nakano",
+      "name": "Mrs Nakano",
+      "book": "V",
+      "role": "Itsuki’s neighbour",
+      "desc": "Appears around Tokyo home visit.",
+      "refs": "V 12",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "mugi",
+      "name": "Mugi",
+      "book": "V",
+      "role": "Rescue dog",
+      "desc": "Itsuki's elderly rescue dog; cared for by Sōta and Kana; becomes part of couple's family.",
+      "refs": "V 2,4,6,12",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "pet"
+    },
+    {
+      "id": "sana",
+      "name": "Sana",
+      "book": "VI",
+      "role": "Idol / Mina’s confidante",
+      "desc": "Trusted friend who encourages Mina's ambitions and helps her articulate feelings for Ijun. No romance established.",
+      "refs": "VI 5,6,13",
+      "main": false,
+      "idea": "Most natural new idol-centred branch, with a new love interest and an independent personal goal.",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "jang",
+      "name": "Jang Gyeongsuk",
+      "book": "VI",
+      "role": "Studio owner",
+      "desc": "Former independent Seongsu studio owner; relocates business and keeps Ijun as freelance contact.",
+      "refs": "VI 1–18",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "fumika",
+      "name": "Sakurai Fumika",
+      "book": "VI",
+      "role": "Lyricist",
+      "desc": "Collaborates with Aeri and Mina; helps develop the lyrics.",
+      "refs": "VI 6,14",
+      "main": false,
+      "idea": "A lyricist who writes other people's feelings but has her own story.",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "haneul",
+      "name": "Haneul",
+      "book": "VI",
+      "role": "Instrumentalist",
+      "desc": "Multi-instrumentalist in Aeri's collection, meets Mina and Ijun in Seoul and Tokyo.",
+      "refs": "VI 4,10,14",
+      "main": false,
+      "idea": "A young musician's creative career and original romance; avoid assuming a partner.",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "sato",
+      "name": "Sato-san",
+      "book": "VI",
+      "role": "Local audio engineer",
+      "desc": "Helps on Tokyo sessions.",
+      "refs": "VI 10",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "fujita6",
+      "name": "Fujita-san (pianist)",
+      "book": "VI",
+      "role": "Pianist",
+      "desc": "Older Tokyo session musician; distinct from Book IV director Fujita.",
+      "refs": "VI 10",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "mskang",
+      "name": "Ms Kang",
+      "book": "VI",
+      "role": "Release coordinator",
+      "desc": "Discusses promotion and revised consent boundaries for personal creative material.",
+      "refs": "VI 12",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "ijunfather",
+      "name": "Ijun’s father",
+      "book": "VI",
+      "role": "Former electrical repairer",
+      "desc": "Formerly had an electrical-repair shop in the area.",
+      "refs": "VI 16 & ep.",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "ijunmother",
+      "name": "Ijun’s mother",
+      "book": "VI",
+      "role": "Family",
+      "desc": "Lives near Bucheon; sends food and cares about son's wellbeing.",
+      "refs": "VI 16 & ep.",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "ohhye",
+      "name": "Oh Hyejin",
+      "book": "VII",
+      "role": "Technician / mentor",
+      "desc": "Yuna's mentor at Seryun; refuses unsupported attestation; contributes independently to the review.",
+      "refs": "VII 2,8,11",
+      "main": false,
+      "idea": "A mentor's life after leaving Seryun.",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "sungho",
+      "name": "Kim Sungho",
+      "book": "VII",
+      "role": "Quality manager",
+      "desc": "Hyunjun's former mentor; acknowledges his role in approving revised technical notes.",
+      "refs": "VII 1,9,16",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "jaeuk",
+      "name": "Kang Jaeuk",
+      "book": "VII",
+      "role": "Engineer",
+      "desc": "Former Hyunjun colleague; acknowledges and apologises for his part.",
+      "refs": "VII 1,13,15",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "muyeol",
+      "name": "Jang Muyeol",
+      "book": "VII",
+      "role": "Operations director",
+      "desc": "Seryun director involved in governance failures; removed from executive responsibilities.",
+      "refs": "VII 1,12,15",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "dongpil",
+      "name": "Chae Dongpil",
+      "book": "VII",
+      "role": "Compliance manager",
+      "desc": "Misleading witness-summary handling; removed from review authority.",
+      "refs": "VII 2,3,9,14",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "areum",
+      "name": "Jin Areum",
+      "book": "VII",
+      "role": "Independent engagement lead",
+      "desc": "Gyeongwon Technical Advisory director, leads properly scoped review.",
+      "refs": "VII 4,5",
+      "main": false,
+      "idea": "An independent investigator's next case, with distinct personal stakes.",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "sora",
+      "name": "Moon Sora",
+      "book": "VII",
+      "role": "Adviser",
+      "desc": "Supports review, witness consent, confidentiality and scope.",
+      "refs": "VII 4,5,7",
+      "main": false,
+      "idea": "A professional adviser balancing discretion, ethics and personal intimacy.",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "dabin",
+      "name": "Park Dabin",
+      "book": "VII",
+      "role": "Analyst",
+      "desc": "Gyeongwon analyst who continues remaining technical assessment.",
+      "refs": "VII 5,15",
+      "main": false,
+      "idea": "A younger analyst's first major assignment and independent personal arc.",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "misook",
+      "name": "Han Misook",
+      "book": "VII",
+      "role": "Yuna’s mother",
+      "desc": "Original character; Yuna's mother, no other Han kinship established.",
+      "refs": "VII 6",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "gyeong",
+      "name": "Baek Gyeongsuk",
+      "book": "VII",
+      "role": "Hyunjun’s mother",
+      "desc": "Original character; Hyunjun's mother, no other Baek kinship established.",
+      "refs": "VII 4",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    }
+  ],
+  "links": [
+    {
+      "a": "jimin",
+      "b": "ryu",
+      "type": "romance",
+      "label": "Childhood neighbours → married",
+      "ref": "I; IV 20",
+      "draft": false
+    },
+    {
+      "a": "winter",
+      "b": "minjae",
+      "type": "romance",
+      "label": "Committed couple",
+      "ref": "II ep.",
+      "draft": false
+    },
+    {
+      "a": "ning",
+      "b": "jun",
+      "type": "romance",
+      "label": "Committed long-distance couple",
+      "ref": "III ep.",
+      "draft": false
+    },
+    {
+      "a": "aeri",
+      "b": "mirei",
+      "type": "romance",
+      "label": "Engaged; garden ceremony planned",
+      "ref": "IV ep.",
+      "draft": false
+    },
+    {
+      "a": "chae",
+      "b": "itsuki",
+      "type": "romance",
+      "label": "Married by later epilogue",
+      "ref": "V ep.",
+      "draft": false
+    },
+    {
+      "a": "mina",
+      "b": "ijun",
+      "type": "romance",
+      "label": "Committed; shared home",
+      "ref": "VI ep.",
+      "draft": false
+    },
+    {
+      "a": "yuna",
+      "b": "hyun",
+      "type": "romance",
+      "label": "Married in prequel",
+      "ref": "VII 22–25",
+      "draft": false
+    },
+    {
+      "a": "sota",
+      "b": "kana",
+      "type": "romance",
+      "label": "Long-term partners",
+      "ref": "IV 2,15",
+      "draft": false
+    },
+    {
+      "a": "jia",
+      "b": "jiabf",
+      "type": "romance",
+      "label": "Established boyfriend",
+      "ref": "III 15",
+      "draft": false
+    },
+    {
+      "a": "ryu",
+      "b": "chae",
+      "type": "past",
+      "label": "Exactly two dates; never a couple",
+      "ref": "I 8,12",
+      "draft": false
+    },
+    {
+      "a": "mirei",
+      "b": "itsuki",
+      "type": "past",
+      "label": "Former strategic marriage arrangement",
+      "ref": "IV 2,15",
+      "draft": false
+    },
+    {
+      "a": "mirei",
+      "b": "emi",
+      "type": "past",
+      "label": "Former partner; lived together three years",
+      "ref": "IV 2,4,7",
+      "draft": false
+    },
+    {
+      "a": "jimin",
+      "b": "winter",
+      "type": "friend",
+      "label": "Bandmates; close confidantes",
+      "ref": "I 6; II",
+      "draft": false
+    },
+    {
+      "a": "jimin",
+      "b": "ning",
+      "type": "friend",
+      "label": "aespa bandmates",
+      "ref": "I 6",
+      "draft": false
+    },
+    {
+      "a": "jimin",
+      "b": "aeri",
+      "type": "friend",
+      "label": "aespa bandmates",
+      "ref": "I 6",
+      "draft": false
+    },
+    {
+      "a": "winter",
+      "b": "ning",
+      "type": "friend",
+      "label": "aespa bandmates",
+      "ref": "I 6",
+      "draft": false
+    },
+    {
+      "a": "winter",
+      "b": "aeri",
+      "type": "friend",
+      "label": "aespa bandmates",
+      "ref": "I 6",
+      "draft": false
+    },
+    {
+      "a": "ning",
+      "b": "aeri",
+      "type": "friend",
+      "label": "aespa bandmates; music collaboration",
+      "ref": "VI 7",
+      "draft": false
+    },
+    {
+      "a": "ryu",
+      "b": "minjae",
+      "type": "friend",
+      "label": "University friends / former flatmates",
+      "ref": "I; II 9",
+      "draft": false
+    },
+    {
+      "a": "mina",
+      "b": "sana",
+      "type": "friend",
+      "label": "Trusted friend and confidante",
+      "ref": "VI 5,6,13",
+      "draft": false
+    },
+    {
+      "a": "eunji",
+      "b": "chae",
+      "type": "friend",
+      "label": "Friends; introduced her to Ryuseong",
+      "ref": "I 8,12",
+      "draft": false
+    },
+    {
+      "a": "parkmum",
+      "b": "yoomum",
+      "type": "friend",
+      "label": "Long-time neighbour friends",
+      "ref": "I 1",
+      "draft": false
+    },
+    {
+      "a": "ryu",
+      "b": "badlim",
+      "type": "friend",
+      "label": "Badminton friends",
+      "ref": "I 4,7",
+      "draft": false
+    },
+    {
+      "a": "clerk",
+      "b": "jimin",
+      "type": "friend",
+      "label": "Childhood neighbourhood connection",
+      "ref": "I 2,13,15",
+      "draft": false
+    },
+    {
+      "a": "clerk",
+      "b": "ryu",
+      "type": "friend",
+      "label": "Childhood neighbourhood connection",
+      "ref": "I 2,13,15",
+      "draft": false
+    },
+    {
+      "a": "ryu",
+      "b": "seungho",
+      "type": "friend",
+      "label": "School classmates",
+      "ref": "I 1",
+      "draft": false
+    },
+    {
+      "a": "jimin",
+      "b": "schoolhye",
+      "type": "friend",
+      "label": "School acquaintance mentioned",
+      "ref": "I 1",
+      "draft": false
+    },
+    {
+      "a": "yooaunt",
+      "b": "mrsoh",
+      "type": "friend",
+      "label": "Old friends",
+      "ref": "III 1",
+      "draft": false
+    },
+    {
+      "a": "ning",
+      "b": "jia",
+      "type": "friend",
+      "label": "Friendship through Jun Wei",
+      "ref": "III 3,15 & ep.",
+      "draft": false
+    },
+    {
+      "a": "limmum",
+      "b": "ningmum",
+      "type": "friend",
+      "label": "Mothers develop friendship",
+      "ref": "III ep.",
+      "draft": false
+    },
+    {
+      "a": "clerkgrand",
+      "b": "somin",
+      "type": "friend",
+      "label": "Table Seven playmates",
+      "ref": "III 15",
+      "draft": false
+    },
+    {
+      "a": "reiko",
+      "b": "yoko",
+      "type": "friend",
+      "label": "Oldest friends",
+      "ref": "IV ep.",
+      "draft": false
+    },
+    {
+      "a": "morita",
+      "b": "mirei",
+      "type": "friend",
+      "label": "Long-time family acquaintance / mentor",
+      "ref": "IV 2",
+      "draft": false
+    },
+    {
+      "a": "myeongja",
+      "b": "chaegma",
+      "type": "friend",
+      "label": "Shared shop rent; neighbours",
+      "ref": "V 8",
+      "draft": false
+    },
+    {
+      "a": "myeongja",
+      "b": "chae",
+      "type": "friend",
+      "label": "Family neighbourhood friend",
+      "ref": "V 1,8",
+      "draft": false
+    },
+    {
+      "a": "jimin",
+      "b": "mina",
+      "type": "friend",
+      "label": "Trusted private conversation at release",
+      "ref": "VI 17",
+      "draft": false
+    },
+    {
+      "a": "ryu",
+      "b": "yuna",
+      "type": "work",
+      "label": "Samsung colleagues; overtime conversation",
+      "ref": "I 3,8",
+      "draft": false
+    },
+    {
+      "a": "ryu",
+      "b": "minjae",
+      "type": "work",
+      "label": "Samsung colleagues",
+      "ref": "I; II",
+      "draft": false
+    },
+    {
+      "a": "eunji",
+      "b": "ryu",
+      "type": "work",
+      "label": "Senior colleague; trained him",
+      "ref": "I 8",
+      "draft": false
+    },
+    {
+      "a": "eunji",
+      "b": "minjae",
+      "type": "work",
+      "label": "Senior colleague; trained him",
+      "ref": "I 8",
+      "draft": false
+    },
+    {
+      "a": "choi",
+      "b": "ryu",
+      "type": "work",
+      "label": "Team lead",
+      "ref": "I 3,11",
+      "draft": false
+    },
+    {
+      "a": "choi",
+      "b": "minjae",
+      "type": "work",
+      "label": "Team lead",
+      "ref": "I; II",
+      "draft": false
+    },
+    {
+      "a": "choi",
+      "b": "yuna",
+      "type": "work",
+      "label": "Team lead / technician",
+      "ref": "I 3; II ep.",
+      "draft": false
+    },
+    {
+      "a": "seung",
+      "b": "jimin",
+      "type": "work",
+      "label": "Manager",
+      "ref": "I 3–15",
+      "draft": false
+    },
+    {
+      "a": "seung",
+      "b": "winter",
+      "type": "work",
+      "label": "Manager",
+      "ref": "II",
+      "draft": false
+    },
+    {
+      "a": "seung",
+      "b": "ning",
+      "type": "work",
+      "label": "Manager",
+      "ref": "III",
+      "draft": false
+    },
+    {
+      "a": "seung",
+      "b": "aeri",
+      "type": "work",
+      "label": "Manager / agency coordination",
+      "ref": "IV 3",
+      "draft": false
+    },
+    {
+      "a": "directoroh",
+      "b": "jimin",
+      "type": "work",
+      "label": "Agency director",
+      "ref": "I 11,15",
+      "draft": false
+    },
+    {
+      "a": "directoroh",
+      "b": "seung",
+      "type": "work",
+      "label": "Agency colleagues",
+      "ref": "I 11,15",
+      "draft": false
+    },
+    {
+      "a": "parkdad",
+      "b": "minfather",
+      "type": "work",
+      "label": "Made prescription lenses",
+      "ref": "II 8",
+      "draft": false
+    },
+    {
+      "a": "aeri",
+      "b": "mina",
+      "type": "work",
+      "label": "Producer / collaborative collection",
+      "ref": "VI 1–18",
+      "draft": false
+    },
+    {
+      "a": "aeri",
+      "b": "ijun",
+      "type": "work",
+      "label": "Producer / recording engineer",
+      "ref": "VI 1–18",
+      "draft": false
+    },
+    {
+      "a": "ijun",
+      "b": "jang",
+      "type": "work",
+      "label": "Studio owner / former employer; freelance",
+      "ref": "VI 1–18",
+      "draft": false
+    },
+    {
+      "a": "aeri",
+      "b": "fumika",
+      "type": "work",
+      "label": "Music collaboration",
+      "ref": "VI 6,14",
+      "draft": false
+    },
+    {
+      "a": "mina",
+      "b": "fumika",
+      "type": "work",
+      "label": "Lyric co-writing",
+      "ref": "VI 6,14",
+      "draft": false
+    },
+    {
+      "a": "aeri",
+      "b": "haneul",
+      "type": "work",
+      "label": "Music collaboration",
+      "ref": "VI 4,10",
+      "draft": false
+    },
+    {
+      "a": "mina",
+      "b": "haneul",
+      "type": "work",
+      "label": "Music collaboration",
+      "ref": "VI 4,10,14",
+      "draft": false
+    },
+    {
+      "a": "ijun",
+      "b": "sato",
+      "type": "work",
+      "label": "Tokyo recording sessions",
+      "ref": "VI 10",
+      "draft": false
+    },
+    {
+      "a": "mina",
+      "b": "fujita6",
+      "type": "work",
+      "label": "Tokyo piano sessions",
+      "ref": "VI 10",
+      "draft": false
+    },
+    {
+      "a": "aeri",
+      "b": "mskang",
+      "type": "work",
+      "label": "Release coordination",
+      "ref": "VI 12",
+      "draft": false
+    },
+    {
+      "a": "mina",
+      "b": "mskang",
+      "type": "work",
+      "label": "Negotiated promotion boundaries",
+      "ref": "VI 12",
+      "draft": false
+    },
+    {
+      "a": "aeri",
+      "b": "nao",
+      "type": "work",
+      "label": "Producer / artist collaboration",
+      "ref": "IV 1–20",
+      "draft": false
+    },
+    {
+      "a": "aeri",
+      "b": "sunhee",
+      "type": "work",
+      "label": "Producer / engineer team",
+      "ref": "IV 5,8",
+      "draft": false
+    },
+    {
+      "a": "sunhee",
+      "b": "nao",
+      "type": "work",
+      "label": "Recording sessions",
+      "ref": "IV 5,14",
+      "draft": false
+    },
+    {
+      "a": "aeri",
+      "b": "hoshino",
+      "type": "work",
+      "label": "Artist / publicist",
+      "ref": "IV 1,3",
+      "draft": false
+    },
+    {
+      "a": "aeri",
+      "b": "kanda",
+      "type": "work",
+      "label": "Recording collaborator and mentor",
+      "ref": "IV 1",
+      "draft": false
+    },
+    {
+      "a": "aeri",
+      "b": "michi",
+      "type": "work",
+      "label": "Artistic inspiration; met backstage",
+      "ref": "IV 3,9",
+      "draft": false
+    },
+    {
+      "a": "nao",
+      "b": "naomanager",
+      "type": "work",
+      "label": "Artist / manager",
+      "ref": "IV 5,14",
+      "draft": false
+    },
+    {
+      "a": "mirei",
+      "b": "ren",
+      "type": "work",
+      "label": "Succession competition → continued work",
+      "ref": "IV 2,19",
+      "draft": false
+    },
+    {
+      "a": "mirei",
+      "b": "yamada",
+      "type": "work",
+      "label": "Executive / secretary",
+      "ref": "IV 10,13",
+      "draft": false
+    },
+    {
+      "a": "mirei",
+      "b": "morita",
+      "type": "work",
+      "label": "Board governance",
+      "ref": "IV 2,19",
+      "draft": false
+    },
+    {
+      "a": "mirei",
+      "b": "fujita4",
+      "type": "work",
+      "label": "Corporate governance",
+      "ref": "IV 10,13,15",
+      "draft": false
+    },
+    {
+      "a": "mirei",
+      "b": "kato",
+      "type": "work",
+      "label": "Corporate governance / accessibility",
+      "ref": "IV 13,19",
+      "draft": false
+    },
+    {
+      "a": "mirei",
+      "b": "seki",
+      "type": "work",
+      "label": "Arts venue work",
+      "ref": "IV 3,19",
+      "draft": false
+    },
+    {
+      "a": "mirei",
+      "b": "ishida",
+      "type": "work",
+      "label": "Hoshikawa venue and school access",
+      "ref": "IV 19",
+      "draft": false
+    },
+    {
+      "a": "mirei",
+      "b": "endo",
+      "type": "work",
+      "label": "Venue painting",
+      "ref": "IV 3",
+      "draft": false
+    },
+    {
+      "a": "mirei",
+      "b": "chie",
+      "type": "work",
+      "label": "Crew travel work",
+      "ref": "IV 3,18",
+      "draft": false
+    },
+    {
+      "a": "aeri",
+      "b": "chie",
+      "type": "work",
+      "label": "Creative worker advocacy",
+      "ref": "IV 3,18",
+      "draft": false
+    },
+    {
+      "a": "aeri",
+      "b": "ono",
+      "type": "work",
+      "label": "Record correction evidence",
+      "ref": "IV 16,19",
+      "draft": false
+    },
+    {
+      "a": "itsuki",
+      "b": "dongsu",
+      "type": "work",
+      "label": "Delivery / relocation collaboration",
+      "ref": "V 2,9,15",
+      "draft": false
+    },
+    {
+      "a": "itsuki",
+      "b": "seonmi",
+      "type": "work",
+      "label": "Interpreter on relocation work",
+      "ref": "V 7,9,15",
+      "draft": false
+    },
+    {
+      "a": "chae",
+      "b": "hyejin",
+      "type": "work",
+      "label": "Pottery mentor / miniature project",
+      "ref": "V 1,4,6",
+      "draft": false
+    },
+    {
+      "a": "chae",
+      "b": "hara",
+      "type": "work",
+      "label": "Miniature artistry / guidance",
+      "ref": "V 12",
+      "draft": false
+    },
+    {
+      "a": "itsuki",
+      "b": "myeongja",
+      "type": "work",
+      "label": "Haedam Lane relocation",
+      "ref": "V 7,9",
+      "draft": false
+    },
+    {
+      "a": "myeongja",
+      "b": "mrsim",
+      "type": "work",
+      "label": "Haedam Lane shops",
+      "ref": "V 8",
+      "draft": false
+    },
+    {
+      "a": "itsuki",
+      "b": "nakano",
+      "type": "work",
+      "label": "Tokyo neighbours",
+      "ref": "V 12",
+      "draft": false
+    },
+    {
+      "a": "parkdad",
+      "b": "parkmum",
+      "type": "family",
+      "label": "Married; parents",
+      "ref": "I",
+      "draft": false
+    },
+    {
+      "a": "parkdad",
+      "b": "ryu",
+      "type": "family",
+      "label": "Father–son",
+      "ref": "I",
+      "draft": false
+    },
+    {
+      "a": "parkmum",
+      "b": "ryu",
+      "type": "family",
+      "label": "Mother–son",
+      "ref": "I",
+      "draft": false
+    },
+    {
+      "a": "parksis",
+      "b": "ryu",
+      "type": "family",
+      "label": "Siblings",
+      "ref": "I",
+      "draft": false
+    },
+    {
+      "a": "parksis",
+      "b": "parknep",
+      "type": "family",
+      "label": "Mother–son",
+      "ref": "I",
+      "draft": false
+    },
+    {
+      "a": "parkdad",
+      "b": "parksis",
+      "type": "family",
+      "label": "Father–daughter",
+      "ref": "I",
+      "draft": false
+    },
+    {
+      "a": "parkmum",
+      "b": "parksis",
+      "type": "family",
+      "label": "Mother–daughter",
+      "ref": "I",
+      "draft": false
+    },
+    {
+      "a": "yoodad",
+      "b": "yoomum",
+      "type": "family",
+      "label": "Married; parents",
+      "ref": "I",
+      "draft": false
+    },
+    {
+      "a": "yoodad",
+      "b": "jimin",
+      "type": "family",
+      "label": "Father–daughter",
+      "ref": "I",
+      "draft": false
+    },
+    {
+      "a": "yoomum",
+      "b": "jimin",
+      "type": "family",
+      "label": "Mother–daughter",
+      "ref": "I",
+      "draft": false
+    },
+    {
+      "a": "yoosis",
+      "b": "jimin",
+      "type": "family",
+      "label": "Sisters",
+      "ref": "I",
+      "draft": false
+    },
+    {
+      "a": "yoomum",
+      "b": "yoosis",
+      "type": "family",
+      "label": "Mother–daughter",
+      "ref": "I",
+      "draft": false
+    },
+    {
+      "a": "yoodad",
+      "b": "yoosis",
+      "type": "family",
+      "label": "Father–daughter",
+      "ref": "I",
+      "draft": false
+    },
+    {
+      "a": "jimin",
+      "b": "yooaunt",
+      "type": "family",
+      "label": "Aunt–niece",
+      "ref": "I 15",
+      "draft": false
+    },
+    {
+      "a": "choi",
+      "b": "choikid",
+      "type": "family",
+      "label": "Father–daughter",
+      "ref": "I 3",
+      "draft": false
+    },
+    {
+      "a": "seung",
+      "b": "seungbro",
+      "type": "family",
+      "label": "Brothers",
+      "ref": "II 2",
+      "draft": false
+    },
+    {
+      "a": "clerk",
+      "b": "clerkwife",
+      "type": "family",
+      "label": "Married",
+      "ref": "I 13",
+      "draft": false
+    },
+    {
+      "a": "clerk",
+      "b": "clerkgrand",
+      "type": "family",
+      "label": "Grandfather–granddaughter",
+      "ref": "I 15",
+      "draft": false
+    },
+    {
+      "a": "clerkwife",
+      "b": "clerkgrand",
+      "type": "family",
+      "label": "Grandmother–granddaughter",
+      "ref": "I 13,15",
+      "draft": false
+    },
+    {
+      "a": "mrhan",
+      "b": "handaughter",
+      "type": "family",
+      "label": "Mother–daughter",
+      "ref": "I 13",
+      "draft": false
+    },
+    {
+      "a": "badlim",
+      "b": "badlimwife",
+      "type": "family",
+      "label": "Married",
+      "ref": "I 7",
+      "draft": false
+    },
+    {
+      "a": "minfather",
+      "b": "minmother",
+      "type": "family",
+      "label": "Married; parents",
+      "ref": "II 9",
+      "draft": false
+    },
+    {
+      "a": "minfather",
+      "b": "minjae",
+      "type": "family",
+      "label": "Father–son",
+      "ref": "II 9",
+      "draft": false
+    },
+    {
+      "a": "minmother",
+      "b": "minjae",
+      "type": "family",
+      "label": "Mother–son",
+      "ref": "II 9",
+      "draft": false
+    },
+    {
+      "a": "wintermum",
+      "b": "winter",
+      "type": "family",
+      "label": "Mother–daughter",
+      "ref": "II 3",
+      "draft": false
+    },
+    {
+      "a": "limdad",
+      "b": "limmum",
+      "type": "family",
+      "label": "Married; partners on trips",
+      "ref": "III 3",
+      "draft": false
+    },
+    {
+      "a": "limdad",
+      "b": "jun",
+      "type": "family",
+      "label": "Father–son",
+      "ref": "III 3",
+      "draft": false
+    },
+    {
+      "a": "limmum",
+      "b": "jun",
+      "type": "family",
+      "label": "Mother–son",
+      "ref": "III 3",
+      "draft": false
+    },
+    {
+      "a": "jia",
+      "b": "jun",
+      "type": "family",
+      "label": "Siblings",
+      "ref": "III 3",
+      "draft": false
+    },
+    {
+      "a": "limdad",
+      "b": "jia",
+      "type": "family",
+      "label": "Father–daughter",
+      "ref": "III 3,15",
+      "draft": false
+    },
+    {
+      "a": "limmum",
+      "b": "jia",
+      "type": "family",
+      "label": "Mother–daughter",
+      "ref": "III 3,15",
+      "draft": false
+    },
+    {
+      "a": "marcus",
+      "b": "marcusparents",
+      "type": "family",
+      "label": "Child–parents",
+      "ref": "III 3,14",
+      "draft": false
+    },
+    {
+      "a": "jun",
+      "b": "marcus",
+      "type": "family",
+      "label": "Extended family",
+      "ref": "III 3,14",
+      "draft": false
+    },
+    {
+      "a": "jun",
+      "b": "limgrand",
+      "type": "family",
+      "label": "Extended Lim family",
+      "ref": "III 3",
+      "draft": false
+    },
+    {
+      "a": "ningmum",
+      "b": "ning",
+      "type": "family",
+      "label": "Mother–daughter",
+      "ref": "III",
+      "draft": false
+    },
+    {
+      "a": "ningdad",
+      "b": "ning",
+      "type": "family",
+      "label": "Father–daughter",
+      "ref": "III",
+      "draft": false
+    },
+    {
+      "a": "ningmum",
+      "b": "ningdad",
+      "type": "family",
+      "label": "Parents of Yizhuo",
+      "ref": "III",
+      "draft": false
+    },
+    {
+      "a": "mirei",
+      "b": "reiko",
+      "type": "family",
+      "label": "Mother–daughter",
+      "ref": "IV",
+      "draft": false
+    },
+    {
+      "a": "mirei",
+      "b": "masanori",
+      "type": "family",
+      "label": "Father–daughter",
+      "ref": "IV",
+      "draft": false
+    },
+    {
+      "a": "mirei",
+      "b": "ren",
+      "type": "family",
+      "label": "Siblings",
+      "ref": "IV 2",
+      "draft": false
+    },
+    {
+      "a": "reiko",
+      "b": "ren",
+      "type": "family",
+      "label": "Mother–son",
+      "ref": "IV 2",
+      "draft": false
+    },
+    {
+      "a": "masanori",
+      "b": "ren",
+      "type": "family",
+      "label": "Father–son",
+      "ref": "IV 2",
+      "draft": false
+    },
+    {
+      "a": "reiko",
+      "b": "masanori",
+      "type": "family",
+      "label": "Married; parents",
+      "ref": "IV",
+      "draft": false
+    },
+    {
+      "a": "mirei",
+      "b": "akihiko",
+      "type": "family",
+      "label": "Uncle–niece",
+      "ref": "IV 10",
+      "draft": false
+    },
+    {
+      "a": "ren",
+      "b": "akihiko",
+      "type": "family",
+      "label": "Uncle–nephew",
+      "ref": "IV 2",
+      "draft": false
+    },
+    {
+      "a": "itsuki",
+      "b": "sota",
+      "type": "family",
+      "label": "Brothers",
+      "ref": "IV 15; V 12",
+      "draft": false
+    },
+    {
+      "a": "shirdad",
+      "b": "itsuki",
+      "type": "family",
+      "label": "Father–son",
+      "ref": "IV",
+      "draft": false
+    },
+    {
+      "a": "shirdad",
+      "b": "sota",
+      "type": "family",
+      "label": "Father–son",
+      "ref": "IV",
+      "draft": false
+    },
+    {
+      "a": "shirmum",
+      "b": "itsuki",
+      "type": "family",
+      "label": "Mother–son",
+      "ref": "IV 13",
+      "draft": false
+    },
+    {
+      "a": "shirmum",
+      "b": "sota",
+      "type": "family",
+      "label": "Mother–son",
+      "ref": "IV 13",
+      "draft": false
+    },
+    {
+      "a": "shirdad",
+      "b": "shirmum",
+      "type": "family",
+      "label": "Parents",
+      "ref": "IV",
+      "draft": false
+    },
+    {
+      "a": "ishida",
+      "b": "ishidakid",
+      "type": "family",
+      "label": "Grandmother–grandson",
+      "ref": "IV 19",
+      "draft": false
+    },
+    {
+      "a": "chie",
+      "b": "chieson",
+      "type": "family",
+      "label": "Mother–son",
+      "ref": "IV 3",
+      "draft": false
+    },
+    {
+      "a": "nao",
+      "b": "naomum",
+      "type": "family",
+      "label": "Mother–daughter",
+      "ref": "IV 17",
+      "draft": false
+    },
+    {
+      "a": "nao",
+      "b": "naodad",
+      "type": "family",
+      "label": "Father–daughter",
+      "ref": "IV 14",
+      "draft": false
+    },
+    {
+      "a": "aeri",
+      "b": "aerimom",
+      "type": "family",
+      "label": "Mother–daughter",
+      "ref": "IV 3",
+      "draft": false
+    },
+    {
+      "a": "itsuki",
+      "b": "fumi",
+      "type": "family",
+      "label": "Former pet",
+      "ref": "IV 9,13",
+      "draft": false
+    },
+    {
+      "a": "chae",
+      "b": "chaegma",
+      "type": "family",
+      "label": "Granddaughter–grandmother",
+      "ref": "I 8; V 1",
+      "draft": false
+    },
+    {
+      "a": "myeongja",
+      "b": "junseok",
+      "type": "family",
+      "label": "Mother–son (context)",
+      "ref": "V 8",
+      "draft": false
+    },
+    {
+      "a": "junseok",
+      "b": "junskids",
+      "type": "family",
+      "label": "Father–daughters",
+      "ref": "V 8,16",
+      "draft": false
+    },
+    {
+      "a": "itsuki",
+      "b": "mugi",
+      "type": "family",
+      "label": "Rescued dog",
+      "ref": "V 2",
+      "draft": false
+    },
+    {
+      "a": "sota",
+      "b": "mugi",
+      "type": "family",
+      "label": "Helps care for Mugi",
+      "ref": "V 2,12",
+      "draft": false
+    },
+    {
+      "a": "kana",
+      "b": "mugi",
+      "type": "family",
+      "label": "Helps care for Mugi",
+      "ref": "V 2",
+      "draft": false
+    },
+    {
+      "a": "chae",
+      "b": "mugi",
+      "type": "family",
+      "label": "Shared household dog",
+      "ref": "V ep.",
+      "draft": false
+    },
+    {
+      "a": "ijun",
+      "b": "ijunfather",
+      "type": "family",
+      "label": "Father–son",
+      "ref": "VI",
+      "draft": false
+    },
+    {
+      "a": "ijun",
+      "b": "ijunmother",
+      "type": "family",
+      "label": "Mother–son",
+      "ref": "VI",
+      "draft": false
+    },
+    {
+      "a": "yuna",
+      "b": "somin",
+      "type": "family",
+      "label": "Mother–daughter",
+      "ref": "II ep.; III 15",
+      "draft": false
+    },
+    {
+      "a": "jun",
+      "b": "ryu",
+      "type": "crossover",
+      "label": "Took engagement photograph",
+      "ref": "I ep.; III",
+      "draft": false
+    },
+    {
+      "a": "jun",
+      "b": "jimin",
+      "type": "crossover",
+      "label": "Took engagement photograph",
+      "ref": "I ep.; III",
+      "draft": false
+    },
+    {
+      "a": "ryu",
+      "b": "itsuki",
+      "type": "crossover",
+      "label": "Shared dinner and later friends",
+      "ref": "IV 20; V",
+      "draft": false
+    },
+    {
+      "a": "jimin",
+      "b": "chae",
+      "type": "crossover",
+      "label": "Friend circle / later family connections",
+      "ref": "V ep.",
+      "draft": false
+    },
+    {
+      "a": "mirei",
+      "b": "ning",
+      "type": "crossover",
+      "label": "Shared dinner of eight",
+      "ref": "IV 20",
+      "draft": false
+    },
+    {
+      "a": "mirei",
+      "b": "jun",
+      "type": "crossover",
+      "label": "Shared dinner of eight",
+      "ref": "IV 20",
+      "draft": false
+    },
+    {
+      "a": "mirei",
+      "b": "winter",
+      "type": "crossover",
+      "label": "Shared dinner of eight",
+      "ref": "IV 20",
+      "draft": false
+    },
+    {
+      "a": "mirei",
+      "b": "minjae",
+      "type": "crossover",
+      "label": "Shared dinner of eight",
+      "ref": "IV 20",
+      "draft": false
+    },
+    {
+      "a": "mina",
+      "b": "mirei",
+      "type": "crossover",
+      "label": "Meet in Tokyo through Aeri",
+      "ref": "VI 10",
+      "draft": false
+    },
+    {
+      "a": "ijun",
+      "b": "mirei",
+      "type": "crossover",
+      "label": "Meet in Tokyo through Aeri",
+      "ref": "VI 10",
+      "draft": false
+    },
+    {
+      "a": "mina",
+      "b": "ning",
+      "type": "work",
+      "label": "Shared sessions for Aeri's collection",
+      "ref": "VI 7",
+      "draft": false
+    },
+    {
+      "a": "jun",
+      "b": "mina",
+      "type": "crossover",
+      "label": "Takes private release group photograph",
+      "ref": "VI 17",
+      "draft": false
+    },
+    {
+      "a": "ryu",
+      "b": "ijun",
+      "type": "crossover",
+      "label": "Private release celebration",
+      "ref": "VI 17",
+      "draft": false
+    },
+    {
+      "a": "jimin",
+      "b": "ijun",
+      "type": "crossover",
+      "label": "Private release celebration",
+      "ref": "VI 17",
+      "draft": false
+    },
+    {
+      "a": "hyun",
+      "b": "somin",
+      "type": "family",
+      "label": "Father–daughter",
+      "ref": "VII 4–6,25 & ep.",
+      "draft": false
+    },
+    {
+      "a": "yuna",
+      "b": "misook",
+      "type": "family",
+      "label": "Mother–daughter",
+      "ref": "VII 4–6,25 & ep.",
+      "draft": false
+    },
+    {
+      "a": "hyun",
+      "b": "gyeong",
+      "type": "family",
+      "label": "Mother–son",
+      "ref": "VII 4–6,25 & ep.",
+      "draft": false
+    },
+    {
+      "a": "yuna",
+      "b": "ohhye",
+      "type": "work",
+      "label": "Technician / mentor",
+      "ref": "VII 1–21",
+      "draft": false
+    },
+    {
+      "a": "hyun",
+      "b": "sungho",
+      "type": "work",
+      "label": "Former quality manager / mentor",
+      "ref": "VII 1–21",
+      "draft": false
+    },
+    {
+      "a": "hyun",
+      "b": "jaeuk",
+      "type": "work",
+      "label": "Engineering colleagues; later review",
+      "ref": "VII 1–21",
+      "draft": false
+    },
+    {
+      "a": "hyun",
+      "b": "muyeol",
+      "type": "work",
+      "label": "Seryun qualification controversy",
+      "ref": "VII 1–21",
+      "draft": false
+    },
+    {
+      "a": "yuna",
+      "b": "dongpil",
+      "type": "work",
+      "label": "Witness-summary conflict",
+      "ref": "VII 1–21",
+      "draft": false
+    },
+    {
+      "a": "muyeol",
+      "b": "dongpil",
+      "type": "work",
+      "label": "Seryun executives in investigated record",
+      "ref": "VII 1–21",
+      "draft": false
+    },
+    {
+      "a": "hyun",
+      "b": "areum",
+      "type": "work",
+      "label": "Investigator / engagement lead",
+      "ref": "VII 1–21",
+      "draft": false
+    },
+    {
+      "a": "hyun",
+      "b": "sora",
+      "type": "work",
+      "label": "Independent review",
+      "ref": "VII 1–21",
+      "draft": false
+    },
+    {
+      "a": "hyun",
+      "b": "dabin",
+      "type": "work",
+      "label": "Independent review and assessment",
+      "ref": "VII 1–21",
+      "draft": false
+    },
+    {
+      "a": "areum",
+      "b": "sora",
+      "type": "work",
+      "label": "Independent investigation",
+      "ref": "VII 1–21",
+      "draft": false
+    },
+    {
+      "a": "areum",
+      "b": "dabin",
+      "type": "work",
+      "label": "Independent investigation",
+      "ref": "VII 1–21",
+      "draft": false
+    },
+    {
+      "a": "yuna",
+      "b": "hyun",
+      "type": "work",
+      "label": "Worked together to correct records",
+      "ref": "VII 1–21",
+      "draft": false
+    },
+    {
+      "a": "yuna",
+      "b": "ryu",
+      "type": "crossover",
+      "label": "Prequel story told during Book I Ch.8 overtime",
+      "ref": "VII 0 & ep.",
+      "draft": false
+    },
+    {
+      "a": "ohhye",
+      "b": "areum",
+      "type": "work",
+      "label": "Independent evidence to review",
+      "ref": "VII 1–21",
+      "draft": false
+    },
+    {
+      "a": "sungho",
+      "b": "areum",
+      "type": "work",
+      "label": "Review testimony and accountability",
+      "ref": "VII 1–21",
+      "draft": false
+    },
+    {
+      "a": "jaeuk",
+      "b": "areum",
+      "type": "work",
+      "label": "Review testimony and accountability",
+      "ref": "VII 1–21",
+      "draft": false
+    }
+  ],
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-28",
+  "sourceCommit": "a9d0793f39aec42d46ba71a8eb37d57f64f089f2"
+}

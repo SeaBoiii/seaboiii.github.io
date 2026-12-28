@@ -56,6 +56,19 @@ export default function NovelLandingPage() {
 
         {series.length > 0 && <SeriesShowcase series={series} buildDay={buildDay} />}
 
+        {series.some((item) => item.id === "three-steps-away") && (
+          <section className="library-section" aria-labelledby="tsa-atlas-heading">
+            <div className="section-head">
+              <div>
+                <p className="eyebrow">Three Steps Away</p>
+                <h2 id="tsa-atlas-heading" className="section-title">Character relationship atlas</h2>
+                <p>Explore the intertwined cast and crossovers across the series. Contains story spoilers.</p>
+              </div>
+              <a href="/novel/three-steps-away/relationships/" className="btn btn-secondary">Explore the atlas <span aria-hidden="true">↗</span></a>
+            </div>
+          </section>
+        )}
+
         <section id="collection" className="library-section library-catalogue" aria-labelledby="collection-heading">
           <div className="section-head">
             <div><p className="eyebrow">The complete collection</p><h2 id="collection-heading" className="section-title">All novels</h2></div>
