@@ -94,6 +94,13 @@
     "series_id": "three-steps-away",
     "series_label": "Three Steps Away"
   },
+  "the-names-they-erased": {
+    "reading_order": 7,
+    "related_to": "my-childhood-friend-became-the-nations-idol",
+    "relation_type": "prequel",
+    "series_id": "three-steps-away",
+    "series_label": "Three Steps Away"
+  },
   "the-silk-of-fate": {
     "reading_order": 2,
     "related_to": "crossroads-of-the-heart",
