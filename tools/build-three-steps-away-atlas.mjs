@@ -8,6 +8,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
+import { renderAtlas } from "./render-three-steps-away-atlas.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "..");
@@ -152,10 +153,10 @@ const chapters=data.books.reduce((sum,b)=>sum+Object.keys(b.chapterSources).leng
 console.log("Three Steps Away atlas validated: " + data.books.length + " books; " + data.nodes.length + " cast entries; " + data.links.length + " connections; " + chapters + " chapter sources.");
 if (!checkOnly && !refreshing) {
   const template=fs.readFileSync(templatePath,"utf8");
-  if (template.split("__ATLAS_DATA__").length!==2) throw new Error("Expected exactly one atlas data slot");
-  // Escape script terminators and HTML entities before embedding JSON.
-  const json=JSON.stringify(data).replace(/</g,"\\u003c").replace(/>/g,"\\u003e").replace(/&/g,"\\u0026");
+  const script=fs.readFileSync(path.join(here,"three_steps_away_atlas.js"),"utf8");
+  const html=renderAtlas(template,data,script);
   fs.mkdirSync(path.dirname(output),{recursive:true});
-  fs.writeFileSync(output,template.replace("__ATLAS_DATA__",()=>json));
+  fs.writeFileSync(path.join(path.dirname(output),"atlas.js"),script);
+  fs.writeFileSync(output,html);
   console.log("Generated atlas: " + path.relative(root,output));
 }
