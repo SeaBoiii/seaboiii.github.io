@@ -29,3 +29,4 @@ __pycache__/
 
 # Generated Three Steps Away atlas (recreated by the Next prebuild)
 /web/public/novel/three-steps-away/relationships/index.html
+/web/public/novel/three-steps-away/relationships/atlas.js
