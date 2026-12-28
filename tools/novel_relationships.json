@@ -101,6 +101,12 @@
     "series_id": "three-steps-away",
     "series_label": "Three Steps Away"
   },
+  "the-seats-we-left-empty": {
+    "reading_order": 1,
+    "relation_type": "original",
+    "series_id": "seats-we-left-empty",
+    "series_label": "The Seats We Left Empty"
+  },
   "the-silk-of-fate": {
     "reading_order": 2,
     "related_to": "crossroads-of-the-heart",
@@ -135,7 +141,10 @@
     "series_label": "Two Seats"
   },
   "where-we-learned-to-stay": {
+    "reading_order": 2,
     "related_to": "the-seats-we-left-empty",
-    "relation_type": "sequel"
+    "relation_type": "sequel",
+    "series_id": "seats-we-left-empty",
+    "series_label": "The Seats We Left Empty"
   }
 }
