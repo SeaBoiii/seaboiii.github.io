@@ -153,5 +153,12 @@
     "relation_type": "companion",
     "series_id": "three-steps-away",
     "series_label": "Three Steps Away"
+  },
+  "the-name-i-chose": {
+    "reading_order": 9,
+    "related_to": "the-girl-who-made-everyone-smile",
+    "relation_type": "companion",
+    "series_id": "three-steps-away",
+    "series_label": "Three Steps Away"
   }
 }
