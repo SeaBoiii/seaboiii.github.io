@@ -62,12 +62,24 @@
     return [e, Math.min(...orders)];
   }));
 
-  // Precompute all books each character appears in
+  // Precompute all books each character appears in + their lead volume & earliest appearance
   const CHAR_BOOKS = new Map(N.map(n => [n.id, new Set([n.book])]));
+  const LEAD_BOOK_OF = {};
   for (const b of B) {
+    for (const id of b.leads || []) LEAD_BOOK_OF[id] = b.id;
     for (const id of b.cast || []) {
       if (CHAR_BOOKS.has(id)) CHAR_BOOKS.get(id).add(b.id);
     }
+  }
+  const FIRST_BOOK_ORDER = new Map(N.map(n => {
+    const orders = [...(CHAR_BOOKS.get(n.id) || [n.book])].map(bid => BOOK_ORDER[bid] || 99);
+    return [n.id, Math.min(...orders)];
+  }));
+  function homeBookId(n) {
+    const target = LEAD_BOOK_OF[n.id] || n.book;
+    if ((BOOK_ORDER[target] || 1) <= state.spoilerCap) return target;
+    const unlocked = [...(CHAR_BOOKS.get(n.id) || [n.book])].filter(bid => (BOOK_ORDER[bid] || 99) <= state.spoilerCap).sort((a, c) => BOOK_ORDER[a] - BOOK_ORDER[c]);
+    return unlocked[0] || target;
   }
 
   const state = {
@@ -123,7 +135,7 @@
 
   // ---- GRAPH DATA QUERIES (respecting spoilerCap) ----
   function allowedNode(n) {
-    return Boolean(n) && (BOOK_ORDER[n.book] || 1) <= state.spoilerCap;
+    return Boolean(n) && (FIRST_BOOK_ORDER.get(n.id) || 1) <= state.spoilerCap;
   }
   function getAllowedNodes() {
     return N.filter(allowedNode);
@@ -256,36 +268,54 @@
 
   // ==================== VIEW 1: ENCYCLOPEDIA HOME ====================
   function renderBrowse() {
-    const deg = getDegreeMap();
-    // 1. Featured Main Leads
-    const leads = getAllowedNodes().filter(n => CORE_IDS.has(n.id));
-    $('leadsRail').innerHTML = leads.map(n => {
-      const b = BM[n.book];
-      return '<button type="button" class="lead-card" data-open-person="' + n.id + '" style="--book:' + b.color + '">' +
-        '<div class="lead-photo-wrap">' +
-        '<img src="' + esc(n.portrait) + '" alt="' + esc(n.name) + '" width="220" height="220" loading="lazy">' +
-        '<span class="lead-book-tag">Book ' + n.book + '</span>' +
+    // 1. The Nine Main Couples — each novel's protagonists highlighted together in their own volume
+    const unlockedBooks = B.filter(b => b.order <= state.spoilerCap);
+    $('leadsRail').innerHTML = unlockedBooks.map(b => {
+      const couple = (b.leads || []).map(id => M[id]).filter(allowedNode);
+      const extraMains = N.filter(n => n.book === b.id && n.main && !(b.leads || []).includes(n.id) && allowedNode(n));
+      return '<article class="couple-card" style="--book:' + b.color + '">' +
+        '<div class="couple-head"><span class="couple-vol">Volume ' + b.id + '</span>' +
+        '<button type="button" class="couple-vol-btn" data-open-book="' + b.id + '">Open volume →</button></div>' +
+        '<div class="couple-pair">' +
+        couple.map(n =>
+          '<button type="button" class="couple-person" data-open-person="' + n.id + '">' +
+          '<img src="' + esc(n.portrait) + '" alt="' + esc(n.name) + '" width="92" height="92" loading="lazy">' +
+          '<strong>' + esc(n.name) + '</strong>' +
+          '<span>' + esc(clip(n.role, 26)) + '</span>' +
+          '</button>'
+        ).join('') +
         '</div>' +
-        '<div class="lead-card-body">' +
-        '<strong>' + esc(n.name) + '</strong>' +
-        '<span>' + esc(n.role) + '</span>' +
-        '<div class="lead-card-meta">' + (deg[n.id] || 0) + ' direct connections →</div>' +
-        '</div></button>';
+        '<div class="couple-foot">' +
+        '<span class="couple-foot-title">' + esc(b.title) + '</span>' +
+        extraMains.map(x =>
+          '<button type="button" class="couple-also-chip" data-open-person="' + x.id + '" title="Open ' + esc(x.name) + '"><img src="' + esc(x.portrait) + '" alt="">' + esc(x.name) + '</button>'
+        ).join('') +
+        '</div></article>';
     }).join('');
 
-    // 2. Nine Archival Volume Cards
+    // 2. Nine Archival Volume Cards (with Lead Couple + Crossover Cameo preview!)
     $('volumesGrid').innerHTML = B.map(b => {
       const locked = b.order > state.spoilerCap;
       const leadThumbs = (b.leads || []).map(id => M[id]).filter(Boolean).map(l =>
         '<img src="' + esc(l.portrait) + '" alt="' + esc(l.name) + '" width="28" height="28" loading="lazy">'
       ).join('');
+      const cameos = (b.cast || [])
+        .map(id => M[id])
+        .filter(n => n && allowedNode(n) && homeBookId(n) !== b.id)
+        .sort((a, c) => (!!LEAD_BOOK_OF[c.id] - !!LEAD_BOOK_OF[a.id]) || (BOOK_ORDER[homeBookId(a)] - BOOK_ORDER[homeBookId(c)]));
+      const cameoRow = (!locked && cameos.length)
+        ? '<div class="volume-cameos"><span class="cameo-mini-stack">' +
+          cameos.slice(0, 6).map(c => '<img src="' + esc(c.portrait) + '" alt="' + esc(c.name) + '" style="--book:' + BM[homeBookId(c)].color + '" width="22" height="22" loading="lazy">').join('') +
+          '</span><span>+ ' + cameos.length + ' from other volumes</span></div>'
+        : '';
       return '<button type="button" class="volume-card' + (locked ? ' locked' : '') + '" data-open-book="' + b.id + '" style="--book:' + b.color + '">' +
         '<img class="volume-cover" src="/images/' + esc(b.slug) + '-cover-320.webp" alt="" width="72" height="108" loading="lazy">' +
         '<div>' +
-        '<div class="volume-meta"><span class="volume-num">Volume ' + b.id + '</span><span class="volume-count">' + (locked ? 'Spoiler-hidden' : b.cast.length + ' characters') + '</span></div>' +
+        '<div class="volume-meta"><span class="volume-num">Volume ' + b.id + '</span><span class="volume-count">' + (locked ? 'Spoiler-hidden' : b.cast.length + ' cast') + '</span></div>' +
         '<strong class="volume-title">' + esc(b.title) + '</strong>' +
         '<span class="volume-summary">' + esc(b.summary) + '</span>' +
         '<div class="volume-foot"><div class="avatar-stack">' + leadThumbs + '</div><span class="volume-open-label">Open volume →</span></div>' +
+        cameoRow +
         '</div></button>';
     }).join('');
 
@@ -293,6 +323,9 @@
 
     $('leadsRail').querySelectorAll('[data-open-person]').forEach(el => {
       el.onclick = () => openDossier(el.dataset.openPerson);
+    });
+    $('leadsRail').querySelectorAll('[data-open-book]').forEach(el => {
+      el.onclick = () => openVolume(el.dataset.openBook);
     });
     $('volumesGrid').querySelectorAll('[data-open-book]').forEach(el => {
       el.onclick = () => openVolume(el.dataset.openBook);
@@ -457,6 +490,21 @@
       ).join('') + '</div>';
     }
 
+    const appearsBooks = [...(CHAR_BOOKS.get(id) || [n.book])]
+      .map(bid => BM[bid])
+      .filter(bk => bk && bk.order <= state.spoilerCap)
+      .sort((a, c) => a.order - c.order);
+    const journeyHtml = appearsBooks.length > 1
+      ? '<div class="journey-strip"><span class="journey-label">Across the series</span>' +
+        appearsBooks.map((bk, idx) => {
+          const isLead = (bk.leads || []).includes(id);
+          const roleTag = isLead ? 'Leads' : idx === 0 ? 'First appears' : 'Also appears';
+          return (idx > 0 ? '<span class="journey-arrow" aria-hidden="true">→</span>' : '') +
+            '<button type="button" class="journey-pill' + (isLead ? ' is-lead' : '') + '" data-open-book="' + bk.id + '" style="--book:' + bk.color + '">' +
+            'Vol. ' + bk.id + ' <small>' + roleTag + '</small></button>';
+        }).join('') + '</div>'
+      : '';
+
     const view = $('viewDossier');
     view.innerHTML =
       '<div class="breadcrumb-bar">' +
@@ -468,13 +516,14 @@
       '<img class="dossier-portrait' + (n.portraitType === 'placeholder' ? ' is-placeholder' : '') + '" src="' + esc(n.portrait) + '" alt="' + esc(n.name) + '">' +
       '<div>' +
       '<div class="dossier-badges">' +
-      '<span class="badge badge-book" style="--book:' + b.color + '">Volume ' + n.book + '</span>' +
-      (n.main ? '<span class="badge">✦ Main Cast</span>' : '') +
+      '<span class="badge badge-book" style="--book:' + b.color + '">Volume ' + n.book + (LEAD_BOOK_OF[id] === n.book ? ' · Protagonist' : '') + '</span>' +
+      (n.main && LEAD_BOOK_OF[id] !== n.book ? '<span class="badge">✦ Main Cast</span>' : '') +
       '<span class="badge">' + (n.portraitType === 'portrait' ? 'Illustrated portrait' : '? Unpictured canon entry') + '</span>' +
       '</div>' +
       '<h1>' + esc(n.name) + '</h1>' +
       '<div class="dossier-role">' + esc(n.role) + '</div>' +
       '<p class="dossier-bio">' + esc(n.desc) + '</p>' +
+      journeyHtml +
       '<div class="dossier-refs"><strong>Canon citations:</strong> ' + esc(n.refs) + '</div>' +
       (n.idea ? '<div class="idea-callout"><strong>Provisional spin-off thread · not canon</strong>' + esc(n.idea) + '</div>' : '') +
       '<div class="dossier-actions">' +
@@ -720,7 +769,8 @@
       };
     }
 
-    // 3x3 Full Universe Book Archipelago
+    // 3x3 Full Universe Book Archipelago — Main Couple highlighted on top, supporting cast middle,
+    // and clickable "Also in this Volume" crossover cameo medallions along the bottom of every island!
     let list = getAllowedNodes();
     if (state.mapCrossOnly) {
       const crossSet = new Set();
@@ -733,45 +783,72 @@
     const extraBooks = B.map(b => b.id).filter(id => !placed.has(id));
     if (extraBooks.length) rows.push(extraBooks);
 
-    const islandW = 460, gapX = 34, gapY = 42, pos = {}, radii = {}, panels = [];
-    let curY = 28, maxW = 1520;
+    const islandW = 476, gapX = 34, gapY = 44, pos = {}, radii = {}, panels = [], cameosList = [];
+    let curY = 28, maxW = 1560;
     for (const rIds of rows) {
       const rBooks = rIds.map(id => BM[id]).filter(b => b && b.order <= state.spoilerCap).map(b => {
-        const ns = list.filter(n => n.book === b.id).sort((a, c) =>
+        const leadSet = new Set(b.leads || []);
+        const ns = list.filter(n => homeBookId(n) === b.id);
+        const leads = (b.leads || []).map(id => ns.find(n => n.id === id)).filter(Boolean);
+        const rest = ns.filter(n => !leadSet.has(n.id)).sort((a, c) =>
           (!!c.main - !!a.main) || ((c.portraitType === 'portrait') - (a.portraitType === 'portrait')) || ((deg[c.id] || 0) - (deg[a.id] || 0))
         );
-        return { b, ns };
-      }).filter(g => g.ns.length);
+        // Crossover cameos: characters who appear in b.cast (or are linked in this book) whose own home volume is another book!
+        const cameoIds = new Set((b.cast || []).filter(id => M[id] && allowedNode(M[id]) && homeBookId(M[id]) !== b.id));
+        const cameos = [...cameoIds].map(id => M[id]).sort((a, c) =>
+          (!!LEAD_BOOK_OF[c.id] - !!LEAD_BOOK_OF[a.id]) || (BOOK_ORDER[homeBookId(a)] - BOOK_ORDER[homeBookId(c)]) || ((deg[c.id] || 0) - (deg[a.id] || 0))
+        );
+        return { b, leads, rest, cameos, total: leads.length + rest.length };
+      }).filter(g => g.total > 0);
       if (!rBooks.length) continue;
 
       const heights = rBooks.map(g => {
-        const mains = g.ns.filter(n => n.main), rest = g.ns.filter(n => !n.main);
-        return 58 + (mains.length ? 98 : 0) + Math.ceil(rest.length / 4) * 84 + 18;
+        const coupleH = g.leads.length ? 128 : 0;
+        const restRows = Math.ceil(g.rest.length / 4);
+        const cameoRows = g.cameos.length ? Math.ceil(g.cameos.length / 7) : 0;
+        const cameoH = cameoRows ? 34 + cameoRows * 48 : 0;
+        return 52 + coupleH + restRows * 84 + cameoH + 16;
       });
-      const rowH = Math.max(...heights, 170);
+      const rowH = Math.max(...heights, 220);
       maxW = Math.max(maxW, rBooks.length * islandW + (rBooks.length - 1) * gapX + 64);
 
       rBooks.forEach((g, idx) => {
         const px = 32 + idx * (islandW + gapX), py = curY;
-        const mains = g.ns.filter(n => n.main), rest = g.ns.filter(n => !n.main);
-        panels.push({ x: px, y: py, w: islandW, h: rowH, b: g.b, count: g.ns.length });
-        let yc = py + 84;
-        if (mains.length) {
-          const sp = Math.min(134, (islandW - 70) / Math.max(1, mains.length));
-          const sx = px + islandW / 2 - ((mains.length - 1) * sp) / 2;
-          mains.forEach((n, i) => { pos[n.id] = [sx + i * sp, yc]; radii[n.id] = 27; });
-          yc += 94;
+        const coupleBox = g.leads.length ? { x: px + 18, y: py + 48, w: islandW - 36, h: 112 } : null;
+        let yc = py + 52;
+        if (g.leads.length) {
+          const sp = g.leads.length === 2 ? 174 : Math.min(144, (islandW - 90) / Math.max(1, g.leads.length));
+          const sx = px + islandW / 2 - ((g.leads.length - 1) * sp) / 2;
+          g.leads.forEach((n, i) => { pos[n.id] = [sx + i * sp, py + 102]; radii[n.id] = 30; });
+          yc = py + 196;
+        } else {
+          yc = py + 84;
         }
-        rest.forEach((n, i) => {
-          const c = i % 4, r = Math.floor(i / 4), inRow = Math.min(4, rest.length - r * 4);
-          const sx = px + islandW / 2 - ((inRow - 1) * 104) / 2;
-          pos[n.id] = [sx + c * 104, yc + r * 84];
-          radii[n.id] = n.portraitType === 'portrait' ? 21 : 17;
+        g.rest.forEach((n, i) => {
+          const c = i % 4, r = Math.floor(i / 4), inRow = Math.min(4, g.rest.length - r * 4);
+          const sx = px + islandW / 2 - ((inRow - 1) * 106) / 2;
+          pos[n.id] = [sx + c * 106, yc + r * 84];
+          radii[n.id] = n.main ? 22 : n.portraitType === 'portrait' ? 20 : 17;
         });
+
+        let cameoStrip = null;
+        if (g.cameos.length) {
+          const cameoRows = Math.ceil(g.cameos.length / 7);
+          const stripH = 26 + cameoRows * 46;
+          const stripY = py + rowH - stripH - 10;
+          cameoStrip = { x: px + 16, y: stripY, w: islandW - 32, count: g.cameos.length, bookId: g.b.id };
+          g.cameos.forEach((n, i) => {
+            const c = i % 7, r = Math.floor(i / 7), inRow = Math.min(7, g.cameos.length - r * 7);
+            const sx = px + islandW / 2 - ((inRow - 1) * 62) / 2;
+            cameosList.push({ node: n, home: homeBookId(n), inBook: g.b.id, x: sx + c * 62, y: stripY + 34 + r * 46 });
+          });
+        }
+
+        panels.push({ x: px, y: py, w: islandW, h: rowH, b: g.b, count: g.total, cameoCount: g.cameos.length, coupleBox, cameoStrip });
       });
       curY += rowH + gapY;
     }
-    return { list, pos, radii, panels, style: 'medallion', w: maxW, h: Math.max(520, curY + 12) };
+    return { list, pos, radii, panels, cameosList, style: 'medallion', w: maxW, h: Math.max(540, curY + 12) };
   }
 
   function renderMapPreview() {
@@ -812,7 +889,7 @@
     if (L.style === 'card') {
       const cp = S('clipPath', { id: 'm-card-clip' }); cp.append(S('circle', { cx: -72, cy: 0, r: 23 })); defs.append(cp);
     } else {
-      for (const r of [17, 21, 27]) {
+      for (const r of [13, 17, 20, 22, 30]) {
         const cp = S('clipPath', { id: 'm-med-' + r }); cp.append(S('circle', { cx: 0, cy: 0, r: r - 2 })); defs.append(cp);
       }
     }
@@ -832,12 +909,37 @@
     }
     if (L.panels) {
       for (const p of L.panels) {
-        scene.append(S('rect', { x: p.x, y: p.y, width: p.w, height: p.h, rx: 20, fill: p.b.color + '10', stroke: p.b.color + '58', 'stroke-width': 1.4 }));
+        scene.append(S('rect', { x: p.x, y: p.y, width: p.w, height: p.h, rx: 20, fill: p.b.color + '0e', stroke: p.b.color + '58', 'stroke-width': 1.4 }));
         scene.append(S('rect', { x: p.x, y: p.y, width: p.w, height: 36, rx: 20, fill: p.b.color + '20' }));
-        const t = S('text', { x: p.x + 16, y: p.y + 23, fill: 'var(--ink)', 'font-size': 12.5, 'font-weight': 700, style: 'cursor:pointer' }, 'VOLUME ' + p.b.id + ' · ' + clip(p.b.title, 34));
+        const t = S('text', { x: p.x + 16, y: p.y + 23, fill: 'var(--ink)', 'font-size': 12.5, 'font-weight': 700, style: 'cursor:pointer' }, 'VOLUME ' + p.b.id + ' · ' + clip(p.b.title, 33));
         t.onclick = () => openVolume(p.b.id);
         scene.append(t);
-        scene.append(S('text', { x: p.x + p.w - 16, y: p.y + 23, fill: p.b.color, 'font-size': 11, 'font-weight': 700, 'text-anchor': 'end' }, p.count + ' cast'));
+        scene.append(S('text', { x: p.x + p.w - 16, y: p.y + 23, fill: p.b.color, 'font-size': 10.8, 'font-weight': 700, 'text-anchor': 'end' }, p.count + ' own' + (p.cameoCount ? ' · +' + p.cameoCount + ' crossovers' : '')));
+
+        // Dedicated Main Couple Spotlight frame!
+        if (p.coupleBox) {
+          const cb = p.coupleBox;
+          scene.append(S('rect', {
+            x: cb.x, y: cb.y, width: cb.w, height: cb.h, rx: 16,
+            fill: p.b.color + '16', stroke: p.b.color + '68', 'stroke-width': 1.3
+          }));
+          scene.append(S('text', {
+            x: cb.x + cb.w / 2, y: cb.y + 15, fill: p.b.color,
+            'font-size': 9.4, 'font-weight': 750, 'letter-spacing': 1.2, 'text-anchor': 'middle'
+          }, '★ MAIN COUPLE'));
+        }
+        // Dedicated "Also Appears / Mentioned From Other Volumes" strip!
+        if (p.cameoStrip) {
+          const cs = p.cameoStrip;
+          scene.append(S('line', {
+            x1: cs.x, y1: cs.y, x2: cs.x + cs.w, y2: cs.y,
+            stroke: p.b.color + '48', 'stroke-dasharray': '4 4'
+          }));
+          scene.append(S('text', {
+            x: cs.x + 2, y: cs.y + 14, fill: 'var(--muted)',
+            'font-size': 9.4, 'font-weight': 700, 'letter-spacing': 1
+          }, 'ALSO IN VOL. ' + cs.bookId + ' · FROM OTHER VOLUMES (' + cs.count + ')'));
+        }
       }
     }
 
@@ -915,6 +1017,57 @@
       };
       g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); g.click(); } };
       scene.append(g);
+    }
+
+    // Render Crossover Cameo Chips in the bottom strip of each Volume Island!
+    if (L.cameosList) {
+      for (const cm of L.cameosList) {
+        const n = cm.node, hb = BM[cm.home];
+        const isSel = focus === n.id;
+        const isDim = Boolean(focus && !h1.has(n.id) && !h2.has(n.id));
+        const g = S('g', {
+          class: 'node' + (isDim ? ' dim' : ''),
+          transform: 'translate(' + cm.x + ' ' + cm.y + ')',
+          tabindex: '0', role: 'button',
+          'aria-label': n.name + ' (from Volume ' + cm.home + ', appears in Volume ' + cm.inBook + ')'
+        });
+        g.append(S('circle', {
+          cx: 0, cy: 0, r: 14.5, fill: 'var(--node-ring)',
+          stroke: isSel ? 'var(--emerald)' : hb.color,
+          'stroke-width': isSel ? 2.6 : 2,
+          'stroke-dasharray': LEAD_BOOK_OF[n.id] ? 'none' : '2.5 2'
+        }));
+        g.append(S('image', {
+          href: n.portrait, x: -11, y: -11, width: 22, height: 22,
+          preserveAspectRatio: 'xMidYMid slice', 'clip-path': 'url(#m-med-13)'
+        }));
+        // Recognizable short given/stage name + home volume numeral
+        function cameoLabel(node) {
+          if (node.id === 'ren') return 'K. Ren';
+          if (node.id === 'tachibanaren') return 'T. Ren';
+          if (node.id === 'ryu') return 'Ryuseong';
+          if (node.id === 'jun') return 'Jun Wei';
+          if (node.name.includes('·')) return clip(node.name.split('·')[1].trim(), 8);
+          const parts = node.name.split(/\s+/);
+          if (parts.length === 2 && !/^(Mr|Mrs|Ms|Director|Manager|Uncle|Retired)$/i.test(parts[0]) && !parts[0].includes('’')) {
+            return clip(parts[1], 8);
+          }
+          return clip(parts[0], 8);
+        }
+        const short = cameoLabel(n);
+        g.append(S('text', {
+          x: 0, y: 23.5, fill: isSel ? 'var(--emerald)' : 'var(--muted)',
+          'font-size': 8.3, 'font-weight': 650, 'text-anchor': 'middle'
+        }, short + ' · ' + cm.home));
+        g.append(S('title', {}, n.name + ' — home Volume ' + cm.home + ' (appears/referenced in Volume ' + cm.inBook + '). Click to trace connections!'));
+        g.onclick = () => {
+          state.mapSelected = state.mapSelected === n.id ? '' : n.id;
+          renderMapPreview();
+          drawMap(false);
+        };
+        g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); g.click(); } };
+        scene.append(g);
+      }
     }
 
     if (fitAfter) fitMap();

@@ -260,33 +260,102 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[t
 .fact-tile strong{display:block;font:600 30px/1.05 var(--serif);color:var(--ink);font-variant-numeric:tabular-nums}
 .fact-tile span{display:block;margin-top:4px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
 
-/* Featured Main Leads Strip (Horizontal swipe on mobile, crisp gallery on desktop) */
+/* Nine Main Couples Showcase (3x3 editorial grid on desktop, swipeable rail on phone) */
 .leads-rail{
-  display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:14px;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;
 }
+.couple-card{
+  display:flex;flex-direction:column;overflow:hidden;
+  border:1px solid var(--rule);border-top:4px solid var(--book);
+  border-radius:20px;background:var(--card);box-shadow:var(--shadow-sm);
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.couple-card:hover{transform:translateY(-3px);border-color:var(--book);box-shadow:var(--shadow)}
+.couple-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:12px 15px 8px;
+}
+.couple-vol{
+  font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:.1em;
+  color:var(--book);
+}
+.couple-vol-btn{
+  border:0;background:transparent;padding:2px 6px;border-radius:8px;
+  font-size:12px;font-weight:600;color:var(--muted);
+}
+.couple-vol-btn:hover{background:var(--paper-2);color:var(--ink)}
+.couple-pair{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:4px 14px 12px;
+}
+.couple-person{
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+  border:1px solid transparent;border-radius:14px;padding:8px 6px;background:var(--card-2);
+}
+.couple-person:hover{border-color:var(--book);background:var(--paper-2)}
+.couple-person img{
+  width:92px;height:92px;border-radius:50%;object-fit:cover;
+  border:2.5px solid var(--book);box-shadow:0 6px 18px rgba(0,0,0,.14);background:var(--paper-2);
+}
+.couple-person strong{margin-top:8px;font:600 14.5px/1.2 var(--serif);color:var(--ink)}
+.couple-person span{margin-top:2px;font-size:11.5px;color:var(--muted);line-height:1.3}
+.couple-foot{
+  margin-top:auto;padding:10px 14px 12px;border-top:1px solid var(--rule);
+  background:var(--card-2);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  font-size:12px;color:var(--muted);
+}
+.couple-foot-title{font-weight:600;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.couple-also-chip{
+  display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;
+  border:1px solid var(--rule);background:var(--card);font-size:11.5px;font-weight:600;color:var(--ink-2);
+}
+.couple-also-chip:hover{border-color:var(--book);color:var(--ink)}
+.couple-also-chip img{width:18px;height:18px;border-radius:50%;object-fit:cover}
+/* Also keep lead-card for Volume page protagonist cards */
 .lead-card{
   display:flex;flex-direction:column;text-align:left;padding:0;overflow:hidden;
   border:1px solid var(--rule);border-radius:18px;background:var(--card);
   box-shadow:var(--shadow-sm);
 }
 .lead-card:hover{transform:translateY(-3px);border-color:var(--book,var(--emerald));box-shadow:var(--shadow)}
-.lead-photo-wrap{
-  position:relative;aspect-ratio:1/1;width:100%;overflow:hidden;background:var(--paper-2);
-}
+.lead-photo-wrap{position:relative;aspect-ratio:1/1;width:100%;overflow:hidden;background:var(--paper-2)}
 .lead-photo-wrap img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s ease}
 .lead-card:hover .lead-photo-wrap img{transform:scale(1.03)}
 .lead-book-tag{
-  position:absolute;top:10px;left:10px;
-  padding:3px 9px;border-radius:999px;font-size:10.5px;font-weight:700;
-  letter-spacing:.07em;text-transform:uppercase;
-  background:var(--book);color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.28);
+  position:absolute;top:10px;left:10px;padding:3px 9px;border-radius:999px;font-size:10.5px;font-weight:700;
+  letter-spacing:.07em;text-transform:uppercase;background:var(--book);color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.28);
 }
 .lead-card-body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:3px;flex:1}
 .lead-card-body strong{font:600 15.5px/1.25 var(--serif);color:var(--ink)}
 .lead-card-body span{font-size:12.5px;color:var(--muted);line-height:1.35}
-.lead-card-meta{
-  margin-top:auto;padding-top:8px;font-size:11.5px;font-weight:600;color:var(--emerald);
+.lead-card-meta{margin-top:auto;padding-top:8px;font-size:11.5px;font-weight:600;color:var(--emerald)}
+
+/* Cross-Volume Journey Chronicle inside Character Dossier */
+.journey-strip{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  margin-top:14px;padding:10px 12px;border-radius:14px;
+  background:var(--paper);border:1px solid var(--rule);
 }
+.journey-label{font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin-right:2px}
+.journey-pill{
+  display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;
+  border:1px solid var(--rule);background:var(--card);font-size:12.5px;font-weight:600;color:var(--ink);
+}
+.journey-pill:hover{border-color:var(--book);background:var(--card-2)}
+.journey-pill.is-lead{background:var(--book);color:#fff;border-color:var(--book)}
+.journey-pill small{font-size:10.5px;font-weight:600;opacity:.82}
+.journey-arrow{color:var(--muted-2);font-size:12px}
+
+/* Volume Card Crossover Cameo Row */
+.volume-cameos{
+  display:flex;align-items:center;gap:6px;margin-top:8px;padding-top:8px;
+  border-top:1px dashed var(--rule);font-size:11.5px;color:var(--muted);flex-wrap:wrap;
+}
+.cameo-mini-stack{display:flex;align-items:center}
+.cameo-mini-stack img{
+  width:22px;height:22px;border-radius:50%;object-fit:cover;
+  border:1.5px solid var(--book,var(--card));margin-left:-5px;background:var(--paper-2);
+}
+.cameo-mini-stack img:first-child{margin-left:0}
 
 /* Volumes Grid (9 Archival Book Volumes) */
 .volumes-grid{
@@ -651,6 +720,7 @@ body:not(.atlas-ready) #graph{display:block;width:100%;height:auto;min-width:900
   body{padding-bottom:calc(var(--bottom-nav-h) + 12px)}
   .encyc-hero{grid-template-columns:1fr}
   .dossier-grid{grid-template-columns:1fr}
+  .leads-rail{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:720px){
   .masthead-inner{flex-wrap:wrap;gap:8px;padding-block:8px}
@@ -662,15 +732,16 @@ body:not(.atlas-ready) #graph{display:block;width:100%;height:auto;min-width:900
   .encyc-hero{padding:18px;border-radius:18px}
   .fact-tile{padding:12px 14px}
   .fact-tile strong{font-size:24px}
-  /* Horizontal swipeable rail for Featured Leads on phone! */
+  /* Horizontal swipeable rail for Main Couples on phone! */
   .leads-rail{
     display:grid;grid-auto-flow:column;grid-template-columns:none;
-    grid-auto-columns:156px;overflow-x:auto;scroll-snap-type:x mandatory;
+    grid-auto-columns:288px;overflow-x:auto;scroll-snap-type:x mandatory;
     margin-inline:calc(var(--gutter) * -1);padding:2px var(--gutter) 12px;
     scrollbar-width:none;
   }
   .leads-rail::-webkit-scrollbar{display:none}
-  .lead-card{scroll-snap-align:start}
+  .couple-card,.lead-card{scroll-snap-align:start}
+  .couple-person img{width:76px;height:76px}
   .volumes-grid{grid-template-columns:1fr}
   .index-grid{grid-template-columns:1fr}
   .dossier-hero{grid-template-columns:1fr;text-align:center;justify-items:center;padding:20px 16px}
@@ -753,8 +824,8 @@ body:not(.atlas-ready) #graph{display:block;width:100%;height:auto;min-width:900
       <div class="section-head">
         <div>
           <div class="kicker">Start Here</div>
-          <h2>Main Cast &amp; Central Leads</h2>
-          <p>The core figures anchoring every volume in the series. Tap any portrait to open their full encyclopedia entry.</p>
+          <h2>The Nine Main Couples</h2>
+          <p>Each novel’s central protagonists highlighted together in their own volume. Tap any portrait to read their full dossier and see every book they cross into.</p>
         </div>
       </div>
       <div class="leads-rail" id="leadsRail">__ATLAS_LEADS__</div>

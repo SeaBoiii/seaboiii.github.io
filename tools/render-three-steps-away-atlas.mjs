@@ -104,18 +104,21 @@ export function renderAtlas(template, data, script) {
 
   const graph = defs + '<g>' + zones + edgesSvg + nodesSvg + '</g>';
 
-  const leadsHtml = core.map(n => {
-    const b = byBook.get(n.book);
-    return `<article class="lead-card" style="--book:${esc(b.color)}">` +
-      `<div class="lead-photo-wrap">` +
-      `<img src="${esc(n.portrait)}" alt="${esc(n.name)}" width="220" height="220" loading="lazy" decoding="async">` +
-      `<span class="lead-book-tag">Book ${esc(n.book)}</span>` +
+  const leadsHtml = books.map(b => {
+    const couple = (b.leads || []).map(id => byId.get(id)).filter(Boolean);
+    return `<article class="couple-card" style="--book:${esc(b.color)}">` +
+      `<div class="couple-head"><span class="couple-vol">Volume ${esc(b.id)}</span><a class="couple-vol-btn" href="/novel/${esc(b.slug)}/">Read →</a></div>` +
+      `<div class="couple-pair">` +
+      couple.map(n =>
+        `<div class="couple-person">` +
+        `<img src="${esc(n.portrait)}" alt="${esc(n.name)}" width="92" height="92" loading="lazy" decoding="async">` +
+        `<strong>${esc(n.name)}</strong>` +
+        `<span>${esc(n.role)}</span>` +
+        `</div>`
+      ).join('') +
       `</div>` +
-      `<div class="lead-card-body">` +
-      `<strong>${esc(n.name)}</strong>` +
-      `<span>${esc(n.role)}</span>` +
-      `<div class="lead-card-meta">${deg.get(n.id)} connections</div>` +
-      `</div></article>`;
+      `<div class="couple-foot"><span class="couple-foot-title">${esc(b.title)}</span></div>` +
+      `</article>`;
   }).join('');
 
   const volumesHtml = books.map(b => {
