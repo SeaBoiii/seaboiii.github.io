@@ -59,6 +59,7 @@ function stripTitlePrefix(rawTitle: string): string {
   let t = rawTitle.trim();
   // "Chapter 29 - " / "Chapter 29: "
   t = t.replace(/^Chapter\s+\d+\s*[-:–—]+\s*/i, "");
+  t = t.replace(/^Prologue\s*[-:–—]+\s*/i, "");
   // "Epilogue" / "Epilogue I" / "Epilogue A" / "Epilogue 1" followed by separator
   t = t.replace(/^Epilogue(?:\s+(?:[IVX]+|[A-Z]|\d+))?\s*[-:–—]+\s*/i, "");
   // bare "Epilogue:" with no rest left → keep something readable
@@ -106,7 +107,7 @@ function buildMeta(
 
   let label: string;
   if (!isEpilogue) {
-    label = `Chapter ${order}`;
+    label = /^Prologue\b/i.test(rawTitle.trim()) ? "Prologue" : `Chapter ${order}`;
   } else if (ep.type === "branching") {
     label = `Epilogue ${ep.key}`;
   } else if (ep.type === "sequential") {
