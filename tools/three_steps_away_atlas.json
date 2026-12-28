@@ -483,6 +483,68 @@
         "sanamanager",
         "tachibanaren"
       ]
+    },
+    {
+      "id": "IX",
+      "title": "The Name I Chose",
+      "slug": "the-name-i-chose",
+      "color": "#9d3448",
+      "summary": "Mali reclaims her creative future and finds love with Kurosawa Ren",
+      "order": 9,
+      "status": "published",
+      "leads": [
+        "mali",
+        "ren"
+      ],
+      "reviewed": "2026-12-28",
+      "reviewNote": "Reviewed all 24 chapters and epilogue against Books IV and VIII; preserved the two distinct Rens, identified Krit, added Mali's family, creative collaborators and mentorship, and recorded the committed relationship and its public confirmation.",
+      "chapterSources": {
+        "Chapter1.md": "dc524724874cc8b2dbafa514f930f04fe755bb78",
+        "Chapter10.md": "10cac32ac93d2a17feaf8a175c8d037b2db88281",
+        "Chapter11.md": "061c6e8bbe4722035d10a17577593d7550d84370",
+        "Chapter12.md": "67b515b30c0fe3db24481f3cad9aff765c4a5c02",
+        "Chapter13.md": "34fc4a8557d61cc80f78688c7c305b66658c085e",
+        "Chapter14.md": "d76a8b88090ad915c9da3b3cb1b8a4d9e2650dfd",
+        "Chapter15.md": "d04d7f7d6cbc30cc6c5223aac6b8a6f333453303",
+        "Chapter16.md": "6e37a25d9f7aea8e0226f30dc9d71ee7e350b8ea",
+        "Chapter17.md": "4769dc63ab93223743677f34fc7500897b9531ad",
+        "Chapter18.md": "8b164f49a1c3cf4539a3f6eb4f16342335b4de0c",
+        "Chapter19.md": "91b611175e0c2502c2bb0c4e18f8ff93f4d14d7c",
+        "Chapter2.md": "329c7d1bec66c88a94a69eac3c1a54d76b14e2b6",
+        "Chapter20.md": "031ca0de4ca171272c582a24ab34361e50396633",
+        "Chapter21.md": "db5e19a8598f1db4e00c7df70d2ff41d346511da",
+        "Chapter22.md": "5b35d6385425a825a84f5b7d484d83c0e7104edc",
+        "Chapter23.md": "b3e4b9b612dd5ced0c0c459256e11c1892ceead8",
+        "Chapter24.md": "7f0e1319715ca1da556b8c83f8de003acbbcd511",
+        "Chapter3.md": "09355f60dee6e003a5beae2ae5bfa8a8b3d101e3",
+        "Chapter4.md": "108d3d72bbab2a92aa50fd6fe297f5c700288155",
+        "Chapter5.md": "9182ba463edf478efd505136096d922b498bb90f",
+        "Chapter6.md": "49733388992ba08d6ad761aaabf9e110ce7f3a4b",
+        "Chapter7.md": "b2558f4bf8d3705a8849ebb0a176010984eaae3a",
+        "Chapter8.md": "c222b93a74f3b9ea65cbbb6830eff36f54f3c7f2",
+        "Chapter9.md": "c0398a388a9b1384b8fa9cb2b2129e7e2dfb23f4",
+        "Epilogue.md": "b66feac0cea9f4c3f71e448cd3c4633cd0214569"
+      },
+      "cast": [
+        "aeri",
+        "dao",
+        "jiwoo",
+        "kimsoyeon",
+        "leedaeun",
+        "mali",
+        "malimother",
+        "malioldfriend",
+        "mirei",
+        "natt",
+        "parkyohan",
+        "pim",
+        "reiko",
+        "ren",
+        "sana",
+        "suthida",
+        "tachibanaren",
+        "unclenoi"
+      ]
     }
   ],
   "nodes": [
@@ -564,7 +626,7 @@
       "book": "IV",
       "role": "Idol / independent producer",
       "desc": "Mirei's fiancée; develops her production career and opens the creative route to Mina's story.",
-      "refs": "IV 1–20 & ep.; VI 1–17; VIII 7–8",
+      "refs": "IV 1–20 & ep.; VI 1–17; VIII 7–8; IX 11–12,19,23",
       "main": true,
       "idea": "",
       "draft": false,
@@ -576,7 +638,7 @@
       "book": "IV",
       "role": "Corporate executive",
       "desc": "Kurosawa Holdings successor; formerly in a strategic marriage arrangement with Itsuki; engaged to Aeri, garden ceremony not confirmed.",
-      "refs": "IV 2,7,15,19 & ep.",
+      "refs": "IV 2,7,15,19 & ep.; IX 11–12,17,23",
       "main": true,
       "idea": "",
       "draft": false,
@@ -1103,10 +1165,10 @@
       "name": "Kurosawa Ren",
       "book": "IV",
       "role": "Corporate executive",
-      "desc": "Mirei's older brother and succession rival. Later remains in the company working with her; no romantic status established.",
-      "refs": "IV 2,7,10,19 & ep.",
-      "main": false,
-      "idea": "Sibling-rival perspective: ambition, family trust, and an independent romantic arc.",
+      "desc": "Mirei's older brother and former succession rival, who continues working in the family company. Meets Mali through a venue review, recuses himself from commercial decisions involving her, and develops a committed relationship with her.",
+      "refs": "IV 2,7,10,19 & ep.; IX 4,12–18,21–24 & ep.",
+      "main": true,
+      "idea": "",
       "draft": false,
       "kind": "person"
     },
@@ -1116,7 +1178,7 @@
       "book": "IV",
       "role": "Mirei’s mother",
       "desc": "Mirei and Ren's mother; eventually introduces Aeri openly as Mirei's partner.",
-      "refs": "IV 2,7,15 & ep.",
+      "refs": "IV 2,7,15 & ep.; IX 23",
       "main": false,
       "idea": "",
       "draft": false,
@@ -1608,7 +1670,7 @@
       "book": "VI",
       "role": "Idol / creative collaborator",
       "desc": "Mina’s trusted friend, who develops the audience exhibition A Room for Everyone. Builds a privately committed relationship with Tachibana Ren while pursuing her own creative work.",
-      "refs": "VI 5,6,13; VIII 1–20 & ep.",
+      "refs": "VI 5,6,13; VIII 1–20 & ep.; IX 2,11,20,22",
       "main": true,
       "idea": "",
       "draft": false,
@@ -1836,7 +1898,7 @@
       "book": "VIII",
       "role": "Independent exhibition designer",
       "desc": "Japanese-Korean design studio partner in Osaka. Collaborates with Sana on A Room for Everyone; their romance grows through honest communication and remains privately committed.",
-      "refs": "VIII 1–20 & ep.",
+      "refs": "VIII 1–20 & ep.; IX 22",
       "main": true,
       "idea": "",
       "draft": false,
@@ -1846,11 +1908,11 @@
       "id": "mali",
       "name": "Mali",
       "book": "VIII",
-      "role": "Thai solo idol / artist",
-      "desc": "Sana's friend and fellow Lantern Winter Exchange participant. Develops a performance introduction and her own independent creative project in Bangkok.",
-      "refs": "VIII 2,5,15,18 & ep.",
-      "main": false,
-      "idea": "Mali's own creative project, friendships and life in Bangkok.",
+      "role": "Thai solo idol / performance creator",
+      "desc": "Sana's friend and Lantern Winter Exchange participant. After an involuntary outing, she rebuilds Room to Move on her own terms, publicly identifies as a transgender artist, develops a committed romance with Kurosawa Ren and mentors younger artists.",
+      "refs": "VIII 2,5,15,18 & ep.; IX 1–24 & ep.",
+      "main": true,
+      "idea": "Future independent performances and mentorship.",
       "draft": false,
       "kind": "person"
     },
@@ -1952,11 +2014,131 @@
     },
     {
       "id": "malioldfriend",
-      "name": "Mali’s old friend",
+      "name": "Krit",
       "book": "VIII",
-      "role": "Longstanding friend in Thailand",
-      "desc": "An unnamed friend Mali hopes to speak with regarding a future independent project.",
-      "refs": "VIII 5,15 & ep.",
+      "role": "Longstanding friend / production collaborator",
+      "desc": "Mali's Thai friend since their early dance lessons. Supports her creative work and personal growth, helps trace the old photograph to competition records, and collaborates on Room to Move.",
+      "refs": "VIII 5,15 & ep.; IX 2,5,7–11,13,19–24",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "malimother",
+      "name": "Mali’s mother (Mae)",
+      "book": "IX",
+      "role": "Mother",
+      "desc": "Initially uncertain but increasingly supportive of Mali; shares her old mirror and necklace, and welcomes Ren.",
+      "refs": "IX 5–6,8–9,15,24",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "pim",
+      "name": "Pim",
+      "book": "IX",
+      "role": "Manager / former talent scout",
+      "desc": "Discovers Mali at an independent performance; helps her navigate contracts, press and the revised show while respecting her decisions.",
+      "refs": "IX 1–3,10–11,17–18,20–24",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "leedaeun",
+      "name": "Lee Daeun",
+      "book": "IX",
+      "role": "Production manager",
+      "desc": "Korean production manager of Room to Move. Guides the safety review, revised costs, seating and successful Seoul run.",
+      "refs": "IX 1,3–4,11,19–23",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "natt",
+      "name": "Natt",
+      "book": "IX",
+      "role": "Dancer",
+      "desc": "Thai dancer who contributes to the original and revised choreography, and returns for the Seoul performance.",
+      "refs": "IX 1,4,11,19–23",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "jiwoo",
+      "name": "Jiwoo",
+      "book": "IX",
+      "role": "Dancer",
+      "desc": "Korean dancer who works with Mali on Room to Move, rehearses revised choreography and returns to the Seoul run.",
+      "refs": "IX 1,11,19–22",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "kimsoyeon",
+      "name": "Kim Soyeon",
+      "book": "IX",
+      "role": "Interpreter",
+      "desc": "Supports the production team in interpreting Korean, Thai and English during difficult negotiations.",
+      "refs": "IX 3",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "parkyohan",
+      "name": "Park Yohan",
+      "book": "IX",
+      "role": "Producer",
+      "desc": "Collaborates with the team to navigate the postponed production, funding and a revised performance plan.",
+      "refs": "IX 3,11,17,19–22",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "suthida",
+      "name": "Suthida",
+      "book": "IX",
+      "role": "Agency commercial director",
+      "desc": "Thai agency executive who manages the commercial implications of Mali's public controversy and the postponed project.",
+      "refs": "IX 3,17–18",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "unclenoi",
+      "name": "Uncle Noi",
+      "book": "IX",
+      "role": "Dance studio owner",
+      "desc": "Owner of Mali's early Bangkok studio; supports the local performing community and welcomes Ren.",
+      "refs": "IX 5,8,10,13,24",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person"
+    },
+    {
+      "id": "dao",
+      "name": "Dao",
+      "book": "IX",
+      "role": "Young artist / workshop participant",
+      "desc": "A young artist who attends Mali's workshop and receives advice about developing work and navigating an uncertain artistic future.",
+      "refs": "IX 24",
       "main": false,
       "idea": "",
       "draft": false,
@@ -3464,8 +3646,8 @@
       "a": "sana",
       "b": "mali",
       "type": "friend",
-      "label": "Fellow artists and trusted friends",
-      "ref": "VIII 2,5,15 & ep.",
+      "label": "Fellow artists and trusted friends; support through the postponed project",
+      "ref": "VIII 2,5,15 & ep.; IX 2,11,20,22",
       "draft": false
     },
     {
@@ -3528,8 +3710,8 @@
       "a": "mali",
       "b": "malioldfriend",
       "type": "friend",
-      "label": "Longstanding friendship in Thailand",
-      "ref": "VIII 5,15 & ep.",
+      "label": "Longstanding friendship and creative collaboration",
+      "ref": "VIII 5,15 & ep.; IX 2,5,7–11,13,19–24",
       "draft": false
     },
     {
@@ -3563,9 +3745,137 @@
       "label": "Professional referral and creative advice",
       "ref": "VIII 7–8",
       "draft": false
+    },
+    {
+      "a": "mali",
+      "b": "ren",
+      "type": "romance",
+      "label": "Venue encounter → privately committed romance → public confirmation",
+      "ref": "IX 4,12–18,21–24 & ep.",
+      "draft": false
+    },
+    {
+      "a": "mali",
+      "b": "malimother",
+      "type": "family",
+      "label": "Mother–daughter; growing understanding and support",
+      "ref": "IX 5–6,8–9,15,24",
+      "draft": false
+    },
+    {
+      "a": "malimother",
+      "b": "ren",
+      "type": "crossover",
+      "label": "Welcomes Mali’s partner into her home",
+      "ref": "IX 15",
+      "draft": false
+    },
+    {
+      "a": "mali",
+      "b": "pim",
+      "type": "work",
+      "label": "Scouted artist → trusted manager",
+      "ref": "IX 10–11,17–18,20–24",
+      "draft": false
+    },
+    {
+      "a": "mali",
+      "b": "leedaeun",
+      "type": "work",
+      "label": "Revises and stages Room to Move together",
+      "ref": "IX 3–4,11,19–23",
+      "draft": false
+    },
+    {
+      "a": "mali",
+      "b": "natt",
+      "type": "work",
+      "label": "Dance collaboration on Room to Move",
+      "ref": "IX 1,11,19–23",
+      "draft": false
+    },
+    {
+      "a": "mali",
+      "b": "jiwoo",
+      "type": "work",
+      "label": "Dance collaboration on Room to Move",
+      "ref": "IX 1,11,19–22",
+      "draft": false
+    },
+    {
+      "a": "mali",
+      "b": "kimsoyeon",
+      "type": "work",
+      "label": "Interpreter during production negotiations",
+      "ref": "IX 3",
+      "draft": false
+    },
+    {
+      "a": "mali",
+      "b": "parkyohan",
+      "type": "work",
+      "label": "Producer and artist; revised production",
+      "ref": "IX 3,11,17,19–22",
+      "draft": false
+    },
+    {
+      "a": "mali",
+      "b": "suthida",
+      "type": "work",
+      "label": "Agency and commercial arrangements",
+      "ref": "IX 3,17–18",
+      "draft": false
+    },
+    {
+      "a": "mali",
+      "b": "unclenoi",
+      "type": "work",
+      "label": "Early studio and creative development",
+      "ref": "IX 5,8,10,13,24",
+      "draft": false
+    },
+    {
+      "a": "mali",
+      "b": "dao",
+      "type": "work",
+      "label": "Workshop mentor and emerging artist",
+      "ref": "IX 24",
+      "draft": false
+    },
+    {
+      "a": "mali",
+      "b": "mirei",
+      "type": "friend",
+      "label": "Introduced by Sana; friendship and professional boundaries",
+      "ref": "IX 11–12,17,23",
+      "draft": false
+    },
+    {
+      "a": "mali",
+      "b": "aeri",
+      "type": "friend",
+      "label": "Shared artist experiences and creative advice",
+      "ref": "IX 11–12,19,23",
+      "draft": false
+    },
+    {
+      "a": "mali",
+      "b": "reiko",
+      "type": "crossover",
+      "label": "Meets her partner’s mother at lunch",
+      "ref": "IX 23",
+      "draft": false
+    },
+    {
+      "a": "mali",
+      "b": "tachibanaren",
+      "type": "crossover",
+      "label": "Sana’s partner attends Room to Move",
+      "ref": "IX 22",
+      "draft": false
     }
   ],
   "schemaVersion": 1,
   "reviewedAt": "2026-12-28",
-  "sourceCommit": "83d6f6f82977636466320ccfb624d2494441a121"
+  "sourceCommit": "e3088f4e5ba0752610da81229b88ef6fa2da7483"
 }
