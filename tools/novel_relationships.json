@@ -146,5 +146,12 @@
     "relation_type": "sequel",
     "series_id": "seats-we-left-empty",
     "series_label": "The Seats We Left Empty"
+  },
+  "the-girl-who-made-everyone-smile": {
+    "reading_order": 8,
+    "related_to": "the-things-we-never-recorded",
+    "relation_type": "companion",
+    "series_id": "three-steps-away",
+    "series_label": "Three Steps Away"
   }
 }
