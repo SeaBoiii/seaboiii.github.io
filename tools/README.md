@@ -201,3 +201,23 @@ Many authors combine both:
 1. Generate draft with `generate_novel.py draft`.
 2. Commit generated files with `generate_novel.py commit --yes`.
 3. Fine-tune in `novel_wizard.py`.
+
+## Three Steps Away: relationship atlas (required on publication)
+
+The canonical structured chart is `tools/three_steps_away_atlas.json`; the interactive page template is `tools/three_steps_away_atlas_template.html`. The public page is [/novel/three-steps-away/relationships/](https://seaboiii.github.io/novel/three-steps-away/relationships/).
+
+After finishing a Three Steps Away manuscript, record its continuity changes. Keep draft-only information separate until publication is requested. Before publishing any new series novel or chapter revision:
+
+1. Register the book and reading order in `tools/novel_relationships.json`.
+2. Review the final chapters against the previous atlas and other published canon. Add a book entry, lead IDs and complete cast IDs; update existing character profiles and new/changed links using stable IDs and book/chapter references (never reuse a different person's ID). Maintain former relationships rather than silently overwriting them. Label spin-off ideas as hypothetical.
+3. Refresh the reviewed chapter fingerprints, describing the review:
+
+   ```sh
+   node tools/build-three-steps-away-atlas.mjs --refresh <slug> --note "Reviewed characters, changed relationships and crossovers"
+   npm --prefix web run atlas:check
+   npm --prefix web run build
+   ```
+
+4. Commit the atlas JSON with the novel in the same PR. The normal Next build runs the validator and generates the page; if a new book is missing or any reviewed chapter changes, the build fails. A chapter edit with no effect on relationships still requires an explicit no-change review note and refreshed hashes.
+
+The atlas is intentionally curated, not extracted by AI at runtime. The check cannot determine if the editorial review is correct; it makes missing books, dangling links and unreviewed source changes mechanically detectable. The generated public file is ignored by Git; do not edit it by hand.

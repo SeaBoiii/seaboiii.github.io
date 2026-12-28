@@ -4,7 +4,10 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "npm run atlas:build",
     "build": "next build",
+    "atlas:check": "node ../tools/build-three-steps-away-atlas.mjs --check",
+    "atlas:build": "node ../tools/build-three-steps-away-atlas.mjs",
     "test:content": "node qa/content-audit.mjs",
     "start": "next start",
     "lint": "next lint"

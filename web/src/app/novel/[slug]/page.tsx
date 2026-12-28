@@ -82,6 +82,7 @@ export default async function NovelDetailPage({ params }: { params: Promise<{ sl
                   <span className="book-genre">{primaryGenre(novel.genre)}</span>
                 </div>
                 {series && <p className="book-series-label"><a href="#reading-order">{series} · {bookPosition(novel)}</a></p>}
+                {novel.seriesId === "three-steps-away" && <a className="text-link" href="/novel/three-steps-away/relationships/">Character atlas (series spoilers) <span aria-hidden="true">↗</span></a>}
                 <h1 id="book-title" className="book-title">{novel.title}</h1>
                 <p className="book-byline">A novel by Aleem Siddique</p>
                 <dl className="book-facts">

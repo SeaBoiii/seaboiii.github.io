@@ -51,6 +51,10 @@ Use the wizard to create or append chapters and keep the novel index up to date:
 
 The wizard supports novel creation and chapter appending, automatic slugs and ordering, formatted HTML/RTF paste, DOCX import, and chapter navigation. Its legacy index output remains useful to the content workflow; the deployed reader is generated from the Markdown content by `web/`.
 
+### Three Steps Away character atlas
+
+The [character relationship atlas](https://seaboiii.github.io/novel/three-steps-away/relationships/) is built from reviewed canon data. Every new Three Steps Away book and chapter revision must update or explicitly re-review its atlas entry in the same publishing PR. `npm --prefix web run atlas:check` validates the coverage; the normal site build blocks stale charts. See [the authoring instructions](AGENTS.md#three-steps-away) and [atlas maintenance guide](tools/README.md#three-steps-away-relationship-atlas-required-on-publication).
+
 ### Image optimization
 
 The optimizer updates legacy cover markup with responsive image sources and generates 320/640/960 JPG and WebP variants:
