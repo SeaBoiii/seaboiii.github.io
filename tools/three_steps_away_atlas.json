@@ -609,6 +609,64 @@
         "Chapter9.md": "a774c6e60661c2b098dbf19a3345eb9b396f17dd",
         "Epilogue.md": "0dfa3902be160f8fe93281b1967beda3d5b6c49b"
       }
+    },
+    {
+      "id": "XI",
+      "title": "A Life in Both Our Names",
+      "slug": "a-life-in-both-our-names",
+      "color": "#97705e",
+      "summary": "Seven years of choosing each other → marriage, home and creative independence",
+      "order": 11,
+      "status": "published",
+      "leads": [
+        "kana",
+        "sota"
+      ],
+      "reviewed": "2026-12-29",
+      "reviewNote": "Reviewed all 20 chapters and epilogue: early relationship, costume-work career, joint tenancy and guarantor, Books IV and V shared scenes, marriage, Haru, and supporting family and workshop links. All earlier chapter fingerprints preserved.",
+      "chapterSources": {
+        "Chapter1.md": "cf735be44abaa82e207d19b404a7741e8716a4ca",
+        "Chapter10.md": "cd21b86cc3b6ece36f0a6494f63edda4a3e04dfe",
+        "Chapter11.md": "70bd7d7afa824f565870547293a214f5ad6227b1",
+        "Chapter12.md": "68d844f0179eb373179fd176f4530cbb91609e40",
+        "Chapter13.md": "e765b9f247ae81e7681ee171e9bb763e62248812",
+        "Chapter14.md": "98208cc7c6cd0443500bab2fdc8d50d04a07574c",
+        "Chapter15.md": "b039553d2da7da89bb2ba4d3f5f6cfdeca007f29",
+        "Chapter16.md": "907a4b3fef56ab165e79566a804659e5afaeaef7",
+        "Chapter17.md": "049e51c1a0268eb65031f437de7cfa08c082f322",
+        "Chapter18.md": "7dccf344ae416e5ae7eb0428ae74775bbd461f35",
+        "Chapter19.md": "649366e6824d344db7b38939da23372c8fc9b39f",
+        "Chapter2.md": "d0b17bb065f9d110cf16002d996e60d33280d1f3",
+        "Chapter20.md": "4f1ec4b544c5f80a048f1503b7ba148032b81443",
+        "Chapter3.md": "5e64428d7917c51eeafd4e99c5cb584802b55bf8",
+        "Chapter4.md": "86cd297c0f7f697fe4647dea4e2449dbd37388f3",
+        "Chapter5.md": "64fe6c1b8095365f30231e108a8923d9ffe72a38",
+        "Chapter6.md": "ef95f2fff50a87840cd2ea9cb58141ce76379028",
+        "Chapter7.md": "116dce0a23fd09ce2227875e2850aab96c0c5b6d",
+        "Chapter8.md": "a1bbced4a5d644727b38af4e84aad64262d18148",
+        "Chapter9.md": "52a0889209cbdd5828183be90ecf83e376bbbae1",
+        "Epilogue.md": "9e8e9f23b2298c3a1d740e6169c4efbcb69a6f99"
+      },
+      "cast": [
+        "chae",
+        "fujino-natsuko",
+        "haru-shiraishi",
+        "hina-costume",
+        "itsuki",
+        "kana",
+        "kana-father",
+        "kana-mother",
+        "kana-rika",
+        "kana-sister",
+        "mirei",
+        "mr-ueda",
+        "mugi",
+        "shiraishi-tailor",
+        "shirdad",
+        "shirmum",
+        "sota",
+        "sota-kota"
+      ]
     }
   ],
   "nodes": [
@@ -716,7 +774,7 @@
       "book": "IV",
       "role": "Corporate executive",
       "desc": "Kurosawa Holdings successor; formerly in a strategic marriage arrangement with Itsuki; engaged to Aeri, garden ceremony not confirmed.",
-      "refs": "IV 2,7,15,19 & ep.; IX 11–12,17,23",
+      "refs": "IV 2,7,15,19 & ep.; IX 11–12,17,23; XI 9,14–15 & ep.",
       "main": true,
       "idea": "",
       "draft": false,
@@ -730,7 +788,7 @@
       "book": "V",
       "role": "Procurement / miniature maker",
       "desc": "Two dates with Ryuseong, never a couple. Builds a life with Itsuki in Suwon; married by the later epilogue.",
-      "refs": "I 8,12; V 1–16 & ep.",
+      "refs": "I 8,12; V 1–16 & ep.; XI 17–18,20 & ep.",
       "main": true,
       "idea": "",
       "draft": false,
@@ -744,7 +802,7 @@
       "book": "V",
       "role": "Transport executive",
       "desc": "Mirei's former intended fiancé; Chaewon's husband by Book V epilogue; younger brother Sōta and rescue dog Mugi.",
-      "refs": "IV 2,15; V 1–16 & ep.",
+      "refs": "IV 2,15; V 1–16 & ep.; XI 2,4,6,8,12,14–20 & ep.",
       "main": true,
       "idea": "",
       "draft": false,
@@ -1400,37 +1458,37 @@
       "id": "sota",
       "name": "Shiraishi Sōta",
       "book": "IV",
-      "role": "Itsuki’s younger brother",
-      "desc": "Long-standing relationship with Kana; father once suggested him as a match for Mirei. Later helps Itsuki with Mugi.",
-      "refs": "IV 2,13,15; V 2,5,12",
-      "main": false,
-      "idea": "A prequel showing seven years of choosing Kana, with a different emotional journey from Mirei's.",
+      "role": "Transport operations / fleet analysis",
+      "desc": "Itsuki's younger brother, initially challenged by family expectations. Builds his own responsibilities in fleet analysis and alternate operations reviews; refuses an arranged marriage, builds a home with Kana, marries her in XI and is Haru's father.",
+      "refs": "IV 2,13,15; V 2,5,12,15–16; XI 1–20 & ep.",
+      "main": true,
+      "idea": "",
       "draft": false,
       "kind": "person",
-      "portrait": "portraits/generic-male-adult.webp",
-      "portraitType": "placeholder"
+      "portrait": "portraits/sota.webp",
+      "portraitType": "portrait"
     },
     {
       "id": "kana",
-      "name": "Kana",
+      "name": "Mori Kana · Shiraishi Kana",
       "book": "IV",
-      "role": "Shiraishi family connection",
-      "desc": "Sōta's established long-term partner; formerly employed by their father. No new marriage assumption.",
-      "refs": "IV 2,13,15; V 2,5,12",
-      "main": false,
-      "idea": "A parallel romance about escaping restrictive employment and building a life on her own terms with Sōta.",
+      "role": "Costume maker / alterations specialist",
+      "desc": "Former executive-office employee of Mr Shiraishi; leaves after two years to pursue costume making at Fujino Natsuko's workshop, later opens her own workroom. Sōta's long-term partner and wife in XI; mother of Haru. Retains Mori Kana as her professional name.",
+      "refs": "IV 2,13,15; V 2,5,12,16; XI 1–20 & ep.",
+      "main": true,
+      "idea": "",
       "draft": false,
       "kind": "person",
-      "portrait": "portraits/generic-female-adult.webp",
-      "portraitType": "placeholder"
+      "portrait": "portraits/kana.webp",
+      "portraitType": "portrait"
     },
     {
       "id": "shirdad",
       "name": "Mr Shiraishi",
       "book": "IV",
       "role": "Transport family patriarch",
-      "desc": "Father of Itsuki and Sōta; promoted strategic marriage arrangements.",
-      "refs": "IV 2,13,15",
+      "desc": "Father of Itsuki and Sōta; transport family patriarch and Kana's former employer. Proposes strategic marriage arrangements, guarantees Kana and Sōta's joint tenancy, and promises not to approach Sōta again about marriage.",
+      "refs": "IV 2,13,15; XI 1,4–5,11–16,18–20",
       "main": false,
       "idea": "",
       "draft": false,
@@ -1443,8 +1501,8 @@
       "name": "Mrs Shiraishi",
       "book": "IV",
       "role": "Family",
-      "desc": "Itsuki and Sōta's mother; extended family mentioned around Christmas.",
-      "refs": "IV 13",
+      "desc": "Itsuki and Sōta's mother; welcomes Kana and becomes Haru's grandmother.",
+      "refs": "IV 13; XI 4,12,14,19–20",
       "main": false,
       "idea": "",
       "draft": false,
@@ -1905,8 +1963,8 @@
       "name": "Mugi",
       "book": "V",
       "role": "Rescue dog",
-      "desc": "Itsuki's elderly rescue dog; cared for by Sōta and Kana; becomes part of couple's family.",
-      "refs": "V 2,4,6,12",
+      "desc": "Itsuki's elderly rescue dog; Sōta and Kana help with his care, accessible ramp and care schedule. Mugi also brings them into contact with Chaewon.",
+      "refs": "V 2,4,6,12; XI 16–17",
       "main": false,
       "idea": "",
       "draft": false,
@@ -2725,6 +2783,146 @@
       "kind": "person",
       "portrait": "portraits/generic-female-adult.webp",
       "portraitType": "placeholder"
+    },
+    {
+      "id": "haru-shiraishi",
+      "name": "Haru Shiraishi",
+      "book": "XI",
+      "role": "Daughter",
+      "desc": "Kana and Sōta's four-year-old daughter in the epilogue; curious, energetic and eager to stitch with child-safe supplies. Has her own yellow cup and schoolbag hook.",
+      "refs": "XI ep.",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/haru-shiraishi.webp",
+      "portraitType": "portrait"
+    },
+    {
+      "id": "kana-mother",
+      "name": "Mori Sachiko",
+      "book": "XI",
+      "role": "Family / home alterations",
+      "desc": "Kana and Eri's mother in Saitama; teaches Kana sewing and supports her independent career and later marriage. Haru's maternal grandmother.",
+      "refs": "XI 1,3,5,7,11,19–20",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "kana-father",
+      "name": "Kana's late father",
+      "book": "XI",
+      "role": "Family",
+      "desc": "Deceased four years before Kana recounts memories of him in Chapter 3; father of Kana and Eri and husband of Sachiko. His name and cause of death are not established.",
+      "refs": "XI 3,7,11,20",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-male-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "kana-sister",
+      "name": "Mori Eri",
+      "book": "XI",
+      "role": "Family",
+      "desc": "Kana's younger sister; teases and supports her through the relationship and wedding. Haru's maternal aunt.",
+      "refs": "XI 3,7,19–20",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "kana-rika",
+      "name": "Rika",
+      "book": "XI",
+      "role": "Transport company colleague",
+      "desc": "Former executive-office colleague of Kana; shares a friendship, notices the pressure of weekend work and supports her decision to leave.",
+      "refs": "XI 1,5,11",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "fujino-natsuko",
+      "name": "Fujino Natsuko",
+      "book": "XI",
+      "role": "Costume workshop owner",
+      "desc": "Mentors Kana at her Asakusa-area wardrobe and alterations workshop, gradually entrusting her with fittings and an independent workroom.",
+      "refs": "XI 5–6,9,11,15,17–20 & ep.",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "hina-costume",
+      "name": "Hina",
+      "book": "XI",
+      "role": "Stage performer / client",
+      "desc": "Performer, age 24 on introduction; Kana alters her ill-fitting costume so she can move freely. Later attends Kana's wedding.",
+      "refs": "XI 9,20",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "mr-ueda",
+      "name": "Mr Ueda",
+      "book": "XI",
+      "role": "Building manager",
+      "desc": "Manages the couple's first Tokyo flat; the March washing-machine delivery and shared rubbish prompt him to arrange both names on the tenancy.",
+      "refs": "XI 13",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-male-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "sota-kota",
+      "name": "Kota",
+      "book": "XI",
+      "role": "Friend",
+      "desc": "Sōta's football-loving friend, mentioned by Kana while describing their early dating years.",
+      "refs": "XI 3",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-male-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "shiraishi-tailor",
+      "name": "Shiraishi family's tailor",
+      "book": "XI",
+      "role": "Tailor",
+      "desc": "Unnamed tailor who has fitted Itsuki and Mr Shiraishi; inadvertently reveals to Sōta that Itsuki agreed to the proposed marriage arrangement first.",
+      "refs": "IV 15; XI 14",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-male-adult.webp",
+      "portraitType": "placeholder"
     }
   ],
   "links": [
@@ -2788,8 +2986,8 @@
       "a": "sota",
       "b": "kana",
       "type": "romance",
-      "label": "Long-term partners",
-      "ref": "IV 2,15",
+      "label": "Long-term partners; married in XI",
+      "ref": "IV 2,15; XI 1–20 & ep.",
       "draft": false
     },
     {
@@ -3781,7 +3979,7 @@
       "b": "sota",
       "type": "family",
       "label": "Brothers",
-      "ref": "IV 15; V 12",
+      "ref": "IV 15; V 12; XI 12,14–16,18–20 & ep.",
       "draft": false
     },
     {
@@ -3797,7 +3995,7 @@
       "b": "sota",
       "type": "family",
       "label": "Father–son",
-      "ref": "IV",
+      "ref": "IV; XI 12,14,18–20",
       "draft": false
     },
     {
@@ -3813,7 +4011,7 @@
       "b": "sota",
       "type": "family",
       "label": "Mother–son",
-      "ref": "IV 13",
+      "ref": "IV 13; XI 4,12,19–20",
       "draft": false
     },
     {
@@ -3909,7 +4107,7 @@
       "b": "mugi",
       "type": "family",
       "label": "Helps care for Mugi",
-      "ref": "V 2,12",
+      "ref": "V 2,12; XI 16–17",
       "draft": false
     },
     {
@@ -3917,7 +4115,7 @@
       "b": "mugi",
       "type": "family",
       "label": "Helps care for Mugi",
-      "ref": "V 2",
+      "ref": "V 2; XI 16–17",
       "draft": false
     },
     {
@@ -4783,9 +4981,257 @@
       "label": "Meets at the shared Melbourne lunch",
       "ref": "X 5",
       "draft": false
+    },
+    {
+      "a": "kana",
+      "b": "haru-shiraishi",
+      "type": "family",
+      "label": "Mother and daughter",
+      "ref": "XI ep.",
+      "draft": false
+    },
+    {
+      "a": "sota",
+      "b": "haru-shiraishi",
+      "type": "family",
+      "label": "Father and daughter",
+      "ref": "XI ep.",
+      "draft": false
+    },
+    {
+      "a": "kana-mother",
+      "b": "kana",
+      "type": "family",
+      "label": "Mother and daughter",
+      "ref": "XI 1,3,5,7,11,19–20",
+      "draft": false
+    },
+    {
+      "a": "kana-father",
+      "b": "kana",
+      "type": "family",
+      "label": "Late father; remembered fondly",
+      "ref": "XI 3,7,11,20",
+      "draft": false
+    },
+    {
+      "a": "kana-mother",
+      "b": "kana-father",
+      "type": "romance",
+      "label": "Married; Kana's father deceased",
+      "ref": "XI 3,20",
+      "draft": false
+    },
+    {
+      "a": "kana-mother",
+      "b": "kana-sister",
+      "type": "family",
+      "label": "Mother and daughter",
+      "ref": "XI 3,7",
+      "draft": false
+    },
+    {
+      "a": "kana-father",
+      "b": "kana-sister",
+      "type": "family",
+      "label": "Father and daughter",
+      "ref": "XI 3,7",
+      "draft": false
+    },
+    {
+      "a": "kana",
+      "b": "kana-sister",
+      "type": "family",
+      "label": "Sisters",
+      "ref": "XI 3,7,19–20",
+      "draft": false
+    },
+    {
+      "a": "kana-mother",
+      "b": "sota",
+      "type": "family",
+      "label": "Mother-in-law and son-in-law",
+      "ref": "XI 19–20",
+      "draft": false
+    },
+    {
+      "a": "kana-mother",
+      "b": "haru-shiraishi",
+      "type": "family",
+      "label": "Maternal grandmother",
+      "ref": "XI ep.",
+      "draft": false
+    },
+    {
+      "a": "kana-sister",
+      "b": "haru-shiraishi",
+      "type": "family",
+      "label": "Maternal aunt",
+      "ref": "XI 20; XI ep.",
+      "draft": false
+    },
+    {
+      "a": "itsuki",
+      "b": "haru-shiraishi",
+      "type": "family",
+      "label": "Paternal uncle",
+      "ref": "XI ep.",
+      "draft": false
+    },
+    {
+      "a": "chae",
+      "b": "haru-shiraishi",
+      "type": "family",
+      "label": "Aunt; visits from Suwon",
+      "ref": "XI ep.",
+      "draft": false
+    },
+    {
+      "a": "shirdad",
+      "b": "haru-shiraishi",
+      "type": "family",
+      "label": "Paternal grandfather",
+      "ref": "XI ep.",
+      "draft": false
+    },
+    {
+      "a": "shirmum",
+      "b": "haru-shiraishi",
+      "type": "family",
+      "label": "Paternal grandmother",
+      "ref": "XI ep.",
+      "draft": false
+    },
+    {
+      "a": "shirdad",
+      "b": "kana",
+      "type": "work",
+      "label": "Former employer; Kana leaves after two years",
+      "ref": "IV 2,15; XI 1–5",
+      "draft": false
+    },
+    {
+      "a": "shirdad",
+      "b": "kana",
+      "type": "family",
+      "label": "Guarantor at joint tenancy; later father-in-law",
+      "ref": "IV 15; XI 13,20",
+      "draft": false
+    },
+    {
+      "a": "shirmum",
+      "b": "kana",
+      "type": "family",
+      "label": "Mother-in-law; welcomes Kana",
+      "ref": "XI 4,19–20",
+      "draft": false
+    },
+    {
+      "a": "itsuki",
+      "b": "kana",
+      "type": "family",
+      "label": "Brother-in-law; family friendship",
+      "ref": "IV 15; V 5,12; XI 14–20 & ep.",
+      "draft": false
+    },
+    {
+      "a": "kana",
+      "b": "chae",
+      "type": "friend",
+      "label": "Meet through Mugi and Itsuki; share creative interests",
+      "ref": "XI 17,20 & ep.",
+      "draft": false
+    },
+    {
+      "a": "kana",
+      "b": "mirei",
+      "type": "crossover",
+      "label": "Funeral encounter and shared restaurant reconciliation",
+      "ref": "IV 13,15; XI 9,15",
+      "draft": false
+    },
+    {
+      "a": "sota",
+      "b": "mirei",
+      "type": "past",
+      "label": "Proposed strategic match; never a couple; Sōta refuses",
+      "ref": "IV 2,15; XI 12,14–15",
+      "draft": false
+    },
+    {
+      "a": "kana",
+      "b": "kana-rika",
+      "type": "friend",
+      "label": "Former colleagues; Rika supports her career change",
+      "ref": "XI 1,5,11",
+      "draft": false
+    },
+    {
+      "a": "kana",
+      "b": "fujino-natsuko",
+      "type": "work",
+      "label": "Mentorship and costume workshop arrangement",
+      "ref": "XI 5–6,9,11,15,17–20 & ep.",
+      "draft": false
+    },
+    {
+      "a": "kana",
+      "b": "hina-costume",
+      "type": "work",
+      "label": "Costume alterations client, later wedding guest",
+      "ref": "XI 9,20",
+      "draft": false
+    },
+    {
+      "a": "kana",
+      "b": "mr-ueda",
+      "type": "work",
+      "label": "Building manager formalises her tenancy",
+      "ref": "XI 13",
+      "draft": false
+    },
+    {
+      "a": "sota",
+      "b": "mr-ueda",
+      "type": "work",
+      "label": "Building manager / joint tenancy",
+      "ref": "XI 13",
+      "draft": false
+    },
+    {
+      "a": "sota",
+      "b": "sota-kota",
+      "type": "friend",
+      "label": "Football-loving friend",
+      "ref": "XI 3",
+      "draft": false
+    },
+    {
+      "a": "sota",
+      "b": "shiraishi-tailor",
+      "type": "work",
+      "label": "Suit fitting reveals Itsuki's sacrifice",
+      "ref": "IV 15; XI 14",
+      "draft": false
+    },
+    {
+      "a": "itsuki",
+      "b": "shiraishi-tailor",
+      "type": "work",
+      "label": "Long-standing tailor",
+      "ref": "XI 14",
+      "draft": false
+    },
+    {
+      "a": "shirdad",
+      "b": "shiraishi-tailor",
+      "type": "work",
+      "label": "Fitted before planned wedding",
+      "ref": "IV 15; XI 14",
+      "draft": false
     }
   ],
   "schemaVersion": 1,
-  "reviewedAt": "2026-12-28",
-  "sourceCommit": "e3088f4e5ba0752610da81229b88ef6fa2da7483"
+  "reviewedAt": "2026-12-29",
+  "sourceCommit": "581b4b1e47b593cbfb6cf463fabf21c8c1021d9b"
 }
