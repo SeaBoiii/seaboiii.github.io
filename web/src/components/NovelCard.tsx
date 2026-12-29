@@ -3,11 +3,22 @@ import type { NovelSummary } from "@/types/novel";
 import { coverImageUrl } from "@/lib/images";
 import { chapterCount, primaryGenre, shortDuration } from "@/lib/genres";
 import { bookPosition, seriesName } from "@/lib/series";
+import BookmarkButton from "./BookmarkButton";
 import ResponsiveImage from "./ResponsiveImage";
 import "@/styles/cards.css";
 
-/** One link per card: the title link stretches over the whole card. */
-export default function NovelCard({ novel, variant = "full", sizes }: { novel: NovelSummary; variant?: "full" | "compact"; sizes?: string }) {
+/** Stretched title link covers the card; the sibling BookmarkButton sits cleanly above it. */
+export default function NovelCard({
+  novel,
+  variant = "full",
+  showBlurb = false,
+  sizes,
+}: {
+  novel: NovelSummary;
+  variant?: "full" | "compact";
+  showBlurb?: boolean;
+  sizes?: string;
+}) {
   const incomplete = !/^complete$/i.test(novel.status.trim());
   return (
     <article className={`book-card book-card-${variant}`}>
@@ -19,10 +30,11 @@ export default function NovelCard({ novel, variant = "full", sizes }: { novel: N
       <div className="book-card-body">
         <h3 className="book-card-title"><Link href={`/novel/${novel.slug}/`} prefetch={false}>{novel.title}</Link></h3>
         <p className="book-card-genre">{primaryGenre(novel.genre)}</p>
-        {variant === "full" && novel.blurb && <p className="book-card-blurb">{novel.blurb}</p>}
+        {variant === "full" && showBlurb && novel.blurb && <p className="book-card-blurb">{novel.blurb}</p>}
         <p className="book-card-stats"><span>{chapterCount(novel.chapterCount)}</span><span>{shortDuration(novel.readingMinutes)}</span></p>
         {variant === "full" && novel.seriesId && <p className="book-card-series">{seriesName(novel.seriesLabel, novel.seriesId)} · {bookPosition(novel)}</p>}
       </div>
+      <BookmarkButton slug={novel.slug} title={novel.title} variant="icon" className="book-card-bookmark" />
     </article>
   );
 }

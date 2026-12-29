@@ -1,4 +1,5 @@
 import Link from "next/link";
+import HeaderMyListLink from "./HeaderMyListLink";
 import HeaderSearch from "./HeaderSearch";
 import ThemeToggle from "./ThemeToggle";
 
@@ -14,9 +15,10 @@ export default function Header({ rightSlot, className = "", showThemeToggle = tr
           <span>Aleem’s Novels</span>
         </Link>
         <nav aria-label="Main navigation" className="site-nav">
-          <Link href="/novel/#new">New releases</Link>
-          <Link href="/novel/#visual-novels">Visual novels</Link>
+          <Link href="/novel/#new">New</Link>
           <Link href="/novel/#series">Series</Link>
+          <Link href="/novel/#visual-novels">Visual novels</Link>
+          <HeaderMyListLink />
           <Link href="/novel/#collection">All novels</Link>
         </nav>
         <div className="site-header-tools">

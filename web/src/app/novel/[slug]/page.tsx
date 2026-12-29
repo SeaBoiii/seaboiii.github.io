@@ -4,12 +4,14 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import Header from "@/components/Header";
 import SiteFooter from "@/components/SiteFooter";
+import BookmarkButton from "@/components/BookmarkButton";
 import ContinueReadingButton from "@/components/ContinueReadingButton";
 import ChapterDirectory from "@/components/ChapterDirectory";
 import CoverImage from "@/components/CoverImage";
 import Gallery from "@/components/Gallery";
 import NovelCard from "@/components/NovelCard";
 import ResponsiveImage from "@/components/ResponsiveImage";
+import SeriesSequenceShelf from "@/components/SeriesSequenceShelf";
 import { getAllNovels, getNovel, getNovelReadingSequence, getSimilarNovels, toSummary } from "@/lib/novels";
 import { coverImageUrl, responsiveImageSources } from "@/lib/images";
 import { getChapterList } from "@/lib/chapters";
@@ -50,7 +52,7 @@ export default async function NovelDetailPage({ params }: { params: Promise<{ sl
   const mainCount = chapters.filter((chapter) => !chapter.isEpilogue).length;
   const epilogueCount = chapters.length - mainCount;
   const branches = chapters.filter((chapter) => chapter.epilogueType === "branching");
-  const sequence = getNovelReadingSequence(novel);
+  const sequence = getNovelReadingSequence(novel).map(toSummary);
   const similar = getSimilarNovels(novel, 5).map(toSummary);
   const series = novel.seriesId ? seriesName(novel.seriesLabel, novel.seriesId) : undefined;
   const complete = /^complete$/i.test(novel.status.trim());
@@ -93,6 +95,7 @@ export default async function NovelDetailPage({ params }: { params: Promise<{ sl
                 <div className="button-row book-actions">
                   {first && <Link href={`/novel/${novel.slug}/${first.slug}/`} prefetch={false} className="btn btn-primary">Start reading</Link>}
                   <ContinueReadingButton novelSlug={novel.slug} />
+                  <BookmarkButton slug={novel.slug} title={novel.title} variant="button" />
                   <a href="#chapters" className="text-link">Browse chapters <span aria-hidden="true">↓</span></a>
                 </div>
                 {novel.blurb && <div className="book-synopsis"><h2>Synopsis</h2><p>{novel.blurb}</p></div>}
@@ -116,22 +119,11 @@ export default async function NovelDetailPage({ params }: { params: Promise<{ sl
           {!!novel.gallery?.length && <Gallery items={novel.gallery} novelTitle={novel.title} />}
 
           {sequence.length > 1 && (
-            <section className="book-reading-order" id="reading-order" aria-labelledby="reading-order-title">
-              <div className="book-section-heading">
-                <div><p className="eyebrow">Stories that belong together</p><h2 className="section-title" id="reading-order-title">{series || "The story continues"}</h2></div>
-                <p>{sequence.some((book) => book.readingOrder !== undefined) ? "Suggested reading order. Companion stories can be explored alongside the main sequence." : "Begin with the original, then continue into its sequel."}</p>
-              </div>
-              <ol className="book-sequence-list">
-                {sequence.map((book, index) => (
-                  <li key={book.slug}>
-                    <Link href={`/novel/${book.slug}/`} prefetch={false} aria-current={book.slug === novel.slug ? "page" : undefined} className="book-sequence-link">
-                      <div className="book-sequence-cover"><ResponsiveImage src={coverImageUrl(book)} alt="" width={320} height={480} sizes="(max-width: 640px) 36vw, 180px" /></div>
-                      <div className="book-sequence-copy"><span>{book.readingOrder ? `Book ${book.readingOrder}` : book.seriesId ? bookPosition(book) : `Book ${index + 1}`}{book.slug === novel.slug ? " · You’re here" : ""}</span><h3>{book.title}</h3></div>
-                    </Link>
-                  </li>
-                ))}
-              </ol>
-            </section>
+            <SeriesSequenceShelf
+              sequence={sequence}
+              currentSlug={novel.slug}
+              seriesTitle={series || "The story continues"}
+            />
           )}
 
           {similar.length > 0 && (

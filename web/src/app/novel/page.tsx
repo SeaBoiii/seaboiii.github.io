@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import Header from "@/components/Header";
 import SiteFooter from "@/components/SiteFooter";
 import NovelExplorer from "@/components/NovelExplorer";
 import NovelCard from "@/components/NovelCard";
 import DailySpotlight from "@/components/DailySpotlight";
 import SeriesShowcase from "@/components/SeriesShowcase";
-import ContinueReadingShelf from "@/components/ContinueReadingShelf";
+import BookshelfSection from "@/components/BookshelfSection";
 import VisualNovelShelf from "@/components/VisualNovelShelf";
 import { getAllNovels, getAllSeries, toSummary } from "@/lib/novels";
 import { getVisualNovels } from "@/lib/visual-novels";
@@ -40,7 +39,7 @@ export default function NovelLandingPage() {
       <main id="main" className="library">
         <h1 className="sr-only">Aleem’s Novels: the library</h1>
         <DailySpotlight novels={novels} buildDay={buildDay} />
-        <ContinueReadingShelf novels={novels} />
+        <BookshelfSection novels={novels} entries={catalogue} />
 
         <section id="new" className="library-section" aria-labelledby="new-heading">
           <div className="section-head">
@@ -52,27 +51,14 @@ export default function NovelLandingPage() {
           </ol>
         </section>
 
-        <VisualNovelShelf visualNovels={visualNovels} />
-
         {series.length > 0 && <SeriesShowcase series={series} buildDay={buildDay} />}
 
-        {series.some((item) => item.id === "three-steps-away") && (
-          <section className="library-section" aria-labelledby="tsa-atlas-heading">
-            <div className="section-head">
-              <div>
-                <p className="eyebrow">Three Steps Away</p>
-                <h2 id="tsa-atlas-heading" className="section-title">Character relationship atlas</h2>
-                <p>Explore the intertwined cast and crossovers across the series. Contains story spoilers.</p>
-              </div>
-              <a href="/novel/three-steps-away/relationships/" className="btn btn-secondary">Explore the atlas <span aria-hidden="true">↗</span></a>
-            </div>
-          </section>
-        )}
+        <VisualNovelShelf visualNovels={visualNovels} />
 
         <section id="collection" className="library-section library-catalogue" aria-labelledby="collection-heading">
           <div className="section-head">
             <div><p className="eyebrow">The complete collection</p><h2 id="collection-heading" className="section-title">All novels</h2></div>
-            <p className="section-note">Newest first. Filter by format, genre, mood, series or length.</p>
+            <p className="section-note">Newest first. Bookmark favourites to My list or narrow with filters.</p>
           </div>
           <NovelExplorer entries={catalogue} />
         </section>
@@ -81,7 +67,7 @@ export default function NovelLandingPage() {
           <div className="library-about-copy">
             <p className="eyebrow">About the author</p>
             <h2 id="about-heading" className="section-title">Written by Aleem Siddique</h2>
-            <p>An engineer’s curiosity. A storyteller’s heart. Novels about the lives we imagine, and the things that make us human. Every story here is free, with your place saved on this device.</p>
+            <p>An engineer’s curiosity. A storyteller’s heart. Novels about the lives we imagine, and the things that make us human. Every story here is free, with your place and My list saved on this device.</p>
             <a href="/" className="text-link">Visit the portfolio <span aria-hidden="true">↗</span></a>
           </div>
           <dl className="library-stats">

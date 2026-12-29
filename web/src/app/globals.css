@@ -80,6 +80,11 @@ html[data-theme-switching] *, html[data-theme-switching] *::before, html[data-th
 .btn-primary:hover, .novel-button:hover { background: rgb(var(--accent-strong)); }
 .btn-secondary, .novel-button-secondary { background: rgb(var(--surface) / .7); color: rgb(var(--text)); border-color: rgb(var(--border)); }
 .btn-secondary:hover, .novel-button-secondary:hover { background: rgb(var(--surface-2)); border-color: rgb(var(--muted) / .6); }
+.bookmark-action-btn.is-saved { border-color: rgb(var(--accent) / .65); background: rgb(var(--accent-soft)); color: rgb(var(--accent-strong)); }
+.bookmark-action-btn.is-saved:hover { border-color: rgb(var(--accent)); background: rgb(var(--accent-soft)); }
+.bookmark-icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; padding: 0; border: 1px solid rgba(255, 255, 255, .2); border-radius: 999px; background: rgba(12, 14, 19, .74); color: #f4f1ea; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); cursor: pointer; transition: transform 180ms ease, background-color 160ms ease, border-color 160ms ease, color 160ms ease, opacity 160ms ease; }
+.bookmark-icon-btn:hover { background: rgba(12, 14, 19, .92); border-color: rgba(242, 196, 109, .7); color: #f2c46d; }
+.bookmark-icon-btn.is-saved { background: rgba(12, 14, 19, .88); border-color: rgba(242, 196, 109, .75); color: #f2c46d; }
 .novel-button.novel-button-secondary { background: rgb(var(--surface) / .7); color: rgb(var(--text)); border-color: rgb(var(--border)); }
 .novel-button.novel-button-secondary:hover { background: rgb(var(--surface-2)); }
 .button-row { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
@@ -104,9 +109,10 @@ html[data-theme-switching] *, html[data-theme-switching] *::before, html[data-th
 .site-brand { display: inline-flex; align-items: center; gap: .65rem; flex-shrink: 0; color: rgb(var(--text)); text-decoration: none; }
 .site-brand svg { width: 34px; height: 34px; color: rgb(var(--accent)); }
 .site-brand span { font-family: "Literata", Georgia, serif; font-size: 1.12rem; font-weight: 600; letter-spacing: -.01em; }
-.site-nav { display: flex; align-items: center; gap: .2rem; margin-left: .5rem; }
-.site-nav a { padding: .45rem .8rem; border-radius: 999px; color: rgb(var(--muted)); font-size: .9rem; font-weight: 500; text-decoration: none; white-space: nowrap; transition: color 160ms ease, background-color 160ms ease; }
+.site-nav { display: flex; align-items: center; gap: .15rem; margin-left: .4rem; }
+.site-nav a { display: inline-flex; align-items: center; gap: .4rem; padding: .42rem .72rem; border-radius: 999px; color: rgb(var(--muted)); font-size: .88rem; font-weight: 500; text-decoration: none; white-space: nowrap; transition: color 160ms ease, background-color 160ms ease; }
 .site-nav a:hover { color: rgb(var(--text)); background: rgb(var(--surface)); }
+.site-nav-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 1.25rem; height: 1.25rem; padding: 0 .35rem; border-radius: 999px; background: rgb(var(--accent)); color: rgb(var(--on-accent)); font-size: .7rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
 .site-header-tools { display: flex; align-items: center; gap: .6rem; margin-left: auto; }
 .header-search { display: flex; align-items: center; gap: .55rem; width: 240px; height: 42px; padding: 0 .95rem; border: 1px solid rgb(var(--border)); border-radius: 999px; background: rgb(var(--surface) / .8); color: rgb(var(--muted)); transition: border-color 160ms ease, width 200ms ease; }
 .header-search:focus-within { border-color: rgb(var(--accent)); box-shadow: 0 0 0 3px rgb(var(--accent) / .18); }

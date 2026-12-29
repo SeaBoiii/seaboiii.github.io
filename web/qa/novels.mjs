@@ -150,6 +150,7 @@ await group('Library discovery and filters', async () => {
   await search.fill('zzzz-no-story-matches');
   check(await page.locator('.catalogue-empty').isVisible(), 'Search empty state');
   await page.getByRole('button', {name:'Show every novel'}).click();
+  await page.getByRole('button', {name:/^Filters/}).click();
   await page.getByRole('combobox', {name:/^Series/}).selectOption('any');
   check(await page.locator(catalogueCards).count() === seriesBooks, 'Series filter includes every connected book', { expected: seriesBooks });
   await page.getByRole('button', {name:'Clear filters'}).click();
@@ -193,6 +194,7 @@ await group('Visual novels are listed, and told apart from the books', async () 
   await visitor.waitForFunction(() => [...document.querySelectorAll('.visual-cover img')].every(image => image.complete && image.naturalWidth > 0));
   check(true, 'Every cover loads');
   await visitor.locator('#visual-novels').screenshot({ path: resolve(out, 'visual-novels-shelf.png'), animations: 'disabled' });
+  await visitor.getByRole('button', {name:/^Filters/}).click();
   const format = visitor.getByRole('combobox', {name:/^Format/});
   await format.selectOption('visual');
   check(await visitor.locator(visualCards).count() === visualNovels.length && await visitor.locator(bookCards).count() === 0 && new URL(visitor.url()).searchParams.get('format') === 'visual', 'Format filter shows only visual novels and updates the URL');

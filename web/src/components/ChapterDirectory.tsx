@@ -3,28 +3,31 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { loadBookmark } from "@/components/ContinueReadingButton";
-import { loadReadingState } from "@/lib/reader-state";
+import { isNovelUnfollowed, loadReadingState, READING_CHANGE_EVENT, resumeFollowingNovel } from "@/lib/reader-state";
 import type { ChapterMeta } from "@/types/novel";
 
 export default function ChapterDirectory({ novelSlug, chapters }: { novelSlug: string; chapters: ChapterMeta[] }) {
   const [query, setQuery] = useState("");
   const [current, setCurrent] = useState<string | null>(null);
+  const [unfollowed, setUnfollowed] = useState(false);
   const [progress, setProgress] = useState<Record<string, { progress: number; completed: boolean }>>({});
 
   useEffect(() => {
     function refresh() {
-      const bookmark = loadBookmark(novelSlug);
+      const paused = isNovelUnfollowed(novelSlug);
+      setUnfollowed(paused);
+      const bookmark = paused ? null : loadBookmark(novelSlug);
       setCurrent(bookmark && chapters.some((chapter) => chapter.slug === bookmark.chapterSlug) ? bookmark.chapterSlug : null);
-      setProgress(loadReadingState(novelSlug).chapters);
+      setProgress(paused ? {} : loadReadingState(novelSlug).chapters);
     }
     refresh();
     window.addEventListener("storage", refresh);
     window.addEventListener("pageshow", refresh);
-    window.addEventListener("novel-reading-change", refresh);
+    window.addEventListener(READING_CHANGE_EVENT, refresh);
     return () => {
       window.removeEventListener("storage", refresh);
       window.removeEventListener("pageshow", refresh);
-      window.removeEventListener("novel-reading-change", refresh);
+      window.removeEventListener(READING_CHANGE_EVENT, refresh);
     };
   }, [novelSlug, chapters]);
 
@@ -37,7 +40,7 @@ export default function ChapterDirectory({ novelSlug, chapters }: { novelSlug: s
   const branches = visible.filter((chapter) => chapter.epilogueType === "branching");
   const mainTotal = chapters.filter((chapter) => !chapter.isEpilogue).length;
   const endingTotal = chapters.length - mainTotal;
-  const summary = `${mainTotal} ${mainTotal === 1 ? "chapter" : "chapters"}${endingTotal ? ` and ${endingTotal} ${endingTotal === 1 ? "epilogue" : "epilogues"}` : ""}. Your progress is marked as you read.`;
+  const countsText = `${mainTotal} ${mainTotal === 1 ? "chapter" : "chapters"}${endingTotal ? ` and ${endingTotal} ${endingTotal === 1 ? "epilogue" : "epilogues"}` : ""}.`;
 
   return (
     <section className="chapter-directory" id="chapters" aria-labelledby="chapter-directory-title">
@@ -55,7 +58,18 @@ export default function ChapterDirectory({ novelSlug, chapters }: { novelSlug: s
         </div>
       </div>
       <p className="chapter-directory-count" aria-live="polite" role="status">
-        {query.trim() ? `${visible.length} of ${chapters.length} sections` : summary}
+        {query.trim() ? (
+          `${visible.length} of ${chapters.length} sections`
+        ) : unfollowed ? (
+          <>
+            {countsText} Progress tracking is off for this novel.{" "}
+            <button type="button" className="chapter-resume-tracking" onClick={() => resumeFollowingNovel(novelSlug)}>
+              Resume tracking
+            </button>
+          </>
+        ) : (
+          `${countsText} Your progress is marked as you read.`
+        )}
       </p>
       {main.length > 0 && <ChapterGroup title="Main story" chapters={main} novelSlug={novelSlug} current={current} progress={progress} />}
       {epilogues.length > 0 && <ChapterGroup title={epilogues.length === 1 ? "Epilogue" : "Epilogues"} chapters={epilogues} novelSlug={novelSlug} current={current} progress={progress} description={epilogues.length > 1 ? "Continue through these closing chapters in order." : undefined} />}

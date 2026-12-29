@@ -1,7 +1,7 @@
 /** Lets links and the header search drive the catalogue without reloading the page. */
 export const LIBRARY_FILTER_EVENT = "library:filter";
 
-export type LibraryFilterRequest = Partial<Record<"q" | "genre" | "mood" | "series" | "length" | "status" | "sort", string>>;
+export type LibraryFilterRequest = Partial<Record<"q" | "format" | "genre" | "mood" | "series" | "length" | "status" | "saved" | "sort", string>>;
 
 /**
  * Applies filters in place when the catalogue is on this page. Returns false

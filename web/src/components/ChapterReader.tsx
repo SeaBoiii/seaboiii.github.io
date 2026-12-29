@@ -9,8 +9,8 @@ import {
   PREFERENCES_DID_CHANGE, PREFERENCES_WILL_CHANGE,
 } from "@/lib/reader-preferences";
 import {
-  loadBookmark, loadReadingState, saveBookmark, saveReadingProgress, validateBookmark,
-  type Bookmark, type ReadingState, READING_CHANGE_EVENT,
+  isNovelUnfollowed, loadBookmark, loadReadingState, resumeFollowingNovel, saveBookmark, saveReadingProgress,
+  stopFollowingNovel, validateBookmark, type Bookmark, type ReadingState, READING_CHANGE_EVENT,
 } from "@/lib/reader-state";
 import type { Chapter, ChapterMeta } from "@/types/novel";
 import "@/styles/reader.css";
@@ -105,17 +105,21 @@ export default function ChapterReader({ novelSlug, novelTitle, chapter, chapters
   const [toolbarHidden, setToolbarHidden] = useState(false);
   const [resumed, setResumed] = useState(false);
   const [ready, setReady] = useState(false);
+  const [unfollowed, setUnfollowed] = useState(false);
   const [readingState, setReadingState] = useState<ReadingState>({ version: 2, chapters: {} });
   const proseRef = useRef<HTMLDivElement>(null);
   const toolbarRef = useRef<HTMLElement>(null);
   const persistRef = useRef<() => void>(() => {});
+  const persistNowRef = useRef<() => void>(() => {});
   const focusModeRef = useRef(false);
   const dialogOpenRef = useRef(false);
+  const unfollowedRef = useRef(false);
   const pendingAnchorRef = useRef<Bookmark | null>(null);
   const restoreAfterDialogRef = useRef<() => void>(() => {});
 
   focusModeRef.current = focusMode;
   dialogOpenRef.current = tocOpen || settingsOpen;
+  unfollowedRef.current = unfollowed;
 
   useEffect(() => {
     const prose = proseRef.current;
@@ -129,6 +133,9 @@ export default function ChapterReader({ novelSlug, novelTitle, chapter, chapters
     setTocOpen(false);
     setSettingsOpen(false);
     setQuery("");
+    const pausedInitially = isNovelUnfollowed(novelSlug);
+    unfollowedRef.current = pausedInitially;
+    setUnfollowed(pausedInitially);
     setReadingState(loadReadingState(novelSlug));
     const { entry, returning } = readingEntry(novelSlug, chapter.slug);
     let active = true;
@@ -150,15 +157,18 @@ export default function ChapterReader({ novelSlug, novelTitle, chapter, chapters
       if (restoring) return;
       if (capture && !leaving && prose!.isConnected && !dialogOpenRef.current) latest = capturePosition(prose!, chapter);
       const bookmark = { ...latest, ts: Date.now() };
-      saveBookmark(novelSlug, bookmark);
-      saveReadingProgress(novelSlug, chapter.slug, {
-        progress: bookmark.progress ?? 0, completed: bookmark.completed === true, ts: bookmark.ts,
-      });
+      if (!unfollowedRef.current && !isNovelUnfollowed(novelSlug)) {
+        saveBookmark(novelSlug, bookmark);
+        saveReadingProgress(novelSlug, chapter.slug, {
+          progress: bookmark.progress ?? 0, completed: bookmark.completed === true, ts: bookmark.ts,
+        });
+      }
       try { sessionStorage.setItem(`reader-position:${entry.id}`, JSON.stringify(bookmark)); } catch {}
       lastSaved = Date.now();
     }
     // Freeze before Next removes route-specific CSS or resets the outgoing page scroll.
     persistRef.current = () => { persist(); leaving = true; };
+    persistNowRef.current = () => { persist(true); };
 
     function update() {
       raf = 0;
@@ -223,7 +233,13 @@ export default function ChapterReader({ novelSlug, novelTitle, chapter, chapters
       window.clearTimeout(resizeTimer);
       resizeTimer = window.setTimeout(() => { void restoreAnchor(); }, 160);
     }
-    function refreshReadingState() { if (active) setReadingState(loadReadingState(novelSlug)); }
+    function refreshReadingState() {
+      if (!active) return;
+      const paused = isNovelUnfollowed(novelSlug);
+      unfollowedRef.current = paused;
+      setUnfollowed(paused);
+      setReadingState(loadReadingState(novelSlug));
+    }
     function onPageShow(event: PageTransitionEvent) {
       if (event.persisted) {
         // A native Back/Forward cache restores this exact document and its closures.
@@ -323,6 +339,17 @@ export default function ChapterReader({ novelSlug, novelTitle, chapter, chapters
     if (event && (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0)) return;
     persistRef.current();
   };
+  const handleStopFollowing = () => {
+    unfollowedRef.current = true;
+    setUnfollowed(true);
+    stopFollowingNovel(novelSlug);
+  };
+  const handleResumeFollowing = () => {
+    unfollowedRef.current = false;
+    setUnfollowed(false);
+    resumeFollowingNovel(novelSlug);
+    persistNowRef.current();
+  };
 
   return (
     <div className="reader-shell" data-focus-mode={focusMode ? "true" : "false"}>
@@ -401,7 +428,17 @@ export default function ChapterReader({ novelSlug, novelTitle, chapter, chapters
           </nav>
           <footer className="reader-footer">
             <Link href="/novel/" prefetch={false} onClick={persist}>Discover another story ↗</Link>
-            <p>Reading position saved on this device.</p>
+            {unfollowed ? (
+              <p>
+                Progress tracking is off for this novel.{" "}
+                <button type="button" className="reader-tracking-toggle" onClick={handleResumeFollowing}>Resume tracking</button>
+              </p>
+            ) : (
+              <p>
+                Reading position saved on this device.{" "}
+                <button type="button" className="reader-tracking-toggle" onClick={handleStopFollowing}>Stop following</button>
+              </p>
+            )}
           </footer>
         </article>
       </main>
@@ -434,7 +471,20 @@ export default function ChapterReader({ novelSlug, novelTitle, chapter, chapters
           );
         })}</ol>
         {filteredChapters.length === 0 && <p className="reader-contents-empty">No chapters match that search. Try a chapter number or title.</p>}
-        <p className="reader-local-note">Progress is stored on this device. With the page focused, use N for next and P for previous.</p>
+        <p className="reader-local-note">
+          {unfollowed ? (
+            <>
+              Progress tracking is off for this novel.{" "}
+              <button type="button" className="reader-tracking-toggle" onClick={handleResumeFollowing}>Resume tracking</button>
+            </>
+          ) : (
+            <>
+              Progress is stored on this device.{" "}
+              <button type="button" className="reader-tracking-toggle" onClick={handleStopFollowing}>Stop following</button>
+            </>
+          )}{" "}
+          With the page focused, use N for next and P for previous.
+        </p>
       </NativeDialog>
       <noscript><style>{".reader-toolbar-actions,.reader-status-contents{display:none}"}</style><div className="reader-nojs-note">Use the chapter links at the end to move through the story. Reading preferences and saved positions require JavaScript.</div></noscript>
     </div>

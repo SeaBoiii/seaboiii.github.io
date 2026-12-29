@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import BookmarkButton from "./BookmarkButton";
 import ResponsiveImage from "./ResponsiveImage";
 import useToday from "./useToday";
 import { coverImageUrl, responsiveImageSources } from "@/lib/images";
@@ -16,7 +17,7 @@ export default function DailySpotlight({ novels, buildDay }: { novels: NovelSumm
   if (!lead) return null;
   const bookHref = `/novel/${lead.slug}/`;
   const readHref = lead.firstChapterSlug ? `/novel/${lead.slug}/${lead.firstChapterSlug}/` : bookHref;
-  const tags = [...new Set([...(lead.genre ?? []).slice(0, 2), ...(lead.tone ?? []).slice(0, 2)].map(sentenceCase))];
+  const tags = [...new Set([...(lead.genre ?? []).slice(0, 2), ...(lead.tone ?? []).slice(0, 2)].map(sentenceCase))].slice(0, 3);
 
   return (
     <section className="spotlight" aria-labelledby="spotlight-title" data-daily={day}>
@@ -27,7 +28,7 @@ export default function DailySpotlight({ novels, buildDay }: { novels: NovelSumm
       <div className="spotlight-inner">
         <div className="spotlight-feature">
           <Link href={bookHref} prefetch={false} className="spotlight-cover" tabIndex={-1} aria-hidden="true">
-            <ResponsiveImage src={coverImageUrl(lead)} alt="" sizes="(max-width: 767px) 46vw, 300px" loading="eager" fetchPriority="high" />
+            <ResponsiveImage src={coverImageUrl(lead)} alt="" sizes="(max-width: 767px) 46vw, 270px" loading="eager" fetchPriority="high" />
           </Link>
           <div className="spotlight-copy">
             <p className="eyebrow spotlight-eyebrow"><span className="spotlight-dot" aria-hidden="true" />Featured today <span className="spotlight-date">· {formatDay(day)}</span></p>
@@ -39,6 +40,7 @@ export default function DailySpotlight({ novels, buildDay }: { novels: NovelSumm
             <div className="button-row">
               <Link href={readHref} prefetch={false} className="btn btn-primary">Start reading</Link>
               <Link href={bookHref} prefetch={false} className="btn btn-secondary">About this book</Link>
+              <BookmarkButton slug={lead.slug} title={lead.title} variant="button" />
             </div>
           </div>
         </div>

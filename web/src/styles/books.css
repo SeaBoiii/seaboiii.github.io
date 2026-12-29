@@ -33,8 +33,11 @@
 .book-facts dt { color: rgb(var(--muted)); font-size: .72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
 .book-facts dd { margin: .3rem 0 0; font-family: "Literata", Georgia, serif; font-size: clamp(1.15rem, 1.8vw, 1.4rem); font-weight: 500; line-height: 1.25; }
 .book-facts dd small { font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: .78rem; font-weight: 400; color: rgb(var(--muted)); }
-.book-actions { gap: .75rem 1.1rem; }
+.book-actions { gap: .75rem 1rem; }
 .book-actions .text-link { padding: .6rem 0; }
+.reader-continue-group { display: inline-flex; align-items: center; gap: .35rem; }
+.reader-unfollow-btn { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; padding: 0; border: 1px solid rgb(var(--border)); border-radius: 50%; background: rgb(var(--surface) / .7); color: rgb(var(--muted)); cursor: pointer; transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease; }
+.reader-unfollow-btn:hover { background: rgb(var(--surface-2)); border-color: rgb(var(--muted) / .7); color: rgb(var(--text)); }
 .reader-continue-label { font-size: .82rem; font-weight: 500; opacity: .75; }
 .book-synopsis { margin-top: 2rem; }
 .book-synopsis h2 { margin: 0 0 .5rem; color: rgb(var(--muted)); font-size: .75rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
@@ -58,6 +61,8 @@
 .chapter-directory-search input { width: 100%; min-width: 0; border: 0; background: transparent; color: rgb(var(--text)); font-size: .95rem; outline: none; }
 .chapter-directory-search input::placeholder { color: rgb(var(--muted)); opacity: 1; }
 .chapter-directory-count { min-height: 1.6em; margin: 0 0 1.5rem; color: rgb(var(--muted)); font-size: .9rem; line-height: 1.6; }
+.chapter-resume-tracking { padding: 0; border: 0; background: none; color: rgb(var(--accent)); font-weight: 600; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+.chapter-resume-tracking:hover { color: rgb(var(--accent-strong)); }
 .chapter-directory-group + .chapter-directory-group { margin-top: 2.5rem; }
 .chapter-directory-group-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 1.25rem; padding-bottom: .75rem; }
 .chapter-directory-group-heading h3 { margin: 0; font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: rgb(var(--muted)); }
@@ -100,7 +105,16 @@
 .book-gallery-thumbnails span { position: absolute; inset: auto auto .25rem .25rem; padding: .1rem .35rem; border-radius: 4px; background: #080a10b3; color: #eeece6; font-size: .65rem; }
 
 /* Series order */
+.book-sequence-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+.book-sequence-progress { color: rgb(var(--muted)); font-size: .86rem; font-variant-numeric: tabular-nums; }
+.book-sequence-arrows { display: inline-flex; gap: .35rem; }
+.book-sequence-arrows button { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid rgb(var(--border)); border-radius: 50%; background: transparent; color: rgb(var(--text)); font-size: .95rem; cursor: pointer; }
+.book-sequence-arrows button:hover { background: rgb(var(--surface)); border-color: rgb(var(--muted) / .7); }
+.book-sequence-toggle { min-height: 36px; padding: .25rem .85rem; border: 1px solid rgb(var(--border)); border-radius: 999px; background: rgb(var(--surface)); color: rgb(var(--text)); font-size: .84rem; font-weight: 500; cursor: pointer; }
+.book-sequence-toggle:hover { border-color: rgb(var(--accent) / .7); color: rgb(var(--accent)); }
 .book-sequence-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 2rem 1.5rem; margin: 0; padding: 0; list-style: none; }
+.book-sequence-list.book-sequence-rail { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: minmax(145px, 168px); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; padding: .4rem var(--page-gutter) 1rem; margin: -.4rem calc(var(--page-gutter) * -1) 0; scroll-padding-inline: var(--page-gutter); scrollbar-width: thin; }
+.book-sequence-list.book-sequence-rail > li { scroll-snap-align: start; }
 .book-sequence-link { display: block; color: inherit; text-decoration: none; }
 .book-sequence-cover { max-width: 190px; overflow: hidden; border-radius: 3px 7px 7px 3px; box-shadow: 0 12px 26px rgb(var(--shadow) / var(--shadow-strength)); transition: transform 220ms ease; }
 .book-sequence-cover img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; }
@@ -141,6 +155,8 @@
   .book-facts dd { font-size: 1.05rem; }
   .book-facts dd small { display: block; font-size: .72rem; }
   .book-actions .btn, .book-actions .novel-button { flex: 1 1 160px; }
+  .reader-continue-group { flex: 1 1 200px; }
+  .reader-continue-group .reader-continue { flex: 1 1 auto; }
   .book-synopsis p { font-size: 1rem; }
   .book-section-heading { align-items: flex-start; flex-direction: column; gap: 1rem; }
   .chapter-directory { padding-top: 3rem; }
