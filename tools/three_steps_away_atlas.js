@@ -53,7 +53,9 @@
     kana: [1000, 932],
     sota: [1300, 932],
     areum: [650, 1122],
-    seung: [950, 1122]
+    seung: [950, 1122],
+    ohhye: [650, 1302],
+    'kang-jiwon': [950, 1302]
   };
 
   // Precompute earliest book citation per edge for spoiler shield
@@ -81,6 +83,13 @@
     const orders = [...(CHAR_BOOKS.get(n.id) || [n.book])].map(bid => BOOK_ORDER[bid] || 99);
     return [n.id, Math.min(...orders)];
   }));
+  function profileFor(n) {
+    const later = n.laterProfile;
+    return later && (BOOK_ORDER[later.book] || 99) <= state.spoilerCap ? { ...n, ...later } : n;
+  }
+  function nodeRole(n) { return profileFor(n).role; }
+  function nodeDesc(n) { return profileFor(n).desc; }
+  function nodeRefs(n) { return profileFor(n).refs; }
   function homeBookId(n) {
     const target = LEAD_BOOK_OF[n.id] || n.book;
     if ((BOOK_ORDER[target] || 1) <= state.spoilerCap) return target;
@@ -287,7 +296,7 @@
           '<button type="button" class="couple-person" data-open-person="' + n.id + '">' +
           '<img src="' + esc(n.portrait) + '" alt="' + esc(n.name) + '" width="92" height="92" loading="lazy">' +
           '<strong>' + esc(n.name) + '</strong>' +
-          '<span>' + esc(clip(n.role, 26)) + '</span>' +
+          '<span>' + esc(clip(nodeRole(n), 26)) + '</span>' +
           '</button>'
         ).join('') +
         '</div>' +
@@ -347,7 +356,7 @@
       if (state.idxFilter === 'idea' && !n.idea) return false;
       if (state.idxBook && n.book !== state.idxBook && !(BM[state.idxBook]?.cast || []).includes(n.id)) return false;
       if (q) {
-        const hay = [n.name, n.role, n.desc, n.refs, n.idea, 'book ' + n.book, BM[n.book].title].join(' ').toLowerCase();
+        const hay = [n.name, nodeRole(n), nodeDesc(n), nodeRefs(n), n.idea, 'book ' + n.book, BM[n.book].title].join(' ').toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -366,7 +375,7 @@
         '<img class="entry-avatar' + (n.portraitType === 'placeholder' ? ' is-placeholder' : '') + '" src="' + esc(n.portrait) + '" alt="" width="56" height="56" loading="lazy">' +
         '<span class="entry-body">' +
         '<span class="entry-top"><strong>' + esc(n.name) + (n.idea ? ' ★' : '') + '</strong></span>' +
-        '<span class="entry-role">' + esc(n.role) + '</span>' +
+        '<span class="entry-role">' + esc(nodeRole(n)) + '</span>' +
         '<span class="entry-tags"><span class="entry-pill">Book ' + n.book + '</span><span>' + count + ' ' + (count === 1 ? 'connection' : 'connections') + '</span></span>' +
         '</span></button>';
     }).join('');
@@ -448,7 +457,7 @@
                 '<span class="rel-card-text">' +
                 '<span class="rel-card-name"><strong>' + esc(other.name) + '</strong><span class="rel-card-book">Book ' + other.book + '</span></span>' +
                 '<span class="rel-card-desc">' + esc(e.label) + '</span>' +
-                '<span class="rel-card-cite">' + esc(other.role) + ' · Citations: ' + esc(e.ref) + '</span>' +
+                '<span class="rel-card-cite">' + esc(nodeRole(other)) + ' · Citations: ' + esc(e.ref) + '</span>' +
                 '</span></button>';
             }).join('') + '</div></div>';
         }
@@ -475,7 +484,7 @@
                 '<span class="rel-card-text">' +
                 '<span class="rel-card-name"><strong>' + esc(other.name) + '</strong><span class="rel-card-book">Book ' + other.book + '</span></span>' +
                 '<span class="rel-card-desc">' + esc(via.name.split('·')[0].trim()) + ' ↔ ' + esc(edge.label) + '</span>' +
-                '<span class="rel-card-cite">' + esc(other.role) + '</span>' +
+                '<span class="rel-card-cite">' + esc(nodeRole(other)) + '</span>' +
                 '</span></button>';
             }).join('') + '</div></div>';
         }
@@ -527,10 +536,10 @@
       '<span class="badge">' + (n.portraitType === 'portrait' ? 'Illustrated portrait' : '? Unpictured canon entry') + '</span>' +
       '</div>' +
       '<h1>' + esc(n.name) + '</h1>' +
-      '<div class="dossier-role">' + esc(n.role) + '</div>' +
-      '<p class="dossier-bio">' + esc(n.desc) + '</p>' +
+      '<div class="dossier-role">' + esc(nodeRole(n)) + '</div>' +
+      '<p class="dossier-bio">' + esc(nodeDesc(n)) + '</p>' +
       journeyHtml +
-      '<div class="dossier-refs"><strong>Canon citations:</strong> ' + esc(n.refs) + '</div>' +
+      '<div class="dossier-refs"><strong>Canon citations:</strong> ' + esc(nodeRefs(n)) + '</div>' +
       (n.idea ? '<div class="idea-callout"><strong>Provisional spin-off thread · not canon</strong>' + esc(n.idea) + '</div>' : '') +
       '<div class="dossier-actions">' +
       '<button type="button" class="primary" id="dossierTraceBtn">⇢ Trace Connection From Here</button>' +
@@ -613,7 +622,7 @@
       return '<button type="button" class="entry-card" data-open-person="' + n.id + '" style="--book:' + nb.color + '">' +
         '<img class="entry-avatar' + (n.portraitType === 'placeholder' ? ' is-placeholder' : '') + '" src="' + esc(n.portrait) + '" alt="" width="56" height="56" loading="lazy">' +
         '<span class="entry-body"><strong>' + esc(n.name) + (n.idea ? ' ★' : '') + '</strong>' +
-        '<span class="entry-role">' + esc(n.role) + '</span>' +
+        '<span class="entry-role">' + esc(nodeRole(n)) + '</span>' +
         '<span class="entry-tags"><span class="entry-pill">Book ' + n.book + '</span><span>' + (deg[n.id] || 0) + ' connections</span></span>' +
         '</span></button>';
     }).join('');
@@ -641,7 +650,7 @@
       '<div class="leads-rail">' + leads.map(n =>
         '<button type="button" class="lead-card" data-open-person="' + n.id + '" style="--book:' + BM[n.book].color + '">' +
         '<div class="lead-photo-wrap"><img src="' + esc(n.portrait) + '" alt="' + esc(n.name) + '"><span class="lead-book-tag">Lead</span></div>' +
-        '<div class="lead-card-body"><strong>' + esc(n.name) + '</strong><span>' + esc(n.role) + '</span><div class="lead-card-meta">Open dossier →</div></div></button>'
+        '<div class="lead-card-body"><strong>' + esc(n.name) + '</strong><span>' + esc(nodeRole(n)) + '</span><div class="lead-card-meta">Open dossier →</div></div></button>'
       ).join('') + '</div></div>' +
 
       (introduced.length ? '<div class="section-block"><div class="section-head"><div><div class="kicker">Primary Cast</div><h2>Introduced in Volume ' + b.id + ' (' + introduced.length + ')</h2></div></div><div class="index-grid">' + renderCards(introduced) + '</div></div>' : '') +
@@ -680,7 +689,7 @@
         html += '<button type="button" class="chain-node' + (isEnd ? ' is-end' : '') + '" data-open-person="' + id + '" style="--book:' + b.color + '">' +
           '<img src="' + esc(n.portrait) + '" alt="" width="64" height="64">' +
           '<div><span class="chain-step-badge">' + (i === 0 ? 'Start · Book ' + n.book : i === res.nodes.length - 1 ? 'Destination · Book ' + n.book : 'Step ' + i + ' · Book ' + n.book) + '</span>' +
-          '<strong>' + esc(n.name) + '</strong><small>' + esc(n.role) + '</small></div></button>';
+          '<strong>' + esc(n.name) + '</strong><small>' + esc(nodeRole(n)) + '</small></div></button>';
         if (i < res.edges.length) {
           const e = res.edges[i];
           html += '<div class="chain-link" style="--edge-c:' + COLORS[e.type] + '">' +
@@ -706,7 +715,7 @@
               '<img class="entry-avatar' + (n.portraitType === 'placeholder' ? ' is-placeholder' : '') + '" src="' + esc(n.portrait) + '" alt="" width="56" height="56" loading="lazy">' +
               '<span class="entry-body"><strong>' + esc(n.name) + '</strong>' +
               '<span class="entry-role">' + esc(viaText) + '</span>' +
-              '<span class="entry-tags"><span class="entry-pill">Book ' + n.book + '</span><span>' + esc(clip(n.role, 24)) + '</span></span>' +
+              '<span class="entry-tags"><span class="entry-pill">Book ' + n.book + '</span><span>' + esc(clip(nodeRole(n), 24)) + '</span></span>' +
               '</span></button>';
           }).join('') + '</div></div>';
       }
@@ -760,12 +769,12 @@
 
   function layoutMap() {
     if (state.mapMode === 'core') {
-      const list = getAllowedNodes().filter(n => CORE_IDS.has(n.id));
+      const list = getAllowedNodes().filter(n => CORE_IDS.has(n.id) && (n.main || (BOOK_ORDER[LEAD_BOOK_OF[n.id]] || 99) <= state.spoilerCap));
       const pos = {}, extra = [];
       for (const n of list) { if (CORE_POS[n.id]) pos[n.id] = CORE_POS[n.id]; else extra.push(n); }
-      extra.forEach((n, i) => { pos[n.id] = [160 + 260 * (i % 6), 1302 + 110 * Math.floor(i / 6)]; });
+      extra.forEach((n, i) => { pos[n.id] = [160 + 260 * (i % 6), 1482 + 110 * Math.floor(i / 6)]; });
       return {
-        list, pos, style: 'card', w: 1600, h: extra.length ? 1392 + 110 * Math.floor((extra.length - 1) / 6) : 1230,
+        list, pos, style: 'card', w: 1600, h: extra.length ? 1572 + 110 * Math.floor((extra.length - 1) / 6) : 1410,
         zones: [
           { x: 30, y: 54, w: 1540, h: 370, label: 'IDOL, ENGINEER & CREATIVE CONSTELLATION · BOOKS I–IV, VI & VIII' },
           { x: 30, y: 492, w: 520, h: 314, label: 'BOOK VII · THE SERYUN PREQUEL', prequel: true },
@@ -773,7 +782,8 @@
           { x: 1068, y: 492, w: 502, h: 190, label: 'BOOK IX · THE NAME I CHOSE' },
           { x: 30, y: 842, w: 748, h: 166, label: 'BOOK X · THE STEPS NOBODY COUNTED' },
           { x: 802, y: 842, w: 768, h: 166, label: 'BOOK XI · A LIFE IN BOTH OUR NAMES' },
-          { x: 30, y: 1032, w: 1540, h: 166, label: 'BOOK XII · THE SEAT HE NEVER TOOK' }
+          { x: 30, y: 1032, w: 1540, h: 166, label: 'BOOK XII · THE SEAT HE NEVER TOOK' },
+          { x: 30, y: 1212, w: 1540, h: 166, label: 'BOOK XIII · THE WOMAN WHO WAS NEVER THERE' }
         ]
       };
     }
@@ -790,7 +800,7 @@
     const rows = [['VII', 'I', 'II'], ['V', 'IV', 'III'], ['VI', 'VIII', 'IX']];
     const placed = new Set(rows.flat());
     const extraBooks = B.map(b => b.id).filter(id => !placed.has(id));
-    if (extraBooks.length) rows.push(extraBooks);
+    for (let i = 0; i < extraBooks.length; i += 3) rows.push(extraBooks.slice(i, i + 3));
 
     const islandW = 476, gapX = 34, gapY = 44, pos = {}, radii = {}, panels = [], cameosList = [];
     let curY = 28, maxW = 1560;
@@ -871,10 +881,10 @@
       '<img src="' + esc(n.portrait) + '" alt="">' +
       '<div style="min-width:0"><div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:' + b.color + '">Volume ' + n.book + '</div>' +
       '<strong style="font:600 17px/1.2 var(--serif);display:block">' + esc(n.name) + '</strong>' +
-      '<div style="font-size:12.5px;color:var(--muted)">' + esc(n.role) + '</div></div>' +
+      '<div style="font-size:12.5px;color:var(--muted)">' + esc(nodeRole(n)) + '</div></div>' +
       '<button type="button" class="mp-close" id="mpClose" aria-label="Close preview">✕</button>' +
       '</div>' +
-      '<p class="mp-bio">' + esc(n.desc) + '</p>' +
+      '<p class="mp-bio">' + esc(nodeDesc(n)) + '</p>' +
       '<div style="font-size:12px;font-weight:600;color:var(--emerald);margin-bottom:10px">' + rip.rings[1].length + ' direct · ' + rip.rings[2].length + ' two steps away · ' + rip.bookMinDist.size + ' volumes touched</div>' +
       '<div class="mp-actions">' +
       '<button type="button" class="primary" id="mpDossier">Open Full Entry →</button>' +
@@ -1009,7 +1019,7 @@
         g.append(S('circle', { cx: -72, cy: 0, r: 25, fill: 'var(--node-ring)', stroke: b.color, 'stroke-width': 2.2 }));
         g.append(S('image', { href: n.portrait, x: -95, y: -23, width: 46, height: 46, preserveAspectRatio: 'xMidYMid slice', 'clip-path': 'url(#m-card-clip)' }));
         g.append(S('text', { x: -39, y: -6, fill: 'var(--ink)', 'font-size': 12.4, 'font-weight': 700 }, clip(n.name, 20)));
-        g.append(S('text', { x: -39, y: 12, fill: 'var(--muted)', 'font-size': 10.4 }, clip(n.role, 23)));
+        g.append(S('text', { x: -39, y: 12, fill: 'var(--muted)', 'font-size': 10.4 }, clip(nodeRole(n), 23)));
       } else {
         const r = L.radii?.[n.id] || 20;
         g.append(S('circle', { cx: 0, cy: 0, r: r + 2.5, fill: 'var(--node-ring)', stroke: isSel ? 'var(--emerald)' : b.color, 'stroke-width': isSel ? 3.2 : n.main ? 2.5 : 1.8, 'stroke-dasharray': n.portraitType === 'placeholder' ? '3 2' : 'none' }));
@@ -1213,14 +1223,14 @@
     if (state.tab === 'browse') renderIndex();
     if (!q) { searchResults.classList.remove('open'); searchResults.innerHTML = ''; return; }
     const hits = getAllowedNodes()
-      .filter(n => [n.name, n.role, n.desc, n.refs, 'book ' + n.book, BM[n.book].title].join(' ').toLowerCase().includes(q))
+      .filter(n => [n.name, nodeRole(n), nodeDesc(n), nodeRefs(n), 'book ' + n.book, BM[n.book].title].join(' ').toLowerCase().includes(q))
       .sort((a, c) => (!!c.main - !!a.main) || ((c.portraitType === 'portrait') - (a.portraitType === 'portrait')))
       .slice(0, 12);
     searchResults.innerHTML = hits.length
       ? hits.map(n =>
         '<button type="button" class="sr-item" role="option" data-pick="' + n.id + '" style="--book:' + BM[n.book].color + '">' +
         '<img src="' + esc(n.portrait) + '" alt="">' +
-        '<div><strong>' + esc(n.name) + '</strong><small>Volume ' + n.book + ' · ' + esc(n.role) + '</small></div></button>'
+        '<div><strong>' + esc(n.name) + '</strong><small>Volume ' + n.book + ' · ' + esc(nodeRole(n)) + '</small></div></button>'
       ).join('')
       : '<div style="padding:12px;font-size:13.5px;color:var(--muted)">No matching characters found.</div>';
     searchResults.querySelectorAll('[data-pick]').forEach(btn => {
