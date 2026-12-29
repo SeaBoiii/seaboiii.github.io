@@ -11,51 +11,43 @@
 
   const COLORS = {
     romance: '#c9536d',
-    family: '#3d74b8',
-    friend: '#3f8a5b',
-    work: '#7a5fb5',
-    crossover: '#b87d28',
-    past: '#8f6d4f'
+    family: '#4b82c8',
+    friend: '#449865',
+    work: '#8c72c7',
+    crossover: '#d49a42',
+    past: '#9c7c5e'
   };
   const LABELS = {
     romance: 'Romance',
-    family: 'Family & Pets',
+    family: 'Family & pets',
     friend: 'Friendship',
     work: 'Professional',
-    crossover: 'Series Crossover',
-    past: 'Former / Arranged'
+    crossover: 'Crossover',
+    past: 'Former / arranged'
   };
   const TYPE_ORDER = ['romance', 'crossover', 'family', 'friend', 'work', 'past'];
 
   const CORE_IDS = new Set([...N.filter(n => n.main).map(n => n.id), ...B.flatMap(b => b.leads || [])]);
-  const CORE_POS = {
-    winter: [160, 148],
-    jimin: [420, 148],
-    ning: [680, 148],
-    aeri: [940, 148],
-    mina: [1200, 148],
-    sana: [1440, 148],
-    minjae: [160, 356],
-    ryu: [420, 356],
-    jun: [680, 356],
-    mirei: [940, 356],
-    ijun: [1200, 356],
-    tachibanaren: [1440, 356],
-    hyun: [160, 588],
-    yuna: [420, 588],
-    somin: [290, 742],
-    chae: [680, 588],
-    itsuki: [940, 588],
-    ren: [1180, 588],
-    mali: [1440, 588],
-    momo: [250, 932],
-    noah: [550, 932],
-    kana: [1000, 932],
-    sota: [1300, 932],
-    areum: [650, 1122],
-    seung: [950, 1122],
-    ohhye: [650, 1302],
-    'kang-jiwon': [950, 1302]
+  const CURATED_POS = {
+    winter: [160, 142],
+    jimin: [420, 142],
+    ning: [680, 142],
+    aeri: [940, 142],
+    mina: [1200, 142],
+    sana: [1440, 142],
+    minjae: [160, 336],
+    ryu: [420, 336],
+    jun: [680, 336],
+    mirei: [940, 336],
+    ijun: [1200, 336],
+    tachibanaren: [1440, 336],
+    hyun: [160, 534],
+    yuna: [420, 534],
+    somin: [290, 660],
+    chae: [696, 534],
+    itsuki: [936, 534],
+    ren: [1204, 534],
+    mali: [1448, 534]
   };
 
   // Precompute earliest book citation per edge for spoiler shield
@@ -70,7 +62,7 @@
     return [e, Math.min(...orders)];
   }));
 
-  // Precompute all books each character appears in + their lead volume & earliest appearance
+  // Precompute all books each character appears in + lead volume + earliest appearance
   const CHAR_BOOKS = new Map(N.map(n => [n.id, new Set([n.book])]));
   const LEAD_BOOK_OF = {};
   for (const b of B) {
@@ -83,22 +75,9 @@
     const orders = [...(CHAR_BOOKS.get(n.id) || [n.book])].map(bid => BOOK_ORDER[bid] || 99);
     return [n.id, Math.min(...orders)];
   }));
-  function profileFor(n) {
-    const later = n.laterProfile;
-    return later && (BOOK_ORDER[later.book] || 99) <= state.spoilerCap ? { ...n, ...later } : n;
-  }
-  function nodeRole(n) { return profileFor(n).role; }
-  function nodeDesc(n) { return profileFor(n).desc; }
-  function nodeRefs(n) { return profileFor(n).refs; }
-  function homeBookId(n) {
-    const target = LEAD_BOOK_OF[n.id] || n.book;
-    if ((BOOK_ORDER[target] || 1) <= state.spoilerCap) return target;
-    const unlocked = [...(CHAR_BOOKS.get(n.id) || [n.book])].filter(bid => (BOOK_ORDER[bid] || 99) <= state.spoilerCap).sort((a, c) => BOOK_ORDER[a] - BOOK_ORDER[c]);
-    return unlocked[0] || target;
-  }
 
   const state = {
-    tab: 'browse', // 'browse' | 'dossier' | 'volume' | 'trace' | 'map'
+    tab: 'browse', // 'browse' | 'characters' | 'dossier' | 'volume' | 'trace' | 'map'
     prevTab: 'browse',
     dossierId: '',
     dossierRelTab: 'direct', // 'direct' | 'hop2' | 'books'
@@ -118,8 +97,24 @@
     mapTypes: new Set(TYPE_ORDER),
     zoom: 1,
     baseW: 1600,
-    baseH: 840
+    baseH: 1130
   };
+
+  function profileFor(n) {
+    const later = n.laterProfile;
+    return later && (BOOK_ORDER[later.book] || 99) <= state.spoilerCap ? { ...n, ...later } : n;
+  }
+  function nodeRole(n) { return profileFor(n).role; }
+  function nodeDesc(n) { return profileFor(n).desc; }
+  function nodeRefs(n) { return profileFor(n).refs; }
+  function homeBookId(n) {
+    const target = LEAD_BOOK_OF[n.id] || n.book;
+    if ((BOOK_ORDER[target] || 1) <= state.spoilerCap) return target;
+    const unlocked = [...(CHAR_BOOKS.get(n.id) || [n.book])]
+      .filter(bid => (BOOK_ORDER[bid] || 99) <= state.spoilerCap)
+      .sort((a, c) => BOOK_ORDER[a] - BOOK_ORDER[c]);
+    return unlocked[0] || target;
+  }
 
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
@@ -134,19 +129,49 @@
     return el;
   };
 
-  // ---- THEME TOGGLE (Paper light default, Midnight dark optional) ----
-  function syncThemeIcon() {
-    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    $('themeToggle').textContent = isDark ? '☀' : '☾';
-    $('themeToggle').title = isDark ? 'Switch to Archival Paper (light)' : 'Switch to Midnight Library (dark)';
+  // ---- THEME TOGGLE (Synced with /novel/ and / via localStorage "theme", Dark default) ----
+  const SUN_SVG = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/>';
+  const MOON_SVG = '<path d="M20.5 14A8.5 8.5 0 0 1 10 3.5 8.5 8.5 0 1 0 20.5 14Z"/>';
+  function currentTheme() {
+    return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
   }
-  syncThemeIcon();
+  function syncThemeButton() {
+    const isLight = currentTheme() === 'light';
+    const btn = $('themeToggle');
+    btn.setAttribute('aria-label', isLight ? 'Switch to dark mode' : 'Switch to light mode');
+    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">' + (isLight ? MOON_SVG : SUN_SVG) + '</svg>';
+  }
+  syncThemeButton();
   $('themeToggle').onclick = () => {
-    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', next);
-    try { localStorage.setItem('tsa_atlas_theme', next); } catch {}
-    syncThemeIcon();
+    const next = currentTheme() === 'light' ? 'dark' : 'light';
+    const root = document.documentElement;
+    root.setAttribute('data-theme-switching', '');
+    root.dataset.theme = next;
+    requestAnimationFrame(() => requestAnimationFrame(() => root.removeAttribute('data-theme-switching')));
+    try { localStorage.setItem('theme', next); } catch {}
+    syncThemeButton();
   };
+
+  // ---- MY LIST BADGE SYNC (Same localStorage key as /novel/ HeaderMyListLink) ----
+  function syncMyListBadge() {
+    const badge = $('myListBadge');
+    if (!badge) return;
+    let count = 0;
+    try {
+      const raw = JSON.parse(localStorage.getItem('library-my-list') || '[]');
+      if (Array.isArray(raw)) count = raw.length;
+    } catch {}
+    if (count > 0) {
+      badge.textContent = String(count);
+      badge.setAttribute('aria-label', count + ' saved');
+      badge.hidden = false;
+    } else {
+      badge.hidden = true;
+    }
+  }
+  syncMyListBadge();
+  window.addEventListener('storage', syncMyListBadge);
+  window.addEventListener('pageshow', syncMyListBadge);
 
   // ---- GRAPH DATA QUERIES (respecting spoilerCap) ----
   function allowedNode(n) {
@@ -161,7 +186,7 @@
       if (typeSet && !typeSet.has(e.type)) return false;
       if (!allowedSet.has(e.a) || !allowedSet.has(e.b)) return false;
       if (EDGE_MIN_ORDER.get(e) > state.spoilerCap) return false;
-      if (crossOnly && M[e.a].book === M[e.b].book) return false;
+      if (crossOnly && homeBookId(M[e.a]) === homeBookId(M[e.b])) return false;
       return true;
     });
   }
@@ -204,7 +229,7 @@
     const bookMinDist = new Map();
     for (const [id, d] of dist.entries()) {
       if (d <= 3) rings[d].push(id);
-      const bk = M[id].book;
+      const bk = homeBookId(M[id]);
       if (!bookMinDist.has(bk) || d < bookMinDist.get(bk)) bookMinDist.set(bk, d);
     }
     return { dist, parent, rings, bookMinDist };
@@ -244,21 +269,24 @@
 
   // ---- POPULATE CONTROLS ----
   function populateSelects() {
-    $('spoilerCap').innerHTML = '<option value="99">All ' + B.length + ' books</option>' +
-      B.slice(0, -1).map(b => '<option value="' + b.order + '">Up to Book ' + b.id + '</option>').join('');
-    $('spoilerCap').value = state.spoilerCap >= B.length ? '99' : String(state.spoilerCap);
+    const capEl = $('spoilerCap');
+    capEl.innerHTML = '<option value="99">All ' + B.length + ' volumes</option>' +
+      B.slice(0, -1).map(b => '<option value="' + b.order + '">Volume ' + b.id + '</option>').join('');
+    capEl.value = state.spoilerCap >= B.length ? '99' : String(state.spoilerCap);
+    capEl.classList.toggle('is-capped', state.spoilerCap < B.length);
 
-    $('indexBookFilter').innerHTML = '<option value="">Every volume</option>' +
+    $('indexBookFilter').innerHTML = '<option value="">All volumes</option>' +
       B.filter(b => b.order <= state.spoilerCap).map(b =>
-        '<option value="' + b.id + '">Book ' + b.id + ' · ' + esc(clip(b.title, 30)) + '</option>'
+        '<option value="' + b.id + '">Vol. ' + b.id + ' · ' + esc(clip(b.title, 28)) + '</option>'
       ).join('');
+    if (state.idxBook && (BOOK_ORDER[state.idxBook] || 99) > state.spoilerCap) state.idxBook = '';
     $('indexBookFilter').value = state.idxBook;
 
     const sorted = getAllowedNodes().slice().sort((a, c) =>
-      (!!c.main - !!a.main) || (BOOK_ORDER[a.book] - BOOK_ORDER[c.book]) || a.name.localeCompare(c.name)
+      (!!c.main - !!a.main) || (BOOK_ORDER[homeBookId(a)] - BOOK_ORDER[homeBookId(c)]) || a.name.localeCompare(c.name)
     );
     const opts = sorted.map(n =>
-      '<option value="' + n.id + '">Book ' + n.book + ' · ' + esc(n.name) + (n.main ? ' ★' : '') + '</option>'
+      '<option value="' + n.id + '">Vol. ' + homeBookId(n) + ' · ' + esc(n.name) + (n.main ? ' ★' : '') + '</option>'
     ).join('');
     for (const id of ['pathFrom', 'pathTo', 'rippleSelect']) $(id).innerHTML = opts;
     if (!sorted.some(n => n.id === state.pathFrom)) state.pathFrom = sorted[0]?.id || 'jimin';
@@ -277,26 +305,28 @@
     $('countNodes').textContent = allowedN.length;
     $('countLinks').textContent = allowedE.length;
     $('countPortraits').textContent = allowedN.filter(n => n.portraitType === 'portrait').length;
+    $('tabCharCount').textContent = allowedN.length;
     $('reviewedDate').textContent = new Date((data.reviewedAt || B.map(b => b.reviewed).sort().at(-1)) + 'T12:00:00Z')
       .toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
   }
 
-  // ==================== VIEW 1: ENCYCLOPEDIA HOME ====================
+  // ==================== VIEW 1: OVERVIEW ====================
   function renderBrowse() {
-    // 1. The Nine Main Couples — each novel's protagonists highlighted together in their own volume
     const unlockedBooks = B.filter(b => b.order <= state.spoilerCap);
     $('leadsRail').innerHTML = unlockedBooks.map(b => {
       const couple = (b.leads || []).map(id => M[id]).filter(allowedNode);
-      const extraMains = N.filter(n => n.book === b.id && n.main && !(b.leads || []).includes(n.id) && allowedNode(n));
+      const extraMains = N.filter(n => homeBookId(n) === b.id && n.main && !(b.leads || []).includes(n.id) && allowedNode(n));
       return '<article class="couple-card" style="--book:' + b.color + '">' +
-        '<div class="couple-head"><span class="couple-vol">Volume ' + b.id + '</span>' +
-        '<button type="button" class="couple-vol-btn" data-open-book="' + b.id + '">Open volume →</button></div>' +
+        '<div class="couple-head">' +
+        '<span class="couple-vol"><i class="couple-dot" aria-hidden="true"></i>Vol. ' + b.id + '</span>' +
+        '<button type="button" class="couple-vol-btn" data-open-book="' + b.id + '">Volume →</button>' +
+        '</div>' +
         '<div class="couple-pair">' +
         couple.map(n =>
           '<button type="button" class="couple-person" data-open-person="' + n.id + '">' +
-          '<img src="' + esc(n.portrait) + '" alt="' + esc(n.name) + '" width="92" height="92" loading="lazy">' +
+          '<img src="' + esc(n.portrait) + '" alt="' + esc(n.name) + '" width="74" height="74" loading="lazy">' +
           '<strong>' + esc(n.name) + '</strong>' +
-          '<span>' + esc(clip(nodeRole(n), 26)) + '</span>' +
+          '<span>' + esc(clip(nodeRole(n), 24)) + '</span>' +
           '</button>'
         ).join('') +
         '</div>' +
@@ -308,33 +338,25 @@
         '</div></article>';
     }).join('');
 
-    // 2. Nine Archival Volume Cards (with Lead Couple + Crossover Cameo preview!)
     $('volumesGrid').innerHTML = B.map(b => {
       const locked = b.order > state.spoilerCap;
       const leadThumbs = (b.leads || []).map(id => M[id]).filter(Boolean).map(l =>
-        '<img src="' + esc(l.portrait) + '" alt="' + esc(l.name) + '" width="28" height="28" loading="lazy">'
+        '<img src="' + esc(l.portrait) + '" alt="' + esc(l.name) + '" width="26" height="26" loading="lazy">'
       ).join('');
       const cameos = (b.cast || [])
         .map(id => M[id])
-        .filter(n => n && allowedNode(n) && homeBookId(n) !== b.id)
-        .sort((a, c) => (!!LEAD_BOOK_OF[c.id] - !!LEAD_BOOK_OF[a.id]) || (BOOK_ORDER[homeBookId(a)] - BOOK_ORDER[homeBookId(c)]));
-      const cameoRow = (!locked && cameos.length)
-        ? '<div class="volume-cameos"><span class="cameo-mini-stack">' +
-          cameos.slice(0, 6).map(c => '<img src="' + esc(c.portrait) + '" alt="' + esc(c.name) + '" style="--book:' + BM[homeBookId(c)].color + '" width="22" height="22" loading="lazy">').join('') +
-          '</span><span>+ ' + cameos.length + ' from other volumes</span></div>'
-        : '';
+        .filter(n => n && allowedNode(n) && homeBookId(n) !== b.id);
       return '<button type="button" class="volume-card' + (locked ? ' locked' : '') + '" data-open-book="' + b.id + '" style="--book:' + b.color + '">' +
-        '<img class="volume-cover" src="/images/' + esc(b.slug) + '-cover-320.webp" alt="" width="72" height="108" loading="lazy">' +
-        '<div>' +
-        '<div class="volume-meta"><span class="volume-num">Volume ' + b.id + '</span><span class="volume-count">' + (locked ? 'Spoiler-hidden' : b.cast.length + ' cast') + '</span></div>' +
+        '<div class="cover-thumb volume-cover-wrap"><img src="/images/' + esc(b.slug) + '-cover-320.webp" alt="" width="72" height="108" loading="lazy"></div>' +
+        '<div class="volume-copy">' +
+        '<div class="volume-meta"><span class="volume-num"><i aria-hidden="true"></i>Vol. ' + b.id + '</span><span class="volume-count">' + (locked ? 'Spoiler-hidden' : b.cast.length + ' cast') + '</span></div>' +
         '<strong class="volume-title">' + esc(b.title) + '</strong>' +
         '<span class="volume-summary">' + esc(b.summary) + '</span>' +
-        '<div class="volume-foot"><div class="avatar-stack">' + leadThumbs + '</div><span class="volume-open-label">Open volume →</span></div>' +
-        cameoRow +
+        '<div class="volume-foot"><div style="display:flex;align-items:center"><div class="avatar-stack">' + leadThumbs + '</div>' +
+        (!locked && cameos.length ? '<span class="volume-cameo-tag">+' + cameos.length + ' crossovers</span>' : '') +
+        '</div><span class="volume-open-label">Explore →</span></div>' +
         '</div></button>';
     }).join('');
-
-    renderIndex();
 
     $('leadsRail').querySelectorAll('[data-open-person]').forEach(el => {
       el.onclick = () => openDossier(el.dataset.openPerson);
@@ -347,49 +369,57 @@
     });
   }
 
-  function renderIndex() {
+  // ==================== VIEW 2: CHARACTERS DIRECTORY ====================
+  function renderCharacters() {
     const deg = getDegreeMap();
     const q = state.search.toLowerCase();
     let list = getAllowedNodes().filter(n => {
-      if (state.idxFilter === 'main' && !n.main) return false;
+      if (state.idxFilter === 'main' && !n.main && !LEAD_BOOK_OF[n.id]) return false;
       if (state.idxFilter === 'pictured' && n.portraitType !== 'portrait') return false;
       if (state.idxFilter === 'idea' && !n.idea) return false;
-      if (state.idxBook && n.book !== state.idxBook && !(BM[state.idxBook]?.cast || []).includes(n.id)) return false;
+      if (state.idxBook && homeBookId(n) !== state.idxBook && !(BM[state.idxBook]?.cast || []).includes(n.id)) return false;
       if (q) {
-        const hay = [n.name, nodeRole(n), nodeDesc(n), nodeRefs(n), n.idea, 'book ' + n.book, BM[n.book].title].join(' ').toLowerCase();
+        const hb = BM[homeBookId(n)];
+        const hay = [n.name, nodeRole(n), nodeDesc(n), nodeRefs(n), n.idea, 'vol ' + hb.id, 'book ' + hb.id, hb.title].join(' ').toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
     });
     list.sort((a, c) =>
-      (!!c.main - !!a.main) ||
+      (!!(c.main || LEAD_BOOK_OF[c.id]) - !!(a.main || LEAD_BOOK_OF[a.id])) ||
       ((c.portraitType === 'portrait') - (a.portraitType === 'portrait')) ||
       ((deg[c.id] || 0) - (deg[a.id] || 0)) ||
       a.name.localeCompare(c.name)
     );
-    $('indexCount').textContent = list.length + ' ' + (list.length === 1 ? 'entry' : 'entries') + ' · tap any character to open their full encyclopedia article';
-    $('directory').innerHTML = list.map(n => {
-      const b = BM[n.book];
-      const count = deg[n.id] || 0;
-      return '<button type="button" class="entry-card" data-open-person="' + n.id + '" style="--book:' + b.color + '">' +
-        '<img class="entry-avatar' + (n.portraitType === 'placeholder' ? ' is-placeholder' : '') + '" src="' + esc(n.portrait) + '" alt="" width="56" height="56" loading="lazy">' +
-        '<span class="entry-body">' +
-        '<span class="entry-top"><strong>' + esc(n.name) + (n.idea ? ' ★' : '') + '</strong></span>' +
-        '<span class="entry-role">' + esc(nodeRole(n)) + '</span>' +
-        '<span class="entry-tags"><span class="entry-pill">Book ' + n.book + '</span><span>' + count + ' ' + (count === 1 ? 'connection' : 'connections') + '</span></span>' +
-        '</span></button>';
-    }).join('');
+    const hasFilters = Boolean(q || state.idxBook || state.idxFilter !== 'all');
+    $('resetDirFilters').hidden = !hasFilters;
+    $('indexCount').textContent = 'Showing ' + list.length + ' of ' + getAllowedNodes().length + ' characters';
+
+    $('directory').innerHTML = list.length
+      ? list.map(n => {
+        const hb = BM[homeBookId(n)];
+        const count = deg[n.id] || 0;
+        return '<button type="button" class="entry-card" data-open-person="' + n.id + '" style="--book:' + hb.color + '">' +
+          '<img class="entry-avatar' + (n.portraitType === 'placeholder' ? ' is-placeholder' : '') + '" src="' + esc(n.portrait) + '" alt="" width="50" height="50" loading="lazy">' +
+          '<span class="entry-body">' +
+          '<strong>' + esc(n.name) + (n.idea ? ' ★' : '') + '</strong>' +
+          '<span class="entry-role">' + esc(nodeRole(n)) + '</span>' +
+          '<span class="entry-tags"><span class="entry-vol"><i aria-hidden="true"></i>Vol. ' + hb.id + '</span><span>· ' + count + ' ' + (count === 1 ? 'link' : 'links') + '</span></span>' +
+          '</span></button>';
+      }).join('')
+      : '<div style="grid-column:1/-1;padding:2.5rem 1rem;text-align:center;color:rgb(var(--muted));border:1px dashed rgb(var(--border));border-radius:16px">No characters match that filter.</div>';
+
     $('directory').querySelectorAll('[data-open-person]').forEach(el => {
       el.onclick = () => openDossier(el.dataset.openPerson);
     });
   }
 
-  // ==================== VIEW 2A: CHARACTER DOSSIER ====================
+  // ==================== VIEW 3A: CHARACTER DOSSIER ====================
   function renderLocalWebSvg(centerId, directEdges) {
     const center = M[centerId];
     const neighbors = [...new Set(directEdges.map(e => e.a === centerId ? e.b : e.a))].slice(0, 14);
-    const W = 440, H = 360, cx = W / 2, cy = H / 2;
-    const R = neighbors.length <= 6 ? 118 : 132;
+    const W = 440, H = 350, cx = W / 2, cy = H / 2;
+    const R = neighbors.length <= 6 ? 116 : 130;
 
     const edgeByNeighbor = new Map();
     for (const e of directEdges) {
@@ -397,67 +427,66 @@
       if (!edgeByNeighbor.has(other) || e.type === 'romance') edgeByNeighbor.set(other, e);
     }
 
-    let defs = '<defs><clipPath id="lw-c"><circle cx="0" cy="0" r="30"/></clipPath><clipPath id="lw-n"><circle cx="0" cy="0" r="19"/></clipPath></defs>';
+    const defs = '<defs><clipPath id="lw-c"><circle cx="0" cy="0" r="29"/></clipPath><clipPath id="lw-n"><circle cx="0" cy="0" r="18"/></clipPath></defs>';
     let lines = '';
     let nodes = '';
 
     neighbors.forEach((id, i) => {
-      const n = M[id], b = BM[n.book], e = edgeByNeighbor.get(id);
+      const n = M[id], b = BM[homeBookId(n)], e = edgeByNeighbor.get(id);
       const a = (2 * Math.PI * i) / Math.max(1, neighbors.length) - Math.PI / 2;
       const x = cx + R * Math.cos(a), y = cy + R * Math.sin(a);
-      lines += '<line x1="' + cx + '" y1="' + cy + '" x2="' + x.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="' + COLORS[e.type] + '" stroke-width="' + (e.type === 'romance' ? 3.2 : 1.8) + '" stroke-dasharray="' + (e.type === 'past' ? '4 4' : 'none') + '" opacity=".85"/>';
+      lines += '<line x1="' + cx + '" y1="' + cy + '" x2="' + x.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="' + COLORS[e.type] + '" stroke-width="' + (e.type === 'romance' ? 3 : 1.7) + '" stroke-dasharray="' + (e.type === 'past' ? '4 4' : 'none') + '" opacity=".85"/>';
       const short = clip(n.name.includes('·') ? n.name.split('·')[1].trim() : n.name, 13);
       nodes += '<g class="node" data-local-jump="' + id + '" transform="translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ')" tabindex="0" role="button" aria-label="Open ' + esc(n.name) + '">' +
-        '<circle cx="0" cy="0" r="21" fill="var(--node-ring)" stroke="' + b.color + '" stroke-width="2.2"/>' +
-        '<image href="' + esc(n.portrait) + '" x="-19" y="-19" width="38" height="38" preserveAspectRatio="xMidYMid slice" clip-path="url(#lw-n)"/>' +
-        '<rect x="-42" y="23" width="84" height="16" rx="6" fill="var(--pill-bg)" opacity=".92"/>' +
-        '<text x="0" y="34" font-size="9.6" font-weight="650" fill="var(--ink)" text-anchor="middle">' + esc(short) + '</text>' +
+        '<circle cx="0" cy="0" r="20" fill="var(--node-ring)" stroke="' + b.color + '" stroke-width="2"/>' +
+        '<image href="' + esc(n.portrait) + '" x="-18" y="-18" width="36" height="36" preserveAspectRatio="xMidYMid slice" clip-path="url(#lw-n)"/>' +
+        '<rect x="-42" y="22" width="84" height="16" rx="6" fill="var(--pill-bg)" opacity=".92"/>' +
+        '<text x="0" y="33" font-size="9.4" font-weight="600" fill="var(--ink-svg)" text-anchor="middle">' + esc(short) + '</text>' +
         '</g>';
     });
 
-    const cb = BM[center.book];
+    const cb = BM[homeBookId(center)];
     const centerNode = '<g transform="translate(' + cx + ' ' + cy + ')">' +
-      '<circle cx="0" cy="0" r="33" fill="var(--node-ring)" stroke="' + cb.color + '" stroke-width="3"/>' +
-      '<image href="' + esc(center.portrait) + '" x="-30" y="-30" width="60" height="60" preserveAspectRatio="xMidYMid slice" clip-path="url(#lw-c)"/>' +
+      '<circle cx="0" cy="0" r="32" fill="var(--node-ring)" stroke="' + cb.color + '" stroke-width="2.8"/>' +
+      '<image href="' + esc(center.portrait) + '" x="-29" y="-29" width="58" height="58" preserveAspectRatio="xMidYMid slice" clip-path="url(#lw-c)"/>' +
       '</g>';
 
-    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Local connection diagram for ' + esc(center.name) + '">' + defs + lines + nodes + centerNode + '</svg>';
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Direct relationship ring for ' + esc(center.name) + '">' + defs + lines + nodes + centerNode + '</svg>';
   }
 
   function renderDossier(id) {
     const n = M[id];
     if (!n) return switchTab('browse');
-    const b = BM[n.book];
+    const hbId = homeBookId(n);
+    const b = BM[hbId];
     const ripple = computeRipple(id, 3);
     const directEdges = getAllowedEdges().filter(e => e.a === id || e.b === id);
-    const total2 = ripple.rings[1].length + ripple.rings[2].length;
+    const isLeadHere = LEAD_BOOK_OF[id] === hbId;
 
-    // 9-Book Reach Grid
     const reachGrid = B.filter(bk => bk.order <= state.spoilerCap).map(bk => {
       const d = ripple.bookMinDist.has(bk.id) ? ripple.bookMinDist.get(bk.id) : -1;
       const cls = d === 0 ? 'd0' : d === 1 ? 'd1' : d === 2 ? 'd2' : d === 3 ? 'd3' : '';
       const sub = d === 0 ? 'Home' : d > 0 ? d + (d === 1 ? ' step' : ' steps') : '—';
-      return '<button type="button" class="br-pill ' + cls + '" data-open-book="' + bk.id + '" style="--book:' + bk.color + '" title="Open Volume ' + bk.id + ': ' + esc(bk.title) + '"><b>Bk ' + bk.id + '</b><span>' + sub + '</span></button>';
+      return '<button type="button" class="br-pill ' + cls + '" data-open-book="' + bk.id + '" style="--book:' + bk.color + '" title="Open Volume ' + bk.id + ': ' + esc(bk.title) + '"><b>Vol. ' + bk.id + '</b><span>' + sub + '</span></button>';
     }).join('');
 
-    // Build readable relationship cards for active sub-tab
     let relBody = '';
     if (state.dossierRelTab === 'direct') {
       if (!directEdges.length) {
-        relBody = '<p style="color:var(--muted)">No direct connections visible under the current reading-progress filter.</p>';
+        relBody = '<p style="color:rgb(var(--muted));font-size:.9rem">No direct connections visible under the current reading-progress filter.</p>';
       } else {
         for (const t of TYPE_ORDER) {
           const group = directEdges.filter(e => e.type === t);
           if (!group.length) continue;
           relBody += '<div class="rel-group"><div class="rel-group-head"><i class="swatch" style="background:' + COLORS[t] + '"></i>' + LABELS[t] + ' · ' + group.length + '</div><div class="rel-cards">' +
             group.map(e => {
-              const other = M[e.a === id ? e.b : e.a], ob = BM[other.book];
+              const other = M[e.a === id ? e.b : e.a], ob = BM[homeBookId(other)];
               return '<button type="button" class="rel-card" data-open-person="' + other.id + '" style="--edge-c:' + COLORS[e.type] + ';--book:' + ob.color + '">' +
-                '<img src="' + esc(other.portrait) + '" alt="" width="48" height="48">' +
+                '<img src="' + esc(other.portrait) + '" alt="" width="44" height="44">' +
                 '<span class="rel-card-text">' +
-                '<span class="rel-card-name"><strong>' + esc(other.name) + '</strong><span class="rel-card-book">Book ' + other.book + '</span></span>' +
+                '<span class="rel-card-name"><strong>' + esc(other.name) + '</strong><span class="rel-card-book">Vol. ' + ob.id + '</span></span>' +
                 '<span class="rel-card-desc">' + esc(e.label) + '</span>' +
-                '<span class="rel-card-cite">' + esc(nodeRole(other)) + ' · Citations: ' + esc(e.ref) + '</span>' +
+                '<span class="rel-card-cite">' + esc(nodeRole(other)) + ' · ' + esc(e.ref) + '</span>' +
                 '</span></button>';
             }).join('') + '</div></div>';
         }
@@ -465,7 +494,7 @@
     } else if (state.dossierRelTab === 'hop2') {
       const hop2 = ripple.rings[2];
       if (!hop2.length) {
-        relBody = '<p style="color:var(--muted)">No 2nd-degree connections visible under the current filter.</p>';
+        relBody = '<p style="color:rgb(var(--muted));font-size:.9rem">No 2nd-degree connections visible under the current filter.</p>';
       } else {
         const byVia = new Map();
         for (const tid of hop2) {
@@ -476,13 +505,13 @@
         }
         for (const [viaId, items] of byVia.entries()) {
           const via = M[viaId];
-          relBody += '<div class="rel-group"><div class="rel-group-head">Connected through ' + esc(via.name) + ' (Book ' + via.book + ') · ' + items.length + '</div><div class="rel-cards">' +
+          relBody += '<div class="rel-group"><div class="rel-group-head">Through ' + esc(via.name) + ' (Vol. ' + homeBookId(via) + ') · ' + items.length + '</div><div class="rel-cards">' +
             items.map(({ id: tid, edge }) => {
-              const other = M[tid], ob = BM[other.book];
+              const other = M[tid], ob = BM[homeBookId(other)];
               return '<button type="button" class="rel-card" data-open-person="' + other.id + '" style="--edge-c:' + COLORS[edge.type] + ';--book:' + ob.color + '">' +
-                '<img src="' + esc(other.portrait) + '" alt="" width="48" height="48">' +
+                '<img src="' + esc(other.portrait) + '" alt="" width="44" height="44">' +
                 '<span class="rel-card-text">' +
-                '<span class="rel-card-name"><strong>' + esc(other.name) + '</strong><span class="rel-card-book">Book ' + other.book + '</span></span>' +
+                '<span class="rel-card-name"><strong>' + esc(other.name) + '</strong><span class="rel-card-book">Vol. ' + ob.id + '</span></span>' +
                 '<span class="rel-card-desc">' + esc(via.name.split('·')[0].trim()) + ' ↔ ' + esc(edge.label) + '</span>' +
                 '<span class="rel-card-cite">' + esc(nodeRole(other)) + '</span>' +
                 '</span></button>';
@@ -496,11 +525,11 @@
         .sort((a, c) => a.order - c.order);
       relBody = '<div class="rel-cards">' + books.map(bk =>
         '<button type="button" class="rel-card" data-open-book="' + bk.id + '" style="--edge-c:' + bk.color + ';--book:' + bk.color + '">' +
-        '<img src="/images/' + esc(bk.slug) + '-cover-320.webp" alt="" style="border-radius:6px;width:44px;height:66px">' +
+        '<img src="/images/' + esc(bk.slug) + '-cover-320.webp" alt="" style="border-radius:5px;width:40px;height:60px;border:0">' +
         '<span class="rel-card-text">' +
         '<span class="rel-card-name"><strong>Volume ' + bk.id + ' · ' + esc(bk.title) + '</strong></span>' +
         '<span class="rel-card-desc">' + esc(bk.summary) + '</span>' +
-        '<span class="rel-card-cite">' + (bk.id === n.book ? 'Primary volume' : 'Appears / crosses over') + ' · Click to view volume cast</span>' +
+        '<span class="rel-card-cite">' + ((bk.leads || []).includes(id) ? 'Protagonist' : bk.id === n.book ? 'First introduced here' : 'Appears / crosses over') + '</span>' +
         '</span></button>'
       ).join('') + '</div>';
     }
@@ -513,69 +542,70 @@
       ? '<div class="journey-strip"><span class="journey-label">Across the series</span>' +
         appearsBooks.map((bk, idx) => {
           const isLead = (bk.leads || []).includes(id);
-          const roleTag = isLead ? 'Leads' : idx === 0 ? 'First appears' : 'Also appears';
+          const roleTag = isLead ? 'Leads' : idx === 0 ? 'Debut' : 'Appears';
           return (idx > 0 ? '<span class="journey-arrow" aria-hidden="true">→</span>' : '') +
             '<button type="button" class="journey-pill' + (isLead ? ' is-lead' : '') + '" data-open-book="' + bk.id + '" style="--book:' + bk.color + '">' +
-            'Vol. ' + bk.id + ' <small>' + roleTag + '</small></button>';
+            '<i aria-hidden="true"></i>Vol. ' + bk.id + ' <small>' + roleTag + '</small></button>';
         }).join('') + '</div>'
       : '';
 
     const view = $('viewDossier');
     view.innerHTML =
-      '<div class="breadcrumb-bar">' +
-      '<button type="button" class="crumb-btn" id="dossierBack">← Back to Encyclopedia</button>' +
-      '<button type="button" class="crumb-btn" data-open-book="' + b.id + '">Volume ' + b.id + ' · ' + esc(clip(b.title, 32)) + ' →</button>' +
+      '<div class="dossier-nav">' +
+      '<button type="button" class="chip" id="dossierBack">← Back</button>' +
+      '<button type="button" class="text-link" data-open-book="' + b.id + '">Volume ' + b.id + ' · ' + esc(clip(b.title, 34)) + ' →</button>' +
       '</div>' +
 
       '<article class="dossier-hero" style="--book:' + b.color + '">' +
+      '<div class="dossier-hero-bg" aria-hidden="true"><img src="' + esc(n.portrait) + '" alt=""></div>' +
       '<img class="dossier-portrait' + (n.portraitType === 'placeholder' ? ' is-placeholder' : '') + '" src="' + esc(n.portrait) + '" alt="' + esc(n.name) + '">' +
       '<div>' +
       '<div class="dossier-badges">' +
-      '<span class="badge badge-book" style="--book:' + b.color + '">Volume ' + n.book + (LEAD_BOOK_OF[id] === n.book ? ' · Protagonist' : '') + '</span>' +
-      (n.main && LEAD_BOOK_OF[id] !== n.book ? '<span class="badge">✦ Main Cast</span>' : '') +
-      '<span class="badge">' + (n.portraitType === 'portrait' ? 'Illustrated portrait' : '? Unpictured canon entry') + '</span>' +
+      '<span class="pill-badge pill-badge-vol" style="--book:' + b.color + '"><i aria-hidden="true"></i>Volume ' + b.id + (isLeadHere ? ' · Protagonist' : '') + '</span>' +
+      (n.main && !isLeadHere ? '<span class="pill-badge pill-badge-accent">Main cast</span>' : '') +
+      (n.portraitType === 'placeholder' ? '<span class="pill-badge">Unpictured entry</span>' : '') +
       '</div>' +
-      '<h1>' + esc(n.name) + '</h1>' +
+      '<h2 class="dossier-title">' + esc(n.name) + '</h2>' +
       '<div class="dossier-role">' + esc(nodeRole(n)) + '</div>' +
       '<p class="dossier-bio">' + esc(nodeDesc(n)) + '</p>' +
       journeyHtml +
       '<div class="dossier-refs"><strong>Canon citations:</strong> ' + esc(nodeRefs(n)) + '</div>' +
-      (n.idea ? '<div class="idea-callout"><strong>Provisional spin-off thread · not canon</strong>' + esc(n.idea) + '</div>' : '') +
-      '<div class="dossier-actions">' +
-      '<button type="button" class="primary" id="dossierTraceBtn">⇢ Trace Connection From Here</button>' +
-      '<button type="button" id="dossierRippleBtn">◉ Explore 3-Step Ripple</button>' +
-      '<a class="action-link" href="/novel/' + esc(b.slug) + '/">Read Volume ' + b.id + ' ↗</a>' +
+      (n.idea ? '<div class="idea-callout"><strong>Provisional spin-off note · not canon</strong>' + esc(n.idea) + '</div>' : '') +
+      '<div class="button-row" style="margin-top:1.25rem">' +
+      '<button type="button" class="btn btn-primary" id="dossierTraceBtn">Trace connection</button>' +
+      '<button type="button" class="btn btn-secondary" id="dossierRippleBtn">3-step ripple</button>' +
+      '<a class="text-link" href="/novel/' + esc(b.slug) + '/" style="margin-left:.25rem">Read Volume ' + b.id + ' ↗</a>' +
       '</div></div></article>' +
 
       '<div class="dossier-grid">' +
       '<div class="folio-card">' +
-      '<h3>Relationships &amp; Universe Connections</h3>' +
-      '<p class="folio-sub">Tap any character below to continue reading their encyclopedia entry.</p>' +
+      '<h3>Relationships</h3>' +
+      '<p class="folio-sub">Select any character to continue following their thread.</p>' +
       '<div class="rel-tabs" role="tablist">' +
-      '<button type="button" class="chip' + (state.dossierRelTab === 'direct' ? ' active' : '') + '" data-rtab="direct">Direct Links (' + directEdges.length + ')</button>' +
-      '<button type="button" class="chip' + (state.dossierRelTab === 'hop2' ? ' active' : '') + '" data-rtab="hop2">2 Steps Away (' + ripple.rings[2].length + ')</button>' +
-      '<button type="button" class="chip' + (state.dossierRelTab === 'books' ? ' active' : '') + '" data-rtab="books">Volumes (' + (CHAR_BOOKS.get(id)?.size || 1) + ')</button>' +
+      '<button type="button" class="chip' + (state.dossierRelTab === 'direct' ? ' active' : '') + '" data-rtab="direct">Direct <span class="chip-count">' + directEdges.length + '</span></button>' +
+      '<button type="button" class="chip' + (state.dossierRelTab === 'hop2' ? ' active' : '') + '" data-rtab="hop2">2 steps away <span class="chip-count">' + ripple.rings[2].length + '</span></button>' +
+      '<button type="button" class="chip' + (state.dossierRelTab === 'books' ? ' active' : '') + '" data-rtab="books">Volumes <span class="chip-count">' + appearsBooks.length + '</span></button>' +
       '</div>' +
       relBody +
       '</div>' +
 
       '<div>' +
       '<div class="folio-card">' +
-      '<h3>Universe Ripple</h3>' +
-      '<p class="folio-sub">' + esc(n.name.split('·')[0].trim()) + ' connects directly to <strong>' + ripple.rings[1].length + '</strong> people, reaches <strong>' + total2 + '</strong> within 2 steps, and touches <strong>' + ripple.bookMinDist.size + ' of ' + B.length + ' volumes</strong> within 3 steps.</p>' +
-      '<div class="ripple-kpis">' +
-      '<div class="kpi-box"><strong>' + ripple.rings[1].length + '</strong><span>Direct People</span></div>' +
-      '<div class="kpi-box"><strong>' + ripple.rings[2].length + '</strong><span>2 Steps Away</span></div>' +
-      '<div class="kpi-box"><strong>' + ripple.rings[3].length + '</strong><span>3 Steps Away</span></div>' +
-      '</div>' +
+      '<h3>Universe Reach</h3>' +
+      '<p class="folio-sub">Touches <strong>' + ripple.bookMinDist.size + ' of ' + B.filter(bk => bk.order <= state.spoilerCap).length + ' volumes</strong> within three steps.</p>' +
+      '<dl class="book-facts">' +
+      '<div><dt>Direct</dt><dd>' + ripple.rings[1].length + '</dd></div>' +
+      '<div><dt>2 steps</dt><dd>' + ripple.rings[2].length + '</dd></div>' +
+      '<div><dt>3 steps</dt><dd>' + ripple.rings[3].length + '</dd></div>' +
+      '</dl>' +
       '<div class="book-reach-grid">' + reachGrid + '</div>' +
       '</div>' +
 
       '<div class="folio-card">' +
-      '<h3>Direct Web at a Glance</h3>' +
-      '<p class="folio-sub">Tap any portrait in the ring to jump straight to their entry.</p>' +
+      '<h3>Direct Web</h3>' +
+      '<p class="folio-sub">Select any portrait in the ring to jump to their dossier.</p>' +
       '<div class="local-web-wrap">' + renderLocalWebSvg(id, directEdges) + '</div>' +
-      '<button type="button" id="openInMapBtn" style="width:100%;margin-top:12px;padding:10px;border-radius:12px;font-weight:600">◎ Locate on Full Universe Map</button>' +
+      '<button type="button" class="btn btn-secondary" id="openInMapBtn" style="width:100%;margin-top:.85rem">Locate on Visual Map</button>' +
       '</div>' +
       '</div></div>';
 
@@ -598,7 +628,7 @@
     });
   }
 
-  // ==================== VIEW 2B: VOLUME ENCYCLOPEDIA PAGE ====================
+  // ==================== VIEW 3B: VOLUME PAGE ====================
   function renderVolume(bookId) {
     const b = BM[bookId];
     if (!b) return switchTab('browse');
@@ -609,60 +639,65 @@
     }
     const deg = getDegreeMap();
     const leadSet = new Set(b.leads || []);
-    const allBookIds = new Set([...(b.cast || []), ...N.filter(n => n.book === b.id).map(n => n.id)]);
+    const allBookIds = new Set([...(b.cast || []), ...N.filter(n => homeBookId(n) === b.id).map(n => n.id)]);
     const allBookNodes = [...allBookIds].map(id => M[id]).filter(allowedNode);
-    const leads = allBookNodes.filter(n => leadSet.has(n.id));
-    const introduced = allBookNodes.filter(n => !leadSet.has(n.id) && n.book === b.id)
+    const leads = (b.leads || []).map(id => M[id]).filter(allowedNode);
+    const introduced = allBookNodes.filter(n => !leadSet.has(n.id) && homeBookId(n) === b.id)
       .sort((a, c) => ((c.portraitType === 'portrait') - (a.portraitType === 'portrait')) || ((deg[c.id] || 0) - (deg[a.id] || 0)));
-    const guests = allBookNodes.filter(n => !leadSet.has(n.id) && n.book !== b.id)
-      .sort((a, c) => (BOOK_ORDER[a.book] - BOOK_ORDER[c.book]) || ((deg[c.id] || 0) - (deg[a.id] || 0)));
+    const guests = allBookNodes.filter(n => !leadSet.has(n.id) && homeBookId(n) !== b.id)
+      .sort((a, c) => (BOOK_ORDER[homeBookId(a)] - BOOK_ORDER[homeBookId(c)]) || ((deg[c.id] || 0) - (deg[a.id] || 0)));
 
     const renderCards = list => list.map(n => {
-      const nb = BM[n.book];
+      const nb = BM[homeBookId(n)];
       return '<button type="button" class="entry-card" data-open-person="' + n.id + '" style="--book:' + nb.color + '">' +
-        '<img class="entry-avatar' + (n.portraitType === 'placeholder' ? ' is-placeholder' : '') + '" src="' + esc(n.portrait) + '" alt="" width="56" height="56" loading="lazy">' +
+        '<img class="entry-avatar' + (n.portraitType === 'placeholder' ? ' is-placeholder' : '') + '" src="' + esc(n.portrait) + '" alt="" width="50" height="50" loading="lazy">' +
         '<span class="entry-body"><strong>' + esc(n.name) + (n.idea ? ' ★' : '') + '</strong>' +
         '<span class="entry-role">' + esc(nodeRole(n)) + '</span>' +
-        '<span class="entry-tags"><span class="entry-pill">Book ' + n.book + '</span><span>' + (deg[n.id] || 0) + ' connections</span></span>' +
+        '<span class="entry-tags"><span class="entry-vol"><i aria-hidden="true"></i>Vol. ' + nb.id + '</span><span>· ' + (deg[n.id] || 0) + ' links</span></span>' +
         '</span></button>';
     }).join('');
 
     const view = $('viewDossier');
     view.innerHTML =
-      '<div class="breadcrumb-bar">' +
-      '<button type="button" class="crumb-btn" id="volBack">← Back to All Volumes</button>' +
+      '<div class="dossier-nav">' +
+      '<button type="button" class="chip" id="volBack">← All volumes</button>' +
       '<div class="chip-row">' +
-      (b.order > 1 ? '<button type="button" class="crumb-btn" data-open-book="' + B[b.order - 2].id + '">← Volume ' + B[b.order - 2].id + '</button>' : '') +
-      (b.order < B.length ? '<button type="button" class="crumb-btn" data-open-book="' + B[b.order].id + '">Volume ' + B[b.order].id + ' →</button>' : '') +
+      (b.order > 1 ? '<button type="button" class="chip" data-open-book="' + B[b.order - 2].id + '">← Vol. ' + B[b.order - 2].id + '</button>' : '') +
+      (b.order < B.length ? '<button type="button" class="chip" data-open-book="' + B[b.order].id + '">Vol. ' + B[b.order].id + ' →</button>' : '') +
       '</div></div>' +
 
       '<article class="dossier-hero" style="--book:' + b.color + '">' +
-      '<img class="dossier-portrait" src="/images/' + esc(b.slug) + '-cover-320.webp" alt="' + esc(b.title) + ' cover" style="width:126px;height:189px;border-radius:8px 14px 14px 8px">' +
+      '<div class="dossier-hero-bg" aria-hidden="true"><img src="/images/' + esc(b.slug) + '-cover-320.webp" alt=""></div>' +
+      '<div class="cover-thumb dossier-cover"><img src="/images/' + esc(b.slug) + '-cover-320.webp" alt="' + esc(b.title) + ' cover"></div>' +
       '<div>' +
-      '<div class="dossier-badges"><span class="badge badge-book" style="--book:' + b.color + '">Volume ' + b.id + ' of ' + B.length + '</span><span class="badge">' + allBookNodes.length + ' cast entries</span><span class="badge">' + guests.length + ' crossover guests</span></div>' +
-      '<h1>' + esc(b.title) + '</h1>' +
+      '<div class="dossier-badges">' +
+      '<span class="pill-badge pill-badge-vol" style="--book:' + b.color + '"><i aria-hidden="true"></i>Volume ' + b.id + ' of ' + B.length + '</span>' +
+      '<span class="pill-badge">' + allBookNodes.length + ' cast entries</span>' +
+      (guests.length ? '<span class="pill-badge">' + guests.length + ' crossovers</span>' : '') +
+      '</div>' +
+      '<h2 class="dossier-title">' + esc(b.title) + '</h2>' +
       '<p class="dossier-bio">' + esc(b.summary) + '</p>' +
-      '<div class="dossier-actions">' +
-      '<a class="action-link" style="background:var(--emerald);color:var(--on-primary);border-color:var(--emerald)" href="/novel/' + esc(b.slug) + '/">Start Reading Volume ' + b.id + ' ↗</a>' +
+      '<div class="button-row" style="margin-top:1.25rem">' +
+      '<a class="btn btn-primary" href="/novel/' + esc(b.slug) + '/">Start reading Volume ' + b.id + ' ↗</a>' +
       '</div></div></article>' +
 
-      '<div class="section-block"><div class="section-head"><div><div class="kicker">Central Leads</div><h2>Volume ' + b.id + ' Protagonists</h2></div></div>' +
-      '<div class="leads-rail">' + leads.map(n =>
-        '<button type="button" class="lead-card" data-open-person="' + n.id + '" style="--book:' + BM[n.book].color + '">' +
-        '<div class="lead-photo-wrap"><img src="' + esc(n.portrait) + '" alt="' + esc(n.name) + '"><span class="lead-book-tag">Lead</span></div>' +
-        '<div class="lead-card-body"><strong>' + esc(n.name) + '</strong><span>' + esc(nodeRole(n)) + '</span><div class="lead-card-meta">Open dossier →</div></div></button>'
+      '<div class="atlas-section"><div class="section-head"><div><p class="eyebrow">Central Pair</p><h3 class="section-title">Volume ' + b.id + ' Protagonists</h3></div></div>' +
+      '<div class="vol-leads-grid">' + leads.map(n =>
+        '<button type="button" class="vol-lead-card" data-open-person="' + n.id + '" style="--book:' + b.color + '">' +
+        '<img src="' + esc(n.portrait) + '" alt="' + esc(n.name) + '">' +
+        '<div><strong>' + esc(n.name) + '</strong><span>' + esc(nodeRole(n)) + '</span><small>Open dossier →</small></div></button>'
       ).join('') + '</div></div>' +
 
-      (introduced.length ? '<div class="section-block"><div class="section-head"><div><div class="kicker">Primary Cast</div><h2>Introduced in Volume ' + b.id + ' (' + introduced.length + ')</h2></div></div><div class="index-grid">' + renderCards(introduced) + '</div></div>' : '') +
+      (introduced.length ? '<div class="atlas-section"><div class="section-head"><div><p class="eyebrow">Supporting Cast</p><h3 class="section-title">Volume ' + b.id + ' Cast (' + introduced.length + ')</h3></div></div><div class="index-grid">' + renderCards(introduced) + '</div></div>' : '') +
 
-      (guests.length ? '<div class="section-block"><div class="section-head"><div><div class="kicker">Shared Universe</div><h2>Crossovers &amp; Returning Characters (' + guests.length + ')</h2><p>Characters introduced in other volumes who intersect with this story.</p></div></div><div class="index-grid">' + renderCards(guests) + '</div></div>' : '');
+      (guests.length ? '<div class="atlas-section"><div class="section-head"><div><p class="eyebrow">Shared Universe</p><h3 class="section-title">Crossovers &amp; Returning Characters (' + guests.length + ')</h3></div><p class="section-note">Characters from other volumes who intersect with this story.</p></div><div class="index-grid">' + renderCards(guests) + '</div></div>' : '');
 
     $('volBack').onclick = () => { switchTab('browse'); $('volumesSection').scrollIntoView({ behavior: 'smooth' }); };
     view.querySelectorAll('[data-open-person]').forEach(el => { el.onclick = () => openDossier(el.dataset.openPerson); });
     view.querySelectorAll('[data-open-book]').forEach(el => { el.onclick = () => openVolume(el.dataset.openBook); });
   }
 
-  // ==================== VIEW 3: CONNECTIONS & RIPPLE TRACER ====================
+  // ==================== VIEW 4: CONNECTIONS & RIPPLE TRACER ====================
   function renderTrace() {
     $('subTracePath').classList.toggle('active', state.traceSub === 'path');
     $('subTraceRipple').classList.toggle('active', state.traceSub === 'ripple');
@@ -673,27 +708,27 @@
     if (state.traceSub === 'path') {
       const res = findShortestPath(state.pathFrom, state.pathTo);
       if (!res) {
-        out.innerHTML = '<div class="story-chain"><div class="chain-summary"><strong>No canon connection found</strong><span>Try switching the reading-progress selector to All ' + B.length + ' books.</span></div></div>';
+        out.innerHTML = '<div class="story-chain"><div class="chain-summary"><strong>No canon connection visible</strong><span>Try switching Reading up to All ' + B.length + ' volumes.</span></div></div>';
         return;
       }
       const steps = res.edges.length;
-      const books = [...new Set(res.nodes.map(id => M[id].book))];
+      const books = [...new Set(res.nodes.map(id => homeBookId(M[id])))];
       let html = '<div class="story-chain"><div class="chain-summary">' +
         '<strong>' + (steps === 0 ? 'Same character selected' : 'Connected in ' + steps + (steps === 1 ? ' step' : ' steps')) + '</strong>' +
-        '<span>Spans ' + books.length + ' ' + (books.length === 1 ? 'volume' : 'volumes') + ' (Books ' + books.join(', ') + ') · Tap any person to read their full dossier</span>' +
+        '<span>Spans ' + books.length + ' ' + (books.length === 1 ? 'volume' : 'volumes') + ' (Vol. ' + books.join(', ') + ')</span>' +
         '</div>';
 
       res.nodes.forEach((id, i) => {
-        const n = M[id], b = BM[n.book];
+        const n = M[id], hb = BM[homeBookId(n)];
         const isEnd = i === 0 || i === res.nodes.length - 1;
-        html += '<button type="button" class="chain-node' + (isEnd ? ' is-end' : '') + '" data-open-person="' + id + '" style="--book:' + b.color + '">' +
-          '<img src="' + esc(n.portrait) + '" alt="" width="64" height="64">' +
-          '<div><span class="chain-step-badge">' + (i === 0 ? 'Start · Book ' + n.book : i === res.nodes.length - 1 ? 'Destination · Book ' + n.book : 'Step ' + i + ' · Book ' + n.book) + '</span>' +
+        html += '<button type="button" class="chain-node' + (isEnd ? ' is-end' : '') + '" data-open-person="' + id + '" style="--book:' + hb.color + '">' +
+          '<img src="' + esc(n.portrait) + '" alt="" width="56" height="56">' +
+          '<div><span class="chain-step-badge">' + (i === 0 ? 'Start · Vol. ' + hb.id : i === res.nodes.length - 1 ? 'Destination · Vol. ' + hb.id : 'Step ' + i + ' · Vol. ' + hb.id) + '</span>' +
           '<strong>' + esc(n.name) + '</strong><small>' + esc(nodeRole(n)) + '</small></div></button>';
         if (i < res.edges.length) {
           const e = res.edges[i];
           html += '<div class="chain-link" style="--edge-c:' + COLORS[e.type] + '">' +
-            '<div class="chain-link-pill"><strong>' + esc(e.label) + '</strong><span>' + LABELS[e.type] + ' · Canon citations: ' + esc(e.ref) + '</span></div></div>';
+            '<div class="chain-link-pill"><strong>' + esc(e.label) + '</strong><span>' + LABELS[e.type] + ' · ' + esc(e.ref) + '</span></div></div>';
         }
       });
       html += '</div>';
@@ -702,20 +737,20 @@
       const center = M[state.rippleCenter];
       const ripple = computeRipple(state.rippleCenter, state.rippleDepth);
       const total = ripple.rings[1].length + (state.rippleDepth >= 2 ? ripple.rings[2].length : 0) + (state.rippleDepth >= 3 ? ripple.rings[3].length : 0);
-      let html = '<div style="margin-top:20px" class="chain-summary"><strong>' + esc(center.name) + ' reaches ' + total + ' people across ' + ripple.bookMinDist.size + ' of ' + B.length + ' volumes</strong><span>Showing everyone within ' + state.rippleDepth + (state.rippleDepth === 1 ? ' step' : ' steps') + ' · Tap any card to open their dossier</span></div>';
+      let html = '<div style="margin-top:1.35rem" class="chain-summary"><strong>' + esc(center.name) + ' reaches ' + total + ' people across ' + ripple.bookMinDist.size + ' volumes</strong><span>Everyone within ' + state.rippleDepth + (state.rippleDepth === 1 ? ' step' : ' steps') + '</span></div>';
 
       for (let d = 1; d <= state.rippleDepth; d++) {
-        const ids = ripple.rings[d].slice().sort((a, c) => (BOOK_ORDER[M[a].book] - BOOK_ORDER[M[c].book]) || M[a].name.localeCompare(M[c].name));
+        const ids = ripple.rings[d].slice().sort((a, c) => (BOOK_ORDER[homeBookId(M[a])] - BOOK_ORDER[homeBookId(M[c])]) || M[a].name.localeCompare(M[c].name));
         if (!ids.length) continue;
-        html += '<div class="ripple-step-section"><div class="ripple-step-head"><strong>' + (d === 1 ? '1 Step Away · Direct Connections' : d + ' Steps Away · Indirect Reach') + '</strong><span>' + ids.length + ' characters</span></div><div class="index-grid">' +
+        html += '<div class="ripple-step-section"><div class="ripple-step-head"><strong>' + (d === 1 ? '1 Step Away · Direct' : d + ' Steps Away') + '</strong><span>' + ids.length + ' characters</span></div><div class="index-grid">' +
           ids.map(tid => {
-            const n = M[tid], b = BM[n.book], viaInfo = ripple.parent.get(tid);
+            const n = M[tid], hb = BM[homeBookId(n)], viaInfo = ripple.parent.get(tid);
             const viaText = d === 1 ? viaInfo?.edge?.label : 'Via ' + (M[viaInfo?.via]?.name.split('·')[0].trim() || '') + ' · ' + (viaInfo?.edge?.label || '');
-            return '<button type="button" class="entry-card" data-open-person="' + tid + '" style="--book:' + b.color + '">' +
-              '<img class="entry-avatar' + (n.portraitType === 'placeholder' ? ' is-placeholder' : '') + '" src="' + esc(n.portrait) + '" alt="" width="56" height="56" loading="lazy">' +
+            return '<button type="button" class="entry-card" data-open-person="' + tid + '" style="--book:' + hb.color + '">' +
+              '<img class="entry-avatar' + (n.portraitType === 'placeholder' ? ' is-placeholder' : '') + '" src="' + esc(n.portrait) + '" alt="" width="50" height="50" loading="lazy">' +
               '<span class="entry-body"><strong>' + esc(n.name) + '</strong>' +
               '<span class="entry-role">' + esc(viaText) + '</span>' +
-              '<span class="entry-tags"><span class="entry-pill">Book ' + n.book + '</span><span>' + esc(clip(nodeRole(n), 24)) + '</span></span>' +
+              '<span class="entry-tags"><span class="entry-vol"><i aria-hidden="true"></i>Vol. ' + hb.id + '</span><span>· ' + esc(clip(nodeRole(n), 22)) + '</span></span>' +
               '</span></button>';
           }).join('') + '</div></div>';
       }
@@ -727,7 +762,7 @@
     });
   }
 
-  // ==================== VIEW 4: FULL-WIDTH VISUAL MAP ====================
+  // ==================== VIEW 5: VISUAL MAP ====================
   const svg = $('graph');
   const pane = $('graphscroll');
 
@@ -760,8 +795,8 @@
     const aw = Math.max(300, pane.clientWidth - 18);
     const ah = Math.max(300, pane.clientHeight - 18);
     const target = state.mapMode === 'universe'
-      ? Math.min(0.95, Math.max(0.42, aw / state.baseW))
-      : Math.min(1.05, Math.max(0.36, Math.min(aw / state.baseW, ah / state.baseH)));
+      ? Math.min(0.92, Math.max(0.4, aw / state.baseW))
+      : Math.min(1.02, Math.max(0.36, Math.min(aw / state.baseW, ah / state.baseH)));
     setZoom(target);
     pane.scrollLeft = Math.max(0, (state.baseW * state.zoom - pane.clientWidth) / 2);
     pane.scrollTop = 0;
@@ -770,26 +805,48 @@
   function layoutMap() {
     if (state.mapMode === 'core') {
       const list = getAllowedNodes().filter(n => CORE_IDS.has(n.id) && (n.main || (BOOK_ORDER[LEAD_BOOK_OF[n.id]] || 99) <= state.spoilerCap));
-      const pos = {}, extra = [];
-      for (const n of list) { if (CORE_POS[n.id]) pos[n.id] = CORE_POS[n.id]; else extra.push(n); }
-      extra.forEach((n, i) => { pos[n.id] = [160 + 260 * (i % 6), 1482 + 110 * Math.floor(i / 6)]; });
+      const pos = {};
+      const zones = [
+        { x: 30, y: 44, w: 1540, h: 360, label: 'IDOL, ENGINEER & CREATIVE CONSTELLATION · BOOKS I–IV, VI & VIII' },
+        { x: 30, y: 440, w: 520, h: 280, label: 'BOOK VII · THE SERYUN PREQUEL', prequel: true },
+        { x: 574, y: 440, w: 484, h: 172, label: 'BOOK V · HAEDAM LANE' },
+        { x: 1082, y: 440, w: 488, h: 172, label: 'BOOK IX · THE NAME I CHOSE' }
+      ];
+      for (const n of list) {
+        if (CURATED_POS[n.id]) pos[n.id] = CURATED_POS[n.id];
+      }
+
+      const laterBooks = B.filter(b => b.order >= 10 && b.order <= state.spoilerCap).sort((a, c) => a.order - c.order);
+      let bottomY = 756;
+      laterBooks.forEach((b, idx) => {
+        const col = idx % 2;
+        const row = Math.floor(idx / 2);
+        const zx = col === 0 ? 30 : 812;
+        const zy = 756 + row * 182;
+        const zw = 758;
+        const zh = 158;
+        zones.push({ x: zx, y: zy, w: zw, h: zh, label: 'BOOK ' + b.id + ' · ' + b.title.toUpperCase() });
+        const leads = (b.leads || []).filter(id => M[id] && allowedNode(M[id]));
+        const span = leads.length === 2 ? 288 : Math.min(240, (zw - 120) / Math.max(1, leads.length));
+        const startX = zx + zw / 2 - ((leads.length - 1) * span) / 2;
+        leads.forEach((id, i) => {
+          if (!pos[id]) pos[id] = [Math.round(startX + i * span), zy + 90];
+        });
+        bottomY = Math.max(bottomY, zy + zh + 34);
+      });
+
+      const extra = list.filter(n => !pos[n.id]);
+      extra.forEach((n, i) => {
+        pos[n.id] = [160 + 260 * (i % 6), bottomY + 54 + 110 * Math.floor(i / 6)];
+      });
       return {
-        list, pos, style: 'card', w: 1600, h: extra.length ? 1572 + 110 * Math.floor((extra.length - 1) / 6) : 1410,
-        zones: [
-          { x: 30, y: 54, w: 1540, h: 370, label: 'IDOL, ENGINEER & CREATIVE CONSTELLATION · BOOKS I–IV, VI & VIII' },
-          { x: 30, y: 492, w: 520, h: 314, label: 'BOOK VII · THE SERYUN PREQUEL', prequel: true },
-          { x: 572, y: 492, w: 478, h: 190, label: 'BOOK V · HAEDAM LANE' },
-          { x: 1068, y: 492, w: 502, h: 190, label: 'BOOK IX · THE NAME I CHOSE' },
-          { x: 30, y: 842, w: 748, h: 166, label: 'BOOK X · THE STEPS NOBODY COUNTED' },
-          { x: 802, y: 842, w: 768, h: 166, label: 'BOOK XI · A LIFE IN BOTH OUR NAMES' },
-          { x: 30, y: 1032, w: 1540, h: 166, label: 'BOOK XII · THE SEAT HE NEVER TOOK' },
-          { x: 30, y: 1212, w: 1540, h: 166, label: 'BOOK XIII · THE WOMAN WHO WAS NEVER THERE' }
-        ]
+        list, pos, style: 'card', w: 1600,
+        h: extra.length ? bottomY + 120 + 110 * Math.floor((extra.length - 1) / 6) : Math.max(760, bottomY),
+        zones
       };
     }
 
-    // 3x3 Full Universe Book Archipelago — Main Couple highlighted on top, supporting cast middle,
-    // and clickable "Also in this Volume" crossover cameo medallions along the bottom of every island!
+    // Full Universe Book Archipelago — scalable 3-column rows for all 13+ volumes
     let list = getAllowedNodes();
     if (state.mapCrossOnly) {
       const crossSet = new Set();
@@ -802,7 +859,7 @@
     const extraBooks = B.map(b => b.id).filter(id => !placed.has(id));
     for (let i = 0; i < extraBooks.length; i += 3) rows.push(extraBooks.slice(i, i + 3));
 
-    const islandW = 476, gapX = 34, gapY = 44, pos = {}, radii = {}, panels = [], cameosList = [];
+    const islandW = 476, gapX = 34, gapY = 40, pos = {}, radii = {}, panels = [], cameosList = [];
     let curY = 28, maxW = 1560;
     for (const rIds of rows) {
       const rBooks = rIds.map(id => BM[id]).filter(b => b && b.order <= state.spoilerCap).map(b => {
@@ -812,7 +869,6 @@
         const rest = ns.filter(n => !leadSet.has(n.id)).sort((a, c) =>
           (!!c.main - !!a.main) || ((c.portraitType === 'portrait') - (a.portraitType === 'portrait')) || ((deg[c.id] || 0) - (deg[a.id] || 0))
         );
-        // Crossover cameos: characters who appear in b.cast (or are linked in this book) whose own home volume is another book!
         const cameoIds = new Set((b.cast || []).filter(id => M[id] && allowedNode(M[id]) && homeBookId(M[id]) !== b.id));
         const cameos = [...cameoIds].map(id => M[id]).sort((a, c) =>
           (!!LEAD_BOOK_OF[c.id] - !!LEAD_BOOK_OF[a.id]) || (BOOK_ORDER[homeBookId(a)] - BOOK_ORDER[homeBookId(c)]) || ((deg[c.id] || 0) - (deg[a.id] || 0))
@@ -822,10 +878,10 @@
       if (!rBooks.length) continue;
 
       const heights = rBooks.map(g => {
-        const coupleH = g.leads.length ? 128 : 0;
+        const coupleH = g.leads.length ? 124 : 0;
         const restRows = Math.ceil(g.rest.length / 4);
         const cameoRows = g.cameos.length ? Math.ceil(g.cameos.length / 7) : 0;
-        const cameoH = cameoRows ? 34 + cameoRows * 48 : 0;
+        const cameoH = cameoRows ? 34 + cameoRows * 46 : 0;
         return 52 + coupleH + restRows * 84 + cameoH + 16;
       });
       const rowH = Math.max(...heights, 220);
@@ -833,13 +889,13 @@
 
       rBooks.forEach((g, idx) => {
         const px = 32 + idx * (islandW + gapX), py = curY;
-        const coupleBox = g.leads.length ? { x: px + 18, y: py + 48, w: islandW - 36, h: 112 } : null;
+        const coupleBox = g.leads.length ? { x: px + 18, y: py + 48, w: islandW - 36, h: 108 } : null;
         let yc = py + 52;
         if (g.leads.length) {
           const sp = g.leads.length === 2 ? 174 : Math.min(144, (islandW - 90) / Math.max(1, g.leads.length));
           const sx = px + islandW / 2 - ((g.leads.length - 1) * sp) / 2;
-          g.leads.forEach((n, i) => { pos[n.id] = [sx + i * sp, py + 102]; radii[n.id] = 30; });
-          yc = py + 196;
+          g.leads.forEach((n, i) => { pos[n.id] = [sx + i * sp, py + 100]; radii[n.id] = 29; });
+          yc = py + 194;
         } else {
           yc = py + 84;
         }
@@ -874,26 +930,39 @@
     const box = $('mapPreview');
     const id = state.mapSelected;
     if (!id || !M[id]) { box.classList.remove('open'); box.innerHTML = ''; return; }
-    const n = M[id], b = BM[n.book], rip = computeRipple(id, 2);
-    box.style.setProperty('--book', b.color);
+    const n = M[id], hb = BM[homeBookId(n)], rip = computeRipple(id, 2);
+    box.style.setProperty('--book', hb.color);
     box.innerHTML =
       '<div class="mp-head">' +
       '<img src="' + esc(n.portrait) + '" alt="">' +
-      '<div style="min-width:0"><div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:' + b.color + '">Volume ' + n.book + '</div>' +
-      '<strong style="font:600 17px/1.2 var(--serif);display:block">' + esc(n.name) + '</strong>' +
-      '<div style="font-size:12.5px;color:var(--muted)">' + esc(nodeRole(n)) + '</div></div>' +
+      '<div style="min-width:0"><div style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:' + hb.color + '">Volume ' + hb.id + '</div>' +
+      '<strong style="font-family:var(--serif);font-size:1.05rem;font-weight:500;line-height:1.2;display:block">' + esc(n.name) + '</strong>' +
+      '<div style="font-size:.78rem;color:rgb(var(--muted))">' + esc(nodeRole(n)) + '</div></div>' +
       '<button type="button" class="mp-close" id="mpClose" aria-label="Close preview">✕</button>' +
       '</div>' +
       '<p class="mp-bio">' + esc(nodeDesc(n)) + '</p>' +
-      '<div style="font-size:12px;font-weight:600;color:var(--emerald);margin-bottom:10px">' + rip.rings[1].length + ' direct · ' + rip.rings[2].length + ' two steps away · ' + rip.bookMinDist.size + ' volumes touched</div>' +
+      '<div class="mp-stat">' + rip.rings[1].length + ' direct · ' + rip.rings[2].length + ' two steps away · ' + rip.bookMinDist.size + ' volumes touched</div>' +
       '<div class="mp-actions">' +
-      '<button type="button" class="primary" id="mpDossier">Open Full Entry →</button>' +
-      '<button type="button" id="mpTrace">⇢ Trace Path</button>' +
+      '<button type="button" class="btn btn-primary" id="mpDossier">Open profile</button>' +
+      '<button type="button" class="btn btn-secondary" id="mpTrace">Trace path</button>' +
       '</div>';
     box.classList.add('open');
     $('mpClose').onclick = () => { state.mapSelected = ''; renderMapPreview(); drawMap(false); };
     $('mpDossier').onclick = () => openDossier(id);
     $('mpTrace').onclick = () => openTrace(id, id === 'tachibanaren' ? 'somin' : 'tachibanaren');
+  }
+
+  function cameoLabel(node) {
+    if (node.id === 'ren') return 'K. Ren';
+    if (node.id === 'tachibanaren') return 'T. Ren';
+    if (node.id === 'ryu') return 'Ryuseong';
+    if (node.id === 'jun') return 'Jun Wei';
+    if (node.name.includes('·')) return clip(node.name.split('·')[1].trim(), 8);
+    const parts = node.name.split(/\s+/);
+    if (parts.length === 2 && !/^(Mr|Mrs|Ms|Director|Manager|Uncle|Retired)$/i.test(parts[0]) && !parts[0].includes('’')) {
+      return clip(parts[1], 8);
+    }
+    return clip(parts[0], 8);
   }
 
   function drawMap(fitAfter = false) {
@@ -908,7 +977,7 @@
     if (L.style === 'card') {
       const cp = S('clipPath', { id: 'm-card-clip' }); cp.append(S('circle', { cx: -72, cy: 0, r: 23 })); defs.append(cp);
     } else {
-      for (const r of [13, 17, 20, 22, 30]) {
+      for (const r of [13, 17, 20, 22, 29]) {
         const cp = S('clipPath', { id: 'm-med-' + r }); cp.append(S('circle', { cx: 0, cy: 0, r: r - 2 })); defs.append(cp);
       }
     }
@@ -918,45 +987,44 @@
     if (L.zones) {
       for (const z of L.zones) {
         scene.append(S('rect', {
-          x: z.x, y: z.y, width: z.w, height: z.h, rx: 22,
+          x: z.x, y: z.y, width: z.w, height: z.h, rx: 20,
           fill: z.prequel ? 'var(--prequel-fill)' : 'var(--zone-fill)',
           stroke: z.prequel ? 'var(--prequel-stroke)' : 'var(--zone-stroke)',
           'stroke-dasharray': z.prequel ? '6 5' : 'none'
         }));
-        scene.append(S('text', { x: z.x + 20, y: z.y + 26, fill: 'var(--muted)', 'font-size': 11.5, 'font-weight': 700, 'letter-spacing': 1.4 }, z.label));
+        scene.append(S('text', { x: z.x + 20, y: z.y + 26, fill: 'var(--muted-svg)', 'font-size': 11, 'font-weight': 600, 'letter-spacing': 1.3 }, z.label));
       }
     }
     if (L.panels) {
       for (const p of L.panels) {
-        scene.append(S('rect', { x: p.x, y: p.y, width: p.w, height: p.h, rx: 20, fill: p.b.color + '0e', stroke: p.b.color + '58', 'stroke-width': 1.4 }));
-        scene.append(S('rect', { x: p.x, y: p.y, width: p.w, height: 36, rx: 20, fill: p.b.color + '20' }));
-        const t = S('text', { x: p.x + 16, y: p.y + 23, fill: 'var(--ink)', 'font-size': 12.5, 'font-weight': 700, style: 'cursor:pointer' }, 'VOLUME ' + p.b.id + ' · ' + clip(p.b.title, 33));
+        scene.append(S('rect', { x: p.x, y: p.y, width: p.w, height: p.h, rx: 18, fill: 'var(--zone-fill)', stroke: p.b.color + '55', 'stroke-width': 1.2 }));
+        scene.append(S('rect', { x: p.x, y: p.y, width: p.w, height: 36, rx: 18, fill: p.b.color + '1c' }));
+        scene.append(S('circle', { cx: p.x + 18, cy: p.y + 18, r: 4, fill: p.b.color }));
+        const t = S('text', { x: p.x + 30, y: p.y + 22, fill: 'var(--ink-svg)', 'font-size': 12.2, 'font-weight': 600, style: 'cursor:pointer' }, 'VOL. ' + p.b.id + ' · ' + clip(p.b.title, 31));
         t.onclick = () => openVolume(p.b.id);
         scene.append(t);
-        scene.append(S('text', { x: p.x + p.w - 16, y: p.y + 23, fill: p.b.color, 'font-size': 10.8, 'font-weight': 700, 'text-anchor': 'end' }, p.count + ' own' + (p.cameoCount ? ' · +' + p.cameoCount + ' crossovers' : '')));
+        scene.append(S('text', { x: p.x + p.w - 14, y: p.y + 22, fill: 'var(--muted-svg)', 'font-size': 10.4, 'font-weight': 600, 'text-anchor': 'end' }, p.count + ' own' + (p.cameoCount ? ' · +' + p.cameoCount + ' crossovers' : '')));
 
-        // Dedicated Main Couple Spotlight frame!
         if (p.coupleBox) {
           const cb = p.coupleBox;
           scene.append(S('rect', {
-            x: cb.x, y: cb.y, width: cb.w, height: cb.h, rx: 16,
-            fill: p.b.color + '16', stroke: p.b.color + '68', 'stroke-width': 1.3
+            x: cb.x, y: cb.y, width: cb.w, height: cb.h, rx: 14,
+            fill: p.b.color + '12', stroke: p.b.color + '52', 'stroke-width': 1.1
           }));
           scene.append(S('text', {
-            x: cb.x + cb.w / 2, y: cb.y + 15, fill: p.b.color,
-            'font-size': 9.4, 'font-weight': 750, 'letter-spacing': 1.2, 'text-anchor': 'middle'
-          }, '★ MAIN COUPLE'));
+            x: cb.x + cb.w / 2, y: cb.y + 14, fill: p.b.color,
+            'font-size': 9.2, 'font-weight': 700, 'letter-spacing': 1.2, 'text-anchor': 'middle'
+          }, 'MAIN COUPLE'));
         }
-        // Dedicated "Also Appears / Mentioned From Other Volumes" strip!
         if (p.cameoStrip) {
           const cs = p.cameoStrip;
           scene.append(S('line', {
             x1: cs.x, y1: cs.y, x2: cs.x + cs.w, y2: cs.y,
-            stroke: p.b.color + '48', 'stroke-dasharray': '4 4'
+            stroke: p.b.color + '40', 'stroke-dasharray': '4 4'
           }));
           scene.append(S('text', {
-            x: cs.x + 2, y: cs.y + 14, fill: 'var(--muted)',
-            'font-size': 9.4, 'font-weight': 700, 'letter-spacing': 1
+            x: cs.x + 2, y: cs.y + 14, fill: 'var(--muted-svg)',
+            'font-size': 9.2, 'font-weight': 600, 'letter-spacing': 1
           }, 'ALSO IN VOL. ' + cs.bookId + ' · FROM OTHER VOLUMES (' + cs.count + ')'));
         }
       }
@@ -986,16 +1054,16 @@
       const pk = [e.a, e.b].sort().join('|'), mult = seen[pk] || 0; seen[pk] = mult + 1;
       let bend = mult ? 26 * mult * (mult % 2 ? 1 : -1) : 0;
       if (state.mapMode === 'core' && e.type !== 'romance' && e.type !== 'past') bend += Math.min(44, dist * 0.11);
-      else if (state.mapMode === 'universe' && M[e.a].book !== M[e.b].book) bend += Math.min(64, dist * 0.12);
+      else if (state.mapMode === 'universe' && homeBookId(M[e.a]) !== homeBookId(M[e.b])) bend += Math.min(60, dist * 0.11);
       const mx = (x1 + x2) / 2 - uy * bend, my = (y1 + y2) / 2 + ux * bend;
 
       const touches = focus && (e.a === focus || e.b === focus);
       const dim = Boolean(focus && !touches);
-      const isCross = M[e.a].book !== M[e.b].book;
-      let op = e.type === 'romance' ? 0.92 : 0.56, sw = e.type === 'romance' ? 3.4 : 1.7;
+      const isCross = homeBookId(M[e.a]) !== homeBookId(M[e.b]);
+      let op = e.type === 'romance' ? 0.9 : 0.5, sw = e.type === 'romance' ? 3.2 : 1.6;
       if (state.mapMode === 'universe') {
-        op = touches ? 0.95 : isCross ? 0.44 : e.type === 'romance' ? 0.72 : 0.15;
-        sw = touches ? 2.8 : e.type === 'romance' ? 2.8 : isCross ? 1.7 : 1.1;
+        op = touches ? 0.95 : isCross ? 0.42 : e.type === 'romance' ? 0.72 : 0.14;
+        sw = touches ? 2.8 : e.type === 'romance' ? 2.6 : isCross ? 1.6 : 1.1;
       }
       const path = S('path', {
         d: 'M' + x1 + ' ' + y1 + ' Q ' + mx + ' ' + my + ' ' + x2 + ' ' + y2,
@@ -1008,26 +1076,26 @@
 
     for (const n of L.list) {
       const p = L.pos[n.id]; if (!p) continue;
-      const b = BM[n.book];
+      const b = BM[homeBookId(n)];
       const isSel = focus === n.id, isDim = Boolean(focus && !h1.has(n.id) && !h2.has(n.id)), isH2 = Boolean(focus && !h1.has(n.id) && h2.has(n.id));
       const g = S('g', {
         class: 'node' + (isDim ? ' dim' : isH2 ? ' hop2' : ''),
         transform: 'translate(' + p[0] + ' ' + p[1] + ')', tabindex: '0', role: 'button', 'aria-label': n.name
       });
       if (L.style === 'card') {
-        g.append(S('rect', { x: -106, y: -33, width: 212, height: 66, rx: 14, fill: isSel ? 'var(--node-bg-active)' : 'var(--node-bg)', stroke: isSel ? 'var(--emerald)' : b.color, 'stroke-width': isSel ? 2.8 : 1.6 }));
+        g.append(S('rect', { x: -106, y: -33, width: 212, height: 66, rx: 14, fill: isSel ? 'var(--node-bg-active)' : 'var(--node-bg)', stroke: isSel ? 'rgb(var(--accent))' : b.color, 'stroke-width': isSel ? 2.6 : 1.5 }));
         g.append(S('circle', { cx: -72, cy: 0, r: 25, fill: 'var(--node-ring)', stroke: b.color, 'stroke-width': 2.2 }));
         g.append(S('image', { href: n.portrait, x: -95, y: -23, width: 46, height: 46, preserveAspectRatio: 'xMidYMid slice', 'clip-path': 'url(#m-card-clip)' }));
-        g.append(S('text', { x: -39, y: -6, fill: 'var(--ink)', 'font-size': 12.4, 'font-weight': 700 }, clip(n.name, 20)));
-        g.append(S('text', { x: -39, y: 12, fill: 'var(--muted)', 'font-size': 10.4 }, clip(nodeRole(n), 23)));
+        g.append(S('text', { x: -39, y: -5, fill: 'var(--ink-svg)', 'font-size': 12.2, 'font-weight': 600 }, clip(n.name, 20)));
+        g.append(S('text', { x: -39, y: 12, fill: 'var(--muted-svg)', 'font-size': 10.3 }, clip(nodeRole(n), 23)));
       } else {
         const r = L.radii?.[n.id] || 20;
-        g.append(S('circle', { cx: 0, cy: 0, r: r + 2.5, fill: 'var(--node-ring)', stroke: isSel ? 'var(--emerald)' : b.color, 'stroke-width': isSel ? 3.2 : n.main ? 2.5 : 1.8, 'stroke-dasharray': n.portraitType === 'placeholder' ? '3 2' : 'none' }));
+        g.append(S('circle', { cx: 0, cy: 0, r: r + 2.5, fill: 'var(--node-ring)', stroke: isSel ? 'rgb(var(--accent))' : b.color, 'stroke-width': isSel ? 3 : n.main ? 2.4 : 1.7, 'stroke-dasharray': n.portraitType === 'placeholder' ? '3 2' : 'none' }));
         g.append(S('image', { href: n.portrait, x: -(r - 2), y: -(r - 2), width: (r - 2) * 2, height: (r - 2) * 2, preserveAspectRatio: 'xMidYMid slice', 'clip-path': 'url(#m-med-' + r + ')' }));
         const short = clip(n.name.includes('·') ? n.name.split('·')[1].trim() : n.name, r >= 26 ? 18 : 14);
         const pw = Math.min(118, Math.max(46, short.length * 5.9 + 12));
         g.append(S('rect', { x: -pw / 2, y: r + 5, width: pw, height: 16, rx: 6, fill: 'var(--pill-bg)', opacity: 0.94 }));
-        g.append(S('text', { x: 0, y: r + 16, fill: isSel ? 'var(--emerald)' : 'var(--ink)', 'font-size': r >= 26 ? 10.6 : 9.6, 'font-weight': n.main || isSel ? 700 : 550, 'text-anchor': 'middle' }, short));
+        g.append(S('text', { x: 0, y: r + 16, fill: isSel ? 'rgb(var(--accent))' : 'var(--ink-svg)', 'font-size': r >= 26 ? 10.5 : 9.5, 'font-weight': n.main || isSel ? 600 : 500, 'text-anchor': 'middle' }, short));
       }
       g.onclick = () => {
         state.mapSelected = state.mapSelected === n.id ? '' : n.id;
@@ -1038,7 +1106,6 @@
       scene.append(g);
     }
 
-    // Render Crossover Cameo Chips in the bottom strip of each Volume Island!
     if (L.cameosList) {
       for (const cm of L.cameosList) {
         const n = cm.node, hb = BM[cm.home];
@@ -1052,33 +1119,19 @@
         });
         g.append(S('circle', {
           cx: 0, cy: 0, r: 14.5, fill: 'var(--node-ring)',
-          stroke: isSel ? 'var(--emerald)' : hb.color,
-          'stroke-width': isSel ? 2.6 : 2,
+          stroke: isSel ? 'rgb(var(--accent))' : hb.color,
+          'stroke-width': isSel ? 2.6 : 1.9,
           'stroke-dasharray': LEAD_BOOK_OF[n.id] ? 'none' : '2.5 2'
         }));
         g.append(S('image', {
           href: n.portrait, x: -11, y: -11, width: 22, height: 22,
           preserveAspectRatio: 'xMidYMid slice', 'clip-path': 'url(#m-med-13)'
         }));
-        // Recognizable short given/stage name + home volume numeral
-        function cameoLabel(node) {
-          if (node.id === 'ren') return 'K. Ren';
-          if (node.id === 'tachibanaren') return 'T. Ren';
-          if (node.id === 'ryu') return 'Ryuseong';
-          if (node.id === 'jun') return 'Jun Wei';
-          if (node.name.includes('·')) return clip(node.name.split('·')[1].trim(), 8);
-          const parts = node.name.split(/\s+/);
-          if (parts.length === 2 && !/^(Mr|Mrs|Ms|Director|Manager|Uncle|Retired)$/i.test(parts[0]) && !parts[0].includes('’')) {
-            return clip(parts[1], 8);
-          }
-          return clip(parts[0], 8);
-        }
-        const short = cameoLabel(n);
         g.append(S('text', {
-          x: 0, y: 23.5, fill: isSel ? 'var(--emerald)' : 'var(--muted)',
-          'font-size': 8.3, 'font-weight': 650, 'text-anchor': 'middle'
-        }, short + ' · ' + cm.home));
-        g.append(S('title', {}, n.name + ' — home Volume ' + cm.home + ' (appears/referenced in Volume ' + cm.inBook + '). Click to trace connections!'));
+          x: 0, y: 23.5, fill: isSel ? 'rgb(var(--accent))' : 'var(--muted-svg)',
+          'font-size': 8.3, 'font-weight': 600, 'text-anchor': 'middle'
+        }, cameoLabel(n) + ' · ' + cm.home));
+        g.append(S('title', {}, n.name + ' — home Volume ' + cm.home + ' (appears in Volume ' + cm.inBook + ').'));
         g.onclick = () => {
           state.mapSelected = state.mapSelected === n.id ? '' : n.id;
           renderMapPreview();
@@ -1101,27 +1154,25 @@
   }
 
   function showPane(paneId) {
-    for (const id of ['viewBrowse', 'viewDossier', 'viewTrace', 'viewMap']) {
+    for (const id of ['viewBrowse', 'viewCharacters', 'viewDossier', 'viewTrace', 'viewMap']) {
       $(id).classList.toggle('active', id === paneId);
     }
+    document.body.classList.toggle('is-subview', paneId !== 'viewBrowse');
   }
 
   function switchTab(next, pushHash = true) {
-    if (next === 'volumes') {
-      state.tab = 'browse';
-      showPane('viewBrowse');
-      updateActiveNav('volumes');
-      renderBrowse();
-      if (pushHash) history.replaceState(null, '', '#volumes');
-      $('volumesSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
-      return;
-    }
     state.tab = next;
     if (next === 'browse') {
       showPane('viewBrowse');
       updateActiveNav('browse');
       renderBrowse();
-      if (pushHash) history.replaceState(null, '', '#explore');
+      if (pushHash) history.replaceState(null, '', '#overview');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else if (next === 'characters') {
+      showPane('viewCharacters');
+      updateActiveNav('characters');
+      renderCharacters();
+      if (pushHash) history.replaceState(null, '', '#characters');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else if (next === 'trace') {
       showPane('viewTrace');
@@ -1155,7 +1206,7 @@
     state.dossierId = id;
     state.dossierRelTab = 'direct';
     showPane('viewDossier');
-    updateActiveNav('browse');
+    updateActiveNav('characters');
     renderDossier(id);
     if (pushHash) history.pushState(null, '', '#person/' + id);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1167,7 +1218,7 @@
     state.tab = 'volume';
     state.volumeId = bookId;
     showPane('viewDossier');
-    updateActiveNav('volumes');
+    updateActiveNav('browse');
     renderVolume(bookId);
     if (pushHash) history.pushState(null, '', '#book/' + bookId);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1200,6 +1251,8 @@
     } else if (h.startsWith('book/')) {
       const id = h.slice(5);
       if (BM[id]) return openVolume(id, false);
+    } else if (h === 'characters') {
+      return switchTab('characters', false);
     } else if (h.startsWith('trace/')) {
       const [a, b] = h.slice(6).split('/');
       if (M[a] && M[b]) { state.traceSub = 'path'; state.pathFrom = a; state.pathTo = b; $('pathFrom').value = a; $('pathTo').value = b; }
@@ -1214,28 +1267,33 @@
     switchTab('browse', false);
   }
 
-  // ==================== SPOTLIGHT SEARCH ====================
+  // ==================== HEADER & DIRECTORY SEARCH ====================
   const searchInput = $('search');
+  const dirSearchInput = $('dirSearch');
   const searchResults = $('searchResults');
-  function updateSearch() {
+
+  function updateHeaderSearch() {
     const q = searchInput.value.trim().toLowerCase();
-    state.search = q;
-    if (state.tab === 'browse') renderIndex();
     if (!q) { searchResults.classList.remove('open'); searchResults.innerHTML = ''; return; }
     const hits = getAllowedNodes()
-      .filter(n => [n.name, nodeRole(n), nodeDesc(n), nodeRefs(n), 'book ' + n.book, BM[n.book].title].join(' ').toLowerCase().includes(q))
-      .sort((a, c) => (!!c.main - !!a.main) || ((c.portraitType === 'portrait') - (a.portraitType === 'portrait')))
-      .slice(0, 12);
+      .filter(n => {
+        const hb = BM[homeBookId(n)];
+        return [n.name, nodeRole(n), nodeDesc(n), nodeRefs(n), 'vol ' + hb.id, 'book ' + hb.id, hb.title].join(' ').toLowerCase().includes(q);
+      })
+      .sort((a, c) => (!!(c.main || LEAD_BOOK_OF[c.id]) - !!(a.main || LEAD_BOOK_OF[a.id])) || ((c.portraitType === 'portrait') - (a.portraitType === 'portrait')))
+      .slice(0, 10);
     searchResults.innerHTML = hits.length
-      ? hits.map(n =>
-        '<button type="button" class="sr-item" role="option" data-pick="' + n.id + '" style="--book:' + BM[n.book].color + '">' +
-        '<img src="' + esc(n.portrait) + '" alt="">' +
-        '<div><strong>' + esc(n.name) + '</strong><small>Volume ' + n.book + ' · ' + esc(nodeRole(n)) + '</small></div></button>'
-      ).join('')
-      : '<div style="padding:12px;font-size:13.5px;color:var(--muted)">No matching characters found.</div>';
+      ? hits.map(n => {
+        const hb = BM[homeBookId(n)];
+        return '<button type="button" class="sr-item" role="option" data-pick="' + n.id + '" style="--book:' + hb.color + '">' +
+          '<img src="' + esc(n.portrait) + '" alt="">' +
+          '<div><strong>' + esc(n.name) + '</strong><small>Vol. ' + hb.id + ' · ' + esc(nodeRole(n)) + '</small></div></button>';
+      }).join('')
+      : '<div style="padding:.85rem;font-size:.86rem;color:rgb(var(--muted))">No matching characters found.</div>';
     searchResults.querySelectorAll('[data-pick]').forEach(btn => {
       btn.onclick = () => {
         searchResults.classList.remove('open');
+        searchInput.value = '';
         searchInput.blur();
         openDossier(btn.dataset.pick);
       };
@@ -1244,21 +1302,35 @@
   }
 
   // ==================== WIRE EVENTS ====================
-  $('brandHome').onclick = () => switchTab('browse');
   document.querySelectorAll('[data-tab]').forEach(btn => {
     btn.onclick = () => switchTab(btn.dataset.tab);
   });
-  $('heroTraceBtn').onclick = () => switchTab('trace');
-  $('heroMapBtn').onclick = () => { state.mapMode = 'universe'; switchTab('map'); };
+  $('mobileSearchBtn').onclick = () => {
+    switchTab('characters');
+    requestAnimationFrame(() => dirSearchInput.focus());
+  };
 
   document.querySelectorAll('[data-idxfilter]').forEach(btn => {
     btn.onclick = () => {
       state.idxFilter = btn.dataset.idxfilter;
       document.querySelectorAll('[data-idxfilter]').forEach(b => b.classList.toggle('active', b === btn));
-      renderIndex();
+      renderCharacters();
     };
   });
-  $('indexBookFilter').onchange = e => { state.idxBook = e.target.value; renderIndex(); };
+  $('indexBookFilter').onchange = e => { state.idxBook = e.target.value; renderCharacters(); };
+  dirSearchInput.oninput = () => {
+    state.search = dirSearchInput.value.trim();
+    renderCharacters();
+  };
+  $('resetDirFilters').onclick = () => {
+    state.search = '';
+    state.idxBook = '';
+    state.idxFilter = 'all';
+    dirSearchInput.value = '';
+    $('indexBookFilter').value = '';
+    document.querySelectorAll('[data-idxfilter]').forEach(b => b.classList.toggle('active', b.dataset.idxfilter === 'all'));
+    renderCharacters();
+  };
 
   $('subTracePath').onclick = () => { state.traceSub = 'path'; renderTrace(); };
   $('subTraceRipple').onclick = () => { state.traceSub = 'ripple'; renderTrace(); };
@@ -1325,20 +1397,23 @@
     populateSelects();
     updateStats();
     if (state.tab === 'browse') renderBrowse();
+    else if (state.tab === 'characters') renderCharacters();
     else if (state.tab === 'dossier') renderDossier(state.dossierId);
     else if (state.tab === 'volume') renderVolume(state.volumeId);
     else if (state.tab === 'trace') renderTrace();
     else if (state.tab === 'map') { renderMapLegend(); drawMap(true); renderMapPreview(); }
   };
 
-  searchInput.oninput = updateSearch;
+  searchInput.oninput = updateHeaderSearch;
   searchInput.onfocus = () => { if (searchInput.value.trim()) searchResults.classList.add('open'); };
   document.addEventListener('click', e => {
-    if (!e.target.closest('.search-box')) searchResults.classList.remove('open');
+    if (!e.target.closest('.header-search-wrap')) searchResults.classList.remove('open');
   });
   document.addEventListener('keydown', e => {
     if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'SELECT') {
-      e.preventDefault(); searchInput.focus();
+      e.preventDefault();
+      if (window.innerWidth > 1100) searchInput.focus();
+      else { switchTab('characters'); requestAnimationFrame(() => dirSearchInput.focus()); }
     } else if (e.key === 'Escape') {
       searchResults.classList.remove('open');
       if (document.activeElement === searchInput) searchInput.blur();
