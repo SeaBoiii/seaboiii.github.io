@@ -37,7 +37,7 @@ export function renderAtlas(template, data, script) {
     deg.set(e.b, (deg.get(e.b) || 0) + 1);
   }
 
-  // Curated core constellation: all twelve lead couples and Somin.
+  // Curated core constellation: all thirteen lead couples and Somin.
   const pos = {
     winter: [160, 148],
     jimin: [420, 148],
@@ -63,14 +63,16 @@ export function renderAtlas(template, data, script) {
     kana: [1000, 932],
     sota: [1300, 932],
     areum: [650, 1122],
-    seung: [950, 1122]
+    seung: [950, 1122],
+    ohhye: [650, 1302],
+    'kang-jiwon': [950, 1302]
   };
   const extra = core.filter(n => !pos[n.id]);
   extra.forEach((n, i) => {
-    pos[n.id] = [160 + 260 * (i % 6), 1302 + 110 * Math.floor(i / 6)];
+    pos[n.id] = [160 + 260 * (i % 6), 1482 + 110 * Math.floor(i / 6)];
   });
   const width = 1600;
-  const height = extra.length ? 1392 + 110 * Math.floor((extra.length - 1) / 6) : 1230;
+  const height = extra.length ? 1572 + 110 * Math.floor((extra.length - 1) / 6) : 1410;
   const clip = (s, n) => s.length > n ? s.slice(0, n - 1) + '…' : s;
   const pairs = links.filter(e => coreIds.has(e.a) && coreIds.has(e.b));
 
@@ -94,6 +96,8 @@ export function renderAtlas(template, data, script) {
     '<text x="824" y="870" fill="var(--muted)" font-size="11.5" font-weight="700" letter-spacing="1.4">BOOK XI · A LIFE IN BOTH OUR NAMES</text>' +
     '<rect x="30" y="1032" width="1540" height="166" rx="24" fill="var(--zone-fill)" stroke="var(--zone-stroke)"/>' +
     '<text x="52" y="1060" fill="var(--muted)" font-size="11.5" font-weight="700" letter-spacing="1.4">BOOK XII · THE SEAT HE NEVER TOOK</text>' +
+    '<rect x="30" y="1212" width="1540" height="166" rx="24" fill="var(--zone-fill)" stroke="var(--zone-stroke)"/>' +
+    '<text x="52" y="1240" fill="var(--muted)" font-size="11.5" font-weight="700" letter-spacing="1.4">BOOK XIII · THE WOMAN WHO WAS NEVER THERE</text>' +
     '</g>';
 
   const edgesSvg = pairs.map(e => {
@@ -110,7 +114,7 @@ export function renderAtlas(template, data, script) {
       `<circle cx="-72" cy="0" r="25" fill="var(--node-ring)" stroke="${color}" stroke-width="2.2"/>` +
       `<image href="${esc(n.portrait)}" x="-95" y="-23" width="46" height="46" preserveAspectRatio="xMidYMid slice" clip-path="url(#static-clip-${esc(n.id)})"/>` +
       `<text x="-38" y="-6" font-size="12.5" font-weight="700" fill="var(--ink)">${esc(clip(n.name, 20))}</text>` +
-      `<text x="-38" y="13" font-size="10.5" fill="var(--muted)">${esc(clip(n.role, 23))}</text>` +
+      `<text x="-38" y="13" font-size="10.5" fill="var(--muted)">${esc(clip(n.laterProfile?.role || n.role, 23))}</text>` +
       `</g>`;
   }).join('');
 
@@ -125,7 +129,7 @@ export function renderAtlas(template, data, script) {
         `<div class="couple-person">` +
         `<img src="${esc(n.portrait)}" alt="${esc(n.name)}" width="92" height="92" loading="lazy" decoding="async">` +
         `<strong>${esc(n.name)}</strong>` +
-        `<span>${esc(n.role)}</span>` +
+        `<span>${esc(n.laterProfile?.role || n.role)}</span>` +
         `</div>`
       ).join('') +
       `</div>` +
@@ -155,8 +159,8 @@ export function renderAtlas(template, data, script) {
       `<img class="entry-avatar${n.portraitType === 'placeholder' ? ' is-placeholder' : ''}" src="${esc(n.portrait)}" alt="" width="56" height="56" loading="lazy" decoding="async">` +
       `<span class="entry-body"><strong>${esc(n.name)}${n.idea ? ' ★' : ''}</strong><span class="entry-role">${esc('Book ' + n.book + ' · ' + n.role)} · ${rels.length} ${rels.length === 1 ? 'link' : 'links'}</span></span>` +
       `</summary>` +
-      `<p>${esc(n.desc)}</p>` +
-      `<p><strong>Citations:</strong> ${esc(n.refs)}</p>` +
+      `<p>${esc(n.laterProfile?.desc || n.desc)}</p>` +
+      `<p><strong>Citations:</strong> ${esc(n.laterProfile?.refs || n.refs)}</p>` +
       `<ul>${rels.map(e => `<li><strong>${esc(byId.get(e.a === n.id ? e.b : e.a).name)}</strong> — ${esc(e.label)}${e.draft ? ' (provisional)' : ''} <small>(${esc(e.ref)})</small></li>`).join('')}</ul>` +
       (n.idea ? `<p><strong>Provisional expansion:</strong> ${esc(n.idea)}</p>` : '') +
       `</details>`;

@@ -723,6 +723,50 @@
         "seungwoo-mother",
         "winter"
       ]
+    },
+    {
+      "id": "XIII",
+      "title": "The Woman Who Was Never There",
+      "slug": "the-woman-who-was-never-there",
+      "color": "#48677d",
+      "summary": "An elite operative and a former officer uncover a deception → love, retirement and a new life",
+      "order": 13,
+      "status": "published",
+      "leads": [
+        "ohhye",
+        "kang-jiwon"
+      ],
+      "reviewed": "2026-12-29",
+      "reviewNote": "Reviewed all ten chapters and epilogue: Mr Im and Ginkgo, the compromised identity and independent oversight, Hyejin and Jiwon's romance, voluntary departure, legitimate Seryun technician role, marriage, and Yuna mentorship. Preserves all published Book VII scenes and earlier fingerprints.",
+      "chapterSources": {
+        "Chapter1.md": "8cf7c4dc0fcd6a22e41fc4cd08bb53620dbe2a59",
+        "Chapter2.md": "5a05babe2b609adf53be4a0b3ec8a8868c8cc6a4",
+        "Chapter3.md": "c8ddb4d3b5435cb9a2884f7e2435c35323b4ac43",
+        "Chapter4.md": "d0f4eef78cbf8b9c41b93a66a85f1c422ab1b442",
+        "Chapter5.md": "1aa50fc4333bf67611da62ee36d811ee482d3807",
+        "Chapter6.md": "72b71e0b5435cf4047797c3f162d8f1ce23b818b",
+        "Chapter7.md": "f3b60c3d1a194b5c9b1c5f02dfe1657be1f6ffd4",
+        "Chapter8.md": "0104f73fd2398d7df3a47bad36438a259157841e",
+        "Chapter9.md": "6b301e4e0f92b1375a907fe816e85ac8837ea803",
+        "Chapter10.md": "d9c0a90aae8e16bc452a54e96035acb21cf09c2b",
+        "Epilogue.md": "93ef2baa0089eba01758b32ddf77dfbd8c123c33"
+      },
+      "cast": [
+        "bae-eunjeong",
+        "choi-myeongseok",
+        "hyejin-nephew",
+        "hyun",
+        "im-jeongil",
+        "jiwon-father",
+        "kang-jiwon",
+        "lee-taegon",
+        "nam-yerin",
+        "oh-sujin",
+        "ohhye",
+        "ryu-seongmin",
+        "seo-eunha",
+        "yuna"
+      ]
     }
   ],
   "nodes": [
@@ -2162,11 +2206,17 @@
       "desc": "Yuna's mentor at Seryun; refuses unsupported attestation; contributes independently to the review.",
       "refs": "VII 2,8,11",
       "main": false,
-      "idea": "A mentor's life after leaving Seryun.",
+      "idea": "",
       "draft": false,
       "kind": "person",
       "portrait": "portraits/ohhye.webp",
-      "portraitType": "portrait"
+      "portraitType": "portrait",
+      "laterProfile": {
+        "book": "XIII",
+        "role": "Former intelligence operative / technician and mentor",
+        "desc": "An exceptional field operative whose final assignment uncovers the Ginkgo deception. Falls in love with former officer Kang Jiwon, voluntarily leaves intelligence work, marries him and chooses an honest career as a Seryun technician. Her mentorship of Yuna, refusal to attest to unsupported records and later contribution to the independent review remain established in Book VII.",
+        "refs": "VII 2,8,10–11,18,25; XIII 1–10 & ep."
+      }
     },
     {
       "id": "sungho",
@@ -3104,6 +3154,160 @@
       "draft": false,
       "kind": "person",
       "portrait": "portraits/han-nari.webp",
+      "portraitType": "portrait"
+    },
+    {
+      "id": "kang-jiwon",
+      "name": "Kang Jiwon",
+      "book": "XIII",
+      "role": "Former intelligence officer / consultant",
+      "desc": "A former officer wrongly implicated in the compromised Ginkgo operation. Becomes Hyejin's trusted partner and husband; works as a translator and technical consultant, and supports his father's camera repair shop.",
+      "refs": "XIII 2–10 & ep.",
+      "main": true,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/kang-jiwon.webp",
+      "portraitType": "portrait"
+    },
+    {
+      "id": "oh-sujin",
+      "name": "Oh Sujin",
+      "book": "XIII",
+      "role": "Hyejin's sister",
+      "desc": "Warm, forthright sister who grounds Hyejin's private life; gifts her beloved blue-flower mug and later has a young son who visits Hyejin and Jiwon.",
+      "refs": "XIII 1,4–5,7,10 & ep.; VII 11,18",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/oh-sujin.webp",
+      "portraitType": "portrait"
+    },
+    {
+      "id": "seo-eunha",
+      "name": "Seo Eunha",
+      "book": "XIII",
+      "role": "Former protected source",
+      "desc": "A Ginkgo source whose safety was uncertain for three years. Survives, offers information voluntarily and reconnects with Jiwon on her own terms.",
+      "refs": "XIII 3,5,9",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/seo-eunha.webp",
+      "portraitType": "portrait"
+    },
+    {
+      "id": "choi-myeongseok",
+      "name": "Choi Myeongseok",
+      "book": "XIII",
+      "role": "Directorate chief / mentor",
+      "desc": "Recruits and mentors Hyejin. Acknowledges he did not sufficiently question the basis of her assignment and provides an independent account.",
+      "refs": "XIII 1,3–4,6–7,9",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/choi-myeongseok.webp",
+      "portraitType": "portrait"
+    },
+    {
+      "id": "bae-eunjeong",
+      "name": "Bae Eunjeong",
+      "book": "XIII",
+      "role": "Independent oversight inspector",
+      "desc": "Coordinates the independent assessment and respects witness consent, corroboration and the limits of Hyejin's role.",
+      "refs": "XIII 5–9",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/bae-eunjeong.webp",
+      "portraitType": "portrait"
+    },
+    {
+      "id": "nam-yerin",
+      "name": "Nam Yerin",
+      "book": "XIII",
+      "role": "Directorate analyst",
+      "desc": "An exact, thoughtful analyst who helps distinguish the historical questions from assumptions and examines technical material with Hyejin.",
+      "refs": "XIII 3,8",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/nam-yerin.webp",
+      "portraitType": "portrait"
+    },
+    {
+      "id": "im-jeongil",
+      "name": "Im Jeongil",
+      "book": "XIII",
+      "role": "Accountant / witness",
+      "desc": "Frightened accountant whose concerns about unusual payments connect to the wider Ginkgo investigation. Hyejin helps him choose appropriate assistance.",
+      "refs": "XIII 1,6,8–9",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/im-jeongil.webp",
+      "portraitType": "portrait"
+    },
+    {
+      "id": "ryu-seongmin",
+      "name": "Ryu Seongmin",
+      "book": "XIII",
+      "role": "Senior directorate official",
+      "desc": "Implicated in inappropriate disclosures and commercial arrangements involving Meridian. Manipulates the assignment, pressures Hyejin, and is subject to formal proceedings.",
+      "refs": "XIII 3,6,8–9",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/ryu-seongmin.webp",
+      "portraitType": "portrait"
+    },
+    {
+      "id": "lee-taegon",
+      "name": "Lee Taegon",
+      "book": "XIII",
+      "role": "Commercial intermediary",
+      "desc": "Associated with the Meridian arrangements; provides material for independent assessment without being absolved of his own conduct.",
+      "refs": "XIII 2–3,8–9",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/lee-taegon.webp",
+      "portraitType": "portrait"
+    },
+    {
+      "id": "jiwon-father",
+      "name": "Jiwon's father",
+      "book": "XIII",
+      "role": "Retired camera repairman",
+      "desc": "Jiwon's unnamed father; reluctantly retires from his camera repair shop and values the ordinary life they share.",
+      "refs": "XIII 2,6–7,9–10 & ep.",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/jiwon-father.webp",
+      "portraitType": "portrait"
+    },
+    {
+      "id": "hyejin-nephew",
+      "name": "Hyejin's nephew",
+      "book": "XIII",
+      "role": "Sujin's son",
+      "desc": "Hyejin and Jiwon's young nephew, who visits their home and plays with a toy aeroplane. His name remains unestablished.",
+      "refs": "VII 8,10,11,18; XIII ep.",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/hyejin-nephew.webp",
       "portraitType": "portrait"
     }
   ],
@@ -4473,7 +4677,7 @@
       "b": "ohhye",
       "type": "work",
       "label": "Technician / mentor",
-      "ref": "VII 1–21",
+      "ref": "VII 1–21; XIII ep.",
       "draft": false
     },
     {
@@ -5587,9 +5791,153 @@
       "label": "Grandparent and granddaughter",
       "ref": "XII ep.",
       "draft": false
+    },
+    {
+      "a": "ohhye",
+      "b": "kang-jiwon",
+      "type": "romance",
+      "label": "Former operatives → love → marriage",
+      "ref": "XIII 5–10 & ep.",
+      "draft": false
+    },
+    {
+      "a": "ohhye",
+      "b": "oh-sujin",
+      "type": "family",
+      "label": "Sisters",
+      "ref": "XIII 1,4–5,7,10 & ep.; VII 11",
+      "draft": false
+    },
+    {
+      "a": "oh-sujin",
+      "b": "hyejin-nephew",
+      "type": "family",
+      "label": "Mother and son",
+      "ref": "XIII ep.",
+      "draft": false
+    },
+    {
+      "a": "ohhye",
+      "b": "hyejin-nephew",
+      "type": "family",
+      "label": "Aunt and nephew",
+      "ref": "VII 10,18; XIII ep.",
+      "draft": false
+    },
+    {
+      "a": "kang-jiwon",
+      "b": "hyejin-nephew",
+      "type": "family",
+      "label": "Uncle and nephew",
+      "ref": "XIII ep.",
+      "draft": false
+    },
+    {
+      "a": "kang-jiwon",
+      "b": "jiwon-father",
+      "type": "family",
+      "label": "Father and son",
+      "ref": "XIII 2,6–7,9–10 & ep.",
+      "draft": false
+    },
+    {
+      "a": "ohhye",
+      "b": "jiwon-father",
+      "type": "family",
+      "label": "Daughter-in-law and father-in-law",
+      "ref": "XIII 10 & ep.",
+      "draft": false
+    },
+    {
+      "a": "ohhye",
+      "b": "choi-myeongseok",
+      "type": "work",
+      "label": "Recruiter and mentor; later accountability",
+      "ref": "XIII 1,6,9",
+      "draft": false
+    },
+    {
+      "a": "ohhye",
+      "b": "nam-yerin",
+      "type": "work",
+      "label": "Operational and technical colleagues",
+      "ref": "XIII 3,8",
+      "draft": false
+    },
+    {
+      "a": "ohhye",
+      "b": "bae-eunjeong",
+      "type": "work",
+      "label": "Independent oversight and witness account",
+      "ref": "XIII 5–9",
+      "draft": false
+    },
+    {
+      "a": "ohhye",
+      "b": "im-jeongil",
+      "type": "work",
+      "label": "Field liaison and witness",
+      "ref": "XIII 1,8",
+      "draft": false
+    },
+    {
+      "a": "kang-jiwon",
+      "b": "seo-eunha",
+      "type": "work",
+      "label": "Former handler and protected source; reconciliation",
+      "ref": "XIII 3,5,9",
+      "draft": false
+    },
+    {
+      "a": "ohhye",
+      "b": "ryu-seongmin",
+      "type": "work",
+      "label": "Misrepresented assignment and pressure",
+      "ref": "XIII 6,8–9",
+      "draft": false
+    },
+    {
+      "a": "ryu-seongmin",
+      "b": "lee-taegon",
+      "type": "work",
+      "label": "Commercial arrangements under investigation",
+      "ref": "XIII 2–3,8–9",
+      "draft": false
+    },
+    {
+      "a": "seo-eunha",
+      "b": "ryu-seongmin",
+      "type": "work",
+      "label": "Protected information improperly disclosed",
+      "ref": "XIII 3,9",
+      "draft": false
+    },
+    {
+      "a": "bae-eunjeong",
+      "b": "lee-taegon",
+      "type": "work",
+      "label": "Oversight coordination and voluntary material",
+      "ref": "XIII 8",
+      "draft": false
+    },
+    {
+      "a": "ohhye",
+      "b": "lee-taegon",
+      "type": "work",
+      "label": "Protects the witness during the office confrontation",
+      "ref": "XIII 8",
+      "draft": false
+    },
+    {
+      "a": "bae-eunjeong",
+      "b": "kang-jiwon",
+      "type": "work",
+      "label": "Independent consideration of old account",
+      "ref": "XIII 5,9",
+      "draft": false
     }
   ],
   "schemaVersion": 1,
   "reviewedAt": "2026-12-29",
-  "sourceCommit": "351819b28586d4343ee4aa19d2d8b96e9d72a325"
+  "sourceCommit": "074a2e26bf2f9b843b280a1a60f2d727af8a69bf"
 }
