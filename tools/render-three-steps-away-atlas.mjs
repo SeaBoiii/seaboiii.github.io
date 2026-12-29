@@ -37,7 +37,7 @@ export function renderAtlas(template, data, script) {
     deg.set(e.b, (deg.get(e.b) || 0) + 1);
   }
 
-  // Curated core constellation: all eleven lead couples and Somin.
+  // Curated core constellation: all twelve lead couples and Somin.
   const pos = {
     winter: [160, 148],
     jimin: [420, 148],
@@ -61,14 +61,16 @@ export function renderAtlas(template, data, script) {
     momo: [250, 932],
     noah: [550, 932],
     kana: [1000, 932],
-    sota: [1300, 932]
+    sota: [1300, 932],
+    areum: [650, 1122],
+    seung: [950, 1122]
   };
   const extra = core.filter(n => !pos[n.id]);
   extra.forEach((n, i) => {
-    pos[n.id] = [160 + 260 * (i % 6), 1110 + 110 * Math.floor(i / 6)];
+    pos[n.id] = [160 + 260 * (i % 6), 1302 + 110 * Math.floor(i / 6)];
   });
   const width = 1600;
-  const height = extra.length ? 1200 + 110 * Math.floor((extra.length - 1) / 6) : 1040;
+  const height = extra.length ? 1392 + 110 * Math.floor((extra.length - 1) / 6) : 1230;
   const clip = (s, n) => s.length > n ? s.slice(0, n - 1) + '…' : s;
   const pairs = links.filter(e => coreIds.has(e.a) && coreIds.has(e.b));
 
@@ -90,6 +92,8 @@ export function renderAtlas(template, data, script) {
     '<text x="52" y="870" fill="var(--muted)" font-size="11.5" font-weight="700" letter-spacing="1.4">BOOK X · THE STEPS NOBODY COUNTED</text>' +
     '<rect x="802" y="842" width="768" height="166" rx="24" fill="var(--zone-fill)" stroke="var(--zone-stroke)"/>' +
     '<text x="824" y="870" fill="var(--muted)" font-size="11.5" font-weight="700" letter-spacing="1.4">BOOK XI · A LIFE IN BOTH OUR NAMES</text>' +
+    '<rect x="30" y="1032" width="1540" height="166" rx="24" fill="var(--zone-fill)" stroke="var(--zone-stroke)"/>' +
+    '<text x="52" y="1060" fill="var(--muted)" font-size="11.5" font-weight="700" letter-spacing="1.4">BOOK XII · THE SEAT HE NEVER TOOK</text>' +
     '</g>';
 
   const edgesSvg = pairs.map(e => {

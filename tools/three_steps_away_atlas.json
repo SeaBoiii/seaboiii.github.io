@@ -667,6 +667,62 @@
         "sota",
         "sota-kota"
       ]
+    },
+    {
+      "id": "XII",
+      "title": "The Seat He Never Took",
+      "slug": "the-seat-he-never-took",
+      "color": "#a05b69",
+      "summary": "A manager and independent director learn to make time for each other → marriage and family",
+      "order": 12,
+      "status": "published",
+      "leads": [
+        "areum",
+        "seung"
+      ],
+      "reviewed": "2026-12-29",
+      "reviewNote": "Reviewed all 16 chapters and epilogue: Book I stage-lift overlap, Areum's independent review and recusal, off-duty romance, reliable handovers, mature reconciliation, proposal, marriage and Nari. Preserved all earlier book fingerprints.",
+      "chapterSources": {
+        "Chapter1.md": "1f203e110988d585d48c99d4550ef40313e17c61",
+        "Chapter10.md": "e1bd39866ac821defdbecdf6276a805cdbecc16a",
+        "Chapter11.md": "358122a3ba5d3b8dcb5a948e33dda287b770241b",
+        "Chapter12.md": "4127b616a11d6c3b4b801ddaf9d2c75e511a5756",
+        "Chapter13.md": "912a73164a8fa19b4ede59475a997e78da80ad32",
+        "Chapter14.md": "5b2f7e33ad42b2b28ca79d8fbb46b5d78908dfe9",
+        "Chapter15.md": "d025c9eb6b756bf06bd35f099be1a4f675bffb5f",
+        "Chapter16.md": "040d7d168b78b647c2f67d29aab74f1f061b0987",
+        "Chapter2.md": "349245f8edb18e892ec57e5d97bbabf735b50cdd",
+        "Chapter3.md": "45a8b0da1a9f6eae1283ff5e38920a01cd082abd",
+        "Chapter4.md": "c5fa5222836f4784f2ed5db24fa6e1b00a59d0cc",
+        "Chapter5.md": "900b81b089e35aa8b824b311f29d2681a3a2f7e4",
+        "Chapter6.md": "96c76951249e298dd88e98970006ca1e46e1fe86",
+        "Chapter7.md": "40050630249aca0d442095dfbbc2db922f07497c",
+        "Chapter8.md": "9710af695a28b21bd3ef7e06d5ef7d51b2a0ad65",
+        "Chapter9.md": "e6d1f75ccc5ce86fbb7149350b8816c43ffebd9e",
+        "Epilogue.md": "271c398ac9487f86225769922f9433487c42f22b"
+      },
+      "cast": [
+        "aeri",
+        "areum",
+        "areum-father",
+        "areum-mother",
+        "ari-manager",
+        "dabin",
+        "directoroh",
+        "eunseo-areum",
+        "haein-choreo",
+        "han-nari",
+        "hyun",
+        "jimin",
+        "kwon-advisory",
+        "ning",
+        "ryu",
+        "seung",
+        "seungbro",
+        "seungwoo-father",
+        "seungwoo-mother",
+        "winter"
+      ]
     }
   ],
   "nodes": [
@@ -676,7 +732,7 @@
       "book": "I",
       "role": "Idol / aespa leader",
       "desc": "Ryuseong's childhood neighbour, one year younger; now married to him. Independent career and close friendship with the other three members.",
-      "refs": "I 1–15, IV 20; VI 17",
+      "refs": "I 1–15, IV 20; VI 17; XII 1,3,9,16",
       "main": true,
       "idea": "",
       "draft": false,
@@ -690,7 +746,7 @@
       "book": "I",
       "role": "Semiconductor engineer",
       "desc": "Samsung quality/yield engineer; thin glasses, left-arm burn scar, childhood history with Jimin. Minjae's former flatmate and trusted friend.",
-      "refs": "I 1–15 & ep.; II 9; IV 20",
+      "refs": "I 1–15 & ep.; II 9; IV 20; XII 1 (shared event reference)",
       "main": true,
       "idea": "",
       "draft": false,
@@ -704,7 +760,7 @@
       "book": "II",
       "role": "Idol / aespa",
       "desc": "Jimin's confidante and Minjae's committed partner. No marriage or public disclosure established.",
-      "refs": "II 1–15 & ep.",
+      "refs": "II 1–15 & ep.; XII 1,3,9,16",
       "main": true,
       "idea": "",
       "draft": false,
@@ -732,7 +788,7 @@
       "book": "III",
       "role": "Idol / aespa",
       "desc": "Jun Wei's committed partner; continues her own career while navigating Korea and Malaysia.",
-      "refs": "III 1–15 & ep.; VI 7,17",
+      "refs": "III 1–15 & ep.; VI 7,17; XII 1,3,9,16",
       "main": true,
       "idea": "",
       "draft": false,
@@ -760,7 +816,7 @@
       "book": "IV",
       "role": "Idol / independent producer",
       "desc": "Mirei's fiancée; develops her production career and opens the creative route to Mina's story.",
-      "refs": "IV 1–20 & ep.; VI 1–17; VIII 7–8; IX 11–12,19,23; X 1–2,9,11,13,15–16,19",
+      "refs": "IV 1–20 & ep.; VI 1–17; VIII 7–8; IX 11–12,19,23; X 1–2,9,11,13,15–16,19; XII 1,3,9,11,16",
       "main": true,
       "idea": "",
       "draft": false,
@@ -858,7 +914,7 @@
       "book": "VII",
       "role": "Reliability engineer / investigator",
       "desc": "Loses employment amid the Seryun qualification controversy; returns seven years later and works with Yuna to correct the record. Becomes her husband.",
-      "refs": "VII 1–25 & ep.",
+      "refs": "VII 1–25 & ep.; XII 2,4,8,16",
       "main": true,
       "idea": "",
       "draft": false,
@@ -927,28 +983,28 @@
       "name": "Han Seungwoo",
       "book": "I",
       "role": "aespa manager",
-      "desc": "Handles schedules, transport and guest arrangements; involved across the idol circle. Has a brother.",
-      "refs": "I 3–15; II; III; IV",
-      "main": false,
-      "idea": "A manager's own off-duty life and difficult boundary between care and work.",
-      "draft": false,
-      "kind": "person",
-      "portrait": "portraits/generic-male-adult.webp",
-      "portraitType": "placeholder"
-    },
-    {
-      "id": "seungbro",
-      "name": "Seungwoo’s brother",
-      "book": "I",
-      "role": "Family",
-      "desc": "Mentioned in Book II; name and life not established.",
-      "refs": "II 2",
-      "main": false,
+      "desc": "Trusted artist manager who handles schedules and practical arrangements. Meets independent director Jin Areum after the interrupted stage rehearsal, learns to share coverage and protect his own commitments, marries her and becomes Han Nari's father. Retains his career and love of cinemas.",
+      "refs": "I 3–15; II; III; IV; XII 1–16 & ep.",
+      "main": true,
       "idea": "",
       "draft": false,
       "kind": "person",
-      "portrait": "portraits/generic-male-adult.webp",
-      "portraitType": "placeholder"
+      "portrait": "portraits/seung.webp",
+      "portraitType": "portrait"
+    },
+    {
+      "id": "seungbro",
+      "name": "Han Seunghyun",
+      "book": "I",
+      "role": "Community arts-centre programmer",
+      "desc": "Seungwoo's younger brother, first mentioned in Book II. Preserves local cinema history and helps reopen the community auditorium; introduces the everyday setting in which Areum and Seungwoo reconnect. Warm, witty uncle to Nari.",
+      "refs": "II 2; XII 1,5,7,9,12–13,15–16 & ep.",
+      "main": false,
+      "idea": "A community arts programmer's own romance, creative ambitions and life away from his older brother.",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/seungbro.webp",
+      "portraitType": "portrait"
     },
     {
       "id": "directoroh",
@@ -956,7 +1012,7 @@
       "book": "I",
       "role": "Agency director",
       "desc": "Handles agency responses and protects the couple's choices/privacy.",
-      "refs": "I 11,15; II",
+      "refs": "I 11,15; II; XII 1,7,13,16",
       "main": false,
       "idea": "",
       "draft": false,
@@ -2172,15 +2228,15 @@
       "id": "areum",
       "name": "Jin Areum",
       "book": "VII",
-      "role": "Independent engagement lead",
-      "desc": "Gyeongwon Technical Advisory director, leads properly scoped review.",
-      "refs": "VII 4,5",
-      "main": false,
-      "idea": "An independent investigator's next case, with distinct personal stakes.",
+      "role": "Technical advisory director",
+      "desc": "Petite director at Gyeongwon Technical Advisory, known for precise independent reviews, sober clothes and colourful socks. Meets Han Seungwoo through the stage-lift review; they date off duty, marry and have daughter Han Nari. Develops an interdisciplinary advisory offering while retaining professional independence.",
+      "refs": "VII 4,5; XII 1–16 & ep.",
+      "main": true,
+      "idea": "",
       "draft": false,
       "kind": "person",
-      "portrait": "portraits/generic-female-adult.webp",
-      "portraitType": "placeholder"
+      "portrait": "portraits/areum.webp",
+      "portraitType": "portrait"
     },
     {
       "id": "sora",
@@ -2202,7 +2258,7 @@
       "book": "VII",
       "role": "Analyst",
       "desc": "Gyeongwon analyst who continues remaining technical assessment.",
-      "refs": "VII 5,15",
+      "refs": "VII 5,15; XII 2–4,6,8,16",
       "main": false,
       "idea": "A younger analyst's first major assignment and independent personal arc.",
       "draft": false,
@@ -2923,6 +2979,132 @@
       "kind": "person",
       "portrait": "portraits/generic-male-adult.webp",
       "portraitType": "placeholder"
+    },
+    {
+      "id": "eunseo-areum",
+      "name": "Eunseo",
+      "book": "XII",
+      "role": "Graphic designer",
+      "desc": "Areum's longtime friend; funny, direct and emotionally supportive while maintaining respect for Areum's agency. Encourages her not to let her own plans disappear.",
+      "refs": "XII 6,10,12,15–16",
+      "main": false,
+      "idea": "A graphic designer with a romance and creative-industry career of her own.",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/eunseo-areum.webp",
+      "portraitType": "portrait"
+    },
+    {
+      "id": "ari-manager",
+      "name": "Ari",
+      "book": "XII",
+      "role": "Artist-management colleague",
+      "desc": "Capable colleague who co-develops clearer routine coverage and handovers with Seungwoo; insists that he trust her to do her own work.",
+      "refs": "XII 7,9,11,13",
+      "main": false,
+      "idea": "An artist manager's independent career, professional boundaries and off-duty life.",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/ari-manager.webp",
+      "portraitType": "portrait"
+    },
+    {
+      "id": "haein-choreo",
+      "name": "Haein",
+      "book": "XII",
+      "role": "Assistant choreographer",
+      "desc": "Staff member who asks about the independent review's information-handling arrangements. Her contribution is not conflated with an established finding or individual blame.",
+      "refs": "XII 3",
+      "main": false,
+      "idea": "An assistant choreographer developing her own creative voice and agency.",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/haein-choreo.webp",
+      "portraitType": "portrait"
+    },
+    {
+      "id": "kwon-advisory",
+      "name": "Ms Kwon",
+      "book": "XII",
+      "role": "Business development",
+      "desc": "Areum's colleague at Gyeongwon; brings potential engagements and respects appropriate conflict assessment by other authorised personnel.",
+      "refs": "XII 10",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/kwon-advisory.webp",
+      "portraitType": "portrait"
+    },
+    {
+      "id": "areum-mother",
+      "name": "Areum's mother",
+      "book": "XII",
+      "role": "Family",
+      "desc": "Warm and attentive, formerly worked in a shop; enjoys discussing curtains, meals and family plans without assigning Areum a romantic obligation.",
+      "refs": "XII 2,4,6,10–11,16 & ep.",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "areum-father",
+      "name": "Areum's father",
+      "book": "XII",
+      "role": "Family",
+      "desc": "Former office employee with a love of local history and old cinema buildings. Welcomes Seungwoo to the family over meals and photographs.",
+      "refs": "XII 4,6,10–11,16 & ep.",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-male-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "seungwoo-mother",
+      "name": "Seungwoo's mother",
+      "book": "XII",
+      "role": "Family",
+      "desc": "Expresses affection with food and containers; keeps Seungwoo's childhood red biscuit tin with cinema tickets.",
+      "refs": "XII 1,13,15–16 & ep.",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "seungwoo-father",
+      "name": "Seungwoo's father",
+      "book": "XII",
+      "role": "Family",
+      "desc": "Quiet and unexpectedly humorous; shares the older cinema and family memories with Areum.",
+      "refs": "XII 15–16 & ep.",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-male-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "han-nari",
+      "name": "Han Nari",
+      "book": "XII",
+      "role": "Daughter",
+      "desc": "Areum and Seungwoo's four-year-old daughter in the future epilogue, five winters after their wedding; cheerful, likes mismatched socks and performs in a community children's music programme.",
+      "refs": "XII ep.",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/han-nari.webp",
+      "portraitType": "portrait"
     }
   ],
   "links": [
@@ -3275,7 +3457,7 @@
       "b": "jimin",
       "type": "work",
       "label": "Manager",
-      "ref": "I 3–15",
+      "ref": "I 3–15; XII 1,3,9,16",
       "draft": false
     },
     {
@@ -3283,7 +3465,7 @@
       "b": "winter",
       "type": "work",
       "label": "Manager",
-      "ref": "II",
+      "ref": "II; XII 1,3,9,16",
       "draft": false
     },
     {
@@ -3291,7 +3473,7 @@
       "b": "ning",
       "type": "work",
       "label": "Manager",
-      "ref": "III",
+      "ref": "III; XII 1,3,9,16",
       "draft": false
     },
     {
@@ -3299,7 +3481,7 @@
       "b": "aeri",
       "type": "work",
       "label": "Manager / agency coordination",
-      "ref": "IV 3",
+      "ref": "IV 3; XII 1,3,9,16",
       "draft": false
     },
     {
@@ -3315,7 +3497,7 @@
       "b": "seung",
       "type": "work",
       "label": "Agency colleagues",
-      "ref": "I 11,15",
+      "ref": "I 11,15; XII 1,7,13,16",
       "draft": false
     },
     {
@@ -3739,7 +3921,7 @@
       "b": "seungbro",
       "type": "family",
       "label": "Brothers",
-      "ref": "II 2",
+      "ref": "II 2; XII 1,5,7,9,12–13,15–16 & ep.",
       "draft": false
     },
     {
@@ -4339,7 +4521,7 @@
       "b": "areum",
       "type": "work",
       "label": "Investigator / engagement lead",
-      "ref": "VII 1–21",
+      "ref": "VII 1–21; XII 2,4,8,16",
       "draft": false
     },
     {
@@ -4371,7 +4553,7 @@
       "b": "dabin",
       "type": "work",
       "label": "Independent investigation",
-      "ref": "VII 1–21",
+      "ref": "VII 1–21; XII 2–4,8,16",
       "draft": false
     },
     {
@@ -5229,9 +5411,185 @@
       "label": "Fitted before planned wedding",
       "ref": "IV 15; XI 14",
       "draft": false
+    },
+    {
+      "a": "areum",
+      "b": "seung",
+      "type": "romance",
+      "label": "Independent review → off-duty romance, marriage and parenthood",
+      "ref": "XII 1–16 & ep.",
+      "draft": false
+    },
+    {
+      "a": "seung",
+      "b": "ryu",
+      "type": "crossover",
+      "label": "Stage-rehearsal interruption overlaps Ryuseong and Jimin's cinema plans",
+      "ref": "I 14; XII 1",
+      "draft": false
+    },
+    {
+      "a": "areum",
+      "b": "seungbro",
+      "type": "friend",
+      "label": "Community cinema host; future brother-in-law",
+      "ref": "XII 5,8–9,12,16 & ep.",
+      "draft": false
+    },
+    {
+      "a": "areum",
+      "b": "eunseo-areum",
+      "type": "friend",
+      "label": "Long-time friend and confidante",
+      "ref": "XII 6,10,12,16",
+      "draft": false
+    },
+    {
+      "a": "seung",
+      "b": "ari-manager",
+      "type": "work",
+      "label": "Shared coverage and responsible handovers",
+      "ref": "XII 7,9,11,13",
+      "draft": false
+    },
+    {
+      "a": "seung",
+      "b": "haein-choreo",
+      "type": "work",
+      "label": "Directs rehearsal colleague to the appropriate review contact",
+      "ref": "XII 3",
+      "draft": false
+    },
+    {
+      "a": "areum",
+      "b": "kwon-advisory",
+      "type": "work",
+      "label": "Business development and prospective engagement scope",
+      "ref": "XII 10",
+      "draft": false
+    },
+    {
+      "a": "areum",
+      "b": "areum-mother",
+      "type": "family",
+      "label": "Mother and daughter",
+      "ref": "XII 2,4,6,10–11,16 & ep.",
+      "draft": false
+    },
+    {
+      "a": "areum",
+      "b": "areum-father",
+      "type": "family",
+      "label": "Father and daughter",
+      "ref": "XII 4,6,10–11,16 & ep.",
+      "draft": false
+    },
+    {
+      "a": "areum-mother",
+      "b": "areum-father",
+      "type": "family",
+      "label": "Married couple",
+      "ref": "XII 4,6,11 & ep.",
+      "draft": false
+    },
+    {
+      "a": "seung",
+      "b": "seungwoo-mother",
+      "type": "family",
+      "label": "Mother and son",
+      "ref": "XII 1,13,15–16 & ep.",
+      "draft": false
+    },
+    {
+      "a": "seung",
+      "b": "seungwoo-father",
+      "type": "family",
+      "label": "Father and son",
+      "ref": "XII 15–16 & ep.",
+      "draft": false
+    },
+    {
+      "a": "seungbro",
+      "b": "seungwoo-mother",
+      "type": "family",
+      "label": "Mother and son",
+      "ref": "XII 1,13,15 & ep.",
+      "draft": false
+    },
+    {
+      "a": "seungbro",
+      "b": "seungwoo-father",
+      "type": "family",
+      "label": "Father and son",
+      "ref": "XII 15 & ep.",
+      "draft": false
+    },
+    {
+      "a": "seungwoo-mother",
+      "b": "seungwoo-father",
+      "type": "family",
+      "label": "Married couple",
+      "ref": "XII 15–16 & ep.",
+      "draft": false
+    },
+    {
+      "a": "han-nari",
+      "b": "areum",
+      "type": "family",
+      "label": "Mother and daughter",
+      "ref": "XII ep.",
+      "draft": false
+    },
+    {
+      "a": "han-nari",
+      "b": "seung",
+      "type": "family",
+      "label": "Father and daughter",
+      "ref": "XII ep.",
+      "draft": false
+    },
+    {
+      "a": "han-nari",
+      "b": "seungbro",
+      "type": "family",
+      "label": "Niece and uncle",
+      "ref": "XII ep.",
+      "draft": false
+    },
+    {
+      "a": "han-nari",
+      "b": "areum-mother",
+      "type": "family",
+      "label": "Grandparent and granddaughter",
+      "ref": "XII ep.",
+      "draft": false
+    },
+    {
+      "a": "han-nari",
+      "b": "areum-father",
+      "type": "family",
+      "label": "Grandparent and granddaughter",
+      "ref": "XII ep.",
+      "draft": false
+    },
+    {
+      "a": "han-nari",
+      "b": "seungwoo-mother",
+      "type": "family",
+      "label": "Grandparent and granddaughter",
+      "ref": "XII ep.",
+      "draft": false
+    },
+    {
+      "a": "han-nari",
+      "b": "seungwoo-father",
+      "type": "family",
+      "label": "Grandparent and granddaughter",
+      "ref": "XII ep.",
+      "draft": false
     }
   ],
   "schemaVersion": 1,
   "reviewedAt": "2026-12-29",
-  "sourceCommit": "581b4b1e47b593cbfb6cf463fabf21c8c1021d9b"
+  "sourceCommit": "351819b28586d4343ee4aa19d2d8b96e9d72a325"
 }
