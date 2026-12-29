@@ -47,7 +47,11 @@
     chae: [680, 588],
     itsuki: [940, 588],
     ren: [1180, 588],
-    mali: [1440, 588]
+    mali: [1440, 588],
+    momo: [250, 932],
+    noah: [550, 932],
+    kana: [1000, 932],
+    sota: [1300, 932]
   };
 
   // Precompute earliest book citation per edge for spoiler shield
@@ -757,14 +761,16 @@
       const list = getAllowedNodes().filter(n => CORE_IDS.has(n.id));
       const pos = {}, extra = [];
       for (const n of list) { if (CORE_POS[n.id]) pos[n.id] = CORE_POS[n.id]; else extra.push(n); }
-      extra.forEach((n, i) => { pos[n.id] = [160 + 260 * (i % 6), 860 + 110 * Math.floor(i / 6)]; });
+      extra.forEach((n, i) => { pos[n.id] = [160 + 260 * (i % 6), 1110 + 110 * Math.floor(i / 6)]; });
       return {
-        list, pos, style: 'card', w: 1600, h: extra.length ? 950 + 110 * Math.floor((extra.length - 1) / 6) : 840,
+        list, pos, style: 'card', w: 1600, h: extra.length ? 1200 + 110 * Math.floor((extra.length - 1) / 6) : 1040,
         zones: [
           { x: 30, y: 54, w: 1540, h: 370, label: 'IDOL, ENGINEER & CREATIVE CONSTELLATION · BOOKS I–IV, VI & VIII' },
           { x: 30, y: 492, w: 520, h: 314, label: 'BOOK VII · THE SERYUN PREQUEL', prequel: true },
           { x: 572, y: 492, w: 478, h: 190, label: 'BOOK V · HAEDAM LANE' },
-          { x: 1068, y: 492, w: 502, h: 190, label: 'BOOK IX · THE NAME I CHOSE' }
+          { x: 1068, y: 492, w: 502, h: 190, label: 'BOOK IX · THE NAME I CHOSE' },
+          { x: 30, y: 842, w: 748, h: 166, label: 'BOOK X · THE STEPS NOBODY COUNTED' },
+          { x: 802, y: 842, w: 768, h: 166, label: 'BOOK XI · A LIFE IN BOTH OUR NAMES' }
         ]
       };
     }

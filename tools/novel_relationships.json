@@ -1,4 +1,11 @@
 {
+  "a-life-in-both-our-names": {
+    "reading_order": 11,
+    "related_to": "the-heiress-who-couldnt-marry",
+    "relation_type": "companion",
+    "series_id": "three-steps-away",
+    "series_label": "Three Steps Away"
+  },
   "a-man-with-considerable-shelving": {
     "reading_order": 5,
     "related_to": "my-childhood-friend-became-the-nations-idol",
@@ -80,6 +87,13 @@
     "series_id": "abix-series",
     "series_label": "ABIX Series"
   },
+  "the-girl-who-made-everyone-smile": {
+    "reading_order": 8,
+    "related_to": "the-things-we-never-recorded",
+    "relation_type": "companion",
+    "series_id": "three-steps-away",
+    "series_label": "Three Steps Away"
+  },
   "the-heiress-who-couldnt-marry": {
     "reading_order": 4,
     "related_to": "my-childhood-friend-became-the-nations-idol",
@@ -90,6 +104,13 @@
   "the-man-with-the-orange-towel": {
     "reading_order": 3,
     "related_to": "my-childhood-friend-became-the-nations-idol",
+    "relation_type": "companion",
+    "series_id": "three-steps-away",
+    "series_label": "Three Steps Away"
+  },
+  "the-name-i-chose": {
+    "reading_order": 9,
+    "related_to": "the-girl-who-made-everyone-smile",
     "relation_type": "companion",
     "series_id": "three-steps-away",
     "series_label": "Three Steps Away"
@@ -113,6 +134,13 @@
     "relation_type": "prequel",
     "series_id": "red-string",
     "series_label": "Red String"
+  },
+  "the-steps-nobody-counted": {
+    "reading_order": 10,
+    "related_to": "the-name-i-chose",
+    "relation_type": "companion",
+    "series_id": "three-steps-away",
+    "series_label": "Three Steps Away"
   },
   "the-things-we-never-recorded": {
     "reading_order": 6,
@@ -146,26 +174,5 @@
     "relation_type": "sequel",
     "series_id": "seats-we-left-empty",
     "series_label": "The Seats We Left Empty"
-  },
-  "the-girl-who-made-everyone-smile": {
-    "reading_order": 8,
-    "related_to": "the-things-we-never-recorded",
-    "relation_type": "companion",
-    "series_id": "three-steps-away",
-    "series_label": "Three Steps Away"
-  },
-  "the-name-i-chose": {
-    "reading_order": 9,
-    "related_to": "the-girl-who-made-everyone-smile",
-    "relation_type": "companion",
-    "series_id": "three-steps-away",
-    "series_label": "Three Steps Away"
-  },
-  "the-steps-nobody-counted": {
-    "reading_order": 10,
-    "related_to": "the-name-i-chose",
-    "relation_type": "companion",
-    "series_id": "three-steps-away",
-    "series_label": "Three Steps Away"
   }
 }

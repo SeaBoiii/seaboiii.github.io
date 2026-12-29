@@ -37,7 +37,7 @@ export function renderAtlas(template, data, script) {
     deg.set(e.b, (deg.get(e.b) || 0) + 1);
   }
 
-  // Curated 19-character Core Constellation (1600 x 840) — all 9 couples + Somin
+  // Curated core constellation: all eleven lead couples and Somin.
   const pos = {
     winter: [160, 148],
     jimin: [420, 148],
@@ -57,14 +57,18 @@ export function renderAtlas(template, data, script) {
     chae: [680, 588],
     itsuki: [940, 588],
     ren: [1180, 588],
-    mali: [1440, 588]
+    mali: [1440, 588],
+    momo: [250, 932],
+    noah: [550, 932],
+    kana: [1000, 932],
+    sota: [1300, 932]
   };
   const extra = core.filter(n => !pos[n.id]);
   extra.forEach((n, i) => {
-    pos[n.id] = [160 + 260 * (i % 6), 860 + 110 * Math.floor(i / 6)];
+    pos[n.id] = [160 + 260 * (i % 6), 1110 + 110 * Math.floor(i / 6)];
   });
   const width = 1600;
-  const height = extra.length ? 950 + 110 * Math.floor((extra.length - 1) / 6) : 840;
+  const height = extra.length ? 1200 + 110 * Math.floor((extra.length - 1) / 6) : 1040;
   const clip = (s, n) => s.length > n ? s.slice(0, n - 1) + '…' : s;
   const pairs = links.filter(e => coreIds.has(e.a) && coreIds.has(e.b));
 
@@ -82,6 +86,10 @@ export function renderAtlas(template, data, script) {
     '<text x="594" y="520" fill="var(--muted)" font-size="11.5" font-weight="700" letter-spacing="1.4">BOOK V · HAEDAM LANE</text>' +
     '<rect x="1068" y="492" width="502" height="190" rx="24" fill="var(--zone-fill)" stroke="var(--zone-stroke)"/>' +
     '<text x="1090" y="520" fill="var(--muted)" font-size="11.5" font-weight="700" letter-spacing="1.4">BOOK IX · THE NAME I CHOSE</text>' +
+    '<rect x="30" y="842" width="748" height="166" rx="24" fill="var(--zone-fill)" stroke="var(--zone-stroke)"/>' +
+    '<text x="52" y="870" fill="var(--muted)" font-size="11.5" font-weight="700" letter-spacing="1.4">BOOK X · THE STEPS NOBODY COUNTED</text>' +
+    '<rect x="802" y="842" width="768" height="166" rx="24" fill="var(--zone-fill)" stroke="var(--zone-stroke)"/>' +
+    '<text x="824" y="870" fill="var(--muted)" font-size="11.5" font-weight="700" letter-spacing="1.4">BOOK XI · A LIFE IN BOTH OUR NAMES</text>' +
     '</g>';
 
   const edgesSvg = pairs.map(e => {
