@@ -1058,6 +1058,80 @@
         "sumin-shelter",
         "yoosis"
       ]
+    },
+    {
+      "id": "XIX",
+      "title": "I Do, Apparently",
+      "slug": "i-do-apparently",
+      "color": "#a65e50",
+      "summary": "Accidental wedding-set registration → friendship and independent careers → freely resolved status, voluntary courtship and chosen marriage",
+      "order": 19,
+      "status": "published",
+      "leads": [
+        "dahyun",
+        "kang-dojin"
+      ],
+      "reviewed": "2026-12-30",
+      "reviewNote": "Reviewed all eighteen chapters and epilogue against the existing Book XVI acting and friendship canon. Preserved stable Dahyun ID; documented initial unintended registration and voluntary resolution, independent career arcs, intentional courtship and marriage, family, friends, music collaborators, production roles and privacy boundaries.",
+      "chapterSources": {
+        "Chapter1.md": "ce0713771b29d5061f773ada68c179ac7815396e",
+        "Chapter10.md": "a514ee4ceb59461c2f7ff51267d4353f01160d18",
+        "Chapter11.md": "037e7329e9407664caa2b6c89ef4e0f2b210cbbf",
+        "Chapter12.md": "1a4cb4566fd723efe8be63248bcf10c4e221470d",
+        "Chapter13.md": "22ac7c5244a68cdb66faf8c64863b48897a93a9a",
+        "Chapter14.md": "8ff5d1c4b8ef28fc1aae24cb28abeb7f7aef633d",
+        "Chapter15.md": "a39cde242516db9b9ce52982e713baadf78241c9",
+        "Chapter16.md": "d617c87f0605996ecf53f2dcbf554384e6d9a154",
+        "Chapter17.md": "0b844787b2a6aeb4299993d2e97ca6b9d6df426a",
+        "Chapter18.md": "f1e5e418305b94ebb7f5ed52aff3336bc1c8f6e3",
+        "Chapter2.md": "b4084d337d4f74f582135a88e8ca73396597a74c",
+        "Chapter3.md": "bb2e0995a7541dc64e95d162e44f204c06b9db46",
+        "Chapter4.md": "c5fe3f089b37f4535ce4fb40a2e5d1b3a96ac5f0",
+        "Chapter5.md": "7f0aba6e4d6e7f944b55c16d5bc696293d352943",
+        "Chapter6.md": "133b32fdcb5a1a82e2d85d2b9ecbd0a9016e28ef",
+        "Chapter7.md": "5ac2e216437305808e7a798be375aef9f6345dd5",
+        "Chapter8.md": "3bd3556f8929e04a6091aafdb67ea9938ef5e620",
+        "Chapter9.md": "a5076ab18cb6195fdf45446bf0837d1111106ce8",
+        "Epilogue.md": "8359cc72977525076097a8ced351457842a5c522"
+      },
+      "cast": [
+        "bae-lawyer-xix",
+        "chaeyoung",
+        "choi-seunghui-xix",
+        "dahyun",
+        "dahyun-father-xix",
+        "dahyun-mother-xix",
+        "dojin-father-xix",
+        "dojin-mother-xix",
+        "hanwoo-xix",
+        "im-lawyer-xix",
+        "jeongyeon",
+        "jihyo",
+        "kang-dojin",
+        "kang-eunha",
+        "lee-myeonghun-xix",
+        "lee-soyeon-film-xix",
+        "lee-yerin-violin-xix",
+        "mina",
+        "minseo-dahyun-xix",
+        "momo",
+        "nayeon",
+        "penguin-bag-student-xix",
+        "photo-source-xix",
+        "piano-mentor-xix",
+        "practice-room-owner-xix",
+        "production-team-xix",
+        "prop-assistant-xix",
+        "recital-girl-xix",
+        "restaurant-owner-xix",
+        "sana",
+        "singing-teacher-xix",
+        "student-families-xix",
+        "tzuyu",
+        "venue-administrator-xix",
+        "wedding-film-attendants-xix",
+        "yoosis"
+      ]
     }
   ],
   "nodes": [
@@ -3927,11 +4001,11 @@
       "id": "dahyun",
       "name": "Kim Dahyun",
       "book": "XVI",
-      "role": "Idol / developing actor",
-      "desc": "Helps Nayeon understand dramatic readings through subtle gestures and authentic emotion; keeps notes on human behaviour and rehearses an independent production by epilogue.",
-      "refs": "XVI 3,5 & ep.",
-      "main": false,
-      "idea": "Acting and independent cinema or theatre, attentive observation and career autonomy. No partner established.",
+      "role": "Idol / dramatic actress",
+      "desc": "TWICE member and observant developing actress from Book XVI. In Book XIX she earns an independent-film role; a staged wedding mistakenly creates an official registration with piano teacher Kang Dojin. They freely resolve it, build a relationship and marry intentionally. Continues both acting and idol work, with a private shared home in the epilogue.",
+      "refs": "XVI 3,5 & ep.; XIX 1–18 & ep.",
+      "main": true,
+      "idea": "",
       "draft": false,
       "kind": "person",
       "portrait": "portraits/dahyun.webp",
@@ -4411,6 +4485,370 @@
       "draft": false,
       "kind": "person",
       "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "kang-dojin",
+      "name": "Kang Dojin (강도진)",
+      "book": "XIX",
+      "role": "Piano teacher / accompanist",
+      "desc": "Quietly funny piano teacher and wedding pianist, thirty at first meeting. Stands in as groom for a film and is equally unaware that genuine paperwork is being signed. Prioritises free choice; resolves the registration, dates Dahyun and later proposes and marries intentionally. Builds a sustainable shared teaching space and continues his work.",
+      "refs": "XIX 1–18 & ep.",
+      "main": true,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/kang-dojin.webp",
+      "portraitType": "portrait"
+    },
+    {
+      "id": "kang-eunha",
+      "name": "Kang Eunha (강은하)",
+      "book": "XIX",
+      "role": "Florist / older sister",
+      "desc": "Dojin’s older sister, runs a flower shop outside central Seoul. Meets Dahyun during recital preparation, gives her a pink ranunculus, provides wedding flowers and later a private photo album.",
+      "refs": "XIX 4,6–7,10,13,17–18 & ep.",
+      "main": false,
+      "idea": "Her florist work and independent life provide a possible future story.",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/kang-eunha.webp",
+      "portraitType": "portrait"
+    },
+    {
+      "id": "lee-soyeon-film-xix",
+      "name": "Director Lee Soyeon (이소연)",
+      "book": "XIX",
+      "role": "Independent film director",
+      "desc": "Directs A Room for Two; takes responsibility after the document error, changes process and accommodates Dahyun’s boundaries. Does not exploit the private incident for publicity.",
+      "refs": "XIX 1–2,5,11–12,17",
+      "main": false,
+      "idea": "Independent filmmaking and professional trust.",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/lee-soyeon-film-xix.webp",
+      "portraitType": "portrait"
+    },
+    {
+      "id": "choi-seunghui-xix",
+      "name": "Choi Seunghui (최승희)",
+      "book": "XIX",
+      "role": "Production coordinator",
+      "desc": "Explains how genuine forms were misrouted into a prop packet and processed; helps uncover the mistake, with no malicious intention established.",
+      "refs": "XIX 2",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "minseo-dahyun-xix",
+      "name": "Minseo (민서)",
+      "book": "XIX",
+      "role": "Dahyun’s manager",
+      "desc": "Supports independent legal advice, privacy, work and boundaries; helps issue a limited factual response to unauthorized photo.",
+      "refs": "XIX 1–3,5–6,11–12,15 & ep.",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/minseo-dahyun-xix.webp",
+      "portraitType": "portrait"
+    },
+    {
+      "id": "im-lawyer-xix",
+      "name": "Ms Im",
+      "book": "XIX",
+      "role": "Dahyun’s independent legal adviser",
+      "desc": "Supports Dahyun’s free decisions and reviews appropriate steps to resolve the disputed registration; advises on truthful limited response to the photo.",
+      "refs": "XIX 2–3,12,14–15",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "bae-lawyer-xix",
+      "name": "Mr Bae",
+      "book": "XIX",
+      "role": "Dojin’s independent lawyer",
+      "desc": "Represents Dojin independently and coordinates evidence, appropriate paperwork and resolution with Dahyun’s adviser.",
+      "refs": "XIX 3–4,6,14",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-male-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "lee-myeonghun-xix",
+      "name": "Lee Myeonghun (이명훈)",
+      "book": "XIX",
+      "role": "Actor in A Room for Two",
+      "desc": "Original actor cast as the fictional husband; absent with fever on the wedding day, returns to filming. Engaged to an unnamed person; no romance with Dahyun.",
+      "refs": "XIX 1,10",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-male-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "lee-yerin-violin-xix",
+      "name": "Lee Yerin (이예린)",
+      "book": "XIX",
+      "role": "Violinist / chamber musician",
+      "desc": "Dojin’s longtime music-programme friend and professional collaborator. Dahyun acknowledges her own jealousy without blaming Yerin and brings flowers to the successful chamber recital.",
+      "refs": "XIX 10,13",
+      "main": false,
+      "idea": "Her chamber-music work may support another independent creative storyline.",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/lee-yerin-violin-xix.webp",
+      "portraitType": "portrait"
+    },
+    {
+      "id": "hanwoo-xix",
+      "name": "Hanwoo",
+      "book": "XIX",
+      "role": "Young piano student",
+      "desc": "Ten-year-old student who enthusiastically plays loudly; Dojin describes the challenge with kindness.",
+      "refs": "XIX 3,5,9",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-male-child.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "dahyun-mother-xix",
+      "name": "Mrs Kim (Dahyun’s mother)",
+      "book": "XIX",
+      "role": "Parent",
+      "desc": "Concerned for her daughter, reassures her and provides labelled food containers and radish kimchi. Welcomes Dojin and supports Dahyun at the intentional wedding.",
+      "refs": "XIX 1–2,4,7,14–16,18",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "dahyun-father-xix",
+      "name": "Mr Kim (Dahyun’s father)",
+      "book": "XIX",
+      "role": "Parent",
+      "desc": "Meets Dojin during a family lunch, and attends their intentional wedding.",
+      "refs": "XIX 16,18",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-male-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "dojin-mother-xix",
+      "name": "Mrs Kang (Dojin’s mother)",
+      "book": "XIX",
+      "role": "Parent",
+      "desc": "Initially wanted her son to study something sensible; later supports his music career, brings food to the studio opening and attends the wedding.",
+      "refs": "XIX 6,8,17–18",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "dojin-father-xix",
+      "name": "Mr Kang (Dojin’s father)",
+      "book": "XIX",
+      "role": "Parent",
+      "desc": "Hiking-equipment enthusiast, attends his son’s intentional wedding and is pictured speaking with him before the ceremony.",
+      "refs": "XIX 6,18 & ep.",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-male-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "piano-mentor-xix",
+      "name": "Dojin’s former teacher",
+      "book": "XIX",
+      "role": "Retired accompanist / studio owner",
+      "desc": "Gave Dojin his first beginner teaching opportunities and rents him teaching time at the original studio; considers retirement and offers interim space after lease difficulties.",
+      "refs": "XIX 5,8,11–12",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-male-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "restaurant-owner-xix",
+      "name": "Mangwon noodle-shop owner",
+      "book": "XIX",
+      "role": "Restaurant owner",
+      "desc": "Retrieves the receipt from the wedding shoot, serves the pair kalguksu and dumplings, and becomes a familiar presence in their shared life.",
+      "refs": "XIX 5,15 & ep.",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "penguin-bag-student-xix",
+      "name": "Penguin-bag student",
+      "book": "XIX",
+      "role": "Young music student",
+      "desc": "Corrects Dojin’s identification of the duck on the penguin bag; he later considers a bird book as a gift.",
+      "refs": "XIX 3,5,16",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-female-child.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "recital-girl-xix",
+      "name": "Nervous recital pupil",
+      "book": "XIX",
+      "role": "Young pianist",
+      "desc": "Arrives early fearing she has forgotten everything, then practises the first measure with Dojin’s reassurance.",
+      "refs": "XIX 7",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-female-child.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "practice-room-owner-xix",
+      "name": "Practice-facility manager",
+      "book": "XIX",
+      "role": "Rehearsal-space manager",
+      "desc": "Grants the couple a private waiting-room conversation, then offers Dojin an affordable teaching-room arrangement following his lease difficulties.",
+      "refs": "XIX 12,14",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "singing-teacher-xix",
+      "name": "Independent singing teacher",
+      "book": "XIX",
+      "role": "Studio-share partner",
+      "desc": "Shares the lease of the eventual ground-floor music studio; independently teaches singing and contributes to the practical sustainability of the space.",
+      "refs": "XIX 17 & ep.",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "prop-assistant-xix",
+      "name": "Wedding-scene prop assistant",
+      "book": "XIX",
+      "role": "Film production crew",
+      "desc": "Provides the folder believed to contain prop paperwork for the signing scene; the mistake emerges as part of a wider chain of errors. No intent to deceive established.",
+      "refs": "XIX 1–2",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-group.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "venue-administrator-xix",
+      "name": "Wedding-venue administrator",
+      "book": "XIX",
+      "role": "Venue paperwork staff",
+      "desc": "Processes genuine signed forms that reached the wrong office, believing they were completed for a real ceremony.",
+      "refs": "XIX 2",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-group.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "wedding-film-attendants-xix",
+      "name": "Wedding-scene attendants",
+      "book": "XIX",
+      "role": "Film extras / signers",
+      "desc": "Two production members sign in the indicated places believing they are performing an insert scene.",
+      "refs": "XIX 1–3",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "group",
+      "portrait": "portraits/generic-group.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "photo-source-xix",
+      "name": "Unauthorised wedding-set photo sharer",
+      "book": "XIX",
+      "role": "Unidentified poster / source",
+      "desc": "A private wedding-set photograph circulates through forwarding and a public entertainment account; production investigates without assuming the culprit’s identity.",
+      "refs": "XIX 12",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-group.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "production-team-xix",
+      "name": "A Room for Two production team",
+      "book": "XIX",
+      "role": "Film production collaborators",
+      "desc": "Supports film production, reviews mistakes, improves document handling and privacy, and cooperates with correction arrangements.",
+      "refs": "XIX 1–2,11–12,17",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "group",
+      "portrait": "portraits/generic-group.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "student-families-xix",
+      "name": "Dojin’s studio families",
+      "book": "XIX",
+      "role": "Students and caregivers",
+      "desc": "Attend lessons and recitals, help motivate accessible teaching space and are protected from public attention; continue lessons through studio transition.",
+      "refs": "XIX 5,7,11–12,14,17 & ep.",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "group",
+      "portrait": "portraits/generic-group.webp",
       "portraitType": "placeholder"
     }
   ],
@@ -7571,8 +8009,8 @@
       "a": "nayeon",
       "b": "dahyun",
       "type": "friend",
-      "label": "TWICE member; dramatic performance feedback",
-      "ref": "XVI 3,5 & ep.",
+      "label": "TWICE friends; dramatic performance feedback, trusted support through accidental registration, dinner and chosen wedding",
+      "ref": "XVI 3,5 & ep.; XIX 2,4,9,15,18",
       "draft": false
     },
     {
@@ -8078,9 +8516,449 @@
       "label": "Photo of him with Jeongyeon shared without consent; poster removes original",
       "ref": "XVIII 12",
       "draft": false
+    },
+    {
+      "a": "dahyun",
+      "b": "kang-dojin",
+      "type": "romance",
+      "label": "Unintended official registration, mutual friendship and first kiss; resolve the record before chosen courtship, proposal and intentional marriage; shared home in epilogue",
+      "ref": "XIX 1–18 & ep.",
+      "draft": false
+    },
+    {
+      "a": "kang-dojin",
+      "b": "kang-eunha",
+      "type": "family",
+      "label": "Older sister, florist and recital helper; wedding flowers and album",
+      "ref": "XIX 4,6–7,13,17–18 & ep.",
+      "draft": false
+    },
+    {
+      "a": "dahyun",
+      "b": "kang-eunha",
+      "type": "family",
+      "label": "Meets and befriends Dojin’s sister; welcomes Dahyun into family after chosen wedding",
+      "ref": "XIX 7,13,18 & ep.",
+      "draft": false
+    },
+    {
+      "a": "dahyun",
+      "b": "dahyun-mother-xix",
+      "type": "family",
+      "label": "Mother; emotional support, kimchi and family welcome",
+      "ref": "XIX 1–2,4,7,14–16,18",
+      "draft": false
+    },
+    {
+      "a": "dahyun",
+      "b": "dahyun-father-xix",
+      "type": "family",
+      "label": "Father; meets Dojin and attends wedding",
+      "ref": "XIX 16,18",
+      "draft": false
+    },
+    {
+      "a": "kang-dojin",
+      "b": "dojin-mother-xix",
+      "type": "family",
+      "label": "Mother; supports music and chosen wedding",
+      "ref": "XIX 6,8,17–18",
+      "draft": false
+    },
+    {
+      "a": "kang-eunha",
+      "b": "dojin-mother-xix",
+      "type": "family",
+      "label": "Shared parent",
+      "ref": "XIX 6,17–18",
+      "draft": false
+    },
+    {
+      "a": "kang-dojin",
+      "b": "dojin-father-xix",
+      "type": "family",
+      "label": "Father, hiking equipment enthusiast; attends wedding",
+      "ref": "XIX 6,18 & ep.",
+      "draft": false
+    },
+    {
+      "a": "kang-eunha",
+      "b": "dojin-father-xix",
+      "type": "family",
+      "label": "Shared parent",
+      "ref": "XIX 6,17–18",
+      "draft": false
+    },
+    {
+      "a": "kang-dojin",
+      "b": "dahyun-mother-xix",
+      "type": "family",
+      "label": "Welcomed by Dahyun’s family; intentional marriage",
+      "ref": "XIX 16,18",
+      "draft": false
+    },
+    {
+      "a": "kang-dojin",
+      "b": "dahyun-father-xix",
+      "type": "family",
+      "label": "Welcomed by Dahyun’s family; intentional marriage",
+      "ref": "XIX 16,18",
+      "draft": false
+    },
+    {
+      "a": "dahyun",
+      "b": "dojin-mother-xix",
+      "type": "family",
+      "label": "Meets/welcomed by Dojin’s family at studio opening and wedding",
+      "ref": "XIX 17–18",
+      "draft": false
+    },
+    {
+      "a": "dahyun",
+      "b": "dojin-father-xix",
+      "type": "family",
+      "label": "Meets/welcomed by Dojin’s family at studio opening and wedding",
+      "ref": "XIX 17–18",
+      "draft": false
+    },
+    {
+      "a": "dahyun",
+      "b": "lee-soyeon-film-xix",
+      "type": "work",
+      "label": "Independent acting opportunity; resolves production mistake and respects her boundaries",
+      "ref": "XIX 1–2,5,11–12,17",
+      "draft": false
+    },
+    {
+      "a": "kang-dojin",
+      "b": "lee-soyeon-film-xix",
+      "type": "work",
+      "label": "Recruits him as stand-in groom and pianist; informs him of mistake",
+      "ref": "XIX 1–2",
+      "draft": false
+    },
+    {
+      "a": "lee-soyeon-film-xix",
+      "b": "choi-seunghui-xix",
+      "type": "work",
+      "label": "Production coordination and review of mistaken paperwork",
+      "ref": "XIX 2",
+      "draft": false
+    },
+    {
+      "a": "dahyun",
+      "b": "choi-seunghui-xix",
+      "type": "work",
+      "label": "Explains document mistake and participates in accountability review",
+      "ref": "XIX 2",
+      "draft": false
+    },
+    {
+      "a": "dahyun",
+      "b": "minseo-dahyun-xix",
+      "type": "work",
+      "label": "Trusted manager provides practical support for independent advice, privacy and acting work",
+      "ref": "XIX 1–3,5–6,11–12,15 & ep.",
+      "draft": false
+    },
+    {
+      "a": "dahyun",
+      "b": "im-lawyer-xix",
+      "type": "work",
+      "label": "Independent legal advice and resolution",
+      "ref": "XIX 2–3,12,14–15",
+      "draft": false
+    },
+    {
+      "a": "kang-dojin",
+      "b": "bae-lawyer-xix",
+      "type": "work",
+      "label": "Independent advice and correction of erroneous registration",
+      "ref": "XIX 3–4,6,14",
+      "draft": false
+    },
+    {
+      "a": "im-lawyer-xix",
+      "b": "bae-lawyer-xix",
+      "type": "work",
+      "label": "Coordinate factual accounts and appropriate resolution, independently represent clients",
+      "ref": "XIX 3,14",
+      "draft": false
+    },
+    {
+      "a": "dahyun",
+      "b": "lee-myeonghun-xix",
+      "type": "work",
+      "label": "Original fictional husband in film; professional co-stars, no romantic relationship",
+      "ref": "XIX 1,10",
+      "draft": false
+    },
+    {
+      "a": "kang-dojin",
+      "b": "lee-yerin-violin-xix",
+      "type": "friend",
+      "label": "Former music classmates and longtime chamber collaborators; nonromantic friendship",
+      "ref": "XIX 10,13",
+      "draft": false
+    },
+    {
+      "a": "kang-dojin",
+      "b": "lee-yerin-violin-xix",
+      "type": "work",
+      "label": "Performs chamber concert as Yerin’s accompanist",
+      "ref": "XIX 10,13",
+      "draft": false
+    },
+    {
+      "a": "dahyun",
+      "b": "lee-yerin-violin-xix",
+      "type": "crossover",
+      "label": "Meets at studio; attends concert and gives her flowers",
+      "ref": "XIX 10,13",
+      "draft": false
+    },
+    {
+      "a": "kang-dojin",
+      "b": "hanwoo-xix",
+      "type": "work",
+      "label": "Patient piano teacher and student",
+      "ref": "XIX 3,5,9",
+      "draft": false
+    },
+    {
+      "a": "kang-dojin",
+      "b": "penguin-bag-student-xix",
+      "type": "work",
+      "label": "Student whose penguin bag contains a duck",
+      "ref": "XIX 3,5,16",
+      "draft": false
+    },
+    {
+      "a": "kang-dojin",
+      "b": "recital-girl-xix",
+      "type": "work",
+      "label": "Reassures nervous student before recital",
+      "ref": "XIX 7",
+      "draft": false
+    },
+    {
+      "a": "kang-dojin",
+      "b": "student-families-xix",
+      "type": "work",
+      "label": "Teacher and families; access, privacy and continuity of lessons",
+      "ref": "XIX 5,7,11–12,14,17 & ep.",
+      "draft": false
+    },
+    {
+      "a": "kang-dojin",
+      "b": "piano-mentor-xix",
+      "type": "work",
+      "label": "Former teacher offers lessons and studio time; facility lease transition",
+      "ref": "XIX 5,8,11–12",
+      "draft": false
+    },
+    {
+      "a": "kang-dojin",
+      "b": "practice-room-owner-xix",
+      "type": "work",
+      "label": "Temporary studio-share teaching arrangement",
+      "ref": "XIX 12,14",
+      "draft": false
+    },
+    {
+      "a": "kang-dojin",
+      "b": "singing-teacher-xix",
+      "type": "work",
+      "label": "Shares affordable ground-floor music studio",
+      "ref": "XIX 17 & ep.",
+      "draft": false
+    },
+    {
+      "a": "dahyun",
+      "b": "restaurant-owner-xix",
+      "type": "crossover",
+      "label": "Receives duplicate receipt at noodle shop; returning diners",
+      "ref": "XIX 5,15 & ep.",
+      "draft": false
+    },
+    {
+      "a": "kang-dojin",
+      "b": "restaurant-owner-xix",
+      "type": "crossover",
+      "label": "Receives duplicate receipt at noodle shop; returning diners",
+      "ref": "XIX 5,15 & ep.",
+      "draft": false
+    },
+    {
+      "a": "dahyun",
+      "b": "student-families-xix",
+      "type": "crossover",
+      "label": "Supports recital and visits studio; respects students’ privacy",
+      "ref": "XIX 7,12,17 & ep.",
+      "draft": false
+    },
+    {
+      "a": "kang-dojin",
+      "b": "production-team-xix",
+      "type": "work",
+      "label": "Hired wedding pianist and stand-in; cooperative resolution and privacy protection",
+      "ref": "XIX 1–2,12",
+      "draft": false
+    },
+    {
+      "a": "dahyun",
+      "b": "production-team-xix",
+      "type": "work",
+      "label": "Film performer; workplace accountability and privacy",
+      "ref": "XIX 1–2,11–12,17",
+      "draft": false
+    },
+    {
+      "a": "prop-assistant-xix",
+      "b": "production-team-xix",
+      "type": "work",
+      "label": "Provides supposed prop signing papers, without malicious knowledge",
+      "ref": "XIX 1–2",
+      "draft": false
+    },
+    {
+      "a": "venue-administrator-xix",
+      "b": "production-team-xix",
+      "type": "work",
+      "label": "Misrouted packet creates erroneous record",
+      "ref": "XIX 2",
+      "draft": false
+    },
+    {
+      "a": "dahyun",
+      "b": "wedding-film-attendants-xix",
+      "type": "work",
+      "label": "Crew acting as wedding attendants also sign believing papers are props",
+      "ref": "XIX 1–3",
+      "draft": false
+    },
+    {
+      "a": "dahyun",
+      "b": "photo-source-xix",
+      "type": "crossover",
+      "label": "Wedding-set photograph circulated without authorisation; no culprit identity inferred",
+      "ref": "XIX 12",
+      "draft": false
+    },
+    {
+      "a": "kang-dojin",
+      "b": "wedding-film-attendants-xix",
+      "type": "work",
+      "label": "Crew acting as wedding attendants also sign believing papers are props",
+      "ref": "XIX 1–3",
+      "draft": false
+    },
+    {
+      "a": "kang-dojin",
+      "b": "photo-source-xix",
+      "type": "crossover",
+      "label": "Wedding-set photograph circulated without authorisation; no culprit identity inferred",
+      "ref": "XIX 12",
+      "draft": false
+    },
+    {
+      "a": "dahyun",
+      "b": "mina",
+      "type": "friend",
+      "label": "Trusted TWICE friend; supports boundaries and offers honest advice on jealousy",
+      "ref": "XIX 4,9–10,15,18",
+      "draft": false
+    },
+    {
+      "a": "dahyun",
+      "b": "jeongyeon",
+      "type": "friend",
+      "label": "Trusted TWICE friend; supportive and practical through the mistake and wedding",
+      "ref": "XIX 4,9,15,18",
+      "draft": false
+    },
+    {
+      "a": "dahyun",
+      "b": "chaeyoung",
+      "type": "friend",
+      "label": "TWICE friend; support, private wedding drawing",
+      "ref": "XIX 4,18 & ep.",
+      "draft": false
+    },
+    {
+      "a": "dahyun",
+      "b": "jihyo",
+      "type": "friend",
+      "label": "TWICE friend; supportive practical questions and celebrates the resolution",
+      "ref": "XIX 9,15,18",
+      "draft": false
+    },
+    {
+      "a": "dahyun",
+      "b": "yoosis",
+      "type": "friend",
+      "label": "Nayeon’s partner, hospitable and supportive; respects Dahyun’s choices",
+      "ref": "XIX 4,18",
+      "draft": false
+    },
+    {
+      "a": "dahyun",
+      "b": "momo",
+      "type": "friend",
+      "label": "TWICE friend; attends intentional wedding",
+      "ref": "XIX 18",
+      "draft": false
+    },
+    {
+      "a": "dahyun",
+      "b": "sana",
+      "type": "friend",
+      "label": "TWICE friend; attends intentional wedding",
+      "ref": "XIX 18",
+      "draft": false
+    },
+    {
+      "a": "dahyun",
+      "b": "tzuyu",
+      "type": "friend",
+      "label": "TWICE friend; gives private handwritten wedding note",
+      "ref": "XIX 18",
+      "draft": false
+    },
+    {
+      "a": "kang-dojin",
+      "b": "nayeon",
+      "type": "crossover",
+      "label": "Meets Dahyun’s close friends at a private dinner; attends intentional wedding",
+      "ref": "XIX 9,18",
+      "draft": false
+    },
+    {
+      "a": "kang-dojin",
+      "b": "mina",
+      "type": "crossover",
+      "label": "Meets Dahyun’s close friends at a private dinner; attends intentional wedding",
+      "ref": "XIX 9,18",
+      "draft": false
+    },
+    {
+      "a": "kang-dojin",
+      "b": "jeongyeon",
+      "type": "crossover",
+      "label": "Meets Dahyun’s close friends at a private dinner; attends intentional wedding",
+      "ref": "XIX 9,18",
+      "draft": false
+    },
+    {
+      "a": "kang-dojin",
+      "b": "jihyo",
+      "type": "crossover",
+      "label": "Meets Dahyun’s close friends at a private dinner; attends intentional wedding",
+      "ref": "XIX 9,18",
+      "draft": false
     }
   ],
   "schemaVersion": 1,
   "reviewedAt": "2026-12-30",
-  "sourceCommit": "c8307ab9dc717165e912cd185895ec19ad059b75"
+  "sourceCommit": "71956161d85ec53aac01137c2ae0e237b5b007da"
 }

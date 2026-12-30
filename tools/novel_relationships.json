@@ -223,5 +223,12 @@
     "relation_type": "companion",
     "series_id": "three-steps-away",
     "series_label": "Three Steps Away"
+  },
+  "i-do-apparently": {
+    "reading_order": 19,
+    "related_to": "before-you-knew-my-name",
+    "relation_type": "companion",
+    "series_id": "three-steps-away",
+    "series_label": "Three Steps Away"
   }
 }
