@@ -830,6 +830,62 @@
         "serik",
         "timur"
       ]
+    },
+    {
+      "id": "XV",
+      "title": "The Spaces Between Songs",
+      "slug": "the-spaces-between-songs",
+      "color": "#8b7163",
+      "summary": "A subtitle dispute → creative collaboration, long-distance romance, independent careers and marriage",
+      "order": 15,
+      "status": "published",
+      "leads": [
+        "seungbro",
+        "nao"
+      ],
+      "reviewed": "2026-12-30",
+      "reviewNote": "Reviewed all sixteen chapters and epilogue, preserving the family and artist ties from IV and XII, the distinct Rika and Mina IDs, the archive project, second album and tour, reciprocal travel, proposal and marriage. All seventeen chapter scenes and cover checked.",
+      "chapterSources": {
+        "Chapter1.md": "af061847634c685190699cbffa990a5ee9bcc4c1",
+        "Chapter10.md": "c4791f4322b606ad302fa4e709d2cfa16c65301b",
+        "Chapter11.md": "3d38e9e6ad5068542766da1a662c92769357858b",
+        "Chapter12.md": "1164b1a0f84e239fb5a0a41a8bf0b69c5ff5af81",
+        "Chapter13.md": "1e729005172fd2e949d1062441efaf7a73596bf3",
+        "Chapter14.md": "951f9c38d2a41a4116f0fb2d3420237e38cf08e9",
+        "Chapter15.md": "a402e83470c9c04c3e5e0d07c20c0af5852bebe6",
+        "Chapter16.md": "83bd1473768b20194344d934d5b9af1b88feed27",
+        "Chapter2.md": "38b3941315d4402e6932e207372e71067612d039",
+        "Chapter3.md": "636381a1eb4ae531ec7b256bc287bce9f645297f",
+        "Chapter4.md": "bffa0d9a260c4adef7a00ef38f66fe3a9cd85fbd",
+        "Chapter5.md": "1a338f47fb74d65058124c1aeb48ca1eb9852ec0",
+        "Chapter6.md": "1e77033931c086067b6220bb771fbcc91a113cf4",
+        "Chapter7.md": "d81b0f578d422b502e4a1abe056e54c479f00921",
+        "Chapter8.md": "db1c15aafe60fe55dfbcbb77fc04e5a793975129",
+        "Chapter9.md": "7d8beda60db3276a74d60d35d4af2b04bb15865f",
+        "Epilogue.md": "1d77a16cafdd96b5836c000d10f4997ababb7591"
+      },
+      "cast": [
+        "aeri",
+        "areum",
+        "cinema-centre-manager",
+        "cinema-mrs-jeong",
+        "cinema-mrs-seo",
+        "cinema-mrs-seo-daughter",
+        "cinema-receptionist",
+        "han-nari",
+        "mirei",
+        "nao",
+        "nao-rika",
+        "naodad",
+        "naomanager",
+        "naomum",
+        "seung",
+        "seungbro",
+        "seunghyun-mina",
+        "seungwoo-father",
+        "seungwoo-mother",
+        "sunhee"
+      ]
     }
   ],
   "nodes": [
@@ -922,8 +978,8 @@
       "name": "Uchinaga Aeri · Giselle",
       "book": "IV",
       "role": "Idol / independent producer",
-      "desc": "Mirei's fiancée; develops her production career and opens the creative route to Mina's story.",
-      "refs": "IV 1–20 & ep.; VI 1–17; VIII 7–8; IX 11–12,19,23; X 1–2,9,11,13,15–16,19; XII 1,3,9,11,16",
+      "desc": "Mirei's fiancée; develops her production career and opens the creative route to Mina's story. Connects Nao to the community cinema screening and supports her independent career.",
+      "refs": "IV 1–20 & ep.; VI 1–17; VIII 7–8; IX 11–12,19,23; X 1–2,9,11,13,15–16,19; XII 1,3,9,11,16; XV 1–2,4,11,15 & ep.",
       "main": true,
       "idea": "",
       "draft": false,
@@ -936,8 +992,8 @@
       "name": "Kurosawa Mirei",
       "book": "IV",
       "role": "Corporate executive",
-      "desc": "Kurosawa Holdings successor; formerly in a strategic marriage arrangement with Itsuki; engaged to Aeri, garden ceremony not confirmed.",
-      "refs": "IV 2,7,15,19 & ep.; IX 11–12,17,23; XI 9,14–15 & ep.",
+      "desc": "Kurosawa Holdings successor; formerly in a strategic marriage arrangement with Itsuki; engaged to Aeri, garden ceremony not confirmed. Offers Nao perspectives on maintaining love across countries.",
+      "refs": "IV 2,7,15,19 & ep.; IX 11–12,17,23; XI 9,14–15 & ep.; XV 4,11 & ep.",
       "main": true,
       "idea": "",
       "draft": false,
@@ -1090,8 +1146,8 @@
       "name": "Han Seungwoo",
       "book": "I",
       "role": "aespa manager",
-      "desc": "Trusted artist manager who handles schedules and practical arrangements. Meets independent director Jin Areum after the interrupted stage rehearsal, learns to share coverage and protect his own commitments, marries her and becomes Han Nari's father. Retains his career and love of cinemas.",
-      "refs": "I 3–15; II; III; IV; XII 1–16 & ep.",
+      "desc": "Trusted artist manager who handles schedules and practical arrangements. Meets independent director Jin Areum after the interrupted stage rehearsal, learns to share coverage and protect his own commitments, marries her and becomes Han Nari's father. Retains his career and love of cinemas. Supports his younger brother’s film and relationship with Nao.",
+      "refs": "I 3–15; II; III; IV; XII 1–16 & ep.; XV 5,8,12,14–16 & ep.",
       "main": true,
       "idea": "",
       "draft": false,
@@ -1103,11 +1159,11 @@
       "id": "seungbro",
       "name": "Han Seunghyun",
       "book": "I",
-      "role": "Community arts-centre programmer",
-      "desc": "Seungwoo's younger brother, first mentioned in Book II. Preserves local cinema history and helps reopen the community auditorium; introduces the everyday setting in which Areum and Seungwoo reconnect. Warm, witty uncle to Nari.",
-      "refs": "II 2; XII 1,5,7,9,12–13,15–16 & ep.",
-      "main": false,
-      "idea": "A community arts programmer's own romance, creative ambitions and life away from his older brother.",
+      "role": "Community arts programmer / documentary director",
+      "desc": "Seungwoo's younger brother, first mentioned in Book II. Preserves local cinema history and helps reopen the community auditorium; introduces the everyday setting in which Areum and Seungwoo reconnect. Warm, witty uncle to Nari. Meets singer Nao through a subtitle dispute at the cinema, becomes a documentary director, makes The Room We Remembered and Before the Lights Come On, and marries Nao. Builds shared time across Korea and Japan while keeping his creative independence.",
+      "refs": "II 2; XII 1,5,7,9,12–13,15–16 & ep.; XV 1–16 & ep.",
+      "main": true,
+      "idea": "",
       "draft": false,
       "kind": "person",
       "portrait": "portraits/seungbro.webp",
@@ -1831,11 +1887,11 @@
       "id": "nao",
       "name": "Nao",
       "book": "IV",
-      "role": "Emerging singer / creative collaborator",
-      "desc": "23 when introduced; works on songs and a film series with Aeri; first full album by the epilogue.",
-      "refs": "IV 1–20 & ep.",
-      "main": false,
-      "idea": "A new artist's coming-of-age romance around her first album and creative control.",
+      "role": "Singer-songwriter / recording artist",
+      "desc": "23 when introduced; works on songs and a film series with Aeri; first full album by the epilogue. Releases a second album, tours internationally and develops music across Japan and Korea with Rika. Meets Seunghyun through the cinema, dates him across countries and marries him after his documentary premiere and Japan exchange.",
+      "refs": "IV 1–20 & ep.; XV 1–16 & ep.",
+      "main": true,
+      "idea": "",
       "draft": false,
       "kind": "person",
       "portrait": "portraits/nao.webp",
@@ -1846,8 +1902,8 @@
       "name": "Nao’s mother",
       "book": "IV",
       "role": "Family",
-      "desc": "Appears with Nao; family figures in the song and her creative life.",
-      "refs": "IV 1,17 & ep.",
+      "desc": "Appears with Nao; family figures in the song and her creative life. Welcomes Seunghyun and supports Nao’s career and marriage.",
+      "refs": "IV 1,17 & ep.; XV 2,4,7,9,11,13,16 & ep.",
       "main": false,
       "idea": "",
       "draft": false,
@@ -1860,8 +1916,8 @@
       "name": "Nao’s father",
       "book": "IV",
       "role": "Family",
-      "desc": "Sends chestnuts with Nao on her trip.",
-      "refs": "IV 14",
+      "desc": "Sends chestnuts with Nao on her trip. Bonds with Seunghyun over drainage, old records and family memories.",
+      "refs": "IV 14; XV 2,4,9,11,13,16 & ep.",
       "main": false,
       "idea": "",
       "draft": false,
@@ -1874,8 +1930,8 @@
       "name": "Nao’s manager",
       "book": "IV",
       "role": "Artist manager",
-      "desc": "Gives business advice for live performances; unnamed.",
-      "refs": "IV 5,14",
+      "desc": "Gives business advice for live performances; unnamed. Negotiates Nao’s second-album tour with attention to terms, creative control and logistics.",
+      "refs": "IV 5,14; XV 1,4,11–13,15",
       "main": false,
       "idea": "",
       "draft": false,
@@ -1888,8 +1944,8 @@
       "name": "Sunhee",
       "book": "IV",
       "role": "Recording engineer",
-      "desc": "Aeri's engineer during Nao's recording work; distinct from Ijun.",
-      "refs": "IV 5,8,14",
+      "desc": "Aeri's engineer during Nao's recording work; distinct from Ijun. Assists with Nao’s later recordings and Tokyo concert.",
+      "refs": "IV 5,8,14; XV 2,4,13,15",
       "main": false,
       "idea": "A professional sound-world story linking Nao's sessions and the future recording network.",
       "draft": false,
@@ -2342,8 +2398,8 @@
       "name": "Jin Areum",
       "book": "VII",
       "role": "Technical advisory director",
-      "desc": "Petite director at Gyeongwon Technical Advisory, known for precise independent reviews, sober clothes and colourful socks. Meets Han Seungwoo through the stage-lift review; they date off duty, marry and have daughter Han Nari. Develops an interdisciplinary advisory offering while retaining professional independence.",
-      "refs": "VII 4,5; XII 1–16 & ep.",
+      "desc": "Petite director at Gyeongwon Technical Advisory, known for precise independent reviews, sober clothes and colourful socks. Meets Han Seungwoo through the stage-lift review; they date off duty, marry and have daughter Han Nari. Develops an interdisciplinary advisory offering while retaining professional independence. Helps Nao and Seunghyun understand the importance of asking and making space for each other.",
+      "refs": "VII 4,5; XII 1–16 & ep.; XV 5,8,14–16 & ep.",
       "main": true,
       "idea": "",
       "draft": false,
@@ -3182,8 +3238,8 @@
       "name": "Seungwoo's mother",
       "book": "XII",
       "role": "Family",
-      "desc": "Expresses affection with food and containers; keeps Seungwoo's childhood red biscuit tin with cinema tickets.",
-      "refs": "XII 1,13,15–16 & ep.",
+      "desc": "Expresses affection with food and containers; keeps Seungwoo's childhood red biscuit tin with cinema tickets. Welcomes Nao to the family; attends the wedding in Japan.",
+      "refs": "XII 1,13,15–16 & ep.; XV 5,8,15–16 & ep.",
       "main": false,
       "idea": "",
       "draft": false,
@@ -3196,8 +3252,8 @@
       "name": "Seungwoo's father",
       "book": "XII",
       "role": "Family",
-      "desc": "Quiet and unexpectedly humorous; shares the older cinema and family memories with Areum.",
-      "refs": "XII 15–16 & ep.",
+      "desc": "Quiet and unexpectedly humorous; shares the older cinema and family memories with Areum. Shares old records with Nao; supports the couple and attends their wedding in Japan.",
+      "refs": "XII 15–16 & ep.; XV 8,15–16 & ep.",
       "main": false,
       "idea": "",
       "draft": false,
@@ -3210,8 +3266,8 @@
       "name": "Han Nari",
       "book": "XII",
       "role": "Daughter",
-      "desc": "Areum and Seungwoo's four-year-old daughter in the future epilogue, five winters after their wedding; cheerful, likes mismatched socks and performs in a community children's music programme.",
-      "refs": "XII ep.",
+      "desc": "Areum and Seungwoo's four-year-old daughter in the future epilogue, five winters after their wedding; cheerful, likes mismatched socks and performs in a community children's music programme. Draws a horse with Nao, carries a bouquet at their Japanese wedding and learns songwriting from her aunt as she grows older.",
+      "refs": "XII ep.; XV 5,8–9,15–16 & ep.",
       "main": false,
       "idea": "",
       "draft": false,
@@ -3553,6 +3609,104 @@
       "draft": false,
       "kind": "group",
       "portrait": "portraits/generic-group.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "nao-rika",
+      "name": "Rika (Nao’s producer)",
+      "book": "XV",
+      "role": "Music producer",
+      "desc": "Produced Nao’s first album and works with her on the second album, tour and later recordings. Distinct from Kana’s former transport company colleague.",
+      "refs": "XV 2,4,9–11,13,15, ep.",
+      "main": false,
+      "idea": "A Japanese studio and creative collaboration story.",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "seunghyun-mina",
+      "name": "Mina (documentary filmmaker)",
+      "book": "XV",
+      "role": "Documentary collaborator / filmmaker",
+      "desc": "Photography-trained colleague who works with Seunghyun on the archive pilot and documentary; later directs her own films. Distinct from Myoui Mina.",
+      "refs": "XV 5,7,12,14,16 & ep.",
+      "main": false,
+      "idea": "Independent documentary career and cinema community.",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "cinema-mrs-seo",
+      "name": "Mrs Seo",
+      "book": "XV",
+      "role": "Former cinema employee",
+      "desc": "Identified as the woman in an old group photograph and contributes her memories with consent to The Room We Remembered.",
+      "refs": "XV 3,5,12,14–16",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "cinema-mrs-seo-daughter",
+      "name": "Mrs Seo’s daughter",
+      "book": "XV",
+      "role": "Family",
+      "desc": "Facilitates contact and visits with her mother, attends the interview review and premiere.",
+      "refs": "XV 3,5,14,16",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "cinema-mrs-jeong",
+      "name": "Mrs Jeong",
+      "book": "XV",
+      "role": "Arts centre advisory committee chair",
+      "desc": "Questions funding, staffing and programming plans; supports Seunghyun in exploring the archive project.",
+      "refs": "XV 1",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "cinema-centre-manager",
+      "name": "Community arts-centre manager",
+      "book": "XV",
+      "role": "Arts centre manager",
+      "desc": "Supports the funded documentary and considers Seunghyun’s work and exchange arrangements.",
+      "refs": "XV 10,12,14–15",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "cinema-receptionist",
+      "name": "Community arts-centre receptionist",
+      "book": "XV",
+      "role": "Information desk worker",
+      "desc": "Experienced visitor-facing staff member whose interview opens The Room We Remembered.",
+      "refs": "XV 12,16",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
       "portraitType": "placeholder"
     }
   ],
@@ -4050,7 +4204,7 @@
       "b": "nao",
       "type": "work",
       "label": "Producer / artist collaboration",
-      "ref": "IV 1–20",
+      "ref": "IV 1–20; XV 1–2,4,11,15 & ep.",
       "draft": false
     },
     {
@@ -4066,7 +4220,7 @@
       "b": "nao",
       "type": "work",
       "label": "Recording sessions",
-      "ref": "IV 5,14",
+      "ref": "IV 5,14; XV 2,13,15",
       "draft": false
     },
     {
@@ -4098,7 +4252,7 @@
       "b": "naomanager",
       "type": "work",
       "label": "Artist / manager",
-      "ref": "IV 5,14",
+      "ref": "IV 5,14; XV 1,11–13,15",
       "draft": false
     },
     {
@@ -4370,7 +4524,7 @@
       "b": "seungbro",
       "type": "family",
       "label": "Brothers",
-      "ref": "II 2; XII 1,5,7,9,12–13,15–16 & ep.",
+      "ref": "II 2; XII 1,5,7,9,12–13,15–16 & ep.; XV 5,8,12,14–16 & ep.",
       "draft": false
     },
     {
@@ -4674,7 +4828,7 @@
       "b": "naomum",
       "type": "family",
       "label": "Mother–daughter",
-      "ref": "IV 17",
+      "ref": "IV 17; XV 2,4,9,13,16 & ep.",
       "draft": false
     },
     {
@@ -4682,7 +4836,7 @@
       "b": "naodad",
       "type": "family",
       "label": "Father–daughter",
-      "ref": "IV 14",
+      "ref": "IV 14; XV 4,9,11,13,16 & ep.",
       "draft": false
     },
     {
@@ -5881,8 +6035,8 @@
       "a": "areum",
       "b": "seungbro",
       "type": "friend",
-      "label": "Community cinema host; future brother-in-law",
-      "ref": "XII 5,8–9,12,16 & ep.",
+      "label": "Community cinema host; brother-in-law / supportive family",
+      "ref": "XII 5,8–9,12,16 & ep.; XV 5,8,14–16 & ep.",
       "draft": false
     },
     {
@@ -5962,7 +6116,7 @@
       "b": "seungwoo-mother",
       "type": "family",
       "label": "Mother and son",
-      "ref": "XII 1,13,15 & ep.",
+      "ref": "XII 1,13,15 & ep.; XV 5,8,15–16 & ep.",
       "draft": false
     },
     {
@@ -5970,7 +6124,7 @@
       "b": "seungwoo-father",
       "type": "family",
       "label": "Father and son",
-      "ref": "XII 15 & ep.",
+      "ref": "XII 15 & ep.; XV 8,15–16 & ep.",
       "draft": false
     },
     {
@@ -6002,7 +6156,7 @@
       "b": "seungbro",
       "type": "family",
       "label": "Niece and uncle",
-      "ref": "XII ep.",
+      "ref": "XII ep.; XV 5,8,15 & ep.",
       "draft": false
     },
     {
@@ -6420,9 +6574,145 @@
       "label": "Extended family gatherings and continuing ties",
       "ref": "XIV 16,19,21",
       "draft": false
+    },
+    {
+      "a": "seungbro",
+      "b": "nao",
+      "type": "romance",
+      "label": "Subtitle dispute → long-distance romance → marriage",
+      "ref": "XV 1–16 & ep.",
+      "draft": false
+    },
+    {
+      "a": "nao",
+      "b": "areum",
+      "type": "family",
+      "label": "Sisters-in-law; shared advice and family meals",
+      "ref": "XV 8,15–16 & ep.",
+      "draft": false
+    },
+    {
+      "a": "nao",
+      "b": "seung",
+      "type": "family",
+      "label": "Brother-in-law / family",
+      "ref": "XV 8–9,15–16 & ep.",
+      "draft": false
+    },
+    {
+      "a": "nao",
+      "b": "han-nari",
+      "type": "family",
+      "label": "Aunt; draws and writes songs with Nari",
+      "ref": "XV 8,15 & ep.",
+      "draft": false
+    },
+    {
+      "a": "nao",
+      "b": "seungwoo-mother",
+      "type": "family",
+      "label": "Mother-in-law / family",
+      "ref": "XV 8,15–16 & ep.",
+      "draft": false
+    },
+    {
+      "a": "nao",
+      "b": "seungwoo-father",
+      "type": "family",
+      "label": "Father-in-law; shares music",
+      "ref": "XV 8,15–16 & ep.",
+      "draft": false
+    },
+    {
+      "a": "seungbro",
+      "b": "naomum",
+      "type": "family",
+      "label": "Mother-in-law",
+      "ref": "XV 9,16 & ep.",
+      "draft": false
+    },
+    {
+      "a": "seungbro",
+      "b": "naodad",
+      "type": "family",
+      "label": "Father-in-law; old records and memories",
+      "ref": "XV 9,16 & ep.",
+      "draft": false
+    },
+    {
+      "a": "nao",
+      "b": "mirei",
+      "type": "friend",
+      "label": "Advice on cross-country relationships",
+      "ref": "XV 11 & ep.",
+      "draft": false
+    },
+    {
+      "a": "nao",
+      "b": "nao-rika",
+      "type": "work",
+      "label": "Album producer and trusted creative collaborator",
+      "ref": "XV 2,4,9–11,13,15 & ep.",
+      "draft": false
+    },
+    {
+      "a": "seungbro",
+      "b": "seunghyun-mina",
+      "type": "work",
+      "label": "Archive pilot and documentary collaborators",
+      "ref": "XV 5,7,12,14,16 & ep.",
+      "draft": false
+    },
+    {
+      "a": "seungbro",
+      "b": "cinema-mrs-seo",
+      "type": "work",
+      "label": "Consenting documentary contributor",
+      "ref": "XV 3,5,14,16",
+      "draft": false
+    },
+    {
+      "a": "cinema-mrs-seo",
+      "b": "cinema-mrs-seo-daughter",
+      "type": "family",
+      "label": "Mother–daughter",
+      "ref": "XV 3,5,14,16",
+      "draft": false
+    },
+    {
+      "a": "seungbro",
+      "b": "cinema-mrs-jeong",
+      "type": "work",
+      "label": "Advisory committee and project proposal",
+      "ref": "XV 1",
+      "draft": false
+    },
+    {
+      "a": "seungbro",
+      "b": "cinema-centre-manager",
+      "type": "work",
+      "label": "Arts centre and documentary / exchange development",
+      "ref": "XV 10,12,14–15",
+      "draft": false
+    },
+    {
+      "a": "seungbro",
+      "b": "cinema-receptionist",
+      "type": "work",
+      "label": "Centre colleague and interview participant",
+      "ref": "XV 12,16",
+      "draft": false
+    },
+    {
+      "a": "seungbro",
+      "b": "aeri",
+      "type": "work",
+      "label": "Independent music screening connects the leads",
+      "ref": "XV 1–2,11",
+      "draft": false
     }
   ],
   "schemaVersion": 1,
-  "reviewedAt": "2026-12-29",
-  "sourceCommit": "074a2e26bf2f9b843b280a1a60f2d727af8a69bf"
+  "reviewedAt": "2026-12-30",
+  "sourceCommit": "9f8dd6f9643e0d1f0d0c35778295c72ea299d65d"
 }
