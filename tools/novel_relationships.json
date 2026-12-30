@@ -202,5 +202,12 @@
     "relation_type": "sequel",
     "series_id": "seats-we-left-empty",
     "series_label": "The Seats We Left Empty"
+  },
+  "before-you-knew-my-name": {
+    "reading_order": 16,
+    "related_to": "my-childhood-friend-became-the-nations-idol",
+    "relation_type": "companion",
+    "series_id": "three-steps-away",
+    "series_label": "Three Steps Away"
   }
 }
