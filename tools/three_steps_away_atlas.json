@@ -1001,6 +1001,63 @@
         "visitor-towels-xvii",
         "yoosis"
       ]
+    },
+    {
+      "id": "XVIII",
+      "title": "The Day I Called Him Beautiful",
+      "slug": "the-day-i-called-him-beautiful",
+      "color": "#bc7c87",
+      "summary": "Animal-shelter friendship → female-character cosplay, artistic autonomy, private romance and marriage; Bori finds her own home",
+      "order": 18,
+      "status": "published",
+      "leads": [
+        "jeongyeon",
+        "bori-volunteer"
+      ],
+      "reviewed": "2026-12-30",
+      "reviewNote": "Reviewed all 16 chapters and epilogue against Books XVI and XVII. Identifies the existing unnamed volunteer as Seo Dohyun by stable ID; records private romance and marriage, Bori's approved adoption, welfare education, creative collaborations and privacy boundaries; preserves all earlier relationships.",
+      "chapterSources": {
+        "Chapter1.md": "99ddd974f2dc78f7d3481107dc2354b5a52e632a",
+        "Chapter10.md": "7de30d5562fffd1fad713d3b5a7847d25290fef3",
+        "Chapter11.md": "93059ef812a5d842bfc00e807010e06bf01e05bc",
+        "Chapter12.md": "a60bb20d5303296f3b48efd8be1e611dcc541667",
+        "Chapter13.md": "bf61ea8ebfb436eca8e8d8b708c8cca5f516bb8f",
+        "Chapter14.md": "20026c30355ff5e0664c67e123451ddba1cf481e",
+        "Chapter15.md": "669c8df5bace1c8b91cc31f3b10a1c91fd9ec6f2",
+        "Chapter16.md": "99be99a26fa0097d541ee8979133a48c79faad1b",
+        "Chapter2.md": "9e4e62f5341a1403f85003b3c2e0347d58b2989d",
+        "Chapter3.md": "812ae7795645ca5ad1970d0bd8f72c1b6e70651f",
+        "Chapter4.md": "aafeaeb485a8716615491203ed0de52567ca282d",
+        "Chapter5.md": "5eecef17c9f06a3a8f6c205d5865b142a2081400",
+        "Chapter6.md": "19e44145c8554498d095edb855e61b04d2483615",
+        "Chapter7.md": "c1984ff2b5f38bdd21faaaa359761ee1291a05ab",
+        "Chapter8.md": "e3d37d79712b4a0dab3c6fb4010d838ce20c8411",
+        "Chapter9.md": "5d734dedcb93bf658d8dc7ed5aae401a30bd63da",
+        "Epilogue.md": "ade7b8a81656a51adf765466ce62909aada10670"
+      },
+      "cast": [
+        "bori",
+        "bori-adoptive-family",
+        "bori-volunteer",
+        "chaeyoung",
+        "costume-visitor-xviii",
+        "dohyun-ex",
+        "dohyun-father",
+        "dohyun-mother",
+        "exhibit-photo-poster-xviii",
+        "foster-shift-attendee-xviii",
+        "haneul-cosplay",
+        "hwang-centre-xviii",
+        "jeongyeon",
+        "jeongyeon-management-xviii",
+        "momo",
+        "nayeon",
+        "park-foster-xviii",
+        "sana",
+        "seo-haeun",
+        "sumin-shelter",
+        "yoosis"
+      ]
     }
   ],
   "nodes": [
@@ -1387,8 +1444,8 @@
       "name": "Yoo Seoyeon",
       "book": "I",
       "role": "Independent illustrator / author · Paper Moon",
-      "desc": "Jimin's older sister and the owner of the Seoul flat in Book I's bookcase scene. Moves to Gangneung, builds an independent career through A Place by the Window, wins a literary prize under her own name, and becomes privately committed to Nayeon. They share a Seoul home by the epilogue; no marriage or public relationship announcement established. Gives Chaeyoung practical advice about exhibiting works on paper and attends the joint exhibition with Eunseo.",
-      "refs": "I 7,10; II 3; XVI 1–18 & ep.; XVII 1,3,7,13–14",
+      "desc": "Jimin's older sister and the owner of the Seoul flat in Book I's bookcase scene. Moves to Gangneung, builds an independent career through A Place by the Window, wins a literary prize under her own name, and becomes privately committed to Nayeon. They share a Seoul home by the epilogue; no marriage or public relationship announcement established. Gives Chaeyoung practical advice about exhibiting works on paper and attends the joint exhibition with Eunseo. Offers practical relationship advice to Jeongyeon and discusses creative work with Dohyun.",
+      "refs": "I 7,10; II 3; XVI 1–18 & ep.; XVII 1,3,7,13–14; XVIII 1–2,8–10,16 & ep.",
       "main": true,
       "idea": "",
       "draft": false,
@@ -2311,8 +2368,8 @@
       "name": "Minatozaki Sana",
       "book": "VIII",
       "role": "Idol / creative collaborator",
-      "desc": "Mina’s trusted friend, who develops the audience exhibition A Room for Everyone. Builds a privately committed relationship with Tachibana Ren while pursuing her own creative work.",
-      "refs": "VI 5,6,13; VIII 1–20 & ep.; IX 2,11,20,22; X 1–2,7–10,12,14,19–20 & ep.; XVI 8–9 & ep.",
+      "desc": "Mina’s trusted friend, who develops the audience exhibition A Room for Everyone. Builds a privately committed relationship with Tachibana Ren while pursuing her own creative work. Supportive friend of Jeongyeon; celebrates her private wedding.",
+      "refs": "VI 5,6,13; VIII 1–20 & ep.; IX 2,11,20,22; X 1–2,7–10,12,14,19–20 & ep.; XVI 8–9 & ep.; XVIII 6,16 & ep.",
       "main": true,
       "idea": "",
       "draft": false,
@@ -2877,8 +2934,8 @@
       "name": "Hirai Momo",
       "book": "X",
       "role": "Idol / dancer / choreographer",
-      "desc": "A Japanese idol and dancer who develops her own choreographic voice during a Melbourne residency. Meets Noah Bennet through Pickle, pursues a private long-distance relationship, proposes to him, and marries him while continuing her artistic career.",
-      "refs": "X 1–20 & ep.; XVI 9 & ep.",
+      "desc": "A Japanese idol and dancer who develops her own choreographic voice during a Melbourne residency. Meets Noah Bennet through Pickle, pursues a private long-distance relationship, proposes to him, and marries him while continuing her artistic career. Encourages Jeongyeon's sewing interest and celebrates her marriage.",
+      "refs": "X 1–20 & ep.; XVI 9 & ep.; XVIII 6,16 & ep.",
       "main": true,
       "idea": "",
       "draft": false,
@@ -3829,8 +3886,8 @@
       "name": "Im Nayeon",
       "book": "XVI",
       "role": "Idol / literary narrator",
-      "desc": "TWICE's eldest member. First an enthusiastic reader of Paper Moon, then an independently cast narrator of Seoyeon's illustrated film. Pursues further dramatic readings and a privately committed relationship with Seoyeon; shares a home by the epilogue. No public announcement or marriage. Encourages Chaeyoung’s visual art and attends the exhibition preview.",
-      "refs": "XVI 3–18 & ep.; XVII 1,3,13",
+      "desc": "TWICE's eldest member. First an enthusiastic reader of Paper Moon, then an independently cast narrator of Seoyeon's illustrated film. Pursues further dramatic readings and a privately committed relationship with Seoyeon; shares a home by the epilogue. No public announcement or marriage. Encourages Chaeyoung’s visual art and attends the exhibition preview. Encourages Jeongyeon as she learns to express her attraction honestly; meets Dohyun and supports their private marriage.",
+      "refs": "XVI 3–18 & ep.; XVII 1,3,13; XVIII 1–2,8–10,16 & ep.",
       "main": true,
       "idea": "",
       "draft": false,
@@ -3842,11 +3899,11 @@
       "id": "jeongyeon",
       "name": "Yoo Jeongyeon",
       "book": "XVI",
-      "role": "Idol / animal-welfare volunteer",
-      "desc": "Practical friend who visits an animal shelter and carefully considers fostering Bori. Helps with welfare education rather than making a premature commitment. Advises Nayeon to discuss mutual needs honestly.",
-      "refs": "XVI 3–4,15,17 & ep.",
-      "main": false,
-      "idea": "Animal welfare, fostering and community work; an independent grounded romance. No partner established.",
+      "role": "Idol / animal-welfare educator and volunteer",
+      "desc": "Practical TWICE member who carefully considers fostering Bori and helps establish sustainable foster-family education with the shelter. Develops an affectionate friendship, then a private romance with costume designer Seo Dohyun, supports his female-character cosplay without diminishing his independent choices, and shares a home and private marriage with him. Continues her career and animal-welfare work.",
+      "refs": "XVI 3–4,15,17 & ep.; XVIII 1–16 & ep.",
+      "main": true,
+      "idea": "",
       "draft": false,
       "kind": "person",
       "portrait": "portraits/jeongyeon.webp",
@@ -3885,8 +3942,8 @@
       "name": "Son Chaeyoung",
       "book": "XVI",
       "role": "Idol / independent printmaker and visual artist",
-      "desc": "Experiments with irregular ink transfer, learns from Seoyeon about print production, develops handmade illustrated work and looks towards an exhibition. After her first handmade volume, she co-exhibits with Eunseo in The Things People Keep, declines a commercial campaign, and keeps a lasting, entirely platonic Saturday art friendship. Continues making both public and private artwork. No romantic partner is established.",
-      "refs": "XVI 4,11,17 & ep.; XVII 1–14 & ep.",
+      "desc": "Experiments with irregular ink transfer, learns from Seoyeon about print production, develops handmade illustrated work and looks towards an exhibition. After her first handmade volume, she co-exhibits with Eunseo in The Things People Keep, declines a commercial campaign, and keeps a lasting, entirely platonic Saturday art friendship. Continues making both public and private artwork. No romantic partner is established. Introduces Jeongyeon to an independent convention and collaborates with Dohyun on two original travelling-market costume designs, with creative ownership respected.",
+      "refs": "XVI 4,11,17 & ep.; XVII 1–14 & ep.; XVIII 2–3,12,14–15 & ep.",
       "main": true,
       "idea": "",
       "draft": false,
@@ -3968,29 +4025,29 @@
       "id": "bori",
       "name": "Bori",
       "book": "XVI",
-      "role": "Shelter dog",
-      "desc": "Brown adult dog with one bent ear who is learning to trust new people and go on walks. Jeongyeon considers fostering and assists shelter activities; placement is not established.",
-      "refs": "XVI 15 & ep.",
+      "role": "Adopted former shelter dog",
+      "desc": "Sturdy brown adult female dog with one bent ear, initially anxious about unfamiliar things. Jeongyeon and Dohyun support her gradual progress without rushing her. After assessment she transitions to a foster household and is permanently adopted by them; enjoys a brief reunion with Jeongyeon and Dohyun. She is not the couple's pet.",
+      "refs": "XVI 15 & ep.; XVIII 1–2,4,6,10–11,13–16 & ep.",
       "main": false,
       "idea": "",
       "draft": false,
       "kind": "pet",
-      "portrait": "portraits/generic-pet.webp",
-      "portraitType": "placeholder"
+      "portrait": "portraits/bori.webp",
+      "portraitType": "portrait"
     },
     {
       "id": "bori-volunteer",
-      "name": "Shelter volunteer",
+      "name": "Seo Dohyun",
       "book": "XVI",
-      "role": "Animal-welfare volunteer",
-      "desc": "Discusses Bori's progress, veterinary appointments and the responsible placement process with Jeongyeon. No name or romance established.",
-      "refs": "XVI 15",
-      "main": false,
+      "role": "Costume / textile designer and shelter volunteer",
+      "desc": "The previously unnamed shelter volunteer who discussed Bori's progress in XVI 15. Thoughtful independent designer who enjoys making and cosplaying female characters as a man. Works with Jeongyeon on foster education, dates her after mutual consent, retains creative freedom amid unauthorized attention, proposes privately and marries her. Continues his own costume work and friendships.",
+      "refs": "XVI 15; XVIII 1–16 & ep.",
+      "main": true,
       "idea": "",
       "draft": false,
       "kind": "person",
-      "portrait": "portraits/generic-male-adult.webp",
-      "portraitType": "placeholder"
+      "portrait": "portraits/seo-dohyun.webp",
+      "portraitType": "portrait"
     },
     {
       "id": "nayeon-manager",
@@ -4172,6 +4229,188 @@
       "draft": false,
       "kind": "person",
       "portrait": "portraits/generic-male-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "haneul-cosplay",
+      "name": "Haneul",
+      "book": "XVIII",
+      "role": "Photographer / costume-community friend",
+      "desc": "Dohyun's longtime photographer friend. Helps keep his costumes functional, respects consent and takes carefully agreed photographs; offers community support after the unauthorized exhibition image.",
+      "refs": "XVIII 3,5,7,11,13,15 & ep.",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "sumin-shelter",
+      "name": "Sumin",
+      "book": "XVIII",
+      "role": "Animal-shelter coordinator",
+      "desc": "Approves and guides the foster-family information programme, supervises Bori's placement and communicates approved updates. Ensures welfare and staff capacity are prioritized.",
+      "refs": "XVIII 1–2,4,6,10–11,13–16 & ep.",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/sumin-shelter.webp",
+      "portraitType": "portrait"
+    },
+    {
+      "id": "hwang-centre-xviii",
+      "name": "Mr Hwang",
+      "book": "XVIII",
+      "role": "Community-centre caretaker",
+      "desc": "Shows Jeongyeon and Dohyun the venue, coordinates practical access and supports the recurring welfare information sessions.",
+      "refs": "XVIII 2,4,6",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-male-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "park-foster-xviii",
+      "name": "Ms Park",
+      "book": "XVIII",
+      "role": "Experienced foster carer",
+      "desc": "Explains practical demands and preparation at the first information session under the shelter's guidance.",
+      "refs": "XVIII 4",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "seo-haeun",
+      "name": "Seo Haeun",
+      "book": "XVIII",
+      "role": "Dohyun's older sister",
+      "desc": "Supportive older sister who recognizes his work and offers help after unwanted attention. Has her own family, welcomes Jeongyeon and celebrates their private marriage.",
+      "refs": "XVIII 13–14,16 & ep.",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "dohyun-mother",
+      "name": "Mrs Seo (Dohyun's mother)",
+      "book": "XVIII",
+      "role": "Parent",
+      "desc": "Curious about her son's costume-making and wig techniques. Welcomes Jeongyeon and celebrates the marriage.",
+      "refs": "XVIII 13–14,16 & ep.",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "dohyun-father",
+      "name": "Mr Seo (Dohyun's father)",
+      "book": "XVIII",
+      "role": "Parent",
+      "desc": "Initially asks questions about female-character cosplay, is concerned about unauthorized photographs, and makes a genuine effort to understand his son's craft. Welcomes Jeongyeon.",
+      "refs": "XVIII 13–14,16 & ep.",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-male-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "dohyun-ex",
+      "name": "Dohyun's former girlfriend",
+      "book": "XVIII",
+      "role": "Former romantic partner (mentioned)",
+      "desc": "An unnamed previous girlfriend who initially showed interest in his cosplay but became uncomfortable with public photos and feminine costumes. Their relationship ended for several reasons; both struggled to communicate. No reunification or ongoing relationship is established.",
+      "refs": "XVIII 8",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "bori-adoptive-family",
+      "name": "Bori's adoptive household",
+      "book": "XVIII",
+      "role": "Approved foster / adoptive family",
+      "desc": "Experienced unnamed household that works with the shelter to prepare for Bori, fosters her and later permanently adopts her. Sends approved updates and participates in a suitable reunion.",
+      "refs": "XVIII 10–11,13–16 & ep.",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "group",
+      "portrait": "portraits/generic-group.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "jeongyeon-management-xviii",
+      "name": "Jeongyeon's management team",
+      "book": "XVIII",
+      "role": "Artist and privacy management",
+      "desc": "Works with Jeongyeon on practical attendance and privacy arrangements, requests removal of an unauthorized exhibition photograph, and coordinates a limited notice agreed with Dohyun.",
+      "refs": "XVIII 6–7,12–13",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "group",
+      "portrait": "portraits/generic-group.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "exhibit-photo-poster-xviii",
+      "name": "Unidentified exhibition-photo poster",
+      "book": "XVIII",
+      "role": "Exhibition attendee / online poster",
+      "desc": "Posts an unauthorized photo from the creative exhibition and subsequently removes it and apologizes; copies remain. No personal identity is established.",
+      "refs": "XVIII 12",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-group.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "costume-visitor-xviii",
+      "name": "Young costume visitor",
+      "book": "XVIII",
+      "role": "Aspiring costume maker",
+      "desc": "Shows Dohyun a drawing and asks how to begin making a costume; he encourages her to start with manageable practice material.",
+      "refs": "XVIII 7",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-female-teen.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "foster-shift-attendee-xviii",
+      "name": "Foster-session attendee",
+      "book": "XVIII",
+      "role": "Prospective foster carer",
+      "desc": "Works irregular shifts and asks whether work is a legitimate reason not to foster. Receives nonjudgmental guidance about realistic commitments.",
+      "refs": "XVIII 4",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
       "portraitType": "placeholder"
     }
   ],
@@ -7316,8 +7555,8 @@
       "a": "nayeon",
       "b": "jeongyeon",
       "type": "friend",
-      "label": "TWICE member; welfare visits and emotional support",
-      "ref": "XVI 3–4,15,17 & ep.",
+      "label": "TWICE member; welfare visits, emotional support and honest relationship advice",
+      "ref": "XVI 3–4,15,17 & ep.; XVIII 1–2,8–10,16 & ep.",
       "draft": false
     },
     {
@@ -7356,16 +7595,16 @@
       "a": "jeongyeon",
       "b": "bori",
       "type": "friend",
-      "label": "Shelter dog; considered fostering, placement undecided",
-      "ref": "XVI 15 & ep.",
+      "label": "Longstanding shelter bond; considered fostering, supports Bori's suitable adoption by another family",
+      "ref": "XVI 15 & ep.; XVIII 1–2,4,6,10–11,13–16 & ep.",
       "draft": false
     },
     {
       "a": "jeongyeon",
       "b": "bori-volunteer",
       "type": "work",
-      "label": "Shelter welfare and responsible-placement discussion",
-      "ref": "XVI 15",
+      "label": "Collaborates on foster-family education and shelter outreach",
+      "ref": "XVI 15; XVIII 1–2,4,6,10–11,13–16 & ep.",
       "draft": false
     },
     {
@@ -7550,6 +7789,294 @@
       "type": "crossover",
       "label": "Cloth artwork evokes his grandmother’s folded towels",
       "ref": "XVII 13",
+      "draft": false
+    },
+    {
+      "a": "jeongyeon",
+      "b": "bori-volunteer",
+      "type": "romance",
+      "label": "Friends → mutually agreed private dating → shared home and engagement → privately married",
+      "ref": "XVIII 3–11,14–16 & ep.",
+      "draft": false
+    },
+    {
+      "a": "bori-volunteer",
+      "b": "bori",
+      "type": "friend",
+      "label": "Patient shelter volunteer; helps Bori's transition and reunion",
+      "ref": "XVI 15; XVIII 1–2,10–11,13–16",
+      "draft": false
+    },
+    {
+      "a": "bori",
+      "b": "bori-adoptive-family",
+      "type": "family",
+      "label": "Approved foster household becomes Bori's permanent adoptive home",
+      "ref": "XVIII 10–11,13,15–16 & ep.",
+      "draft": false
+    },
+    {
+      "a": "jeongyeon",
+      "b": "bori-adoptive-family",
+      "type": "crossover",
+      "label": "Offers helpful care context and supports Bori's placement and reunion",
+      "ref": "XVIII 10–11,13,15–16",
+      "draft": false
+    },
+    {
+      "a": "sumin-shelter",
+      "b": "bori-adoptive-family",
+      "type": "work",
+      "label": "Coordinates assessments, foster transition, adoption and updates",
+      "ref": "XVIII 10–11,13,15–16 & ep.",
+      "draft": false
+    },
+    {
+      "a": "sumin-shelter",
+      "b": "bori",
+      "type": "work",
+      "label": "Oversees welfare, suitable placement and updates",
+      "ref": "XVIII 1–2,10–11,13–16 & ep.",
+      "draft": false
+    },
+    {
+      "a": "jeongyeon",
+      "b": "sumin-shelter",
+      "type": "work",
+      "label": "Co-develops sustainable foster-family information sessions",
+      "ref": "XVIII 1–2,4,6,10–11,13–16 & ep.",
+      "draft": false
+    },
+    {
+      "a": "bori-volunteer",
+      "b": "sumin-shelter",
+      "type": "work",
+      "label": "Volunteer outreach and accurate accessible diagrams",
+      "ref": "XVIII 1–2,4,6,10–11,13–16 & ep.",
+      "draft": false
+    },
+    {
+      "a": "hwang-centre-xviii",
+      "b": "jeongyeon",
+      "type": "work",
+      "label": "Arranges a suitable room for welfare information sessions",
+      "ref": "XVIII 2,4,6",
+      "draft": false
+    },
+    {
+      "a": "hwang-centre-xviii",
+      "b": "bori-volunteer",
+      "type": "work",
+      "label": "Venue measurements, logistics and room booking",
+      "ref": "XVIII 2,4,6",
+      "draft": false
+    },
+    {
+      "a": "park-foster-xviii",
+      "b": "jeongyeon",
+      "type": "work",
+      "label": "Experienced carer supports debut session",
+      "ref": "XVIII 4",
+      "draft": false
+    },
+    {
+      "a": "park-foster-xviii",
+      "b": "sumin-shelter",
+      "type": "work",
+      "label": "Guided practical foster-family education",
+      "ref": "XVIII 4",
+      "draft": false
+    },
+    {
+      "a": "foster-shift-attendee-xviii",
+      "b": "jeongyeon",
+      "type": "crossover",
+      "label": "Discusses uncertainty and irregular work schedules without judgment",
+      "ref": "XVIII 4",
+      "draft": false
+    },
+    {
+      "a": "jeongyeon",
+      "b": "chaeyoung",
+      "type": "friend",
+      "label": "TWICE friends; convention outing and original paired costume project",
+      "ref": "XVIII 2–3,12,14–15 & ep.",
+      "draft": false
+    },
+    {
+      "a": "chaeyoung",
+      "b": "bori-volunteer",
+      "type": "work",
+      "label": "Creative collaboration on two original travelling-market characters; retains design ownership",
+      "ref": "XVIII 3,12,14–15 & ep.",
+      "draft": false
+    },
+    {
+      "a": "haneul-cosplay",
+      "b": "bori-volunteer",
+      "type": "friend",
+      "label": "Longtime supportive costume-community friend",
+      "ref": "XVIII 3,5,7,11,13,15 & ep.",
+      "draft": false
+    },
+    {
+      "a": "haneul-cosplay",
+      "b": "bori-volunteer",
+      "type": "work",
+      "label": "Consent-based creative costume photography",
+      "ref": "XVIII 3,5,7,11,13,15 & ep.",
+      "draft": false
+    },
+    {
+      "a": "haneul-cosplay",
+      "b": "jeongyeon",
+      "type": "crossover",
+      "label": "Meets at convention and takes agreed private photos",
+      "ref": "XVIII 3,5,7,11,13,15 & ep.",
+      "draft": false
+    },
+    {
+      "a": "bori-volunteer",
+      "b": "costume-visitor-xviii",
+      "type": "crossover",
+      "label": "Encourages an aspiring maker to start with manageable practice material",
+      "ref": "XVIII 7",
+      "draft": false
+    },
+    {
+      "a": "bori-volunteer",
+      "b": "dohyun-ex",
+      "type": "past",
+      "label": "Previous girlfriend; relationship ended after incompatible boundaries and other difficulties",
+      "ref": "XVIII 8",
+      "draft": false
+    },
+    {
+      "a": "bori-volunteer",
+      "b": "seo-haeun",
+      "type": "family",
+      "label": "Older sister; supportive",
+      "ref": "XVIII 13–14,16 & ep.",
+      "draft": false
+    },
+    {
+      "a": "bori-volunteer",
+      "b": "dohyun-mother",
+      "type": "family",
+      "label": "Mother; practical curiosity and support",
+      "ref": "XVIII 13–14,16 & ep.",
+      "draft": false
+    },
+    {
+      "a": "bori-volunteer",
+      "b": "dohyun-father",
+      "type": "family",
+      "label": "Father; gradually engages in understanding his craft",
+      "ref": "XVIII 13–14,16 & ep.",
+      "draft": false
+    },
+    {
+      "a": "dohyun-mother",
+      "b": "dohyun-father",
+      "type": "family",
+      "label": "Dohyun's parents",
+      "ref": "XVIII 13–14,16 & ep.",
+      "draft": false
+    },
+    {
+      "a": "seo-haeun",
+      "b": "dohyun-mother",
+      "type": "family",
+      "label": "Mother",
+      "ref": "XVIII 13–14",
+      "draft": false
+    },
+    {
+      "a": "seo-haeun",
+      "b": "dohyun-father",
+      "type": "family",
+      "label": "Father",
+      "ref": "XVIII 13–14",
+      "draft": false
+    },
+    {
+      "a": "jeongyeon",
+      "b": "seo-haeun",
+      "type": "family",
+      "label": "Welcomes Jeongyeon into Dohyun's family; private marriage",
+      "ref": "XVIII 14,16 & ep.",
+      "draft": false
+    },
+    {
+      "a": "jeongyeon",
+      "b": "dohyun-mother",
+      "type": "family",
+      "label": "Welcomes Jeongyeon into Dohyun's family; private marriage",
+      "ref": "XVIII 14,16 & ep.",
+      "draft": false
+    },
+    {
+      "a": "jeongyeon",
+      "b": "dohyun-father",
+      "type": "family",
+      "label": "Welcomes Jeongyeon into Dohyun's family; private marriage",
+      "ref": "XVIII 14,16 & ep.",
+      "draft": false
+    },
+    {
+      "a": "bori-volunteer",
+      "b": "nayeon",
+      "type": "crossover",
+      "label": "Meets Jeongyeon's close friend and receives support",
+      "ref": "XVIII 10,16 & ep.",
+      "draft": false
+    },
+    {
+      "a": "bori-volunteer",
+      "b": "yoosis",
+      "type": "crossover",
+      "label": "Shares creative conversation with Jeongyeon's friend",
+      "ref": "XVIII 10,16 & ep.",
+      "draft": false
+    },
+    {
+      "a": "jeongyeon",
+      "b": "yoosis",
+      "type": "friend",
+      "label": "Offers thoughtful relationship advice and receives the couple for dinner",
+      "ref": "XVIII 8–10,16 & ep.",
+      "draft": false
+    },
+    {
+      "a": "jeongyeon",
+      "b": "jeongyeon-management-xviii",
+      "type": "work",
+      "label": "Arranges responsible event attendance and privacy response",
+      "ref": "XVIII 6–7,12–13",
+      "draft": false
+    },
+    {
+      "a": "bori-volunteer",
+      "b": "jeongyeon-management-xviii",
+      "type": "crossover",
+      "label": "Consulted on nonidentifying response to unauthorized image",
+      "ref": "XVIII 12",
+      "draft": false
+    },
+    {
+      "a": "exhibit-photo-poster-xviii",
+      "b": "jeongyeon",
+      "type": "crossover",
+      "label": "Unauthorized exhibition photo circulated, then original post removed",
+      "ref": "XVIII 12",
+      "draft": false
+    },
+    {
+      "a": "exhibit-photo-poster-xviii",
+      "b": "bori-volunteer",
+      "type": "crossover",
+      "label": "Photo of him with Jeongyeon shared without consent; poster removes original",
+      "ref": "XVIII 12",
       "draft": false
     }
   ],

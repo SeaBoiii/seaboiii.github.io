@@ -216,5 +216,12 @@
     "relation_type": "companion",
     "series_id": "three-steps-away",
     "series_label": "Three Steps Away"
+  },
+  "the-day-i-called-him-beautiful": {
+    "reading_order": 18,
+    "related_to": "before-you-knew-my-name",
+    "relation_type": "companion",
+    "series_id": "three-steps-away",
+    "series_label": "Three Steps Away"
   }
 }
