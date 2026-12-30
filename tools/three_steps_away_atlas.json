@@ -951,6 +951,56 @@
         "yoomum",
         "yoosis"
       ]
+    },
+    {
+      "id": "XVII",
+      "title": "The Colours We Keep for Ourselves",
+      "slug": "the-colours-we-keep-for-ourselves",
+      "color": "#ad784b",
+      "summary": "Printmaking and independent artwork → Saturday friendship, shared exhibition and chosen sisterhood outside idol life; no romance",
+      "order": 17,
+      "status": "published",
+      "leads": [
+        "chaeyoung",
+        "eunseo-areum"
+      ],
+      "reviewed": "2026-12-30",
+      "reviewNote": "Reviewed all fourteen chapters and epilogue against XII and XVI canon. Preserves Eunseo–Areum’s longstanding friendship, Chaeyoung’s handmade volume and Seoyeon’s printmaking advice. Records independent exhibition, equal credit and lasting explicitly platonic sisterhood; no new romance or relationship status inferred.",
+      "chapterSources": {
+        "Chapter1.md": "fd13d05461b83cedabb3ebe558b20bfe75b84ea2",
+        "Chapter10.md": "a5225f17497736305d000f87da01c9c36cef1f37",
+        "Chapter11.md": "c3a6c54df22f161260fdbc5446b154ca299b9b55",
+        "Chapter12.md": "ed634258f7c473d7e2cebedd889d8290bdd780d6",
+        "Chapter13.md": "899894eb53e9c3509aa0f872123ce89862cbe2f2",
+        "Chapter14.md": "b31c793e5f78351f66cb6a13b465a48d7187ed16",
+        "Chapter2.md": "33c41941f0551c66179011e97023681d956f8494",
+        "Chapter3.md": "050f38fe5a16a179156250f8e674bbe36d5677a1",
+        "Chapter4.md": "c2660810a151cbb4e22626ae5306b35ae98ae243",
+        "Chapter5.md": "018c34da7c5a522c5acbd0354e0a84445e760244",
+        "Chapter6.md": "1d19a30e26c242b6fd84155fe7f617448b1e4834",
+        "Chapter7.md": "a1d22608e509aea05db0100d020c877bd04ba99b",
+        "Chapter8.md": "f3e9777eb8807731290fe15c3ee000ce8de06c30",
+        "Chapter9.md": "c169f9213aa993820c5cac164c425da3a85a4719",
+        "Epilogue.md": "a68bc3ad2975f6b4d2ba9574d0de78f9b2c5028b"
+      },
+      "cast": [
+        "areum",
+        "chaeyoung",
+        "design-colleague-xvii",
+        "eunseo-areum",
+        "eunseo-father",
+        "eunseo-mother",
+        "han-bokyeong-print",
+        "nayeon",
+        "paper-supplier-xvii",
+        "park-lifestyle-xvii",
+        "plant-pot-owner-xvii",
+        "repair-shop-owner-xvii",
+        "seo-minhee-gallery",
+        "visitor-notebook-xvii",
+        "visitor-towels-xvii",
+        "yoosis"
+      ]
     }
   ],
   "nodes": [
@@ -1337,8 +1387,8 @@
       "name": "Yoo Seoyeon",
       "book": "I",
       "role": "Independent illustrator / author · Paper Moon",
-      "desc": "Jimin's older sister and the owner of the Seoul flat in Book I's bookcase scene. Moves to Gangneung, builds an independent career through A Place by the Window, wins a literary prize under her own name, and becomes privately committed to Nayeon. They share a Seoul home by the epilogue; no marriage or public relationship announcement established.",
-      "refs": "I 7,10; II 3; XVI 1–18 & ep.",
+      "desc": "Jimin's older sister and the owner of the Seoul flat in Book I's bookcase scene. Moves to Gangneung, builds an independent career through A Place by the Window, wins a literary prize under her own name, and becomes privately committed to Nayeon. They share a Seoul home by the epilogue; no marriage or public relationship announcement established. Gives Chaeyoung practical advice about exhibiting works on paper and attends the joint exhibition with Eunseo.",
+      "refs": "I 7,10; II 3; XVI 1–18 & ep.; XVII 1,3,7,13–14",
       "main": true,
       "idea": "",
       "draft": false,
@@ -2463,8 +2513,8 @@
       "name": "Jin Areum",
       "book": "VII",
       "role": "Technical advisory director",
-      "desc": "Petite director at Gyeongwon Technical Advisory, known for precise independent reviews, sober clothes and colourful socks. Meets Han Seungwoo through the stage-lift review; they date off duty, marry and have daughter Han Nari. Develops an interdisciplinary advisory offering while retaining professional independence. Helps Nao and Seunghyun understand the importance of asking and making space for each other.",
-      "refs": "VII 4,5; XII 1–16 & ep.; XV 5,8,14–16 & ep.",
+      "desc": "Petite director at Gyeongwon Technical Advisory, known for precise independent reviews, sober clothes and colourful socks. Meets Han Seungwoo through the stage-lift review; they date off duty, marry and have daughter Han Nari. Develops an interdisciplinary advisory offering while retaining professional independence. Helps Nao and Seunghyun understand the importance of asking and making space for each other. Supports Eunseo’s independent art and attends her joint exhibition with Chaeyoung; their longstanding friendship remains active.",
+      "refs": "VII 4,5; XII 1–16 & ep.; XV 5,8,14–16 & ep.; XVII 2,4,6,9,13 & ep.",
       "main": true,
       "idea": "",
       "draft": false,
@@ -3218,11 +3268,11 @@
       "id": "eunseo-areum",
       "name": "Eunseo",
       "book": "XII",
-      "role": "Graphic designer",
-      "desc": "Areum's longtime friend; funny, direct and emotionally supportive while maintaining respect for Areum's agency. Encourages her not to let her own plans disappear.",
-      "refs": "XII 6,10,12,15–16",
-      "main": false,
-      "idea": "A graphic designer with a romance and creative-industry career of her own.",
+      "role": "Graphic designer / independent visual artist",
+      "desc": "Areum's longtime friend; funny, direct and emotionally supportive while maintaining respect for Areum's agency. Encourages her not to let her own plans disappear. Reclaims personal creative work, forms a chosen-sister friendship with Chaeyoung, co-exhibits as an equal artist and later obtains a modest workspace while continuing design work. Maintains her longstanding friendship with Areum. No romantic partner is established.",
+      "refs": "XII 6,10,12,15–16; XVII 1–14 & ep.",
+      "main": true,
+      "idea": "",
       "draft": false,
       "kind": "person",
       "portrait": "portraits/eunseo-areum.webp",
@@ -3779,8 +3829,8 @@
       "name": "Im Nayeon",
       "book": "XVI",
       "role": "Idol / literary narrator",
-      "desc": "TWICE's eldest member. First an enthusiastic reader of Paper Moon, then an independently cast narrator of Seoyeon's illustrated film. Pursues further dramatic readings and a privately committed relationship with Seoyeon; shares a home by the epilogue. No public announcement or marriage.",
-      "refs": "XVI 3–18 & ep.",
+      "desc": "TWICE's eldest member. First an enthusiastic reader of Paper Moon, then an independently cast narrator of Seoyeon's illustrated film. Pursues further dramatic readings and a privately committed relationship with Seoyeon; shares a home by the epilogue. No public announcement or marriage. Encourages Chaeyoung’s visual art and attends the exhibition preview.",
+      "refs": "XVI 3–18 & ep.; XVII 1,3,13",
       "main": true,
       "idea": "",
       "draft": false,
@@ -3834,11 +3884,11 @@
       "id": "chaeyoung",
       "name": "Son Chaeyoung",
       "book": "XVI",
-      "role": "Idol / printmaker",
-      "desc": "Experiments with irregular ink transfer, learns from Seoyeon about print production, develops handmade illustrated work and looks towards an exhibition.",
-      "refs": "XVI 4,11,17 & ep.",
-      "main": false,
-      "idea": "Independent printmaking, art studio, gallery or exhibition romance. No partner established.",
+      "role": "Idol / independent printmaker and visual artist",
+      "desc": "Experiments with irregular ink transfer, learns from Seoyeon about print production, develops handmade illustrated work and looks towards an exhibition. After her first handmade volume, she co-exhibits with Eunseo in The Things People Keep, declines a commercial campaign, and keeps a lasting, entirely platonic Saturday art friendship. Continues making both public and private artwork. No romantic partner is established.",
+      "refs": "XVI 4,11,17 & ep.; XVII 1–14 & ep.",
+      "main": true,
+      "idea": "",
       "draft": false,
       "kind": "person",
       "portrait": "portraits/chaeyoung.webp",
@@ -3968,6 +4018,160 @@
       "draft": false,
       "kind": "person",
       "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "han-bokyeong-print",
+      "name": "Han Bokyeong",
+      "book": "XVII",
+      "role": "Printmaking workshop instructor",
+      "desc": "Experienced older print technician in Euljiro. Runs an independent Saturday workshop; direct, dryly humorous, and encourages both women to experiment without fear of mistakes.",
+      "refs": "XVII 1,3–4,6,8–11,13",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "seo-minhee-gallery",
+      "name": "Seo Minhee",
+      "book": "XVII",
+      "role": "Independent exhibition organiser",
+      "desc": "Manages a modest Euljiro gallery and handles the two artists’ booking, installation, responsible visitor access and exhibition logistics. Respects their decision to keep their show independent.",
+      "refs": "XVII 7–8,11–14",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "eunseo-mother",
+      "name": "Eunseo’s mother",
+      "book": "XVII",
+      "role": "Parent",
+      "desc": "Keeps the old biscuit-tin sewing box and buttons; permits Eunseo to draw it and recognises the details in her large exhibition piece. Practical, encouraging and protective of her daughter’s wellbeing.",
+      "refs": "XVII 4,9,13 & ep.",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/eunseo-mother.webp",
+      "portraitType": "portrait"
+    },
+    {
+      "id": "eunseo-father",
+      "name": "Eunseo’s father",
+      "book": "XVII",
+      "role": "Parent",
+      "desc": "Attends the exhibition, recognises the sewing-box picture and discusses Chaeyoung’s windows. His old coat supplied the large green button.",
+      "refs": "XVII 9,13",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-male-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "repair-shop-owner-xvii",
+      "name": "Repair-shop owner",
+      "book": "XVII",
+      "role": "Local tradesman",
+      "desc": "Keeps a beloved red-handled screwdriver and other well-used tools; agrees to show the print of them, accepts a copy and visits the exhibition.",
+      "refs": "XVII 5,12,14",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-male-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "plant-pot-owner-xvii",
+      "name": "Restaurant plant owner",
+      "book": "XVII",
+      "role": "Local restaurateur / gardener",
+      "desc": "Grows plants in reused containers, including an old soup tin. Inspires the artists’ drawings, agrees to exhibition use and discusses replacement plants.",
+      "refs": "XVII 5,12",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "park-lifestyle-xvii",
+      "name": "Ms Park",
+      "book": "XVII",
+      "role": "Lifestyle-company representative",
+      "desc": "Proposes an exhibition sponsorship and campaign featuring Chaeyoung. Negotiates honestly; accepts the artists’ decision to decline.",
+      "refs": "XVII 8",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "paper-supplier-xvii",
+      "name": "Paper supplier",
+      "book": "XVII",
+      "role": "Art-paper shopkeeper",
+      "desc": "Supplies paper samples and offers practical advice to the two artists during their first shopping trip.",
+      "refs": "XVII 2",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-male-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "design-colleague-xvii",
+      "name": "Eunseo’s design colleague",
+      "book": "XVII",
+      "role": "Graphic-design colleague",
+      "desc": "Works with Eunseo on client changes and shares the practical realities of their professional design work.",
+      "refs": "XVII 6",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-group.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "visitor-notebook-xvii",
+      "name": "Visitor with a notebook",
+      "book": "XVII",
+      "role": "Exhibition visitor",
+      "desc": "Asks Chaeyoung about the pale portions of the imperfect print and learns how the failed ink transfer happened.",
+      "refs": "XVII 13",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "visitor-towels-xvii",
+      "name": "Visitor remembering his grandmother",
+      "book": "XVII",
+      "role": "Exhibition visitor",
+      "desc": "Recognises the folding of cloth in Eunseo’s picture and recalls how his grandmother folded towels.",
+      "refs": "XVII 13",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-male-adult.webp",
       "portraitType": "placeholder"
     }
   ],
@@ -6305,7 +6509,7 @@
       "b": "eunseo-areum",
       "type": "friend",
       "label": "Long-time friend and confidante",
-      "ref": "XII 6,10,12,16",
+      "ref": "XII 6,10,12,16; XVII 2,4,6,9,13 & ep.",
       "draft": false
     },
     {
@@ -7033,7 +7237,7 @@
       "b": "chaeyoung",
       "type": "work",
       "label": "Printmaking, paper and independent artist advice",
-      "ref": "XVI 11 & ep.",
+      "ref": "XVI 11 & ep.; XVII 1,7,13–14",
       "draft": false
     },
     {
@@ -7137,7 +7341,7 @@
       "b": "chaeyoung",
       "type": "friend",
       "label": "TWICE member; drawing and printmaking connection",
-      "ref": "XVI 4,11,17 & ep.",
+      "ref": "XVI 4,11,17 & ep.; XVII 1,3,13",
       "draft": false
     },
     {
@@ -7162,6 +7366,190 @@
       "type": "work",
       "label": "Shelter welfare and responsible-placement discussion",
       "ref": "XVI 15",
+      "draft": false
+    },
+    {
+      "a": "chaeyoung",
+      "b": "eunseo-areum",
+      "type": "friend",
+      "label": "Chosen sisterhood; Saturday art and ordinary life (entirely platonic)",
+      "ref": "XVII 1–6,8–11,13–14 & ep.",
+      "draft": false
+    },
+    {
+      "a": "chaeyoung",
+      "b": "eunseo-areum",
+      "type": "work",
+      "label": "Equal independent artists; co-exhibitors in The Things People Keep",
+      "ref": "XVII 6–8,10–14",
+      "draft": false
+    },
+    {
+      "a": "areum",
+      "b": "chaeyoung",
+      "type": "crossover",
+      "label": "Meets Eunseo’s art friend at the exhibition preview",
+      "ref": "XVII 13",
+      "draft": false
+    },
+    {
+      "a": "yoosis",
+      "b": "eunseo-areum",
+      "type": "crossover",
+      "label": "Fellow artists discuss the sewing-box picture at the preview",
+      "ref": "XVII 13",
+      "draft": false
+    },
+    {
+      "a": "nayeon",
+      "b": "eunseo-areum",
+      "type": "crossover",
+      "label": "Meets Eunseo at the exhibition preview",
+      "ref": "XVII 13",
+      "draft": false
+    },
+    {
+      "a": "chaeyoung",
+      "b": "han-bokyeong-print",
+      "type": "work",
+      "label": "Printmaking instruction and creative encouragement",
+      "ref": "XVII 1,3–4,6,8–11,13",
+      "draft": false
+    },
+    {
+      "a": "chaeyoung",
+      "b": "seo-minhee-gallery",
+      "type": "work",
+      "label": "Joint exhibition planning, installation and gallery support",
+      "ref": "XVII 7–8,11–14",
+      "draft": false
+    },
+    {
+      "a": "chaeyoung",
+      "b": "park-lifestyle-xvii",
+      "type": "work",
+      "label": "Considered and declined the proposed commercial sponsorship",
+      "ref": "XVII 8",
+      "draft": false
+    },
+    {
+      "a": "chaeyoung",
+      "b": "paper-supplier-xvii",
+      "type": "work",
+      "label": "Paper samples and art-making supplies",
+      "ref": "XVII 2",
+      "draft": false
+    },
+    {
+      "a": "eunseo-areum",
+      "b": "han-bokyeong-print",
+      "type": "work",
+      "label": "Printmaking instruction and creative encouragement",
+      "ref": "XVII 1,3–4,6,8–11,13",
+      "draft": false
+    },
+    {
+      "a": "eunseo-areum",
+      "b": "seo-minhee-gallery",
+      "type": "work",
+      "label": "Joint exhibition planning, installation and gallery support",
+      "ref": "XVII 7–8,11–14",
+      "draft": false
+    },
+    {
+      "a": "eunseo-areum",
+      "b": "park-lifestyle-xvii",
+      "type": "work",
+      "label": "Considered and declined the proposed commercial sponsorship",
+      "ref": "XVII 8",
+      "draft": false
+    },
+    {
+      "a": "eunseo-areum",
+      "b": "paper-supplier-xvii",
+      "type": "work",
+      "label": "Paper samples and art-making supplies",
+      "ref": "XVII 2",
+      "draft": false
+    },
+    {
+      "a": "eunseo-areum",
+      "b": "eunseo-mother",
+      "type": "family",
+      "label": "Mother; sewing-box and green-button artwork",
+      "ref": "XVII 4,9,13 & ep.",
+      "draft": false
+    },
+    {
+      "a": "eunseo-areum",
+      "b": "eunseo-father",
+      "type": "family",
+      "label": "Father; old-coat button and exhibition visit",
+      "ref": "XVII 9,13",
+      "draft": false
+    },
+    {
+      "a": "eunseo-mother",
+      "b": "eunseo-father",
+      "type": "family",
+      "label": "Eunseo’s parents",
+      "ref": "XVII 9,13",
+      "draft": false
+    },
+    {
+      "a": "chaeyoung",
+      "b": "repair-shop-owner-xvii",
+      "type": "crossover",
+      "label": "Draws cherished tools with permission; receives visit to exhibition",
+      "ref": "XVII 5,12,14",
+      "draft": false
+    },
+    {
+      "a": "eunseo-areum",
+      "b": "repair-shop-owner-xvii",
+      "type": "crossover",
+      "label": "Discusses family sewing boxes with him at the gallery",
+      "ref": "XVII 14",
+      "draft": false
+    },
+    {
+      "a": "chaeyoung",
+      "b": "plant-pot-owner-xvii",
+      "type": "crossover",
+      "label": "Draws ordinary plants and containers with permission",
+      "ref": "XVII 5,12",
+      "draft": false
+    },
+    {
+      "a": "eunseo-areum",
+      "b": "plant-pot-owner-xvii",
+      "type": "crossover",
+      "label": "Draws ordinary plants and containers with permission",
+      "ref": "XVII 5,12",
+      "draft": false
+    },
+    {
+      "a": "eunseo-areum",
+      "b": "design-colleague-xvii",
+      "type": "work",
+      "label": "Shared graphic-design work and client requirements",
+      "ref": "XVII 6",
+      "draft": false
+    },
+    {
+      "a": "chaeyoung",
+      "b": "visitor-notebook-xvii",
+      "type": "crossover",
+      "label": "Explains the imperfect house print and why the failed transfer matters",
+      "ref": "XVII 13",
+      "draft": false
+    },
+    {
+      "a": "eunseo-areum",
+      "b": "visitor-towels-xvii",
+      "type": "crossover",
+      "label": "Cloth artwork evokes his grandmother’s folded towels",
+      "ref": "XVII 13",
       "draft": false
     }
   ],

@@ -209,5 +209,12 @@
     "relation_type": "companion",
     "series_id": "three-steps-away",
     "series_label": "Three Steps Away"
+  },
+  "the-colours-we-keep-for-ourselves": {
+    "reading_order": 17,
+    "related_to": "before-you-knew-my-name",
+    "relation_type": "companion",
+    "series_id": "three-steps-away",
+    "series_label": "Three Steps Away"
   }
 }
