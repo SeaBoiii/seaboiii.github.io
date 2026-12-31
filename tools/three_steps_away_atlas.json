@@ -1556,8 +1556,8 @@
       "idea": "A workplace story about the woman who supports everyone else, with her own career stakes. Relationship status not established.",
       "draft": false,
       "kind": "person",
-      "portrait": "portraits/generic-female-adult.webp",
-      "portraitType": "placeholder"
+      "portrait": "portraits/eunji.webp",
+      "portraitType": "portrait"
     },
     {
       "id": "choi",
@@ -2116,8 +2116,8 @@
       "idea": "A standalone story about rebuilding after being hidden; do not revive the old relationship without approval.",
       "draft": false,
       "kind": "person",
-      "portrait": "portraits/generic-female-adult.webp",
-      "portraitType": "placeholder"
+      "portrait": "portraits/emi.webp",
+      "portraitType": "portrait"
     },
     {
       "id": "sota",
@@ -2312,8 +2312,8 @@
       "idea": "An arts worker's life behind the stage, balancing parenthood and career.",
       "draft": false,
       "kind": "person",
-      "portrait": "portraits/generic-female-adult.webp",
-      "portraitType": "placeholder"
+      "portrait": "portraits/chie.webp",
+      "portraitType": "portrait"
     },
     {
       "id": "chieson",
@@ -2396,8 +2396,8 @@
       "idea": "A professional sound-world story linking Nao's sessions and the future recording network.",
       "draft": false,
       "kind": "person",
-      "portrait": "portraits/generic-female-adult.webp",
-      "portraitType": "placeholder"
+      "portrait": "portraits/sunhee.webp",
+      "portraitType": "portrait"
     },
     {
       "id": "hoshino",
@@ -2494,8 +2494,8 @@
       "idea": "A creative mentor's own romance, or a story about keeping the studio alive.",
       "draft": false,
       "kind": "person",
-      "portrait": "portraits/generic-female-adult.webp",
-      "portraitType": "placeholder"
+      "portrait": "portraits/hyejin.webp",
+      "portraitType": "portrait"
     },
     {
       "id": "myeongja",
@@ -2564,8 +2564,8 @@
       "idea": "A bilingual professional caught between cultures; natural links to both Korea and Japan.",
       "draft": false,
       "kind": "person",
-      "portrait": "portraits/generic-female-adult.webp",
-      "portraitType": "placeholder"
+      "portrait": "portraits/seonmi.webp",
+      "portraitType": "portrait"
     },
     {
       "id": "hara",
@@ -2690,8 +2690,8 @@
       "idea": "A young musician's creative career and original romance; avoid assuming a partner.",
       "draft": false,
       "kind": "person",
-      "portrait": "portraits/generic-female-adult.webp",
-      "portraitType": "placeholder"
+      "portrait": "portraits/haneul.webp",
+      "portraitType": "portrait"
     },
     {
       "id": "sato",
@@ -2864,8 +2864,8 @@
       "idea": "A professional adviser balancing discretion, ethics and personal intimacy.",
       "draft": false,
       "kind": "person",
-      "portrait": "portraits/generic-female-adult.webp",
-      "portraitType": "placeholder"
+      "portrait": "portraits/sora.webp",
+      "portraitType": "portrait"
     },
     {
       "id": "dabin",
@@ -4068,8 +4068,8 @@
       "idea": "A Japanese studio and creative collaboration story.",
       "draft": false,
       "kind": "person",
-      "portrait": "portraits/generic-female-adult.webp",
-      "portraitType": "placeholder"
+      "portrait": "portraits/nao-rika.webp",
+      "portraitType": "portrait"
     },
     {
       "id": "seunghyun-mina",
@@ -5706,8 +5706,8 @@
       "idea": "A florist's own experience balancing creative and business responsibilities.",
       "draft": false,
       "kind": "person",
-      "portrait": "portraits/generic-female-adult.webp",
-      "portraitType": "placeholder"
+      "portrait": "portraits/ms-jung-xxii.webp",
+      "portraitType": "portrait"
     },
     {
       "id": "mrs-song-xxii",
@@ -5734,8 +5734,8 @@
       "idea": "A local art teacher's independent creative story.",
       "draft": false,
       "kind": "person",
-      "portrait": "portraits/generic-female-adult.webp",
-      "portraitType": "placeholder"
+      "portrait": "portraits/lim-haeyoung-xxii.webp",
+      "portraitType": "portrait"
     },
     {
       "id": "blooming-things-participants-xxii",
@@ -5762,8 +5762,8 @@
       "idea": "Potential future creative-industry character; no private relationship established.",
       "draft": false,
       "kind": "person",
-      "portrait": "portraits/generic-female-adult.webp",
-      "portraitType": "placeholder"
+      "portrait": "portraits/kim-jisoo-xxii.webp",
+      "portraitType": "portrait"
     },
     {
       "id": "an-yujin-xxii",
@@ -5776,8 +5776,8 @@
       "idea": "Potential future entertainment-industry character; no private relationship established.",
       "draft": false,
       "kind": "person",
-      "portrait": "portraits/generic-female-adult.webp",
-      "portraitType": "placeholder"
+      "portrait": "portraits/an-yujin-xxii.webp",
+      "portraitType": "portrait"
     },
     {
       "id": "sakura-xxii",
@@ -5790,8 +5790,8 @@
       "idea": "Potential future creative-industry character; no private relationship established.",
       "draft": false,
       "kind": "person",
-      "portrait": "portraits/generic-female-adult.webp",
-      "portraitType": "placeholder"
+      "portrait": "portraits/sakura-xxii.webp",
+      "portraitType": "portrait"
     }
   ],
   "links": [
