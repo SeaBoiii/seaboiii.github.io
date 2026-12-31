@@ -26,6 +26,13 @@
     "series_id": "abix-series",
     "series_label": "ABIX Series"
   },
+  "before-you-knew-my-name": {
+    "reading_order": 16,
+    "related_to": "my-childhood-friend-became-the-nations-idol",
+    "relation_type": "companion",
+    "series_id": "three-steps-away",
+    "series_label": "Three Steps Away"
+  },
   "between-two-prayers": {
     "related_to": "the-abix-chronicle",
     "relation_type": "spin-off",
@@ -43,6 +50,13 @@
     "relation_type": "sequel",
     "series_id": "abix-series",
     "series_label": "ABIX Series"
+  },
+  "i-do-apparently": {
+    "reading_order": 19,
+    "related_to": "before-you-knew-my-name",
+    "relation_type": "companion",
+    "series_id": "three-steps-away",
+    "series_label": "Three Steps Away"
   },
   "mirror-sync": {
     "reading_order": 1,
@@ -86,6 +100,20 @@
     "reading_order": 1,
     "series_id": "abix-series",
     "series_label": "ABIX Series"
+  },
+  "the-colours-we-keep-for-ourselves": {
+    "reading_order": 17,
+    "related_to": "before-you-knew-my-name",
+    "relation_type": "companion",
+    "series_id": "three-steps-away",
+    "series_label": "Three Steps Away"
+  },
+  "the-day-i-called-him-beautiful": {
+    "reading_order": 18,
+    "related_to": "before-you-knew-my-name",
+    "relation_type": "companion",
+    "series_id": "three-steps-away",
+    "series_label": "Three Steps Away"
   },
   "the-girl-who-made-everyone-smile": {
     "reading_order": 8,
@@ -142,6 +170,13 @@
     "series_id": "seats-we-left-empty",
     "series_label": "The Seats We Left Empty"
   },
+  "the-shape-of-becoming": {
+    "reading_order": 20,
+    "related_to": "before-you-knew-my-name",
+    "relation_type": "companion",
+    "series_id": "three-steps-away",
+    "series_label": "Three Steps Away"
+  },
   "the-silk-of-fate": {
     "reading_order": 2,
     "related_to": "crossroads-of-the-heart",
@@ -177,6 +212,20 @@
     "series_id": "three-steps-away",
     "series_label": "Three Steps Away"
   },
+  "the-women-behind-the-frame": {
+    "reading_order": 21,
+    "related_to": "the-spaces-between-songs",
+    "relation_type": "companion",
+    "series_id": "three-steps-away",
+    "series_label": "Three Steps Away"
+  },
+  "the-years-between-blooms": {
+    "reading_order": 22,
+    "related_to": "i-do-apparently",
+    "relation_type": "companion",
+    "series_id": "three-steps-away",
+    "series_label": "Three Steps Away"
+  },
   "two-seats-apart": {
     "reading_order": 1,
     "series_id": "two-seats",
@@ -202,47 +251,5 @@
     "relation_type": "sequel",
     "series_id": "seats-we-left-empty",
     "series_label": "The Seats We Left Empty"
-  },
-  "before-you-knew-my-name": {
-    "reading_order": 16,
-    "related_to": "my-childhood-friend-became-the-nations-idol",
-    "relation_type": "companion",
-    "series_id": "three-steps-away",
-    "series_label": "Three Steps Away"
-  },
-  "the-colours-we-keep-for-ourselves": {
-    "reading_order": 17,
-    "related_to": "before-you-knew-my-name",
-    "relation_type": "companion",
-    "series_id": "three-steps-away",
-    "series_label": "Three Steps Away"
-  },
-  "the-day-i-called-him-beautiful": {
-    "reading_order": 18,
-    "related_to": "before-you-knew-my-name",
-    "relation_type": "companion",
-    "series_id": "three-steps-away",
-    "series_label": "Three Steps Away"
-  },
-  "i-do-apparently": {
-    "reading_order": 19,
-    "related_to": "before-you-knew-my-name",
-    "relation_type": "companion",
-    "series_id": "three-steps-away",
-    "series_label": "Three Steps Away"
-  },
-  "the-shape-of-becoming": {
-    "reading_order": 20,
-    "related_to": "before-you-knew-my-name",
-    "relation_type": "companion",
-    "series_id": "three-steps-away",
-    "series_label": "Three Steps Away"
-  },
-  "the-women-behind-the-frame": {
-    "reading_order": 21,
-    "related_to": "the-spaces-between-songs",
-    "relation_type": "companion",
-    "series_id": "three-steps-away",
-    "series_label": "Three Steps Away"
   }
 }
