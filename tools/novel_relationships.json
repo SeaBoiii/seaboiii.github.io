@@ -237,5 +237,12 @@
     "relation_type": "companion",
     "series_id": "three-steps-away",
     "series_label": "Three Steps Away"
+  },
+  "the-women-behind-the-frame": {
+    "reading_order": 21,
+    "related_to": "the-spaces-between-songs",
+    "relation_type": "companion",
+    "series_id": "three-steps-away",
+    "series_label": "Three Steps Away"
   }
 }
