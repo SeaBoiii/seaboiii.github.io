@@ -813,6 +813,10 @@ body.is-subview .atlas-bar {
   transition: border-color 140ms ease;
 }
 .couple-also-chip:hover { border-color: rgb(var(--accent)); }
+.couple-more-btn { padding: .28rem .6rem; white-space: nowrap; }
+.couple-more-static { padding: .5rem .95rem; font-size: .78rem; color: rgb(var(--muted)); }
+.couple-more-static summary { cursor: pointer; color: rgb(var(--text)); font-weight: 600; }
+.couple-more-static ul { margin: .5rem 0 0; padding-left: 1rem; display: grid; gap: .3rem; }
 .couple-also-chip img { width: 18px; height: 18px; border-radius: 50%; object-fit: cover; }
 
 /* Volumes Shelf (Cover-first cards matching library.css visual-panel) */
@@ -1909,7 +1913,7 @@ body:not(.atlas-ready) #graph { display: block; width: 100%; height: auto; min-w
 
 <main id="main" class="atlas-main">
   <div class="static-notice atlas-fallback">
-    Static edition: every protagonist, volume, and character entry is readable below. Interactive search, path tracing, and full-universe filtering require JavaScript.
+    Static edition: featured protagonists, expandable main casts, volumes, and every character entry are readable below. Interactive search, path tracing, and full-universe filtering require JavaScript.
   </div>
 
   <!-- ==================== VIEW 1: OVERVIEW ==================== -->
@@ -1918,9 +1922,9 @@ body:not(.atlas-ready) #graph { display: block; width: 100%; height: auto; min-w
       <div class="section-head">
         <div>
           <p class="eyebrow">Protagonists</p>
-          <h2 class="section-title">The Main Couples</h2>
+          <h2 class="section-title">Featured Protagonists</h2>
         </div>
-        <p class="section-note">Select any character to open their profile and cross-volume journey.</p>
+        <p class="section-note">Up to two featured protagonists per volume. Open a volume to explore its full main cast and crossovers.</p>
       </div>
       <div class="couples-grid" id="leadsRail">__ATLAS_LEADS__</div>
     </div>

@@ -27,7 +27,9 @@
   };
   const TYPE_ORDER = ['romance', 'crossover', 'family', 'friend', 'work', 'past'];
 
-  const CORE_IDS = new Set([...N.filter(n => n.main).map(n => n.id), ...B.flatMap(b => b.leads || [])]);
+  // Full leads stay in canon; overview intentionally limits portraits per volume.
+  const overviewLeads = b => (b.leads || []).slice(0, 2);
+  const CORE_IDS = new Set(B.flatMap(overviewLeads));
   const CURATED_POS = {
     winter: [160, 142],
     jimin: [420, 142],
@@ -314,8 +316,9 @@
   function renderBrowse() {
     const unlockedBooks = B.filter(b => b.order <= state.spoilerCap);
     $('leadsRail').innerHTML = unlockedBooks.map(b => {
-      const couple = (b.leads || []).map(id => M[id]).filter(allowedNode);
-      const extraMains = N.filter(n => homeBookId(n) === b.id && n.main && !(b.leads || []).includes(n.id) && allowedNode(n));
+      const featuredIds = overviewLeads(b);
+      const couple = featuredIds.map(id => M[id]).filter(allowedNode);
+      const extraMains = [...new Set([...(b.leads || []), ...N.filter(n => homeBookId(n) === b.id && n.main).map(n => n.id)])].filter(id => !featuredIds.includes(id) && allowedNode(M[id]));
       return '<article class="couple-card" style="--book:' + b.color + '">' +
         '<div class="couple-head">' +
         '<span class="couple-vol"><i class="couple-dot" aria-hidden="true"></i>Vol. ' + b.id + '</span>' +
@@ -332,15 +335,13 @@
         '</div>' +
         '<div class="couple-foot">' +
         '<span class="couple-foot-title">' + esc(b.title) + '</span>' +
-        extraMains.map(x =>
-          '<button type="button" class="couple-also-chip" data-open-person="' + x.id + '" title="Open ' + esc(x.name) + '"><img src="' + esc(x.portrait) + '" alt="">' + esc(x.name) + '</button>'
-        ).join('') +
+        (extraMains.length ? '<button type="button" class="couple-also-chip couple-more-btn" data-open-book="' + b.id + '" aria-label="See full cast of ' + esc(b.title) + '">+' + extraMains.length + ' more</button>' : '') +
         '</div></article>';
     }).join('');
 
     $('volumesGrid').innerHTML = B.map(b => {
       const locked = b.order > state.spoilerCap;
-      const leadThumbs = (b.leads || []).map(id => M[id]).filter(Boolean).map(l =>
+      const leadThumbs = overviewLeads(b).map(id => M[id]).filter(Boolean).map(l =>
         '<img src="' + esc(l.portrait) + '" alt="' + esc(l.name) + '" width="26" height="26" loading="lazy">'
       ).join('');
       const cameos = (b.cast || [])
@@ -374,7 +375,7 @@
     const deg = getDegreeMap();
     const q = state.search.toLowerCase();
     let list = getAllowedNodes().filter(n => {
-      if (state.idxFilter === 'main' && !n.main && !LEAD_BOOK_OF[n.id]) return false;
+      if (state.idxFilter === 'main' && !n.main && !B.some(b => b.order <= state.spoilerCap && (b.leads || []).includes(n.id))) return false;
       if (state.idxFilter === 'pictured' && n.portraitType !== 'portrait') return false;
       if (state.idxFilter === 'idea' && !n.idea) return false;
       if (state.idxBook && homeBookId(n) !== state.idxBook && !(BM[state.idxBook]?.cast || []).includes(n.id)) return false;
@@ -681,7 +682,7 @@
       '<a class="btn btn-primary" href="/novel/' + esc(b.slug) + '/">Start reading Volume ' + b.id + ' ↗</a>' +
       '</div></div></article>' +
 
-      '<div class="atlas-section"><div class="section-head"><div><p class="eyebrow">Central Pair</p><h3 class="section-title">Volume ' + b.id + ' Protagonists</h3></div></div>' +
+      '<div class="atlas-section"><div class="section-head"><div><p class="eyebrow">' + (leads.length > 2 ? 'Ensemble' : 'Central Cast') + '</p><h3 class="section-title">Volume ' + b.id + ' Protagonists (' + leads.length + ')</h3></div></div>' +
       '<div class="vol-leads-grid">' + leads.map(n =>
         '<button type="button" class="vol-lead-card" data-open-person="' + n.id + '" style="--book:' + b.color + '">' +
         '<img src="' + esc(n.portrait) + '" alt="' + esc(n.name) + '">' +
@@ -804,7 +805,8 @@
 
   function layoutMap() {
     if (state.mapMode === 'core') {
-      const list = getAllowedNodes().filter(n => CORE_IDS.has(n.id) && (n.main || (BOOK_ORDER[LEAD_BOOK_OF[n.id]] || 99) <= state.spoilerCap));
+      const visibleCoreIds = new Set(B.filter(b => b.order <= state.spoilerCap).flatMap(overviewLeads));
+      const list = getAllowedNodes().filter(n => CORE_IDS.has(n.id) && visibleCoreIds.has(n.id));
       const pos = {};
       const zones = [
         { x: 30, y: 44, w: 1540, h: 360, label: 'IDOL, ENGINEER & CREATIVE CONSTELLATION · BOOKS I–IV, VI & VIII' },
@@ -826,7 +828,7 @@
         const zw = 758;
         const zh = 158;
         zones.push({ x: zx, y: zy, w: zw, h: zh, label: 'BOOK ' + b.id + ' · ' + b.title.toUpperCase() });
-        const leads = (b.leads || []).filter(id => M[id] && allowedNode(M[id]));
+        const leads = overviewLeads(b).filter(id => M[id] && allowedNode(M[id]));
         const span = leads.length === 2 ? 288 : Math.min(240, (zw - 120) / Math.max(1, leads.length));
         const startX = zx + zw / 2 - ((leads.length - 1) * span) / 2;
         leads.forEach((id, i) => {
@@ -863,9 +865,9 @@
     let curY = 28, maxW = 1560;
     for (const rIds of rows) {
       const rBooks = rIds.map(id => BM[id]).filter(b => b && b.order <= state.spoilerCap).map(b => {
-        const leadSet = new Set(b.leads || []);
+        const leadSet = new Set(overviewLeads(b));
         const ns = list.filter(n => homeBookId(n) === b.id);
-        const leads = (b.leads || []).map(id => ns.find(n => n.id === id)).filter(Boolean);
+        const leads = overviewLeads(b).map(id => ns.find(n => n.id === id)).filter(Boolean);
         const rest = ns.filter(n => !leadSet.has(n.id)).sort((a, c) =>
           (!!c.main - !!a.main) || ((c.portraitType === 'portrait') - (a.portraitType === 'portrait')) || ((deg[c.id] || 0) - (deg[a.id] || 0))
         );

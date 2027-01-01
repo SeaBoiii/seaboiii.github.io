@@ -1567,6 +1567,66 @@
         "Chapter9.md": "e38980970c23f41f78c2424915d9b4a8de69a682",
         "Epilogue.md": "9f633b0b17095222b9419cc19fdbdbfae8a7f204"
       }
+    },
+    {
+      "id": "XXVII",
+      "title": "Eight Names on the Record",
+      "slug": "eight-names-on-the-record",
+      "color": "#7c9a91",
+      "summary": "Eight artists → cross-cultural creative friendship → a collaboratively produced four-piece record → Seoul showcase and ongoing creative connections",
+      "order": 27,
+      "status": "published",
+      "leads": [
+        "mara-producer-xxvi",
+        "lee-yerin-violin-xix",
+        "nico-xxvi",
+        "bea-xxvi",
+        "haneul",
+        "fumika",
+        "sunhee",
+        "nao-rika"
+      ],
+      "cast": [
+        "aeri",
+        "bea-xxvi",
+        "dahyun",
+        "dionela-xxvi",
+        "fumika",
+        "haneul",
+        "ijun",
+        "kang-dojin",
+        "lee-yerin-violin-xix",
+        "mara-producer-xxvi",
+        "mina",
+        "mirei",
+        "nao",
+        "nao-rika",
+        "nico-xxvi",
+        "rose-xxiii",
+        "seonmi",
+        "seungbro",
+        "sunhee"
+      ],
+      "reviewed": "2027-01-02",
+      "reviewNote": "Reviewed all 15 chapters and epilogue, scene-matched artwork and exact chapter source fingerprints; established eight ensemble leads using existing stable identities, Seonmi’s interpreting work, shared recording and showcase, and returning guests. Featured overview intentionally shows Mara and Lee Yerin while keeping all eight leads in volume detail.",
+      "chapterSources": {
+        "Chapter1.md": "11391ba43e9d30932bd66bef3b81c4b8477e9e37",
+        "Chapter10.md": "d55e5adb427d702fb4e18e90dbd621d90fc5d6eb",
+        "Chapter11.md": "6ac7caf46ba605a054f475c37ca1db019142e5b5",
+        "Chapter12.md": "a93582017774930a0116adc62bc638e893f80e87",
+        "Chapter13.md": "5106fecbb928021d2b0ab84ea574bd8322d54fcb",
+        "Chapter14.md": "98ce56d5d48473957ee3daa04a9d53527350c9fb",
+        "Chapter15.md": "ed9d33b531133a89145851cba8a061c29103b780",
+        "Chapter2.md": "2ac5dc2331fdd939feea508699ed83d1bf8f176b",
+        "Chapter3.md": "84818cd4c46aa531962ae2808d0c5aec31dea3bb",
+        "Chapter4.md": "91c53039259ca3d57ad5e77b41bf55fe524ad65e",
+        "Chapter5.md": "d7e19dbd73f0d54680e8f32c5f3c2aa083d63689",
+        "Chapter6.md": "8b6f836e73e8f9cb2b2ca1d0d9531f65bb6cb671",
+        "Chapter7.md": "ec2457f21eab1832ece2df39d6f631889d3c1034",
+        "Chapter8.md": "4dff81d8c145863e1f3658b77e02ed661c849047",
+        "Chapter9.md": "6e263dda1fb9310ce664cddad4cecb060819b3f1",
+        "Epilogue.md": "5d7859b9715c429cc3a7ab2b9fe4bf3fc0dade9e"
+      }
     }
   ],
   "nodes": [
@@ -2628,11 +2688,17 @@
       "desc": "Aeri's engineer during Nao's recording work; distinct from Ijun. Assists with Nao’s later recordings and Tokyo concert.",
       "refs": "IV 5,8,14; XV 2,4,13,15",
       "main": false,
-      "idea": "A professional sound-world story linking Nao's sessions and the future recording network.",
+      "idea": "",
       "draft": false,
       "kind": "person",
       "portrait": "portraits/sunhee.webp",
-      "portraitType": "portrait"
+      "portraitType": "portrait",
+      "laterProfile": {
+        "book": "XXVII",
+        "role": "Recording engineer / live sound specialist",
+        "desc": "Aeri's engineer during Nao's recording work; distinct from Ijun. Assists with Nao’s later recordings and Tokyo concert. Coordinates sound work across the three countries, helps preserve recording evidence, adapts the Seoul showcase with the musicians and demonstrates intelligibility in a live arrangement.",
+        "refs": "IV 5,8,14; XV 2,4,13,15; XXVII 2,5–7,9,11–15 & ep."
+      }
     },
     {
       "id": "hoshino",
@@ -2800,7 +2866,13 @@
       "draft": false,
       "kind": "person",
       "portrait": "portraits/seonmi.webp",
-      "portraitType": "portrait"
+      "portraitType": "portrait",
+      "laterProfile": {
+        "book": "XXVII",
+        "role": "Professional interpreter",
+        "desc": "Bridges communication between Itsuki and market stakeholders. Assists the independent ensemble with Korean and Japanese interpretation, nuanced discussions, rights/credits review and its Seoul showcase; Tagalog wording is verified by the Filipino collaborators.",
+        "refs": "V 7,9,15; XXVII 2,6,10,13–15 & ep."
+      }
     },
     {
       "id": "hara",
@@ -2908,11 +2980,17 @@
       "desc": "Collaborates with Aeri and Mina; helps develop the lyrics.",
       "refs": "VI 6,14",
       "main": false,
-      "idea": "A lyricist who writes other people's feelings but has her own story.",
+      "idea": "",
       "draft": false,
       "kind": "person",
       "portrait": "portraits/fumika.webp",
-      "portraitType": "portrait"
+      "portraitType": "portrait",
+      "laterProfile": {
+        "book": "XXVII",
+        "role": "Japanese lyricist / multilingual collaborator",
+        "desc": "Collaborates with Aeri and Mina; helps develop the lyrics. Develops complementary Japanese, Tagalog and Korean images with Nico and the team; contributes her own Japanese spoken passage and initiates exploration of another collaboration.",
+        "refs": "VI 6,14; XXVII 1–3,6,8–11,13–15 & ep."
+      }
     },
     {
       "id": "haneul",
@@ -2922,11 +3000,17 @@
       "desc": "Multi-instrumentalist in Aeri's collection, meets Mina and Ijun in Seoul and Tokyo.",
       "refs": "VI 4,10,14",
       "main": false,
-      "idea": "A young musician's creative career and original romance; avoid assuming a partner.",
+      "idea": "",
       "draft": false,
       "kind": "person",
       "portrait": "portraits/haneul.webp",
-      "portraitType": "portrait"
+      "portraitType": "portrait",
+      "laterProfile": {
+        "book": "XXVII",
+        "role": "String multi-instrumentalist / composer",
+        "desc": "Multi-instrumentalist in Aeri's collection, meets Mina and Ijun in Seoul and Tokyo. Originates Window Seat, helps shape Trade and develops confidence asserting a meaningful authorship contribution. Remains distinct from the costume photographer named Haneul.",
+        "refs": "VI 4,10,14; XXVII 2–4,7–9,11–15 & ep."
+      }
     },
     {
       "id": "sato",
@@ -4300,11 +4384,17 @@
       "desc": "Produced Nao’s first album and works with her on the second album, tour and later recordings. Distinct from Kana’s former transport company colleague.",
       "refs": "XV 2,4,9–11,13,15, ep.",
       "main": false,
-      "idea": "A Japanese studio and creative collaboration story.",
+      "idea": "",
       "draft": false,
       "kind": "person",
       "portrait": "portraits/nao-rika.webp",
-      "portraitType": "portrait"
+      "portraitType": "portrait",
+      "laterProfile": {
+        "book": "XXVII",
+        "role": "Music producer / co-producer",
+        "desc": "Produced Nao’s first album and works with her on the second album, tour and later recordings. Distinct from Kana’s former transport company colleague. Co-produces the independent four-piece ensemble record with Mara while maintaining her established work with Nao; develops shared creative decision processes and friendships across the group. Distinct from Kana’s former colleague Rika.",
+        "refs": "XV 2,4,9–11,13,15, ep.; XXVII 1–5,8–13,15 & ep."
+      }
     },
     {
       "id": "seunghyun-mina",
@@ -5042,11 +5132,17 @@
       "desc": "Dojin’s longtime music-programme friend and professional collaborator. Dahyun acknowledges her own jealousy without blaming Yerin and brings flowers to the successful chamber recital.",
       "refs": "XIX 10,13",
       "main": false,
-      "idea": "Her chamber-music work may support another independent creative storyline.",
+      "idea": "",
       "draft": false,
       "kind": "person",
       "portrait": "portraits/lee-yerin-violin-xix.webp",
-      "portraitType": "portrait"
+      "portraitType": "portrait",
+      "laterProfile": {
+        "book": "XXVII",
+        "role": "Violinist / chamber musician and composer",
+        "desc": "Dojin’s longtime music-programme friend and professional collaborator. Dahyun acknowledges her own jealousy without blaming Yerin and brings flowers to the successful chamber recital. Develops confidence in collaborative composition and improvisatory choices with Bea and Haneul, performs on the independent eight-person record, later adapts Trade for another approved chamber-style performance. Dojin remains a longtime musical friend.",
+        "refs": "XIX 10,13; XXVII 1–4,7,9,11–15 & ep."
+      }
     },
     {
       "id": "hanwoo-xix",
@@ -6662,11 +6758,17 @@
       "desc": "Dionela’s trusted friend; witnesses the unexpected message, joins the karaoke gathering, encourages direct communication, supports proposal arrangements and recounts the shelf incident at the wedding.",
       "refs": "XXVI 3,6,11–12,13,17,19–20 & ep.",
       "main": false,
-      "idea": "Provisional expansion: an independent musician navigating creative collaboration and a future romance.",
+      "idea": "",
       "draft": false,
       "kind": "person",
       "portrait": "portraits/nico-xxvi.webp",
-      "portraitType": "portrait"
+      "portraitType": "portrait",
+      "laterProfile": {
+        "book": "XXVII",
+        "role": "Recording collaborator / musician",
+        "desc": "Dionela’s trusted friend; witnesses the unexpected message, joins the karaoke gathering, encourages direct communication, supports proposal arrangements and recounts the shelf incident at the wedding. Dionela’s longtime friend; contributes keyboard, vocal and arranging ideas and Tagalog language to the ensemble record. Helps develop A Way In, learns to leave room for other instruments and proposes the record’s title.",
+        "refs": "XXVI 3,6,11–12,13,17,19–20 & ep.; XXVII 1–3,6–10,13–15 & ep."
+      }
     },
     {
       "id": "mara-producer-xxvi",
@@ -6676,11 +6778,17 @@
       "desc": "Runs a small Manila recording space, introduces Chaeyoung to local studio work and participates in private karaoke. Distinct from the community film producer Mara in XXV.",
       "refs": "XXVI 5–6,7,17",
       "main": false,
-      "idea": "Provisional expansion: independent music production in Manila.",
+      "idea": "",
       "draft": false,
       "kind": "person",
       "portrait": "portraits/mara-producer-xxvi.webp",
-      "portraitType": "portrait"
+      "portraitType": "portrait",
+      "laterProfile": {
+        "book": "XXVII",
+        "role": "Independent Filipino producer / studio owner",
+        "desc": "Runs a small Manila recording space, introduces Chaeyoung to local studio work and participates in private karaoke. Distinct from the community film producer Mara in XXV. Initiates the regional recording exchange, shares production with Rika, protects time and artistic agency, and coordinates the independent four-piece record and showcase. Distinct from the community film producer from XXV.",
+        "refs": "XXVI 5–6,7,17; XXVII 1–2,5,7–10,13–15 & ep."
+      }
     },
     {
       "id": "bea-xxvi",
@@ -6690,11 +6798,17 @@
       "desc": "Friend in Dionela’s music circle; welcomes Chaeyoung at karaoke and shares her enthusiasm for a later performance.",
       "refs": "XXVI 6,17",
       "main": false,
-      "idea": "Provisional expansion: a guitarist balancing creative ambition and her own relationships.",
+      "idea": "",
       "draft": false,
       "kind": "person",
       "portrait": "portraits/bea-xxvi.webp",
-      "portraitType": "portrait"
+      "portraitType": "portrait",
+      "laterProfile": {
+        "book": "XXVII",
+        "role": "Filipino guitarist / collaborative composer",
+        "desc": "Friend in Dionela’s music circle; welcomes Chaeyoung at karaoke and shares her enthusiasm for a later performance. Contributes from the beginning of Trade rather than merely adding a final guitar part; develops creative friendships with Yerin and Haneul and supports an independent release.",
+        "refs": "XXVI 6,17; XXVII 1–4,7–11,13–15 & ep."
+      }
     },
     {
       "id": "sunyoung-xxvi",
@@ -7232,8 +7346,8 @@
       "a": "mina",
       "b": "fumika",
       "type": "work",
-      "label": "Lyric co-writing",
-      "ref": "VI 6,14",
+      "label": "Lyric co-writing; Encourages spoken-word experimentation; attends showcase",
+      "ref": "VI 6,14; XXVII 6,14–15",
       "draft": false
     },
     {
@@ -7304,8 +7418,8 @@
       "a": "sunhee",
       "b": "nao",
       "type": "work",
-      "label": "Recording sessions",
-      "ref": "IV 5,14; XV 2,13,15",
+      "label": "Recording sessions; Visits Tokyo and supports recording team at showcase",
+      "ref": "IV 5,14; XV 2,13,15; XXVII 11,15",
       "draft": false
     },
     {
@@ -9736,8 +9850,8 @@
       "a": "nao",
       "b": "nao-rika",
       "type": "work",
-      "label": "Album producer and trusted creative collaborator",
-      "ref": "XV 2,4,9–11,13,15 & ep.",
+      "label": "Album producer and trusted creative collaborator; Visits Tokyo sessions; continues their producer relationship",
+      "ref": "XV 2,4,9–11,13,15 & ep.; XXVII 8,11,15 & ep.",
       "draft": false
     },
     {
@@ -10640,24 +10754,24 @@
       "a": "kang-dojin",
       "b": "lee-yerin-violin-xix",
       "type": "friend",
-      "label": "Former music classmates and longtime chamber collaborators; nonromantic friendship",
-      "ref": "XIX 10,13",
+      "label": "Former music classmates and longtime chamber collaborators; nonromantic friendship; Encourages the invitation and attends her showcase",
+      "ref": "XIX 10,13; XXVII 1,14–15",
       "draft": false
     },
     {
       "a": "kang-dojin",
       "b": "lee-yerin-violin-xix",
       "type": "work",
-      "label": "Performs chamber concert as Yerin’s accompanist",
-      "ref": "XIX 10,13",
+      "label": "Performs chamber concert as Yerin’s accompanist; Encourages Yerin’s original project and attends presentation",
+      "ref": "XIX 10,13; XXVII 1,14–15",
       "draft": false
     },
     {
       "a": "dahyun",
       "b": "lee-yerin-violin-xix",
       "type": "crossover",
-      "label": "Meets at studio; attends concert and gives her flowers",
-      "ref": "XIX 10,13",
+      "label": "Meets at studio; attends concert and gives her flowers; Returns to support her showcase; sends food recommendations",
+      "ref": "XIX 10,13; XXVII 1,14–15",
       "draft": false
     },
     {
@@ -12704,48 +12818,48 @@
       "a": "dionela-xxvi",
       "b": "nico-xxvi",
       "type": "work",
-      "label": "Recording collaborators",
-      "ref": "XXVI 3,11,13,17,20",
+      "label": "Recording collaborators; Ongoing recording friendship and encouragement during project",
+      "ref": "XXVI 3,11,13,17,20; XXVII 3,7,15 & ep.",
       "draft": false
     },
     {
       "a": "rose-xxiii",
       "b": "nico-xxvi",
       "type": "friend",
-      "label": "Welcomed into the Manila friendship circle",
-      "ref": "XXVI 6,12,17,20 & ep.",
+      "label": "Welcomed into the Manila friendship circle; Visits the collective in Manila and celebrates its showcase",
+      "ref": "XXVI 6,12,17,20 & ep.; XXVII 7,15 & ep.",
       "draft": false
     },
     {
       "a": "dionela-xxvi",
       "b": "mara-producer-xxvi",
       "type": "work",
-      "label": "Independent music production connections",
-      "ref": "XXVI 5,7,17",
+      "label": "Independent music production connections; Manila studio visit and support as listeners",
+      "ref": "XXVI 5,7,17; XXVII 7,15 & ep.",
       "draft": false
     },
     {
       "a": "rose-xxiii",
       "b": "mara-producer-xxvi",
       "type": "friend",
-      "label": "Introduced to Manila studio and private karaoke",
-      "ref": "XXVI 5–6,17",
+      "label": "Introduced to Manila studio and private karaoke; Private Manila studio visit and encouragement",
+      "ref": "XXVI 5–6,17; XXVII 1,7,15 & ep.",
       "draft": false
     },
     {
       "a": "dionela-xxvi",
       "b": "bea-xxvi",
       "type": "friend",
-      "label": "Music circle and karaoke",
-      "ref": "XXVI 6,17",
+      "label": "Music circle and karaoke; Visits collective and supports the released record",
+      "ref": "XXVI 6,17; XXVII 7,15 & ep.",
       "draft": false
     },
     {
       "a": "rose-xxiii",
       "b": "bea-xxvi",
       "type": "friend",
-      "label": "Karaoke friendship",
-      "ref": "XXVI 6,17",
+      "label": "Karaoke friendship; Reunites in Manila and supports finished record",
+      "ref": "XXVI 6,17; XXVII 7,15 & ep.",
       "draft": false
     },
     {
@@ -12875,9 +12989,289 @@
       "label": "Warm video greeting to Jennie and Daniel’s daughter",
       "ref": "XXVI ep.",
       "draft": false
+    },
+    {
+      "a": "mara-producer-xxvi",
+      "b": "nao-rika",
+      "type": "work",
+      "label": "Shared production, studio planning and independent release",
+      "ref": "XXVII 1–2,5,10–15",
+      "draft": false
+    },
+    {
+      "a": "mara-producer-xxvi",
+      "b": "nico-xxvi",
+      "type": "work",
+      "label": "Invites Nico into regional recording project; Manila sessions",
+      "ref": "XXVII 1–3,7–10 & ep.",
+      "draft": false
+    },
+    {
+      "a": "mara-producer-xxvi",
+      "b": "bea-xxvi",
+      "type": "work",
+      "label": "Invites Bea as creative partner in the recording exchange",
+      "ref": "XXVII 1–2,4,7,10,13",
+      "draft": false
+    },
+    {
+      "a": "mara-producer-xxvi",
+      "b": "lee-yerin-violin-xix",
+      "type": "work",
+      "label": "Invites violinist through creative connections",
+      "ref": "XXVII 1–2,4,13–15",
+      "draft": false
+    },
+    {
+      "a": "mara-producer-xxvi",
+      "b": "haneul",
+      "type": "work",
+      "label": "Encourages Haneul to develop Window Seat",
+      "ref": "XXVII 7,11,15",
+      "draft": false
+    },
+    {
+      "a": "mara-producer-xxvi",
+      "b": "fumika",
+      "type": "work",
+      "label": "Invites lyricist for multilingual text and record",
+      "ref": "XXVII 1–2,6,13",
+      "draft": false
+    },
+    {
+      "a": "mara-producer-xxvi",
+      "b": "sunhee",
+      "type": "work",
+      "label": "Recording logistics, studio and showcase preparation",
+      "ref": "XXVII 1–2,7,12–15",
+      "draft": false
+    },
+    {
+      "a": "lee-yerin-violin-xix",
+      "b": "bea-xxvi",
+      "type": "work",
+      "label": "Co-develop Trade; violin and guitar exchange, then A Way In",
+      "ref": "XXVII 2–4,9,11,14–15 & ep.",
+      "draft": false
+    },
+    {
+      "a": "lee-yerin-violin-xix",
+      "b": "haneul",
+      "type": "work",
+      "label": "String arrangements, Korean words and collaborative performance",
+      "ref": "XXVII 2–4,6–7,11–15",
+      "draft": false
+    },
+    {
+      "a": "bea-xxvi",
+      "b": "haneul",
+      "type": "work",
+      "label": "Instrumental collaboration and authorship support",
+      "ref": "XXVII 4,7,9,13–15",
+      "draft": false
+    },
+    {
+      "a": "lee-yerin-violin-xix",
+      "b": "nico-xxvi",
+      "type": "work",
+      "label": "Exploratory recordings and A Way In collaboration",
+      "ref": "XXVII 2–3,9,14–15",
+      "draft": false
+    },
+    {
+      "a": "fumika",
+      "b": "nico-xxvi",
+      "type": "work",
+      "label": "Co-develop multilingual words in Something Left for You",
+      "ref": "XXVII 6,11,15",
+      "draft": false
+    },
+    {
+      "a": "nico-xxvi",
+      "b": "bea-xxvi",
+      "type": "work",
+      "label": "Longtime Manila music circle and independent recording partners",
+      "ref": "XXVII 1–4,7–10 & ep.",
+      "draft": false
+    },
+    {
+      "a": "nao-rika",
+      "b": "sunhee",
+      "type": "work",
+      "label": "Tokyo and Seoul recording and live sound coordination",
+      "ref": "XXVII 2,5,8,11–12",
+      "draft": false
+    },
+    {
+      "a": "fumika",
+      "b": "sunhee",
+      "type": "work",
+      "label": "Develop spoken-word guide and clear live vocal presentation",
+      "ref": "XXVII 6,12,15",
+      "draft": false
+    },
+    {
+      "a": "mara-producer-xxvi",
+      "b": "seonmi",
+      "type": "work",
+      "label": "Professional interpretation for exchange meetings and showcase",
+      "ref": "XXVII 2,6,10,13–15",
+      "draft": false
+    },
+    {
+      "a": "nao-rika",
+      "b": "seonmi",
+      "type": "work",
+      "label": "Interpreted decision and credit review",
+      "ref": "XXVII 2,10,13,15",
+      "draft": false
+    },
+    {
+      "a": "fumika",
+      "b": "seonmi",
+      "type": "work",
+      "label": "Clarifies multilingual nuances and prepares showcase explanations",
+      "ref": "XXVII 6,14–15",
+      "draft": false
+    },
+    {
+      "a": "aeri",
+      "b": "mara-producer-xxvi",
+      "type": "work",
+      "label": "Introduces artistic network and supports exchange",
+      "ref": "XXVII 1,13–15",
+      "draft": false
+    },
+    {
+      "a": "lee-yerin-violin-xix",
+      "b": "bea-xxvi",
+      "type": "friend",
+      "label": "Creative friendship formed in Seoul and supported through travel and live work",
+      "ref": "XXVII 4,7,10,14–15 & ep.",
+      "draft": false
+    },
+    {
+      "a": "lee-yerin-violin-xix",
+      "b": "nico-xxvi",
+      "type": "friend",
+      "label": "Shared humour, collaboration and encouragement before showcase",
+      "ref": "XXVII 2–3,9,14–15",
+      "draft": false
+    },
+    {
+      "a": "haneul",
+      "b": "bea-xxvi",
+      "type": "friend",
+      "label": "Supports Haneul’s confidence and songwriting credit review",
+      "ref": "XXVII 4,13",
+      "draft": false
+    },
+    {
+      "a": "mara-producer-xxvi",
+      "b": "nao-rika",
+      "type": "friend",
+      "label": "Develop friendship beyond production; shared coffee, meals and trust",
+      "ref": "XXVII 5,8,10,15 & ep.",
+      "draft": false
+    },
+    {
+      "a": "nico-xxvi",
+      "b": "bea-xxvi",
+      "type": "friend",
+      "label": "Longtime friendships and Manila collective camaraderie",
+      "ref": "XXVII 1,3,7–9,14 & ep.",
+      "draft": false
+    },
+    {
+      "a": "fumika",
+      "b": "nico-xxvi",
+      "type": "friend",
+      "label": "Creative friendship through lyric development and performance",
+      "ref": "XXVII 6,8,15 & ep.",
+      "draft": false
+    },
+    {
+      "a": "sunhee",
+      "b": "nao-rika",
+      "type": "friend",
+      "label": "Bond over technical work and restorative time away from sessions",
+      "ref": "XXVII 8,12",
+      "draft": false
+    },
+    {
+      "a": "sunhee",
+      "b": "seonmi",
+      "type": "friend",
+      "label": "Follow-up coffee and future event interpretation arrangements",
+      "ref": "XXVII ep.",
+      "draft": false
+    },
+    {
+      "a": "dahyun",
+      "b": "lee-yerin-violin-xix",
+      "type": "friend",
+      "label": "Supports international travel and attends showcase",
+      "ref": "XXVII 1,14–15",
+      "draft": false
+    },
+    {
+      "a": "mina",
+      "b": "haneul",
+      "type": "friend",
+      "label": "Meets again at the Seoul showcase",
+      "ref": "XXVII 14–15",
+      "draft": false
+    },
+    {
+      "a": "ijun",
+      "b": "bea-xxvi",
+      "type": "crossover",
+      "label": "Meets backstage at showcase, discuss recording work",
+      "ref": "XXVII 14",
+      "draft": false
+    },
+    {
+      "a": "ijun",
+      "b": "nico-xxvi",
+      "type": "crossover",
+      "label": "Meets backstage at showcase, discuss recording work",
+      "ref": "XXVII 14",
+      "draft": false
+    },
+    {
+      "a": "aeri",
+      "b": "lee-yerin-violin-xix",
+      "type": "crossover",
+      "label": "Introduces violinist through Ijun and Dojin; attends showcase",
+      "ref": "XXVII 1,14–15",
+      "draft": false
+    },
+    {
+      "a": "nao",
+      "b": "bea-xxvi",
+      "type": "crossover",
+      "label": "Visits Tokyo and discusses guitar",
+      "ref": "XXVII 11",
+      "draft": false
+    },
+    {
+      "a": "nao",
+      "b": "lee-yerin-violin-xix",
+      "type": "crossover",
+      "label": "Visits Tokyo and asks about travelling with violin",
+      "ref": "XXVII 11",
+      "draft": false
+    },
+    {
+      "a": "nao",
+      "b": "fumika",
+      "type": "crossover",
+      "label": "Listens to Something Left for You in Tokyo",
+      "ref": "XXVII 11",
+      "draft": false
     }
   ],
   "schemaVersion": 1,
-  "reviewedAt": "2027-01-01",
+  "reviewedAt": "2027-01-02",
   "sourceCommit": "b8a6b2d056f3d369d4969a311f5193537c8cc51d"
 }
