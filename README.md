@@ -1,14 +1,50 @@
-# Aleem Siddique’s portfolio
+<h1 align="center"><a href="https://seaboiii.github.io/"><img src="showcase/public/showcase-assets/media/social-card.jpg" width="100%" alt="Aleem Siddique · Product Development Engineer at AMD"></a></h1>
 
-Personal engineering portfolio and fiction library, published through GitHub Pages. The homepage shows five selected projects that can be tried in the page, the work at AMD, and the novels. The library features different books every day and lists the newest first.
+<p align="center">
+  <a href="https://seaboiii.github.io/#experience"><strong>Engineering</strong></a> &nbsp; ✦ &nbsp;
+  <a href="https://seaboiii.github.io/#work"><strong>Projects</strong></a> &nbsp; ✦ &nbsp;
+  <a href="https://seaboiii.github.io/novel/#collection"><strong>All novels</strong></a> &nbsp; ✦ &nbsp;
+  <a href="https://seaboiii.github.io/novel/three-steps-away/relationships/"><strong>Character atlas</strong></a>
+</p>
 
-The two halves are separate builds that share one look: the portfolio is an Astro site in [`showcase/`](showcase/README.md), the library and reader a Next.js export in [`web/`](web/README.md). [.21st/DESIGN.md](.21st/DESIGN.md) describes the design, and [changes.md](changes.md) records why it changed. The original root `index.html` remains in the repository for comparison.
+At AMD, I help bring processors for game consoles and handhelds into production. After hours, you’ll usually find me working on a camera rig, building something you can play in a browser, or figuring out how two characters know each other.
 
-## Run the portfolio
+## Five things you can try
 
-Use **Node.js 24**. Run these commands from the repository root:
+| Project | Your first move |
+| :--- | :--- |
+| [**ICM Buddy**](https://seaboiii.github.io/#icm-buddy) | Move the lens during a long exposure and see how the city lights change. |
+| [**Ridgefront**](https://seaboiii.github.io/#ridgefront) | Raise an army, then take control of a single soldier on the front line. |
+| [**AI Rover Challenge**](https://seaboiii.github.io/#ai-rover) | Give the rover a rule and watch which sensor makes it turn. |
+| [**Train a Tiny AI**](https://seaboiii.github.io/#train-a-tiny-ai) | Draw a few examples, label them, then try to fool your model. |
+| [**Crosswinds in Sapa**](https://seaboiii.github.io/#crosswinds-in-sapa) | You’ve said “maybe” five times. You have until Friday to decide. |
 
-```powershell
+## From the bookshelf
+
+<p align="center">
+  <a href="https://seaboiii.github.io/novel/the-ledger-of-ash/"><img src="images/the-ledger-of-ash-cover-320.webp" width="21%" alt="The Ledger of Ash"></a>
+  <a href="https://seaboiii.github.io/novel/second-skin/"><img src="images/second-skin-cover-320.webp" width="21%" alt="Second Skin"></a>
+  <a href="https://seaboiii.github.io/novel/crossroads-of-the-heart/"><img src="images/crossroads-of-the-heart-cover-320.webp" width="21%" alt="Crossroads of the Heart"></a>
+  <a href="https://seaboiii.github.io/novel/my-childhood-friend-became-the-nations-idol/"><img src="images/my-childhood-friend-became-the-nations-idol-cover-320.webp" width="21%" alt="My Childhood Friend Became the Nation’s Idol"></a>
+</p>
+
+Pick a cover to start reading, or [browse the full library](https://seaboiii.github.io/novel/#collection) by genre, mood, or length. The reader remembers where you left off.
+
+> **Three Steps Away**<br>
+> Start with [*My Childhood Friend Became the Nation’s Idol*](https://seaboiii.github.io/novel/my-childhood-friend-became-the-nations-idol/). Recognise someone from another book? Open the [character atlas](https://seaboiii.github.io/novel/three-steps-away/relationships/), set the spoiler limit to the last volume you finished, and trace the connection.
+
+## Behind the site
+
+[![GitHub Pages deployment](https://github.com/SeaBoiii/seaboiii.github.io/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/SeaBoiii/seaboiii.github.io/actions/workflows/deploy.yml)
+
+[Astro](showcase/README.md) builds the portfolio at `/`. [Next.js](web/README.md) turns the Markdown manuscripts into a static library and reader at `/novel/`. GitHub Actions assembles both into one GitHub Pages site.
+
+<details>
+<summary><strong>Run the complete site locally</strong></summary>
+
+Use **Node.js 24** and run these commands from the repository root.
+
+```sh
 npm --prefix web ci
 npm --prefix showcase ci
 npm --prefix web run build
@@ -17,65 +53,65 @@ npm --prefix showcase run assemble
 npm --prefix showcase run preview:facets
 ```
 
-Open **http://127.0.0.1:4176/** for the portfolio and **http://127.0.0.1:4176/novel/** for the novel library and reader. The feature branch produces a review artifact; only `main` publishes to GitHub Pages.
+Open the [portfolio](http://127.0.0.1:4176/) or the [library](http://127.0.0.1:4176/novel/). Use this combined preview to check cover images, links between the two sites, and legacy pages.
 
-For portfolio development alone, run `npm --prefix showcase run dev`. Astro’s development server does not include the root reader or cover assets; use the combined preview to verify writing links, covers and preserved pages. See the [showcase guide](showcase/README.md) for browser checks and implementation details.
+For the portfolio alone, run `npm --prefix showcase run dev`.
 
-## Repository structure
+</details>
 
-| Location | Purpose |
+<details>
+<summary><strong>Repository map and deployment</strong></summary>
+
+| Path | Contents |
 | --- | --- |
-| `showcase/` | Astro portfolio, in-page demos, case studies and media |
-| `web/` | Next.js static-export novel library and chapter reader |
-| `novel/` | Markdown stories, chapter metadata, legacy indexes and the list of visual novels |
-| `index.html` | Original portfolio homepage, retained for comparison |
-| `images/`, `img/`, `assets/`, `css/`, `js/` | Existing covers, photographs and static-page resources |
-| `tools/` | Novel authoring, metadata and image utilities |
-| `.github/workflows/` | Build, comparison artifacts and deployment automation |
+| [showcase/](showcase/) | Astro pages, interactive demos, case studies, and media |
+| [web/](web/) | Next.js catalogue, reader, and content checks |
+| [novel/](novel/) | Markdown manuscripts, metadata, legacy indexes, and visual novel listings |
+| [tools/](tools/README.md) | Novel Wizard, atlas generator, and image utilities |
+| [index.html](index.html) | Original homepage, preserved for comparison |
+| `images/`, `img/`, `assets/`, `css/`, `js/` | Covers, photographs, and legacy page assets |
+| [Workflows](.github/workflows/) | Builds, review artifacts, and deployment |
 
-The build combines the reader export with the portfolio. The Astro homepage overlays the reader’s root entrypoint, so links from the library to the portfolio must be plain `<a>` elements rather than Next.js links.
+The [deployment workflow](.github/workflows/deploy.yml) publishes **main**. Pull requests targeting main and pushes to `revamp/**` branches produce a **portfolio-comparison** artifact containing `showcase/site-dist/`.
 
-## Deployment and comparison
+The Astro homepage replaces the reader’s root page during assembly. Use plain `<a>` links from the reader back to the portfolio so the browser loads the Astro page.
 
-The workflow builds `main`, `revamp/**` branches and pull requests targeting `main`. Comparison builds upload a **`portfolio-comparison`** artifact containing `showcase/site-dist/`. Only `main` uploads and deploys a GitHub Pages artifact. Other branches never publish.
+[Design notes](.21st/DESIGN.md) · [Asset credits and production costs](showcase/ASSETS.md) · [Change history](changes.md)
 
-Asset sources, generation prompts and estimated provider costs are documented in [`showcase/ASSETS.md`](showcase/ASSETS.md). The current paid media estimate is **about US$0.83**, within the **SGD$28 Gemini cap** and **US$30 combined asset cap**. Credentials are used only during offline generation and are absent from the website.
+</details>
 
-## Novel workflow
+<details>
+<summary><strong>Publish a novel and maintain the atlas</strong></summary>
 
-Use the wizard to create or append chapters and keep the novel index up to date:
+1. Run `python tools/novel_wizard.py` or double-click [launch_novel_wizard.cmd](tools/launch_novel_wizard.cmd). The [wizard](tools/README.md) supports DOCX import, formatted paste, and appending chapters.
+2. Choose **New novel**, complete **Book details → Chapters → Cover → Review**, then select **Save novel**. The wizard updates the legacy index and prepares responsive covers.
+3. Select **Build saved preview**, then **Open archive** or **Open catalogue**.
 
-1. Run `python tools/novel_wizard.py` from the repository root, or double-click `tools/launch_novel_wizard.cmd`. See the [tool guide](tools/README.md).
-2. Select **New novel** and follow **Book details → Chapters → Cover → Review**. Select **Save novel** to add it to the library. The wizard updates `novel/index.html` and prepares responsive cover images.
-3. In Review, select **Build saved preview**, then **Open archive** or **Open catalogue**. The combined preview defaults to `http://127.0.0.1:4176`.
+For each *Three Steps Away* release or chapter revision, review the published text and update the [atlas data](tools/three_steps_away_atlas.json) in the same pull request. Follow the [continuity instructions](AGENTS.md#three-steps-away) and [atlas guide](tools/README.md#three-steps-away-relationship-atlas-required-on-publication). The build checks coverage and regenerates the public atlas.
 
-The wizard supports novel creation and chapter appending, automatic slugs and ordering, formatted HTML/RTF paste, DOCX import, and chapter navigation. Its legacy index output remains useful to the content workflow; the deployed reader is generated from the Markdown content by `web/`.
+```sh
+npm --prefix web run atlas:check
+npm --prefix web run test:content
+npm --prefix web run build
+```
 
-### Three Steps Away character atlas
+To refresh legacy cover markup and generate 320, 640, and 960 pixel JPEG and WebP variants, run
 
-The [character relationship atlas](https://seaboiii.github.io/novel/three-steps-away/relationships/) is built from reviewed canon data. Every new Three Steps Away book and chapter revision must update or explicitly re-review its atlas entry in the same publishing PR. `npm --prefix web run atlas:check` validates the coverage; the normal site build blocks stale charts. See [the authoring instructions](AGENTS.md#three-steps-away) and [atlas maintenance guide](tools/README.md#three-steps-away-relationship-atlas-required-on-publication).
-
-### Image optimization
-
-The optimizer updates legacy cover markup with responsive image sources and generates 320/640/960 JPG and WebP variants:
-
-```powershell
+```sh
 pip install pillow beautifulsoup4
 python3 tools/optimize_and_update_index.py
 ```
 
-### Useful authoring scripts
+Other utilities include [image optimisation](tools/optimize_images.py), [index generation](tools/generate_indexes.py), and front matter tools to [add](tools/add_front_matter.py) or [repair](tools/fix_front_matter.py) metadata.
 
-- `tools/novel_wizard.py`: primary authoring tool.
-- `tools/optimize_and_update_index.py`: cover optimization and legacy-index updates.
-- `tools/optimize_images.py`: legacy image optimizer.
-- `tools/generate_indexes.py`: index helpers.
-- `tools/add_front_matter.py`, `tools/fix_front_matter.py`: metadata maintenance.
+</details>
 
-## Contact
+---
 
-[LinkedIn](https://www.linkedin.com/in/a1e3m/) · [GitHub](https://github.com/SeaBoiii) · [Email](mailto:seaboiiigamer@gmail.com)
+<p align="center">
+  <a href="https://www.linkedin.com/in/a1e3m/">LinkedIn</a> ·
+  <a href="https://github.com/SeaBoiii">GitHub</a> ·
+  <a href="mailto:seaboiiigamer@gmail.com">Email Aleem</a>
+</p>
 
-## Acknowledgments
-
-Billy’s original website template remains the starting point for the legacy homepage. The redesigned portfolio uses the project’s existing photographs, screenshots and writing alongside newly authored 3D and documented generated media.
+<sub>Thanks to Billy for the original homepage template. The current portfolio includes my photography and writing alongside 3D artwork and <a href="showcase/ASSETS.md">documented generated media</a>.</sub>
