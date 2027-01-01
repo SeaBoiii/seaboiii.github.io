@@ -1332,6 +1332,65 @@
         "seung",
         "yuna"
       ]
+    },
+    {
+      "id": "XXIII",
+      "title": "When Everyone Was Watching",
+      "slug": "when-everyone-was-watching",
+      "color": "#a68b75",
+      "summary": "False dating rumour → real slow-burn romance → media scrutiny and independent careers → mutual agency, public confirmation and private garden wedding",
+      "order": 23,
+      "status": "published",
+      "leads": [
+        "kim-jisoo-xxii",
+        "son-heung-min-xxiii"
+      ],
+      "reviewed": "2027-01-01",
+      "reviewNote": "Reviewed all 18 chapters and epilogue: retained Jisoo’s stable XXII identity, Eunha’s ranunculus continuity and Jimin’s established marriage; recorded false and genuine photographs, temporary separation, mutually chosen reconciliation and marriage, independent professional arcs, BLACKPINK friendships and Jennie–Daniel’s professional acquaintance without implying romance.",
+      "chapterSources": {
+        "Chapter1.md": "604d81d137b2cc9877f9aa96332b78158474502c",
+        "Chapter10.md": "bfe5e33388f8c9249708d97fe8ee9cb03c1bde8b",
+        "Chapter11.md": "be6893e11b47f0cd2641db28ec0ad792dfef0dd5",
+        "Chapter12.md": "e2ab820af26ede74dea4ba14b9374af17a846132",
+        "Chapter13.md": "7bafeb196f5879eded479e69819ddb9a63909b1d",
+        "Chapter14.md": "7d8d4273df27184273f2d79dec875d0e60f1d5ea",
+        "Chapter15.md": "ad606ea2ebf643c6b2035181fc00023d553003aa",
+        "Chapter16.md": "d355cead961f24ff98d9541b32246aa834e2e6ea",
+        "Chapter17.md": "93019bcc6efa60c467bec92e549a6233bdd827a7",
+        "Chapter18.md": "1095a76264d6af9797625f5d48ab3cf39f1ff821",
+        "Chapter2.md": "15e3105d376079b8fa3d063feaae71380ea299fb",
+        "Chapter3.md": "a63b1d9c225e5054d4f4cd99cdceb3cfe04425ec",
+        "Chapter4.md": "d03d59ef4caf57f59337b8fb01072841917864b3",
+        "Chapter5.md": "dbfdd2c9b8cfcecd36539184508c5d27da4a7e57",
+        "Chapter6.md": "2b257d764a4e827d50cbb2e33d70b5d63c63200c",
+        "Chapter7.md": "79512ee5e149e37030fed1afbfec1fe94e1cc838",
+        "Chapter8.md": "b18a0233397e964358cf5949c5f91e3eb61f3ea0",
+        "Chapter9.md": "40f7257b8108b2c3536b59f4fb42add5dae9d465",
+        "Epilogue.md": "61876c8f046aff0fb0aaf2355cc32726f6418975"
+      },
+      "cast": [
+        "arts-sports-foundation-xxiii",
+        "daniel-mercer-xxiii",
+        "football-team-xxiii",
+        "foundation-director-xxiii",
+        "gallery-owner-xxiii",
+        "han-sora-xxiii",
+        "heung-min-family-xxiii",
+        "jimin",
+        "jisoo-family-xxiii",
+        "kang-eunha",
+        "kim-jennie-xxiii",
+        "kim-jisoo-xxii",
+        "lisa-xxiii",
+        "park-doyeon-xxiii",
+        "repair-film-director-xxiii",
+        "repair-film-team-xxiii",
+        "repair-workshop-owner-xxiii",
+        "rose-xxiii",
+        "son-heung-min-xxiii",
+        "wedding-photographer-xxiii",
+        "young-footballers-xxiii"
+      ]
     }
   ],
   "nodes": [
@@ -1340,8 +1399,8 @@
       "name": "Yoo Jimin · Karina",
       "book": "I",
       "role": "Idol / aespa leader",
-      "desc": "Ryuseong's childhood neighbour, one year younger; now married to him. Independent career and close friendship with the other three members.",
-      "refs": "I 1–15, IV 20; VI 17; XII 1,3,9,16; XVI 1–2,10,14,16–18",
+      "desc": "Ryuseong's childhood neighbour, one year younger; now married to him. Independent career and close friendship with the other three members. Briefly discusses public scrutiny and mutual decision-making with Jisoo at a creative-industry event.",
+      "refs": "I 1–15, IV 20; VI 17; XII 1,3,9,16; XVI 1–2,10,14,16–18; XXIII 15",
       "main": true,
       "idea": "",
       "draft": false,
@@ -4706,8 +4765,8 @@
       "name": "Kang Eunha (강은하)",
       "book": "XIX",
       "role": "Florist / workshop teacher",
-      "desc": "Dojin’s older sister, runs a flower shop outside central Seoul. Meets Dahyun during recital preparation, gives her a pink ranunculus, provides wedding flowers and later a private photo album. At 42 runs Blooming Things, teaches small arranging classes and develops a more sustainable work schedule. Falls for Park Dabin, ten years younger; after discussing their futures independently, they choose a relationship, marriage and a comfortable shared life without making parenthood a condition. Keeps her business and agency.",
-      "refs": "XIX 4,6–7,10,13,17–18 & ep.; XXII 1–15 & ep.",
+      "desc": "Dojin’s older sister, runs a flower shop outside central Seoul. Meets Dahyun during recital preparation, gives her a pink ranunculus, provides wedding flowers and later a private photo album. At 42 runs Blooming Things, teaches small arranging classes and develops a more sustainable work schedule. Falls for Park Dabin, ten years younger; after discussing their futures independently, they choose a relationship, marriage and a comfortable shared life without making parenthood a condition. Keeps her business and agency. In XXIII, her ranunculus arrangements become a motif in Jisoo and Heung-min's romance; she supplies their flowers and later the private wedding arrangements.",
+      "refs": "XIX 4,6–7,10,13,17–18 & ep.; XXII 1–15 & ep.; XXIII 3,6,15 & ep.",
       "main": true,
       "idea": "",
       "draft": false,
@@ -5755,11 +5814,11 @@
       "id": "kim-jisoo-xxii",
       "name": "Kim Jisoo (김지수)",
       "book": "XXII",
-      "role": "BLACKPINK / screening guest",
-      "desc": "Fictional professional cameo at a modest film-industry event; thanks Eunha for her floral installation and asks about the pale pink ranunculus.",
-      "refs": "XXII 6",
-      "main": false,
-      "idea": "Potential future creative-industry character; no private relationship established.",
+      "role": "BLACKPINK / actress",
+      "desc": "Fictional professional cameo at a modest film-industry event; thanks Eunha for her floral installation and asks about the pale pink ranunculus. In XXIII, an innocent charity-gala photo leads to friendship and romance with Son Heung-min. Develops and completes her independently chosen repair-shop film, protects her agency and privacy, reconciles after a period apart, jointly confirms the relationship and marries him in a private garden ceremony.",
+      "refs": "XXII 6; XXIII 1–18 & ep.",
+      "main": true,
+      "idea": "",
       "draft": false,
       "kind": "person",
       "portrait": "portraits/kim-jisoo-xxii.webp",
@@ -5792,6 +5851,258 @@
       "kind": "person",
       "portrait": "portraits/sakura-xxii.webp",
       "portraitType": "portrait"
+    },
+    {
+      "id": "son-heung-min-xxiii",
+      "name": "Son Heung-min (손흥민)",
+      "book": "XXIII",
+      "role": "Footballer",
+      "desc": "Thoughtful, disciplined footballer; an innocent charity-gala encounter with Jisoo becomes a private romance. Learns to ask rather than decide on her behalf, rebuilds their partnership, confirms it together and eventually marries her in a private garden ceremony. Continues independent sporting commitments.",
+      "refs": "XXIII 1–18 & ep.",
+      "main": true,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/son-heung-min-xxiii.webp",
+      "portraitType": "portrait"
+    },
+    {
+      "id": "kim-jennie-xxiii",
+      "name": "Kim Jennie (김제니)",
+      "book": "XXIII",
+      "role": "BLACKPINK / creative artist",
+      "desc": "Jisoo's direct, funny and protective friend. Encounters Liverpool live-production professional Daniel Mercer through international projects; their contrasting perspectives on football, language and local identity provide an unresolved professional acquaintance. Supports Jisoo at her film premiere and wedding.",
+      "refs": "XXIII 1–2,5,7–8,11,14–15,17–18 & ep.",
+      "main": false,
+      "idea": "Potential future romance with Daniel Mercer: cultural differences, patience and an eventual affinity for his Liverpool football loyalties. Not yet a couple.",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/kim-jennie-xxiii.webp",
+      "portraitType": "portrait"
+    },
+    {
+      "id": "rose-xxiii",
+      "name": "Rosé (박채영)",
+      "book": "XXIII",
+      "role": "BLACKPINK / artist",
+      "desc": "Jisoo's perceptive, supportive friend; takes interest in her film work, offers a sympathetic ear, recommends a concert and pastry shop, and attends the premiere and wedding.",
+      "refs": "XXIII 1,3–4,7–8,11,14,17 & ep.",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/rose-xxiii.webp",
+      "portraitType": "portrait"
+    },
+    {
+      "id": "lisa-xxiii",
+      "name": "Lisa (ลลิษา มโนบาล)",
+      "book": "XXIII",
+      "role": "BLACKPINK / artist",
+      "desc": "Jisoo's humorous, supportive friend; first notices the relationship message in rehearsal, asks if Jisoo feels comfortable, celebrates the film premiere and attends the wedding.",
+      "refs": "XXIII 1,4,8,11,14,17 & ep.",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/lisa-xxiii.webp",
+      "portraitType": "portrait"
+    },
+    {
+      "id": "han-sora-xxiii",
+      "name": "Han Sora",
+      "book": "XXIII",
+      "role": "Jisoo's representative",
+      "desc": "Fictional manager; coordinates practical arrangements, manages press questions and supports Jisoo's autonomy in her career and relationship. Helps prepare the joint statement and wedding.",
+      "refs": "XXIII 1–2,4,8–13,17 & ep.",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "park-doyeon-xxiii",
+      "name": "Park Doyeon",
+      "book": "XXIII",
+      "role": "Heung-min's representative",
+      "desc": "Fictional representative; assists with communications, media boundaries and practical decisions; encourages him to consult Jisoo. Coordinates the joint statement and wedding arrangements.",
+      "refs": "XXIII 2,8,10,12,14,17 & ep.",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "daniel-mercer-xxiii",
+      "name": "Daniel Mercer",
+      "book": "XXIII",
+      "role": "Live-production professional / Liverpool",
+      "desc": "Fictional Liverpool man who helps with an international production; enthusiastic about football and the cultural loyalties of his home city. Jennie finds their differences amusing and considers attending a match. No committed romance or fandom is established for her in this book.",
+      "refs": "XXIII 5,11,15,17–18 & ep.",
+      "main": false,
+      "idea": "Potential romantic lead for Jennie’s next book: Liverpool identity, cultural and communication differences, shared growth and football.",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/daniel-mercer-xxiii.webp",
+      "portraitType": "portrait"
+    },
+    {
+      "id": "repair-film-director-xxiii",
+      "name": "Repair-shop film director",
+      "book": "XXIII",
+      "role": "Film director",
+      "desc": "Fictional director; develops Jisoo's repair-shop film, arranges practical preparation and supports the work's integrity when publicity questions become intrusive.",
+      "refs": "XXIII 8,9,11,14",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "repair-workshop-owner-xxiii",
+      "name": "Repair workshop owner",
+      "book": "XXIII",
+      "role": "Repair technician / technical adviser",
+      "desc": "Experienced craftsman who teaches Jisoo to identify tools and dismantle objects carefully for the film.",
+      "refs": "XXIII 8,9",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-male-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "arts-sports-foundation-xxiii",
+      "name": "Arts-and-sports foundation",
+      "book": "XXIII",
+      "role": "Charitable programme",
+      "desc": "Fictional foundation supporting children's access to arts and sport; the charity gala introduces Jisoo and Heung-min; a later follow-up recording allows them to meet again.",
+      "refs": "XXIII 1–2,12",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "group",
+      "portrait": "portraits/generic-group.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "foundation-director-xxiii",
+      "name": "Foundation director",
+      "book": "XXIII",
+      "role": "Charity organiser",
+      "desc": "Introduces the leads at the gala and helps pass on initial courtesy messages, without having created the media speculation.",
+      "refs": "XXIII 1–2",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-group.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "jisoo-family-xxiii",
+      "name": "Jisoo's family",
+      "book": "XXIII",
+      "role": "Family / trusted loved ones",
+      "desc": "Support Jisoo's autonomy and relationship despite unsolicited questions, then attend the private wedding. Specific members and private histories are not expanded.",
+      "refs": "XXIII 11,17 & ep.",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "group",
+      "portrait": "portraits/generic-group.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "heung-min-family-xxiii",
+      "name": "Heung-min's family",
+      "book": "XXIII",
+      "role": "Family / trusted loved ones",
+      "desc": "Support him through scrutiny and travel, decline to share private information and attend the couple's wedding. Specific members are not individually profiled.",
+      "refs": "XXIII 2,11,15,17 & ep.",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "group",
+      "portrait": "portraits/generic-group.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "gallery-owner-xxiii",
+      "name": "Photography gallery owner",
+      "book": "XXIII",
+      "role": "Gallery professional",
+      "desc": "Welcomes Jisoo and Heung-min at a quiet photographic exhibition; their departure produces a genuine candid photo that escalates media scrutiny, without attributing the photograph to the gallery owner.",
+      "refs": "XXIII 10",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "repair-film-team-xxiii",
+      "name": "Repair-shop film production team",
+      "book": "XXIII",
+      "role": "Film crew / cast",
+      "desc": "Supports Jisoo's independently chosen film, from rehearsal and production to premiere; her professional achievements remain important throughout the romance.",
+      "refs": "XXIII 8–9,11,14",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "group",
+      "portrait": "portraits/generic-group.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "football-team-xxiii",
+      "name": "Heung-min's football teammates and coaches",
+      "book": "XXIII",
+      "role": "Sporting colleagues",
+      "desc": "Train, compete and share the professional pressures of football with Heung-min; supportive colleagues and teammates remain part of his independent life.",
+      "refs": "XXIII 2,3,9,10,14,17",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "group",
+      "portrait": "portraits/generic-group.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "young-footballers-xxiii",
+      "name": "Young football programme participants",
+      "book": "XXIII",
+      "role": "Children / aspiring players",
+      "desc": "Participants at an event where Heung-min shares his experience of learning from defeat and plays football with children. The programme offers another meaningful source of personal fulfilment.",
+      "refs": "XXIII 15",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "group",
+      "portrait": "portraits/generic-group.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "wedding-photographer-xxiii",
+      "name": "Wedding photographer",
+      "book": "XXIII",
+      "role": "Private wedding photographer",
+      "desc": "Documents the couple’s celebration under agreed privacy expectations; images are delivered privately rather than used to stage public access.",
+      "refs": "XXIII ep.",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-group.webp",
+      "portraitType": "placeholder"
     }
   ],
   "links": [
@@ -10919,8 +11230,8 @@
       "a": "kang-eunha",
       "b": "kim-jisoo-xxii",
       "type": "work",
-      "label": "Brief professional encounter at a screening; discusses ranunculus",
-      "ref": "XXII 6",
+      "label": "Brief professional encounter at a screening; discusses ranunculus; later supplies ranunculus and wedding florals",
+      "ref": "XXII 6; XXIII 3,6,15 & ep.",
       "draft": false
     },
     {
@@ -10938,9 +11249,265 @@
       "label": "Brief creative-skills programme exchange about arranging flowers",
       "ref": "XXII 13",
       "draft": false
+    },
+    {
+      "a": "kim-jisoo-xxii",
+      "b": "son-heung-min-xxiii",
+      "type": "romance",
+      "label": "Innocent rumour → friendship → private relationship → mutually chosen public confirmation → marriage; preserve independent careers and shared privacy",
+      "ref": "XXIII 1–18 & ep.",
+      "draft": false
+    },
+    {
+      "a": "kim-jisoo-xxii",
+      "b": "kim-jennie-xxiii",
+      "type": "friend",
+      "label": "BLACKPINK friends; candid advice, practical support and wedding",
+      "ref": "XXIII 1,5,7,8,11,14,15,17,18 & ep.",
+      "draft": false
+    },
+    {
+      "a": "kim-jisoo-xxii",
+      "b": "rose-xxiii",
+      "type": "friend",
+      "label": "BLACKPINK friends; warm support and interest in Jisoo’s film",
+      "ref": "XXIII 1,3,4,8,11,14,17 & ep.",
+      "draft": false
+    },
+    {
+      "a": "kim-jisoo-xxii",
+      "b": "lisa-xxiii",
+      "type": "friend",
+      "label": "BLACKPINK friends; supportive friendship and wedding",
+      "ref": "XXIII 1,4,8,11,14,17 & ep.",
+      "draft": false
+    },
+    {
+      "a": "kim-jennie-xxiii",
+      "b": "rose-xxiii",
+      "type": "friend",
+      "label": "BLACKPINK members and trusted friends",
+      "ref": "XXIII 1,8,14,17 & ep.",
+      "draft": false
+    },
+    {
+      "a": "kim-jennie-xxiii",
+      "b": "lisa-xxiii",
+      "type": "friend",
+      "label": "BLACKPINK members and trusted friends",
+      "ref": "XXIII 1,8,14,17 & ep.",
+      "draft": false
+    },
+    {
+      "a": "rose-xxiii",
+      "b": "lisa-xxiii",
+      "type": "friend",
+      "label": "BLACKPINK members and trusted friends",
+      "ref": "XXIII 1,4,8,14,17 & ep.",
+      "draft": false
+    },
+    {
+      "a": "kim-jennie-xxiii",
+      "b": "daniel-mercer-xxiii",
+      "type": "work",
+      "label": "International production acquaintances; contrasting football culture leads to an invitation to watch a match; no romance confirmed",
+      "ref": "XXIII 5,11,15,17–18",
+      "draft": false
+    },
+    {
+      "a": "kim-jisoo-xxii",
+      "b": "han-sora-xxiii",
+      "type": "work",
+      "label": "Manager; protects practical arrangements and Jisoo's independent decision-making",
+      "ref": "XXIII 1,8,10–13,17 & ep.",
+      "draft": false
+    },
+    {
+      "a": "son-heung-min-xxiii",
+      "b": "park-doyeon-xxiii",
+      "type": "work",
+      "label": "Representative; practical privacy and professional support",
+      "ref": "XXIII 2,8,10,12,14,17 & ep.",
+      "draft": false
+    },
+    {
+      "a": "han-sora-xxiii",
+      "b": "park-doyeon-xxiii",
+      "type": "work",
+      "label": "Coordinate media handling, joint statement and practical preparations",
+      "ref": "XXIII 10,12,17 & ep.",
+      "draft": false
+    },
+    {
+      "a": "kim-jisoo-xxii",
+      "b": "repair-film-director-xxiii",
+      "type": "work",
+      "label": "Director and actress collaborate on fictional repair-shop film",
+      "ref": "XXIII 8,9,11,14",
+      "draft": false
+    },
+    {
+      "a": "kim-jisoo-xxii",
+      "b": "repair-workshop-owner-xxiii",
+      "type": "work",
+      "label": "Learns repair techniques for film role",
+      "ref": "XXIII 8,9",
+      "draft": false
+    },
+    {
+      "a": "repair-film-director-xxiii",
+      "b": "repair-film-team-xxiii",
+      "type": "work",
+      "label": "Production collaboration",
+      "ref": "XXIII 8,9,11,14",
+      "draft": false
+    },
+    {
+      "a": "kim-jisoo-xxii",
+      "b": "repair-film-team-xxiii",
+      "type": "work",
+      "label": "Film preparation, performance and premiere",
+      "ref": "XXIII 8–9,11,14",
+      "draft": false
+    },
+    {
+      "a": "kim-jisoo-xxii",
+      "b": "arts-sports-foundation-xxiii",
+      "type": "work",
+      "label": "Charity gala and follow-up video; arts programme guest",
+      "ref": "XXIII 1–2,12",
+      "draft": false
+    },
+    {
+      "a": "son-heung-min-xxiii",
+      "b": "arts-sports-foundation-xxiii",
+      "type": "work",
+      "label": "Charity gala and follow-up video; sporting programmes",
+      "ref": "XXIII 1–2,12",
+      "draft": false
+    },
+    {
+      "a": "foundation-director-xxiii",
+      "b": "arts-sports-foundation-xxiii",
+      "type": "work",
+      "label": "Programme organiser",
+      "ref": "XXIII 1–2",
+      "draft": false
+    },
+    {
+      "a": "kim-jisoo-xxii",
+      "b": "foundation-director-xxiii",
+      "type": "crossover",
+      "label": "Introduced to Heung-min at charity gala",
+      "ref": "XXIII 1–2",
+      "draft": false
+    },
+    {
+      "a": "son-heung-min-xxiii",
+      "b": "foundation-director-xxiii",
+      "type": "crossover",
+      "label": "Introduced to Jisoo at charity gala",
+      "ref": "XXIII 1–2",
+      "draft": false
+    },
+    {
+      "a": "kim-jisoo-xxii",
+      "b": "jisoo-family-xxiii",
+      "type": "family",
+      "label": "Family support and privacy boundaries",
+      "ref": "XXIII 11,17 & ep.",
+      "draft": false
+    },
+    {
+      "a": "son-heung-min-xxiii",
+      "b": "heung-min-family-xxiii",
+      "type": "family",
+      "label": "Family support and privacy boundaries",
+      "ref": "XXIII 2,11,15,17 & ep.",
+      "draft": false
+    },
+    {
+      "a": "kim-jisoo-xxii",
+      "b": "heung-min-family-xxiii",
+      "type": "family",
+      "label": "Married into Heung-min's family",
+      "ref": "XXIII ep.",
+      "draft": false
+    },
+    {
+      "a": "son-heung-min-xxiii",
+      "b": "jisoo-family-xxiii",
+      "type": "family",
+      "label": "Married into Jisoo's family",
+      "ref": "XXIII ep.",
+      "draft": false
+    },
+    {
+      "a": "kim-jisoo-xxii",
+      "b": "gallery-owner-xxiii",
+      "type": "friend",
+      "label": "Friend's photography exhibition and independent professional exchange",
+      "ref": "XXIII 10",
+      "draft": false
+    },
+    {
+      "a": "son-heung-min-xxiii",
+      "b": "gallery-owner-xxiii",
+      "type": "crossover",
+      "label": "Visits photography exhibition together with Jisoo",
+      "ref": "XXIII 10",
+      "draft": false
+    },
+    {
+      "a": "son-heung-min-xxiii",
+      "b": "football-team-xxiii",
+      "type": "work",
+      "label": "Football training, matches, and colleagues",
+      "ref": "XXIII 2,3,9,10,14,17",
+      "draft": false
+    },
+    {
+      "a": "son-heung-min-xxiii",
+      "b": "young-footballers-xxiii",
+      "type": "work",
+      "label": "Youth football event, mentorship and practice",
+      "ref": "XXIII 15",
+      "draft": false
+    },
+    {
+      "a": "son-heung-min-xxiii",
+      "b": "kang-eunha",
+      "type": "work",
+      "label": "Buys Jisoo's ranunculus and commissions wedding flowers",
+      "ref": "XXIII 6 & ep.",
+      "draft": false
+    },
+    {
+      "a": "kim-jisoo-xxii",
+      "b": "jimin",
+      "type": "crossover",
+      "label": "Creative-industry event conversation about public attention and asking a partner rather than assuming",
+      "ref": "XXIII 15",
+      "draft": false
+    },
+    {
+      "a": "kim-jisoo-xxii",
+      "b": "wedding-photographer-xxiii",
+      "type": "work",
+      "label": "Privately commissioned wedding photography with consent boundaries",
+      "ref": "XXIII ep.",
+      "draft": false
+    },
+    {
+      "a": "son-heung-min-xxiii",
+      "b": "wedding-photographer-xxiii",
+      "type": "work",
+      "label": "Privately commissioned wedding photography with consent boundaries",
+      "ref": "XXIII ep.",
+      "draft": false
     }
   ],
   "schemaVersion": 1,
-  "reviewedAt": "2026-12-31",
-  "sourceCommit": "8f85022a5b32c8b7c4710c0138a355f88c61644f"
+  "reviewedAt": "2027-01-01",
+  "sourceCommit": "56621e0a400f74ec98f38b33dd74a8bbe0e8c7ca"
 }
