@@ -33,7 +33,8 @@ export function renderAtlas(template, data, script) {
   }
   const homeBook = n => byBook.get(leadBookOf.get(n.id) || n.book);
 
-  const coreIds = new Set([...nodes.filter(n => n.main).map(n => n.id), ...books.flatMap(b => b.leads || [])]);
+  const overviewLeads = b => (b.leads || []).slice(0, 2);
+  const coreIds = new Set(books.flatMap(overviewLeads));
   const core = nodes.filter(n => coreIds.has(n.id));
   const picturedCount = nodes.filter(n => n.portraitType === 'portrait').length;
   const clip = (s, n) => s.length > n ? s.slice(0, n - 1) + '…' : s;
@@ -78,7 +79,7 @@ export function renderAtlas(template, data, script) {
     const zw = 758;
     const zh = 158;
     zoneRects.push({ x: zx, y: zy, w: zw, h: zh, label: `BOOK ${b.id} · ${b.title.toUpperCase()}` });
-    const leads = (b.leads || []).filter(id => byId.has(id));
+    const leads = overviewLeads(b).filter(id => byId.has(id));
     const span = leads.length === 2 ? 288 : Math.min(240, (zw - 120) / Math.max(1, leads.length));
     const startX = zx + zw / 2 - ((leads.length - 1) * span) / 2;
     leads.forEach((id, i) => {
@@ -125,7 +126,9 @@ export function renderAtlas(template, data, script) {
   const graph = defs + '<g>' + zones + edgesSvg + nodesSvg + '</g>';
 
   const leadsHtml = books.map(b => {
-    const couple = (b.leads || []).map(id => byId.get(id)).filter(Boolean);
+    const featured = overviewLeads(b);
+    const couple = featured.map(id => byId.get(id)).filter(Boolean);
+    const remaining = [...new Set([...(b.leads || []), ...nodes.filter(n => homeBook(n).id === b.id && n.main).map(n => n.id)])].filter(id => !featured.includes(id)).map(id => byId.get(id)).filter(Boolean);
     return `<article class="couple-card" style="--book:${esc(b.color)}">` +
       `<div class="couple-head"><span class="couple-vol"><i class="couple-dot" aria-hidden="true"></i>Vol. ${esc(b.id)}</span><a class="couple-vol-btn" href="/novel/${esc(b.slug)}/">Read →</a></div>` +
       `<div class="couple-pair">` +
@@ -138,11 +141,12 @@ export function renderAtlas(template, data, script) {
       ).join('') +
       `</div>` +
       `<div class="couple-foot"><span class="couple-foot-title">${esc(b.title)}</span></div>` +
+      (remaining.length ? `<details class="couple-more-static"><summary>+${remaining.length} more main cast</summary><ul>${remaining.map(n => `<li>${esc(n.name)} — ${esc(n.laterProfile?.role || n.role)}</li>`).join('')}</ul></details>` : '') +
       `</article>`;
   }).join('');
 
   const volumesHtml = books.map(b => {
-    const leadThumbs = (b.leads || []).map(id => byId.get(id)).filter(Boolean).map(lead =>
+    const leadThumbs = overviewLeads(b).map(id => byId.get(id)).filter(Boolean).map(lead =>
       `<img src="${esc(lead.portrait)}" alt="${esc(lead.name)}" width="26" height="26" loading="lazy" decoding="async">`
     ).join('');
     return `<article class="volume-card" data-book="${esc(b.id)}" style="--book:${esc(b.color)}">` +
