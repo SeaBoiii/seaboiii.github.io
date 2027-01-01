@@ -108,6 +108,13 @@
     "series_id": "three-steps-away",
     "series_label": "Three Steps Away"
   },
+  "the-colours-we-learn-to-love": {
+    "reading_order": 24,
+    "related_to": "when-everyone-was-watching",
+    "relation_type": "companion",
+    "series_id": "three-steps-away",
+    "series_label": "Three Steps Away"
+  },
   "the-day-i-called-him-beautiful": {
     "reading_order": 18,
     "related_to": "before-you-knew-my-name",
@@ -245,18 +252,18 @@
     "series_id": "two-seats",
     "series_label": "Two Seats"
   },
-  "where-we-learned-to-stay": {
-    "reading_order": 2,
-    "related_to": "the-seats-we-left-empty",
-    "relation_type": "sequel",
-    "series_id": "seats-we-left-empty",
-    "series_label": "The Seats We Left Empty"
-  },
   "when-everyone-was-watching": {
     "reading_order": 23,
     "related_to": "the-years-between-blooms",
     "relation_type": "companion",
     "series_id": "three-steps-away",
     "series_label": "Three Steps Away"
+  },
+  "where-we-learned-to-stay": {
+    "reading_order": 2,
+    "related_to": "the-seats-we-left-empty",
+    "relation_type": "sequel",
+    "series_id": "seats-we-left-empty",
+    "series_label": "The Seats We Left Empty"
   }
 }
