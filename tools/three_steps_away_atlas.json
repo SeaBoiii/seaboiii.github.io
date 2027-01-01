@@ -1449,6 +1449,64 @@
         "seo-hana-xxiv",
         "son-heung-min-xxiii"
       ]
+    },
+    {
+      "id": "XXV",
+      "title": "Where the Music Meets the Grass",
+      "slug": "where-the-music-meets-the-grass",
+      "color": "#a1354d",
+      "summary": "Football and dance workshop → cross-cultural slow burn → shared privacy and independent careers → Liverpool home, engagement and marriage",
+      "order": 25,
+      "status": "published",
+      "leads": [
+        "lisa-xxiii",
+        "fuka-nagano-xxv"
+      ],
+      "cast": [
+        "community-organizers-xxv",
+        "community-participants-xxv",
+        "daniel-mercer-xxiii",
+        "emi-football-xxv",
+        "fuka-family-xxv",
+        "fuka-nagano-xxv",
+        "fuka-teammates-xxv",
+        "harriet-xxv",
+        "kim-jennie-xxiii",
+        "kim-jisoo-xxii",
+        "leah-xxv",
+        "lisa-fuka-cats-xxv",
+        "lisa-team-xxv",
+        "lisa-xxiii",
+        "mara-xxv",
+        "minae-mercer-xxiv",
+        "rose-xxiii",
+        "son-heung-min-xxiii"
+      ],
+      "reviewed": "2027-01-01",
+      "reviewNote": "Reviewed all 20 chapters and epilogue against XXIII and XXIV. Lisa's stable identity, Fuka, workshop cast, distinct Emi, relationship, privacy, marriage and career continuity recorded.",
+      "chapterSources": {
+        "Chapter1.md": "62766b49b3bf5ca0a5aa5948a943e7c4c2269345",
+        "Chapter10.md": "45be028908a8d949651f56f86d513d9cf96b5e27",
+        "Chapter11.md": "b7265e8b256196d29d696498ce5fb75dd1e17db7",
+        "Chapter12.md": "d3b58b59e0d7d957b2b6dd9108f24304e1b05c38",
+        "Chapter13.md": "558a385d2745db15bebd18a88739fd5a754237dd",
+        "Chapter14.md": "b852b5be15ccc0e5f2885d862d169cabe8169aba",
+        "Chapter15.md": "5d43804f11400c1074cd3d94ec78a75bf60994fd",
+        "Chapter16.md": "cacbbb5546addde8477645f9acf1f8b750427753",
+        "Chapter17.md": "c322ea0f7e811425190d26cb259ba39ad89a840a",
+        "Chapter18.md": "4553e880c810f6056425fc3d6b3885968c4f9a80",
+        "Chapter19.md": "94ea47ae496394d5aaff85cf77e26bc397f17749",
+        "Chapter2.md": "f83658a5786bd382d5d10ca5e28107c761d8a971",
+        "Chapter20.md": "2cb2260f9d37048788dae11360405d35c18d93c2",
+        "Chapter3.md": "2d5d3c1a64521a2dcb217b0dd0698f41ad7d75f9",
+        "Chapter4.md": "897049fe7491cbd61dba744972ed363f550db916",
+        "Chapter5.md": "193af31a23beb6fcce439e8ebdc3aa6571c18ed7",
+        "Chapter6.md": "b4f665d3cf6f56691287eed6eaa16f240b0cb5c2",
+        "Chapter7.md": "e3ff86706640945ef4d4183b8dbfa350053506bf",
+        "Chapter8.md": "6fa0af89fa2ddbada389004d6e4a1b15d763a8e5",
+        "Chapter9.md": "0ba1991c1bf376c888f9765c13140a6eee3286e1",
+        "Epilogue.md": "be1886356ed603bf94d2a4323e60fb66e2e75e84"
+      }
     }
   ],
   "nodes": [
@@ -5874,7 +5932,7 @@
       "book": "XXII",
       "role": "BLACKPINK / actress",
       "desc": "Fictional professional cameo at a modest film-industry event; thanks Eunha for her floral installation and asks about the pale pink ranunculus. In XXIII, an innocent charity-gala photo leads to friendship and romance with Son Heung-min. Develops and completes her independently chosen repair-shop film, protects her agency and privacy, reconciles after a period apart, jointly confirms the relationship and marries him in a private garden ceremony.",
-      "refs": "XXII 6; XXIII 1–18 & ep.; XXIV 5,11,16,19–20 & ep.",
+      "refs": "XXII 6; XXIII 1–18 & ep.; XXIV 5,11,16,19–20 & ep.; XXV 5,9,18 & ep.",
       "main": true,
       "idea": "",
       "draft": false,
@@ -5916,7 +5974,7 @@
       "book": "XXIII",
       "role": "Footballer",
       "desc": "Thoughtful, disciplined footballer; an innocent charity-gala encounter with Jisoo becomes a private romance. Learns to ask rather than decide on her behalf, rebuilds their partnership, confirms it together and eventually marries her in a private garden ceremony. Continues independent sporting commitments.",
-      "refs": "XXIII 1–18 & ep.; XXIV 19 & ep.",
+      "refs": "XXIII 1–18 & ep.; XXIV 19 & ep.; XXV 9,18 & ep.",
       "main": true,
       "idea": "",
       "draft": false,
@@ -5930,7 +5988,7 @@
       "book": "XXIII",
       "role": "BLACKPINK / creative artist",
       "desc": "Jisoo's direct, funny and protective friend. Encounters Liverpool live-production professional Daniel Mercer through international projects; their contrasting perspectives on football, language and local identity provide an unresolved professional acquaintance. Supports Jisoo at her film premiere and wedding.",
-      "refs": "XXIII 1–2,5,7–8,11,14–15,17–18 & ep.",
+      "refs": "XXIII 1–2,5,7–8,11,14–15,17–18 & ep.; XXV 1,5,8,11,15,17–19 & ep.",
       "main": false,
       "idea": "",
       "draft": false,
@@ -5941,7 +5999,7 @@
         "book": "XXIV",
         "role": "BLACKPINK / creative artist",
         "desc": "BLACKPINK creative artist; Jisoo’s direct, funny, protective friend. Meets Daniel Mercer through international production in XXIII, then gradually learns football and Liverpool culture on her own terms in XXIV. Becomes an independent Liverpool supporter, maintains a creative career and develops a sustainable cross-cultural relationship with Daniel. They privately become engaged, marry and have daughter Minae.",
-        "refs": "XXIII 1–2,5,7–8,11,14–15,17–18 & ep.; XXIV 1–20 & ep."
+        "refs": "XXIII 1–2,5,7–8,11,14–15,17–18 & ep.; XXIV 1–20 & ep.; XXV 1,5,8,11,15,17–19 & ep."
       }
     },
     {
@@ -5950,7 +6008,7 @@
       "book": "XXIII",
       "role": "BLACKPINK / artist",
       "desc": "Jisoo's perceptive, supportive friend; takes interest in her film work, offers a sympathetic ear, recommends a concert and pastry shop, and attends the premiere and wedding.",
-      "refs": "XXIII 1,3–4,7–8,11,14,17 & ep.; XXIV 5,11,16,20 & ep.",
+      "refs": "XXIII 1,3–4,7–8,11,14,17 & ep.; XXIV 5,11,16,20 & ep.; XXV 5,18 & ep.",
       "main": false,
       "idea": "Potential independent story drawing on her international upbringing and creative perspective; no partner established.",
       "draft": false,
@@ -5966,11 +6024,17 @@
       "desc": "Jisoo's humorous, supportive friend; first notices the relationship message in rehearsal, asks if Jisoo feels comfortable, celebrates the film premiere and attends the wedding.",
       "refs": "XXIII 1,4,8,11,14,17 & ep.; XXIV 5,11,16,20 & ep.",
       "main": false,
-      "idea": "Potential independent story; warm humour and protective friendship. No partner established.",
+      "idea": "",
       "draft": false,
       "kind": "person",
       "portrait": "portraits/lisa-xxiii.webp",
-      "portraitType": "portrait"
+      "portraitType": "portrait",
+      "laterProfile": {
+        "book": "XXV",
+        "role": "BLACKPINK / creative artist",
+        "desc": "Thai performer and dancer. Discovers women’s football through Jennie and Daniel; meets Fuka at a community workshop. Their slow-burn friendship grows into a mutually chosen romance. Maintains independent creative projects, respects Fuka’s football career and privacy, and builds a shared Liverpool home. They marry in the later epilogue.",
+        "refs": "XXIII 1,4,8,11,14,17 & ep.; XXIV 5,11,16,20 & ep.; XXV 1–20 & ep."
+      }
     },
     {
       "id": "han-sora-xxiii",
@@ -6006,7 +6070,7 @@
       "book": "XXIII",
       "role": "Live-production professional / Liverpool",
       "desc": "Fictional Liverpool man who helps with an international production; enthusiastic about football and the cultural loyalties of his home city. Jennie finds their differences amusing and considers attending a match. No committed romance or fandom is established for her in this book.",
-      "refs": "XXIII 5,11,15,17–18 & ep.",
+      "refs": "XXIII 5,11,15,17–18 & ep.; XXV 1,17–19 & ep.",
       "main": false,
       "idea": "",
       "draft": false,
@@ -6017,7 +6081,7 @@
         "book": "XXIV",
         "role": "Live-production professional / Liverpool",
         "desc": "Fictional Liverpudlian live-production professional, introduced through Jennie’s international work in XXIII. Loves Liverpool football; collaborates with Ellis to build an independent production company. Learns Korean and negotiates two-city life without sacrificing either career. Jennie and Daniel become engaged by the water, marry and have daughter Minae.",
-        "refs": "XXIII 5,11,15,17–18 & ep.; XXIV 1–20 & ep."
+        "refs": "XXIII 5,11,15,17–18 & ep.; XXIV 1–20 & ep.; XXV 1,17–19 & ep."
       }
     },
     {
@@ -6222,7 +6286,7 @@
       "book": "XXIV",
       "role": "Jennie and Daniel’s daughter",
       "desc": "Young daughter in the years-later epilogue; calls her parents Eomma and Appa, wears an oversized red Liverpool shirt and also likes yellow. No exact age or future club allegiance established.",
-      "refs": "XXIV ep.",
+      "refs": "XXIV ep.; XXV ep.",
       "main": false,
       "idea": "",
       "draft": false,
@@ -6341,6 +6405,160 @@
       "kind": "person",
       "portrait": "portraits/jennie-mother-xxiv.webp",
       "portraitType": "portrait"
+    },
+    {
+      "id": "fuka-nagano-xxv",
+      "name": "Fuka Nagano (長野風花)",
+      "book": "XXV",
+      "role": "Liverpool footballer / midfielder",
+      "desc": "Disciplined, observant Japanese midfielder; shares coaching and quiet humour with Lisa, asks for an equal independent identity, navigates long-distance work and shared privacy. Proposes after a community event. Married to Lisa in the epilogue, and remains involved in football and younger-player development.",
+      "refs": "XXV 1–20 & ep.",
+      "main": true,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/fuka-nagano-xxv.webp",
+      "portraitType": "portrait"
+    },
+    {
+      "id": "mara-xxv",
+      "name": "Mara",
+      "book": "XXV",
+      "role": "Community film producer",
+      "desc": "Curly-haired producer coordinating the sports and dance project; prioritizes participant agency and locally sustained programmes.",
+      "refs": "XXV 2,5,9,11,14,20",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "leah-xxv",
+      "name": "Leah",
+      "book": "XXV",
+      "role": "Community dance instructor",
+      "desc": "Local instructor collaboratively adapts exercises and helps the girls develop confidence.",
+      "refs": "XXV 2–3,11,18",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "harriet-xxv",
+      "name": "Harriet",
+      "book": "XXV",
+      "role": "Footballer / workshop colleague",
+      "desc": "Affable footballer who contributes to the community sessions alongside Fuka, encourages the children and Lisa.",
+      "refs": "XXV 2–3,11,14",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "emi-football-xxv",
+      "name": "Emi (football mentor)",
+      "book": "XXV",
+      "role": "Retired footballer / youth coach",
+      "desc": "Fuka’s longstanding football connection in Tokyo; discusses developing young athletes with both women. Distinct from Mirei’s former partner Emi in Book IV.",
+      "refs": "XXV 16",
+      "main": false,
+      "idea": "Possible standalone story about retired athlete and mentorship; no relationship established.",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "fuka-family-xxv",
+      "name": "Fuka’s family",
+      "book": "XXV",
+      "role": "Family / trusted loved ones",
+      "desc": "Unnamed family members welcome Lisa in Tokyo and share a meal; later attend the wedding. Private biographies not established.",
+      "refs": "XXV 16,20 & ep.",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "group",
+      "portrait": "portraits/generic-group.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "fuka-teammates-xxv",
+      "name": "Liverpool Women teammates and staff",
+      "book": "XXV",
+      "role": "Football colleagues",
+      "desc": "Fuka’s teammates, coaches and staff support independent professional development and shared team responsibilities.",
+      "refs": "XXV 1–3,5,9,12–15,19",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "group",
+      "portrait": "portraits/generic-group.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "community-participants-xxv",
+      "name": "Bootle workshop participants",
+      "book": "XXV",
+      "role": "Young dancers and footballers",
+      "desc": "Girls discover confidence through accessible dance and football activities; one initially reluctant participant continues taking dance classes.",
+      "refs": "XXV 2–3,11,14,20",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "group",
+      "portrait": "portraits/generic-group.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "lisa-team-xxv",
+      "name": "Lisa’s creative and production team",
+      "book": "XXV",
+      "role": "Creative collaborators",
+      "desc": "Collaborate on choreography, technical rehearsals, scheduling and respect for privacy; Lisa retains her professional identity.",
+      "refs": "XXV 1–2,5,7,9,13–15 & ep.",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "group",
+      "portrait": "portraits/generic-group.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "community-organizers-xxv",
+      "name": "Community project organisers",
+      "book": "XXV",
+      "role": "Community arts and sports team",
+      "desc": "Local instructors and organisers provide sustainable workshops and screened film, and consider future funding.",
+      "refs": "XXV 2–3,9,11,14,20",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "group",
+      "portrait": "portraits/generic-group.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "lisa-fuka-cats-xxv",
+      "name": "Lisa and Fuka’s cats",
+      "book": "XXV",
+      "role": "Pets / shared home",
+      "desc": "Cats feature in their everyday life, including the epilogue when one occupies Fuka’s football bag. Specific names and number not established.",
+      "refs": "XXV 5 & ep.",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "group",
+      "portrait": "portraits/generic-group.webp",
+      "portraitType": "placeholder"
     }
   ],
   "links": [
@@ -11517,7 +11735,7 @@
       "b": "lisa-xxiii",
       "type": "friend",
       "label": "BLACKPINK friends; supportive friendship and wedding",
-      "ref": "XXIII 1,4,8,11,14,17 & ep.",
+      "ref": "XXIII 1,4,8,11,14,17 & ep.; XXV 5,18 & ep.",
       "draft": false
     },
     {
@@ -11533,7 +11751,7 @@
       "b": "lisa-xxiii",
       "type": "friend",
       "label": "BLACKPINK members and trusted friends",
-      "ref": "XXIII 1,8,14,17 & ep.",
+      "ref": "XXIII 1,8,14,17 & ep.; XXV 1,8,11,15,17–19 & ep.",
       "draft": false
     },
     {
@@ -11541,7 +11759,7 @@
       "b": "lisa-xxiii",
       "type": "friend",
       "label": "BLACKPINK members and trusted friends",
-      "ref": "XXIII 1,4,8,14,17 & ep.",
+      "ref": "XXIII 1,4,8,14,17 & ep.; XXV 5,18 & ep.",
       "draft": false
     },
     {
@@ -11997,7 +12215,207 @@
       "b": "lisa-xxiii",
       "type": "friend",
       "label": "Meets Jennie’s friend; teasing football banter",
-      "ref": "XXIV 11",
+      "ref": "XXIV 11; XXV 1,17–19 & ep.",
+      "draft": false
+    },
+    {
+      "a": "lisa-xxiii",
+      "b": "fuka-nagano-xxv",
+      "type": "romance",
+      "label": "Meet at community project; mutually chosen romance, shared Liverpool home, engagement and marriage",
+      "ref": "XXV 2,11–20 & ep.",
+      "draft": false
+    },
+    {
+      "a": "fuka-nagano-xxv",
+      "b": "kim-jennie-xxiii",
+      "type": "friend",
+      "label": "Welcomes Fuka through Lisa and home gathering",
+      "ref": "XXV 17–19 & ep.",
+      "draft": false
+    },
+    {
+      "a": "fuka-nagano-xxv",
+      "b": "daniel-mercer-xxiii",
+      "type": "friend",
+      "label": "Helps arrange the shared home; football discussions",
+      "ref": "XXV 17–19 & ep.",
+      "draft": false
+    },
+    {
+      "a": "fuka-nagano-xxv",
+      "b": "kim-jisoo-xxii",
+      "type": "friend",
+      "label": "Supportive meeting at home",
+      "ref": "XXV 18 & ep.",
+      "draft": false
+    },
+    {
+      "a": "fuka-nagano-xxv",
+      "b": "rose-xxiii",
+      "type": "friend",
+      "label": "Warm introduction at home gathering",
+      "ref": "XXV 18 & ep.",
+      "draft": false
+    },
+    {
+      "a": "fuka-nagano-xxv",
+      "b": "son-heung-min-xxiii",
+      "type": "crossover",
+      "label": "Discusses football, training and youth coaching at group dinner",
+      "ref": "XXV 18",
+      "draft": false
+    },
+    {
+      "a": "fuka-nagano-xxv",
+      "b": "minae-mercer-xxiv",
+      "type": "friend",
+      "label": "Gently teaches Minae to pass a football in the garden",
+      "ref": "XXV ep.",
+      "draft": false
+    },
+    {
+      "a": "lisa-xxiii",
+      "b": "minae-mercer-xxiv",
+      "type": "friend",
+      "label": "Family friend welcomes Minae to her shared home",
+      "ref": "XXV ep.",
+      "draft": false
+    },
+    {
+      "a": "lisa-xxiii",
+      "b": "mara-xxv",
+      "type": "work",
+      "label": "Community dance and football workshop collaboration",
+      "ref": "XXV 2,9,11,14,20",
+      "draft": false
+    },
+    {
+      "a": "fuka-nagano-xxv",
+      "b": "mara-xxv",
+      "type": "work",
+      "label": "Community football and dance workshop collaboration",
+      "ref": "XXV 2,9,11,14,20",
+      "draft": false
+    },
+    {
+      "a": "lisa-xxiii",
+      "b": "leah-xxv",
+      "type": "work",
+      "label": "Community dance and football workshop collaboration",
+      "ref": "XXV 2–3,11,18",
+      "draft": false
+    },
+    {
+      "a": "fuka-nagano-xxv",
+      "b": "leah-xxv",
+      "type": "work",
+      "label": "Community football and dance workshop collaboration",
+      "ref": "XXV 2–3,11,18",
+      "draft": false
+    },
+    {
+      "a": "lisa-xxiii",
+      "b": "harriet-xxv",
+      "type": "work",
+      "label": "Community dance and football workshop collaboration",
+      "ref": "XXV 2–3,11,14",
+      "draft": false
+    },
+    {
+      "a": "fuka-nagano-xxv",
+      "b": "harriet-xxv",
+      "type": "work",
+      "label": "Community football and dance workshop collaboration",
+      "ref": "XXV 2–3,11,14",
+      "draft": false
+    },
+    {
+      "a": "lisa-xxiii",
+      "b": "community-participants-xxv",
+      "type": "work",
+      "label": "Community dance and football workshop collaboration",
+      "ref": "XXV 2–3,11,14,20",
+      "draft": false
+    },
+    {
+      "a": "fuka-nagano-xxv",
+      "b": "community-participants-xxv",
+      "type": "work",
+      "label": "Community football and dance workshop collaboration",
+      "ref": "XXV 2–3,11,14,20",
+      "draft": false
+    },
+    {
+      "a": "lisa-xxiii",
+      "b": "community-organizers-xxv",
+      "type": "work",
+      "label": "Community dance and football workshop collaboration",
+      "ref": "XXV 2–3,9,11,14,20",
+      "draft": false
+    },
+    {
+      "a": "fuka-nagano-xxv",
+      "b": "community-organizers-xxv",
+      "type": "work",
+      "label": "Community football and dance workshop collaboration",
+      "ref": "XXV 2–3,9,11,14,20",
+      "draft": false
+    },
+    {
+      "a": "fuka-nagano-xxv",
+      "b": "emi-football-xxv",
+      "type": "work",
+      "label": "Longstanding football mentor; youth athlete development discussion",
+      "ref": "XXV 16",
+      "draft": false
+    },
+    {
+      "a": "fuka-nagano-xxv",
+      "b": "fuka-family-xxv",
+      "type": "family",
+      "label": "Shares family ties and introduces Lisa at Tokyo meal",
+      "ref": "XXV 16,20 & ep.",
+      "draft": false
+    },
+    {
+      "a": "lisa-xxiii",
+      "b": "fuka-family-xxv",
+      "type": "family",
+      "label": "Welcomed by Fuka’s family; later married to Fuka",
+      "ref": "XXV 16 & ep.",
+      "draft": false
+    },
+    {
+      "a": "fuka-nagano-xxv",
+      "b": "fuka-teammates-xxv",
+      "type": "work",
+      "label": "Independent football career and team responsibilities",
+      "ref": "XXV 1–3,5,9,12–15,19",
+      "draft": false
+    },
+    {
+      "a": "lisa-xxiii",
+      "b": "lisa-team-xxv",
+      "type": "work",
+      "label": "Creative production and choreography; independent career",
+      "ref": "XXV 1–2,5,7,9,13–15 & ep.",
+      "draft": false
+    },
+    {
+      "a": "lisa-xxiii",
+      "b": "lisa-fuka-cats-xxv",
+      "type": "family",
+      "label": "Shared pets in Liverpool home",
+      "ref": "XXV 5 & ep.",
+      "draft": false
+    },
+    {
+      "a": "fuka-nagano-xxv",
+      "b": "lisa-fuka-cats-xxv",
+      "type": "family",
+      "label": "Shared pets; cat occupies football bag",
+      "ref": "XXV ep.",
       "draft": false
     }
   ],
