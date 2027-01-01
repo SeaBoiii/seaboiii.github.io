@@ -259,6 +259,13 @@
     "series_id": "three-steps-away",
     "series_label": "Three Steps Away"
   },
+  "where-the-music-meets-the-grass": {
+    "reading_order": 25,
+    "related_to": "the-colours-we-learn-to-love",
+    "relation_type": "companion",
+    "series_id": "three-steps-away",
+    "series_label": "Three Steps Away"
+  },
   "where-we-learned-to-stay": {
     "reading_order": 2,
     "related_to": "the-seats-we-left-empty",
