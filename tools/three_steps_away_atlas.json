@@ -1391,6 +1391,64 @@
         "wedding-photographer-xxiii",
         "young-footballers-xxiii"
       ]
+    },
+    {
+      "id": "XXIV",
+      "title": "The Colours We Learn to Love",
+      "slug": "the-colours-we-learn-to-love",
+      "color": "#ae3547",
+      "summary": "Production acquaintances → Liverpool football and cross-cultural romance → distance, public scrutiny and independent careers → shared home, marriage and family",
+      "order": 24,
+      "status": "published",
+      "leads": [
+        "kim-jennie-xxiii",
+        "daniel-mercer-xxiii"
+      ],
+      "reviewed": "2027-01-01",
+      "reviewNote": "Reviewed all 20 chapters and epilogue; extended established Jennie and Daniel identities without duplicating them, distinguished unrelated Daniel from X, recorded independent fandom, family, career and privacy arcs, the proposal and Minae; no fixed match dates or real-life assertions.",
+      "chapterSources": {
+        "Chapter1.md": "ae89aa990e77cff246e493c8aee1a1e1de3e4bc6",
+        "Chapter10.md": "a7aecf24be92dd19ac8d1e3c8b83df19b7aa3d14",
+        "Chapter11.md": "0567e9fa8f70cf3927e23d74763000540dd789e7",
+        "Chapter12.md": "3a4790decf59864f861a3d0bb8de8ea194f910f8",
+        "Chapter13.md": "f52fa6ec459a21a50e86cacffbd215ecc6de2f12",
+        "Chapter14.md": "19cc92014ed654b8a7fc67152180a61a69a7dbc2",
+        "Chapter15.md": "8c463f1956f68525aa266d80be0656b7b8d0db3d",
+        "Chapter16.md": "ce5c8bfea8310fba77333e7fc944b27064065543",
+        "Chapter17.md": "37355fc2c16b478564a7ae67b25df6cf00909c99",
+        "Chapter18.md": "ea7073f913108896ecf30535a5dd0056ab3bb342",
+        "Chapter19.md": "fe31c365b1c4e61ee3de46a76339c3604073cf5c",
+        "Chapter2.md": "c9aa01f847c881f9681a8a6860f04f61fa9b8f21",
+        "Chapter20.md": "22028ece8b18717dd5d05f1f5981bb9c263e9f81",
+        "Chapter3.md": "b37ff217c5785542e63c9c8ce5434954babbdd2a",
+        "Chapter4.md": "cb24deadb1e531e1c8f9c7110a5db7298335635d",
+        "Chapter5.md": "59d0413713ff28e844938ff9cf50eef21a9449e9",
+        "Chapter6.md": "72ee0271d559a8dc2d8fabb75f2363c3dd10ba55",
+        "Chapter7.md": "e469d71846af5b9a1582e81c78eeb156ff126873",
+        "Chapter8.md": "83e09ac01a3e6ce2717ef6e0a61767b160096230",
+        "Chapter9.md": "b97e57ecb3760cedf89413ae9783b0fc6f096958",
+        "Epilogue.md": "366a51a2a5c4730fc385d16c2285c3f5a2ef74c4"
+      },
+      "cast": [
+        "anne-mercer-xxiv",
+        "beth-xxiv",
+        "catherine-mercer-xxiv",
+        "daniel-mercer-xxiii",
+        "ellis-xxiv",
+        "esther-cole-xxiv",
+        "jennie-mother-xxiv",
+        "kim-jennie-xxiii",
+        "kim-jisoo-xxii",
+        "lisa-xxiii",
+        "marjorie-xxiv",
+        "mina-park-xxiv",
+        "minae-mercer-xxiv",
+        "peter-mercer-xxiv",
+        "priya-xxiv",
+        "rose-xxiii",
+        "seo-hana-xxiv",
+        "son-heung-min-xxiii"
+      ]
     }
   ],
   "nodes": [
@@ -5816,7 +5874,7 @@
       "book": "XXII",
       "role": "BLACKPINK / actress",
       "desc": "Fictional professional cameo at a modest film-industry event; thanks Eunha for her floral installation and asks about the pale pink ranunculus. In XXIII, an innocent charity-gala photo leads to friendship and romance with Son Heung-min. Develops and completes her independently chosen repair-shop film, protects her agency and privacy, reconciles after a period apart, jointly confirms the relationship and marries him in a private garden ceremony.",
-      "refs": "XXII 6; XXIII 1–18 & ep.",
+      "refs": "XXII 6; XXIII 1–18 & ep.; XXIV 5,11,16,19–20 & ep.",
       "main": true,
       "idea": "",
       "draft": false,
@@ -5858,7 +5916,7 @@
       "book": "XXIII",
       "role": "Footballer",
       "desc": "Thoughtful, disciplined footballer; an innocent charity-gala encounter with Jisoo becomes a private romance. Learns to ask rather than decide on her behalf, rebuilds their partnership, confirms it together and eventually marries her in a private garden ceremony. Continues independent sporting commitments.",
-      "refs": "XXIII 1–18 & ep.",
+      "refs": "XXIII 1–18 & ep.; XXIV 19 & ep.",
       "main": true,
       "idea": "",
       "draft": false,
@@ -5874,11 +5932,17 @@
       "desc": "Jisoo's direct, funny and protective friend. Encounters Liverpool live-production professional Daniel Mercer through international projects; their contrasting perspectives on football, language and local identity provide an unresolved professional acquaintance. Supports Jisoo at her film premiere and wedding.",
       "refs": "XXIII 1–2,5,7–8,11,14–15,17–18 & ep.",
       "main": false,
-      "idea": "Potential future romance with Daniel Mercer: cultural differences, patience and an eventual affinity for his Liverpool football loyalties. Not yet a couple.",
+      "idea": "",
       "draft": false,
       "kind": "person",
       "portrait": "portraits/kim-jennie-xxiii.webp",
-      "portraitType": "portrait"
+      "portraitType": "portrait",
+      "laterProfile": {
+        "book": "XXIV",
+        "role": "BLACKPINK / creative artist",
+        "desc": "BLACKPINK creative artist; Jisoo’s direct, funny, protective friend. Meets Daniel Mercer through international production in XXIII, then gradually learns football and Liverpool culture on her own terms in XXIV. Becomes an independent Liverpool supporter, maintains a creative career and develops a sustainable cross-cultural relationship with Daniel. They privately become engaged, marry and have daughter Minae.",
+        "refs": "XXIII 1–2,5,7–8,11,14–15,17–18 & ep.; XXIV 1–20 & ep."
+      }
     },
     {
       "id": "rose-xxiii",
@@ -5886,9 +5950,9 @@
       "book": "XXIII",
       "role": "BLACKPINK / artist",
       "desc": "Jisoo's perceptive, supportive friend; takes interest in her film work, offers a sympathetic ear, recommends a concert and pastry shop, and attends the premiere and wedding.",
-      "refs": "XXIII 1,3–4,7–8,11,14,17 & ep.",
+      "refs": "XXIII 1,3–4,7–8,11,14,17 & ep.; XXIV 5,11,16,20 & ep.",
       "main": false,
-      "idea": "",
+      "idea": "Potential independent story drawing on her international upbringing and creative perspective; no partner established.",
       "draft": false,
       "kind": "person",
       "portrait": "portraits/rose-xxiii.webp",
@@ -5900,9 +5964,9 @@
       "book": "XXIII",
       "role": "BLACKPINK / artist",
       "desc": "Jisoo's humorous, supportive friend; first notices the relationship message in rehearsal, asks if Jisoo feels comfortable, celebrates the film premiere and attends the wedding.",
-      "refs": "XXIII 1,4,8,11,14,17 & ep.",
+      "refs": "XXIII 1,4,8,11,14,17 & ep.; XXIV 5,11,16,20 & ep.",
       "main": false,
-      "idea": "",
+      "idea": "Potential independent story; warm humour and protective friendship. No partner established.",
       "draft": false,
       "kind": "person",
       "portrait": "portraits/lisa-xxiii.webp",
@@ -5944,11 +6008,17 @@
       "desc": "Fictional Liverpool man who helps with an international production; enthusiastic about football and the cultural loyalties of his home city. Jennie finds their differences amusing and considers attending a match. No committed romance or fandom is established for her in this book.",
       "refs": "XXIII 5,11,15,17–18 & ep.",
       "main": false,
-      "idea": "Potential romantic lead for Jennie’s next book: Liverpool identity, cultural and communication differences, shared growth and football.",
+      "idea": "",
       "draft": false,
       "kind": "person",
       "portrait": "portraits/daniel-mercer-xxiii.webp",
-      "portraitType": "portrait"
+      "portraitType": "portrait",
+      "laterProfile": {
+        "book": "XXIV",
+        "role": "Live-production professional / Liverpool",
+        "desc": "Fictional Liverpudlian live-production professional, introduced through Jennie’s international work in XXIII. Loves Liverpool football; collaborates with Ellis to build an independent production company. Learns Korean and negotiates two-city life without sacrificing either career. Jennie and Daniel become engaged by the water, marry and have daughter Minae.",
+        "refs": "XXIII 5,11,15,17–18 & ep.; XXIV 1–20 & ep."
+      }
     },
     {
       "id": "repair-film-director-xxiii",
@@ -6103,6 +6173,174 @@
       "kind": "person",
       "portrait": "portraits/generic-group.webp",
       "portraitType": "placeholder"
+    },
+    {
+      "id": "anne-mercer-xxiv",
+      "name": "Anne Mercer",
+      "book": "XXIV",
+      "role": "Daniel’s mother",
+      "desc": "Warm, practical Liverpool mother who welcomes Jennie with food and tea; eventually welcomes her as family.",
+      "refs": "XXIV 7–8,14,18,20 & ep.",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/anne-mercer-xxiv.webp",
+      "portraitType": "portrait"
+    },
+    {
+      "id": "peter-mercer-xxiv",
+      "name": "Peter Mercer",
+      "book": "XXIV",
+      "role": "Daniel’s father",
+      "desc": "Long-time Liverpool supporter; shares family photo albums and lends Jennie the red scarf she keeps. Encourages Daniel to respect Jennie’s own interests.",
+      "refs": "XXIV 7–8,14,18,20 & ep.",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/peter-mercer-xxiv.webp",
+      "portraitType": "portrait"
+    },
+    {
+      "id": "catherine-mercer-xxiv",
+      "name": "Catherine Mercer",
+      "book": "XXIV",
+      "role": "Primary-school teacher / Daniel’s younger sister",
+      "desc": "Affectionately teases Daniel, shares childhood photos and welcomes Jennie. Three years younger than Daniel.",
+      "refs": "XXIV 2,7–8,14,18,20 & ep.",
+      "main": false,
+      "idea": "An independent story about a Liverpool primary-school teacher and her own life; no romantic partner established.",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/catherine-mercer-xxiv.webp",
+      "portraitType": "portrait"
+    },
+    {
+      "id": "minae-mercer-xxiv",
+      "name": "Minae Mercer",
+      "book": "XXIV",
+      "role": "Jennie and Daniel’s daughter",
+      "desc": "Young daughter in the years-later epilogue; calls her parents Eomma and Appa, wears an oversized red Liverpool shirt and also likes yellow. No exact age or future club allegiance established.",
+      "refs": "XXIV ep.",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/minae-mercer-xxiv.webp",
+      "portraitType": "portrait"
+    },
+    {
+      "id": "ellis-xxiv",
+      "name": "Ellis",
+      "book": "XXIV",
+      "role": "Lighting designer / production business partner",
+      "desc": "Daniel’s slim, dry-humoured friend and collaborator; they build a small independent live-production enterprise together. Married to Priya.",
+      "refs": "XXIV 2–3,9–10,14,17–19",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/ellis-xxiv.webp",
+      "portraitType": "portrait"
+    },
+    {
+      "id": "priya-xxiv",
+      "name": "Priya",
+      "book": "XXIV",
+      "role": "Researcher / Ellis’s wife",
+      "desc": "Perceptive, dry-humoured friend who joins the first match viewing. Married to Ellis.",
+      "refs": "XXIV 2–3",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/priya-xxiv.webp",
+      "portraitType": "portrait"
+    },
+    {
+      "id": "beth-xxiv",
+      "name": "Beth",
+      "book": "XXIV",
+      "role": "Lighting technician",
+      "desc": "Resolves the rehearsal-room lighting issue and joins friends for the first match viewing.",
+      "refs": "XXIV 1,3",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/beth-xxiv.webp",
+      "portraitType": "portrait"
+    },
+    {
+      "id": "esther-cole-xxiv",
+      "name": "Esther Cole",
+      "book": "XXIV",
+      "role": "Film director",
+      "desc": "Director of Jennie’s fictional London visual project; collaborates with her to preserve the empty-chair motif and timing.",
+      "refs": "XXIV 1,5,10",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/esther-cole-xxiv.webp",
+      "portraitType": "portrait"
+    },
+    {
+      "id": "mina-park-xxiv",
+      "name": "Mina Park",
+      "book": "XXIV",
+      "role": "London production coordinator",
+      "desc": "Former wardrobe worker who helps Jennie with schedules and practical arrangements; distinct from Minae Mercer.",
+      "refs": "XXIV 1,3,6",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/mina-park-xxiv.webp",
+      "portraitType": "portrait"
+    },
+    {
+      "id": "seo-hana-xxiv",
+      "name": "Seo Hana",
+      "book": "XXIV",
+      "role": "Jennie’s representative",
+      "desc": "Handles media inquiries and supports Jennie and Daniel’s mutually chosen privacy and public acknowledgment.",
+      "refs": "XXIV 13–14,19",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/seo-hana-xxiv.webp",
+      "portraitType": "portrait"
+    },
+    {
+      "id": "marjorie-xxiv",
+      "name": "Marjorie",
+      "book": "XXIV",
+      "role": "Pub owner",
+      "desc": "Provides a quiet upstairs space for Jennie’s first Liverpool match viewing without disrupting the venue.",
+      "refs": "XXIV 2–3",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/marjorie-xxiv.webp",
+      "portraitType": "portrait"
+    },
+    {
+      "id": "jennie-mother-xxiv",
+      "name": "Jennie’s mother",
+      "book": "XXIV",
+      "role": "Family / trusted loved one",
+      "desc": "Unnamed mother who is close to Jennie and speaks to Daniel following the proposal. No detailed private biography established.",
+      "refs": "XXIV 4,6,20 & ep.",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/jennie-mother-xxiv.webp",
+      "portraitType": "portrait"
     }
   ],
   "links": [
@@ -11505,9 +11743,265 @@
       "label": "Privately commissioned wedding photography with consent boundaries",
       "ref": "XXIII ep.",
       "draft": false
+    },
+    {
+      "a": "kim-jennie-xxiii",
+      "b": "daniel-mercer-xxiii",
+      "type": "romance",
+      "label": "Acquaintance → first match, romance and cross-cultural partnership → engagement, marriage and daughter Minae",
+      "ref": "XXIV 1–20 & ep.",
+      "draft": false
+    },
+    {
+      "a": "daniel-mercer-xxiii",
+      "b": "anne-mercer-xxiv",
+      "type": "family",
+      "label": "Mother and son",
+      "ref": "XXIV 7–8,14,18,20 & ep.",
+      "draft": false
+    },
+    {
+      "a": "daniel-mercer-xxiii",
+      "b": "peter-mercer-xxiv",
+      "type": "family",
+      "label": "Father and son; shared Liverpool loyalty",
+      "ref": "XXIV 7–8,14,18,20 & ep.",
+      "draft": false
+    },
+    {
+      "a": "daniel-mercer-xxiii",
+      "b": "catherine-mercer-xxiv",
+      "type": "family",
+      "label": "Siblings",
+      "ref": "XXIV 2,7–8,14,18,20 & ep.",
+      "draft": false
+    },
+    {
+      "a": "anne-mercer-xxiv",
+      "b": "peter-mercer-xxiv",
+      "type": "family",
+      "label": "Married couple / Mercer household",
+      "ref": "XXIV 7–8,14,18,20 & ep.",
+      "draft": false
+    },
+    {
+      "a": "anne-mercer-xxiv",
+      "b": "catherine-mercer-xxiv",
+      "type": "family",
+      "label": "Mother and daughter",
+      "ref": "XXIV 7–8,18 & ep.",
+      "draft": false
+    },
+    {
+      "a": "peter-mercer-xxiv",
+      "b": "catherine-mercer-xxiv",
+      "type": "family",
+      "label": "Father and daughter",
+      "ref": "XXIV 7–8,18 & ep.",
+      "draft": false
+    },
+    {
+      "a": "kim-jennie-xxiii",
+      "b": "minae-mercer-xxiv",
+      "type": "family",
+      "label": "Mother and daughter",
+      "ref": "XXIV ep.",
+      "draft": false
+    },
+    {
+      "a": "daniel-mercer-xxiii",
+      "b": "minae-mercer-xxiv",
+      "type": "family",
+      "label": "Father and daughter",
+      "ref": "XXIV ep.",
+      "draft": false
+    },
+    {
+      "a": "anne-mercer-xxiv",
+      "b": "minae-mercer-xxiv",
+      "type": "family",
+      "label": "Grandmother and granddaughter",
+      "ref": "XXIV ep.",
+      "draft": false
+    },
+    {
+      "a": "peter-mercer-xxiv",
+      "b": "minae-mercer-xxiv",
+      "type": "family",
+      "label": "Grandfather and granddaughter",
+      "ref": "XXIV ep.",
+      "draft": false
+    },
+    {
+      "a": "catherine-mercer-xxiv",
+      "b": "minae-mercer-xxiv",
+      "type": "family",
+      "label": "Aunt and niece",
+      "ref": "XXIV ep.",
+      "draft": false
+    },
+    {
+      "a": "kim-jennie-xxiii",
+      "b": "anne-mercer-xxiv",
+      "type": "family",
+      "label": "Mother-in-law and daughter-in-law",
+      "ref": "XXIV 7–8,18,20 & ep.",
+      "draft": false
+    },
+    {
+      "a": "kim-jennie-xxiii",
+      "b": "peter-mercer-xxiv",
+      "type": "family",
+      "label": "Father-in-law and daughter-in-law; red scarf",
+      "ref": "XXIV 7–8,18,20 & ep.",
+      "draft": false
+    },
+    {
+      "a": "kim-jennie-xxiii",
+      "b": "catherine-mercer-xxiv",
+      "type": "family",
+      "label": "Sisters-in-law",
+      "ref": "XXIV 7–8,18,20 & ep.",
+      "draft": false
+    },
+    {
+      "a": "kim-jennie-xxiii",
+      "b": "jennie-mother-xxiv",
+      "type": "family",
+      "label": "Mother and daughter",
+      "ref": "XXIV 4,6,20 & ep.",
+      "draft": false
+    },
+    {
+      "a": "jennie-mother-xxiv",
+      "b": "minae-mercer-xxiv",
+      "type": "family",
+      "label": "Grandmother and granddaughter",
+      "ref": "XXIV ep.",
+      "draft": false
+    },
+    {
+      "a": "jennie-mother-xxiv",
+      "b": "daniel-mercer-xxiii",
+      "type": "family",
+      "label": "Mother-in-law and son-in-law",
+      "ref": "XXIV 20 & ep.",
+      "draft": false
+    },
+    {
+      "a": "ellis-xxiv",
+      "b": "priya-xxiv",
+      "type": "romance",
+      "label": "Married couple",
+      "ref": "XXIV 2–3",
+      "draft": false
+    },
+    {
+      "a": "daniel-mercer-xxiii",
+      "b": "ellis-xxiv",
+      "type": "friend",
+      "label": "Close friends; football and practical support",
+      "ref": "XXIV 2–3,14,17",
+      "draft": false
+    },
+    {
+      "a": "daniel-mercer-xxiii",
+      "b": "ellis-xxiv",
+      "type": "work",
+      "label": "Independent live-production business partners",
+      "ref": "XXIV 2,14,17–19",
+      "draft": false
+    },
+    {
+      "a": "daniel-mercer-xxiii",
+      "b": "beth-xxiv",
+      "type": "work",
+      "label": "Production colleagues; lighting adjustment",
+      "ref": "XXIV 1,3",
+      "draft": false
+    },
+    {
+      "a": "kim-jennie-xxiii",
+      "b": "beth-xxiv",
+      "type": "work",
+      "label": "Lighting collaboration",
+      "ref": "XXIV 1",
+      "draft": false
+    },
+    {
+      "a": "kim-jennie-xxiii",
+      "b": "esther-cole-xxiv",
+      "type": "work",
+      "label": "Creative artist and director; table-and-chair visual film",
+      "ref": "XXIV 1,5",
+      "draft": false
+    },
+    {
+      "a": "kim-jennie-xxiii",
+      "b": "mina-park-xxiv",
+      "type": "work",
+      "label": "Production coordination",
+      "ref": "XXIV 1,3,6",
+      "draft": false
+    },
+    {
+      "a": "kim-jennie-xxiii",
+      "b": "seo-hana-xxiv",
+      "type": "work",
+      "label": "Representative; privacy and statement",
+      "ref": "XXIV 13–14,19",
+      "draft": false
+    },
+    {
+      "a": "ellis-xxiv",
+      "b": "marjorie-xxiv",
+      "type": "work",
+      "label": "Knows pub owner through local work",
+      "ref": "XXIV 2",
+      "draft": false
+    },
+    {
+      "a": "daniel-mercer-xxiii",
+      "b": "marjorie-xxiv",
+      "type": "crossover",
+      "label": "Arranges quiet room for match viewing",
+      "ref": "XXIV 2–3",
+      "draft": false
+    },
+    {
+      "a": "daniel-mercer-xxiii",
+      "b": "son-heung-min-xxiii",
+      "type": "friend",
+      "label": "Warm acquaintance; football discussions at shared dinners",
+      "ref": "XXIV 19 & ep.",
+      "draft": false
+    },
+    {
+      "a": "daniel-mercer-xxiii",
+      "b": "kim-jisoo-xxii",
+      "type": "friend",
+      "label": "Meets Jennie’s friend in Seoul",
+      "ref": "XXIV 11,19",
+      "draft": false
+    },
+    {
+      "a": "daniel-mercer-xxiii",
+      "b": "rose-xxiii",
+      "type": "friend",
+      "label": "Meets Jennie’s friend; cross-cultural work discussion",
+      "ref": "XXIV 11",
+      "draft": false
+    },
+    {
+      "a": "daniel-mercer-xxiii",
+      "b": "lisa-xxiii",
+      "type": "friend",
+      "label": "Meets Jennie’s friend; teasing football banter",
+      "ref": "XXIV 11",
+      "draft": false
     }
   ],
   "schemaVersion": 1,
   "reviewedAt": "2027-01-01",
-  "sourceCommit": "56621e0a400f74ec98f38b33dd74a8bbe0e8c7ca"
+  "sourceCommit": "b8a6b2d056f3d369d4969a311f5193537c8cc51d"
 }
