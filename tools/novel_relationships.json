@@ -251,5 +251,12 @@
     "relation_type": "sequel",
     "series_id": "seats-we-left-empty",
     "series_label": "The Seats We Left Empty"
+  },
+  "when-everyone-was-watching": {
+    "reading_order": 23,
+    "related_to": "the-years-between-blooms",
+    "relation_type": "companion",
+    "series_id": "three-steps-away",
+    "series_label": "Three Steps Away"
   }
 }
