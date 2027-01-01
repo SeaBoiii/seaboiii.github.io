@@ -1507,6 +1507,66 @@
         "Chapter9.md": "0ba1991c1bf376c888f9765c13140a6eee3286e1",
         "Epilogue.md": "be1886356ed603bf94d2a4323e60fb66e2e75e84"
       }
+    },
+    {
+      "id": "XXVI",
+      "title": "The Songs That Carried Us Home",
+      "slug": "the-songs-that-carried-us-home",
+      "color": "#b18a55",
+      "summary": "Discovery of Filipino music → equitable songwriting collaboration → Palawan and cross-cultural slow burn → independent careers, shared privacy, engagement and marriage",
+      "order": 26,
+      "status": "published",
+      "leads": [
+        "rose-xxiii",
+        "dionela-xxvi"
+      ],
+      "cast": [
+        "bea-xxvi",
+        "bruno-mars-xxvi",
+        "chaeyoung-family-xxvi",
+        "daniel-mercer-xxiii",
+        "dionela-family-xxvi",
+        "dionela-team-xxvi",
+        "dionela-xxvi",
+        "fuka-nagano-xxv",
+        "hyunwoo-xxvi",
+        "isabel-xxvi",
+        "kim-jennie-xxiii",
+        "kim-jisoo-xxii",
+        "lisa-xxiii",
+        "mara-producer-xxvi",
+        "minae-mercer-xxiv",
+        "nico-xxvi",
+        "rose-team-xxvi",
+        "rose-xxiii",
+        "son-heung-min-xxiii",
+        "sunyoung-xxvi"
+      ],
+      "reviewed": "2027-01-01",
+      "reviewNote": "Reviewed all 20 chapters and epilogue and chapter artwork placements; retained Rosé's stable XXIII identity, the earlier BLACKPINK couples and seven-person gathering; recorded distinct Mara, Filipino creative network, equal-credit collaboration, family introductions, eight-person gathering, acknowledgement, engagement and marriage.",
+      "chapterSources": {
+        "Chapter1.md": "ac95a04ff309c06558bd86e3fffec114c7b34c7b",
+        "Chapter10.md": "ccbc11790e72c86ddb67dcccab82a8667493f3da",
+        "Chapter11.md": "f11314fea369448f54c3b7a7e24bcd633174538c",
+        "Chapter12.md": "56acd425e5690fd487a5c6d2bb96063ec41e6153",
+        "Chapter13.md": "995b28cdd51f961e73dbf30911a3478d896e4e03",
+        "Chapter14.md": "b3e49c60600c1760036425d53744ddb9dd295231",
+        "Chapter15.md": "58fe73dd158d1cd802b0c7c066ef20646086da9c",
+        "Chapter16.md": "e86e1d638a78c59c5bdad1d1a6737cd3615e732b",
+        "Chapter17.md": "a90cdd9e0494993863b4ebc3a43203db66bb35b7",
+        "Chapter18.md": "f08df4f6142298706a292138b0facc94aea983df",
+        "Chapter19.md": "83621d632272d10cfbd2052da09eb75ed0a28657",
+        "Chapter2.md": "ffb161f305c4030462ca21bb7ef02e35ebbe49cf",
+        "Chapter20.md": "0e927e1f2494660fae01e343326915c9adbed2a2",
+        "Chapter3.md": "747733e692bbcb24461ecd3d7757a561665d912f",
+        "Chapter4.md": "804ec867c794b120d1182882c9d438ee3e8e84c5",
+        "Chapter5.md": "d062a2c9979749feb63e5e764b89cb6a5b8eb171",
+        "Chapter6.md": "03ec43eb93fb9cc57153396f5beb0318eec66351",
+        "Chapter7.md": "b7d6a58fc6fc1c8b16caeb0c53a5be5301240823",
+        "Chapter8.md": "ece9d2d0782298df222e3824adf430c5cdfa3bf0",
+        "Chapter9.md": "e38980970c23f41f78c2424915d9b4a8de69a682",
+        "Epilogue.md": "9f633b0b17095222b9419cc19fdbdbfae8a7f204"
+      }
     }
   ],
   "nodes": [
@@ -5932,7 +5992,7 @@
       "book": "XXII",
       "role": "BLACKPINK / actress",
       "desc": "Fictional professional cameo at a modest film-industry event; thanks Eunha for her floral installation and asks about the pale pink ranunculus. In XXIII, an innocent charity-gala photo leads to friendship and romance with Son Heung-min. Develops and completes her independently chosen repair-shop film, protects her agency and privacy, reconciles after a period apart, jointly confirms the relationship and marries him in a private garden ceremony.",
-      "refs": "XXII 6; XXIII 1–18 & ep.; XXIV 5,11,16,19–20 & ep.; XXV 5,9,18 & ep.",
+      "refs": "XXII 6; XXIII 1–18 & ep.; XXIV 5,11,16,19–20 & ep.; XXV 5,9,18 & ep.; XXVI 1–2,12,18–20 & ep.",
       "main": true,
       "idea": "",
       "draft": false,
@@ -5974,7 +6034,7 @@
       "book": "XXIII",
       "role": "Footballer",
       "desc": "Thoughtful, disciplined footballer; an innocent charity-gala encounter with Jisoo becomes a private romance. Learns to ask rather than decide on her behalf, rebuilds their partnership, confirms it together and eventually marries her in a private garden ceremony. Continues independent sporting commitments.",
-      "refs": "XXIII 1–18 & ep.; XXIV 19 & ep.; XXV 9,18 & ep.",
+      "refs": "XXIII 1–18 & ep.; XXIV 19 & ep.; XXV 9,18 & ep.; XXVI 18 & ep.",
       "main": true,
       "idea": "",
       "draft": false,
@@ -5988,7 +6048,7 @@
       "book": "XXIII",
       "role": "BLACKPINK / creative artist",
       "desc": "Jisoo's direct, funny and protective friend. Encounters Liverpool live-production professional Daniel Mercer through international projects; their contrasting perspectives on football, language and local identity provide an unresolved professional acquaintance. Supports Jisoo at her film premiere and wedding.",
-      "refs": "XXIII 1–2,5,7–8,11,14–15,17–18 & ep.; XXV 1,5,8,11,15,17–19 & ep.",
+      "refs": "XXIII 1–2,5,7–8,11,14–15,17–18 & ep.; XXV 1,5,8,11,15,17–19 & ep.; XXVI 1,8,12,15,18–20 & ep.",
       "main": false,
       "idea": "",
       "draft": false,
@@ -5999,7 +6059,7 @@
         "book": "XXIV",
         "role": "BLACKPINK / creative artist",
         "desc": "BLACKPINK creative artist; Jisoo’s direct, funny, protective friend. Meets Daniel Mercer through international production in XXIII, then gradually learns football and Liverpool culture on her own terms in XXIV. Becomes an independent Liverpool supporter, maintains a creative career and develops a sustainable cross-cultural relationship with Daniel. They privately become engaged, marry and have daughter Minae.",
-        "refs": "XXIII 1–2,5,7–8,11,14–15,17–18 & ep.; XXIV 1–20 & ep.; XXV 1,5,8,11,15,17–19 & ep."
+        "refs": "XXIII 1–2,5,7–8,11,14–15,17–18 & ep.; XXIV 1–20 & ep.; XXV 1,5,8,11,15,17–19 & ep.; XXVI 1,8,12,15,18–20 & ep."
       }
     },
     {
@@ -6009,12 +6069,18 @@
       "role": "BLACKPINK / artist",
       "desc": "Jisoo's perceptive, supportive friend; takes interest in her film work, offers a sympathetic ear, recommends a concert and pastry shop, and attends the premiere and wedding.",
       "refs": "XXIII 1,3–4,7–8,11,14,17 & ep.; XXIV 5,11,16,20 & ep.; XXV 5,18 & ep.",
-      "main": false,
-      "idea": "Potential independent story drawing on her international upbringing and creative perspective; no partner established.",
+      "main": true,
+      "idea": "",
       "draft": false,
       "kind": "person",
       "portrait": "portraits/rose-xxiii.webp",
-      "portraitType": "portrait"
+      "portraitType": "portrait",
+      "laterProfile": {
+        "book": "XXVI",
+        "role": "BLACKPINK / singer-songwriter and musician",
+        "desc": "Discovers Filipino music after APT., contacts Dionela after hearing Marilag and becomes his equal creative collaborator. Learns Tagalog, shares Manila, Palawan and Melbourne visits, and develops an independent career alongside a private relationship which they later acknowledge together. Engaged in their first Seoul studio; married in the years-later epilogue, with an international life and shared home studio in the Philippines.",
+        "refs": "XXIII 1,3–4,7–8,11,14,17 & ep.; XXIV 5,11,16,20 & ep.; XXV 5,18 & ep.; XXVI 1–20 & ep."
+      }
     },
     {
       "id": "lisa-xxiii",
@@ -6022,7 +6088,7 @@
       "book": "XXIII",
       "role": "BLACKPINK / artist",
       "desc": "Jisoo's humorous, supportive friend; first notices the relationship message in rehearsal, asks if Jisoo feels comfortable, celebrates the film premiere and attends the wedding.",
-      "refs": "XXIII 1,4,8,11,14,17 & ep.; XXIV 5,11,16,20 & ep.",
+      "refs": "XXIII 1,4,8,11,14,17 & ep.; XXIV 5,11,16,20 & ep.; XXVI 1,6,10,12,18–20 & ep.",
       "main": false,
       "idea": "",
       "draft": false,
@@ -6033,7 +6099,7 @@
         "book": "XXV",
         "role": "BLACKPINK / creative artist",
         "desc": "Thai performer and dancer. Discovers women’s football through Jennie and Daniel; meets Fuka at a community workshop. Their slow-burn friendship grows into a mutually chosen romance. Maintains independent creative projects, respects Fuka’s football career and privacy, and builds a shared Liverpool home. They marry in the later epilogue.",
-        "refs": "XXIII 1,4,8,11,14,17 & ep.; XXIV 5,11,16,20 & ep.; XXV 1–20 & ep."
+        "refs": "XXIII 1,4,8,11,14,17 & ep.; XXIV 5,11,16,20 & ep.; XXV 1–20 & ep.; XXVI 1,6,10,12,18–20 & ep."
       }
     },
     {
@@ -6070,7 +6136,7 @@
       "book": "XXIII",
       "role": "Live-production professional / Liverpool",
       "desc": "Fictional Liverpool man who helps with an international production; enthusiastic about football and the cultural loyalties of his home city. Jennie finds their differences amusing and considers attending a match. No committed romance or fandom is established for her in this book.",
-      "refs": "XXIII 5,11,15,17–18 & ep.; XXV 1,17–19 & ep.",
+      "refs": "XXIII 5,11,15,17–18 & ep.; XXV 1,17–19 & ep.; XXVI 12,18 & ep.",
       "main": false,
       "idea": "",
       "draft": false,
@@ -6081,7 +6147,7 @@
         "book": "XXIV",
         "role": "Live-production professional / Liverpool",
         "desc": "Fictional Liverpudlian live-production professional, introduced through Jennie’s international work in XXIII. Loves Liverpool football; collaborates with Ellis to build an independent production company. Learns Korean and negotiates two-city life without sacrificing either career. Jennie and Daniel become engaged by the water, marry and have daughter Minae.",
-        "refs": "XXIII 5,11,15,17–18 & ep.; XXIV 1–20 & ep.; XXV 1,17–19 & ep."
+        "refs": "XXIII 5,11,15,17–18 & ep.; XXIV 1–20 & ep.; XXV 1,17–19 & ep.; XXVI 12,18 & ep."
       }
     },
     {
@@ -6286,7 +6352,7 @@
       "book": "XXIV",
       "role": "Jennie and Daniel’s daughter",
       "desc": "Young daughter in the years-later epilogue; calls her parents Eomma and Appa, wears an oversized red Liverpool shirt and also likes yellow. No exact age or future club allegiance established.",
-      "refs": "XXIV ep.; XXV ep.",
+      "refs": "XXIV ep.; XXV ep.; XXVI ep.",
       "main": false,
       "idea": "",
       "draft": false,
@@ -6412,7 +6478,7 @@
       "book": "XXV",
       "role": "Liverpool footballer / midfielder",
       "desc": "Disciplined, observant Japanese midfielder; shares coaching and quiet humour with Lisa, asks for an equal independent identity, navigates long-distance work and shared privacy. Proposes after a community event. Married to Lisa in the epilogue, and remains involved in football and younger-player development.",
-      "refs": "XXV 1–20 & ep.",
+      "refs": "XXV 1–20 & ep.; XXVI 12,18 & ep.",
       "main": true,
       "idea": "",
       "draft": false,
@@ -6553,6 +6619,174 @@
       "role": "Pets / shared home",
       "desc": "Cats feature in their everyday life, including the epilogue when one occupies Fuka’s football bag. Specific names and number not established.",
       "refs": "XXV 5 & ep.",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "group",
+      "portrait": "portraits/generic-group.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "dionela-xxvi",
+      "name": "Dionela",
+      "book": "XXVI",
+      "role": "Filipino singer-songwriter / producer",
+      "desc": "Receives Chaeyoung’s appreciative message, becomes her creative collaborator and later her partner. Protects both artists’ equal credit, independent careers and privacy. Proposes privately in their original Seoul studio. Married to Chaeyoung in the epilogue; retains independent projects in the Philippines and overseas.",
+      "refs": "XXVI 1–20 & ep.",
+      "main": true,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/dionela-xxvi.webp",
+      "portraitType": "portrait"
+    },
+    {
+      "id": "bruno-mars-xxvi",
+      "name": "Bruno Mars",
+      "book": "XXVI",
+      "role": "Musician / collaborator",
+      "desc": "Collaborates with Chaeyoung on APT.; encourages her to follow her interests in Filipino music and listen to other artists. No romance established.",
+      "refs": "XXVI 1–2",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-male-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "nico-xxvi",
+      "name": "Nico",
+      "book": "XXVI",
+      "role": "Recording collaborator / friend",
+      "desc": "Dionela’s trusted friend; witnesses the unexpected message, joins the karaoke gathering, encourages direct communication, supports proposal arrangements and recounts the shelf incident at the wedding.",
+      "refs": "XXVI 3,6,11–12,13,17,19–20 & ep.",
+      "main": false,
+      "idea": "Provisional expansion: an independent musician navigating creative collaboration and a future romance.",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/nico-xxvi.webp",
+      "portraitType": "portrait"
+    },
+    {
+      "id": "mara-producer-xxvi",
+      "name": "Mara",
+      "book": "XXVI",
+      "role": "Independent Filipino producer / studio owner",
+      "desc": "Runs a small Manila recording space, introduces Chaeyoung to local studio work and participates in private karaoke. Distinct from the community film producer Mara in XXV.",
+      "refs": "XXVI 5–6,7,17",
+      "main": false,
+      "idea": "Provisional expansion: independent music production in Manila.",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/mara-producer-xxvi.webp",
+      "portraitType": "portrait"
+    },
+    {
+      "id": "bea-xxvi",
+      "name": "Bea",
+      "book": "XXVI",
+      "role": "Filipino guitarist / musician",
+      "desc": "Friend in Dionela’s music circle; welcomes Chaeyoung at karaoke and shares her enthusiasm for a later performance.",
+      "refs": "XXVI 6,17",
+      "main": false,
+      "idea": "Provisional expansion: a guitarist balancing creative ambition and her own relationships.",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/bea-xxvi.webp",
+      "portraitType": "portrait"
+    },
+    {
+      "id": "sunyoung-xxvi",
+      "name": "Sunyoung",
+      "book": "XXVI",
+      "role": "Seoul recording engineer",
+      "desc": "Facilitates the pair’s early sessions, saves their recordings during a power interruption and helps arrange use of the original studio for the proposal.",
+      "refs": "XXVI 4,7,9,11,20",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "isabel-xxvi",
+      "name": "Isabel",
+      "book": "XXVI",
+      "role": "Tagalog teacher",
+      "desc": "Teaches Chaeyoung conversational Tagalog, respecting regional and linguistic diversity; supports her independent interest in the language.",
+      "refs": "XXVI 8",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "hyunwoo-xxvi",
+      "name": "Hyunwoo",
+      "book": "XXVI",
+      "role": "Music producer",
+      "desc": "Meets Dionela at a smaller Seoul gathering and discusses production as a peer; potential professional connection, no romance established.",
+      "refs": "XXVI 14",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-male-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "chaeyoung-family-xxvi",
+      "name": "Chaeyoung’s family",
+      "book": "XXVI",
+      "role": "Family / trusted loved ones",
+      "desc": "Her mother and sister are part of her family life; welcome Dionela in Melbourne and share family photographs and memories. No new names or private biographies established.",
+      "refs": "XXVI 1–2,8,10,16,20 & ep.",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "group",
+      "portrait": "portraits/generic-group.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "dionela-family-xxvi",
+      "name": "Dionela’s family",
+      "book": "XXVI",
+      "role": "Family / trusted loved ones",
+      "desc": "Discussed as people important to him; he plans further introductions, and both families are informed about the engagement and included in their wedding. No private names established.",
+      "refs": "XXVI 16,19–20 & ep.",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "group",
+      "portrait": "portraits/generic-group.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "rose-team-xxvi",
+      "name": "Chaeyoung’s team",
+      "book": "XXVI",
+      "role": "Professional representatives / creatives",
+      "desc": "Coordinates travel, sessions, publicity and agreements; respects her decision to maintain equal credit, privacy and creative autonomy.",
+      "refs": "XXVI 1–2,4–5,9,13–15,19",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "group",
+      "portrait": "portraits/generic-group.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "dionela-team-xxvi",
+      "name": "Dionela’s team",
+      "book": "XXVI",
+      "role": "Professional representatives / collaborators",
+      "desc": "Coordinates projects and distribution, supports equal joint credit and the couple’s chosen public statement while he retains independent work.",
+      "refs": "XXVI 3,9,13,15,19",
       "main": false,
       "idea": "",
       "draft": false,
@@ -11726,8 +11960,8 @@
       "a": "kim-jisoo-xxii",
       "b": "rose-xxiii",
       "type": "friend",
-      "label": "BLACKPINK friends; warm support and interest in Jisoo’s film",
-      "ref": "XXIII 1,3,4,8,11,14,17 & ep.",
+      "label": "BLACKPINK friends; warm support and interest in Jisoo’s film; Trusted confidantes and support for her relationship",
+      "ref": "XXIII 1,3,4,8,11,14,17 & ep.; XXVI 12,18–20 & ep.",
       "draft": false
     },
     {
@@ -11742,8 +11976,8 @@
       "a": "kim-jennie-xxiii",
       "b": "rose-xxiii",
       "type": "friend",
-      "label": "BLACKPINK members and trusted friends",
-      "ref": "XXIII 1,8,14,17 & ep.",
+      "label": "BLACKPINK members and trusted friends; Trusted confidantes and support for her relationship",
+      "ref": "XXIII 1,8,14,17 & ep.; XXVI 12,18–20 & ep.",
       "draft": false
     },
     {
@@ -11758,8 +11992,8 @@
       "a": "rose-xxiii",
       "b": "lisa-xxiii",
       "type": "friend",
-      "label": "BLACKPINK members and trusted friends",
-      "ref": "XXIII 1,4,8,14,17 & ep.; XXV 5,18 & ep.",
+      "label": "BLACKPINK members and trusted friends; Trusted confidantes and support for her relationship",
+      "ref": "XXIII 1,4,8,14,17 & ep.; XXV 5,18 & ep.; XXVI 12,18–20 & ep.",
       "draft": false
     },
     {
@@ -12206,8 +12440,8 @@
       "a": "daniel-mercer-xxiii",
       "b": "rose-xxiii",
       "type": "friend",
-      "label": "Meets Jennie’s friend; cross-cultural work discussion",
-      "ref": "XXIV 11",
+      "label": "Meets Jennie’s friend; cross-cultural work discussion; BLACKPINK family gathering",
+      "ref": "XXIV 11; XXVI 18 & ep.",
       "draft": false
     },
     {
@@ -12254,8 +12488,8 @@
       "a": "fuka-nagano-xxv",
       "b": "rose-xxiii",
       "type": "friend",
-      "label": "Warm introduction at home gathering",
-      "ref": "XXV 18 & ep.",
+      "label": "Warm introduction at home gathering; BLACKPINK family gathering",
+      "ref": "XXV 18 & ep.; XXVI 18 & ep.",
       "draft": false
     },
     {
@@ -12416,6 +12650,230 @@
       "type": "family",
       "label": "Shared pets; cat occupies football bag",
       "ref": "XXV ep.",
+      "draft": false
+    },
+    {
+      "a": "rose-xxiii",
+      "b": "dionela-xxvi",
+      "type": "romance",
+      "label": "Mutual attraction, dating, public acknowledgement, engagement and eventual marriage; independent careers and shared home",
+      "ref": "XXVI 10–12,15,19–20 & ep.",
+      "draft": false
+    },
+    {
+      "a": "rose-xxiii",
+      "b": "dionela-xxvi",
+      "type": "work",
+      "label": "Equal creative collaborators; jointly release A Place Between Cities and retain first unfinished demo privately",
+      "ref": "XXVI 4–9,13–15,17 & ep.",
+      "draft": false
+    },
+    {
+      "a": "rose-xxiii",
+      "b": "bruno-mars-xxvi",
+      "type": "work",
+      "label": "APT. collaboration; encourages further listening",
+      "ref": "XXVI 1–2",
+      "draft": false
+    },
+    {
+      "a": "rose-xxiii",
+      "b": "sunyoung-xxvi",
+      "type": "work",
+      "label": "Recording sessions and technical collaboration",
+      "ref": "XXVI 4,7,9,11,20",
+      "draft": false
+    },
+    {
+      "a": "dionela-xxvi",
+      "b": "sunyoung-xxvi",
+      "type": "work",
+      "label": "Recording sessions and private proposal arrangements",
+      "ref": "XXVI 4,7,9,11,20",
+      "draft": false
+    },
+    {
+      "a": "dionela-xxvi",
+      "b": "nico-xxvi",
+      "type": "friend",
+      "label": "Close confidant, karaoke friend and proposal support",
+      "ref": "XXVI 3,6,11–12,17,19–20 & ep.",
+      "draft": false
+    },
+    {
+      "a": "dionela-xxvi",
+      "b": "nico-xxvi",
+      "type": "work",
+      "label": "Recording collaborators",
+      "ref": "XXVI 3,11,13,17,20",
+      "draft": false
+    },
+    {
+      "a": "rose-xxiii",
+      "b": "nico-xxvi",
+      "type": "friend",
+      "label": "Welcomed into the Manila friendship circle",
+      "ref": "XXVI 6,12,17,20 & ep.",
+      "draft": false
+    },
+    {
+      "a": "dionela-xxvi",
+      "b": "mara-producer-xxvi",
+      "type": "work",
+      "label": "Independent music production connections",
+      "ref": "XXVI 5,7,17",
+      "draft": false
+    },
+    {
+      "a": "rose-xxiii",
+      "b": "mara-producer-xxvi",
+      "type": "friend",
+      "label": "Introduced to Manila studio and private karaoke",
+      "ref": "XXVI 5–6,17",
+      "draft": false
+    },
+    {
+      "a": "dionela-xxvi",
+      "b": "bea-xxvi",
+      "type": "friend",
+      "label": "Music circle and karaoke",
+      "ref": "XXVI 6,17",
+      "draft": false
+    },
+    {
+      "a": "rose-xxiii",
+      "b": "bea-xxvi",
+      "type": "friend",
+      "label": "Karaoke friendship",
+      "ref": "XXVI 6,17",
+      "draft": false
+    },
+    {
+      "a": "rose-xxiii",
+      "b": "isabel-xxvi",
+      "type": "work",
+      "label": "Conversational Tagalog lessons",
+      "ref": "XXVI 8",
+      "draft": false
+    },
+    {
+      "a": "dionela-xxvi",
+      "b": "hyunwoo-xxvi",
+      "type": "work",
+      "label": "Professional peer conversation and possible future exchange",
+      "ref": "XXVI 14",
+      "draft": false
+    },
+    {
+      "a": "rose-xxiii",
+      "b": "chaeyoung-family-xxvi",
+      "type": "family",
+      "label": "Family visits, memories and wedding",
+      "ref": "XXVI 1–2,16,20 & ep.",
+      "draft": false
+    },
+    {
+      "a": "dionela-xxvi",
+      "b": "chaeyoung-family-xxvi",
+      "type": "family",
+      "label": "Introduced in Melbourne, later marries Chaeyoung",
+      "ref": "XXVI 16,20 & ep.",
+      "draft": false
+    },
+    {
+      "a": "dionela-xxvi",
+      "b": "dionela-family-xxvi",
+      "type": "family",
+      "label": "Family bonds and wedding",
+      "ref": "XXVI 16,19–20 & ep.",
+      "draft": false
+    },
+    {
+      "a": "rose-xxiii",
+      "b": "dionela-family-xxvi",
+      "type": "family",
+      "label": "Future family introductions, both families celebrate engagement and marriage",
+      "ref": "XXVI 16,20 & ep.",
+      "draft": false
+    },
+    {
+      "a": "rose-xxiii",
+      "b": "rose-team-xxvi",
+      "type": "work",
+      "label": "Professional and creative arrangements, preserving her agency",
+      "ref": "XXVI 1–2,4–5,9,13–15,19",
+      "draft": false
+    },
+    {
+      "a": "dionela-xxvi",
+      "b": "dionela-team-xxvi",
+      "type": "work",
+      "label": "Professional arrangements, fair joint credit and independent music",
+      "ref": "XXVI 3,9,13,15,19",
+      "draft": false
+    },
+    {
+      "a": "dionela-xxvi",
+      "b": "kim-jisoo-xxii",
+      "type": "friend",
+      "label": "Introduced at all-four-couples gathering; later wedding",
+      "ref": "XXVI 18 & ep.",
+      "draft": false
+    },
+    {
+      "a": "dionela-xxvi",
+      "b": "kim-jennie-xxiii",
+      "type": "friend",
+      "label": "Introduced at all-four-couples gathering; later wedding",
+      "ref": "XXVI 18 & ep.",
+      "draft": false
+    },
+    {
+      "a": "dionela-xxvi",
+      "b": "lisa-xxiii",
+      "type": "friend",
+      "label": "Introduced at all-four-couples gathering; later wedding",
+      "ref": "XXVI 18 & ep.",
+      "draft": false
+    },
+    {
+      "a": "dionela-xxvi",
+      "b": "son-heung-min-xxiii",
+      "type": "friend",
+      "label": "Warm new acquaintance at family-style gathering",
+      "ref": "XXVI 18 & ep.",
+      "draft": false
+    },
+    {
+      "a": "rose-xxiii",
+      "b": "son-heung-min-xxiii",
+      "type": "friend",
+      "label": "BLACKPINK family gathering",
+      "ref": "XXVI 18 & ep.",
+      "draft": false
+    },
+    {
+      "a": "dionela-xxvi",
+      "b": "daniel-mercer-xxiii",
+      "type": "friend",
+      "label": "Warm new acquaintance at family-style gathering",
+      "ref": "XXVI 18 & ep.",
+      "draft": false
+    },
+    {
+      "a": "dionela-xxvi",
+      "b": "fuka-nagano-xxv",
+      "type": "friend",
+      "label": "Warm new acquaintance at family-style gathering",
+      "ref": "XXVI 18 & ep.",
+      "draft": false
+    },
+    {
+      "a": "rose-xxiii",
+      "b": "minae-mercer-xxiv",
+      "type": "friend",
+      "label": "Warm video greeting to Jennie and Daniel’s daughter",
+      "ref": "XXVI ep.",
       "draft": false
     }
   ],
