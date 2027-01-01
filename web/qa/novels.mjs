@@ -88,7 +88,9 @@ const seriesBooks = Object.values(relationships).filter(entry => entry.series_id
 const seriesCount = new Set(Object.values(relationships).map(entry => entry.series_id).filter(Boolean)).size;
 // Novel Wizard appends each new book to the legacy index, so its last entry is the newest.
 const legacyOrder = [...new Set([...(await readFile(join(repo, 'novel/index.html'), 'utf8')).matchAll(/href=["']\/novel\/([^"'\/]+)\/["']/gi)].map(match => match[1].toLowerCase()))];
-const newestListed = legacyOrder.filter(slug => novelSlugs.includes(slug)).at(-1);
+const newestListed = novelSlugs.filter(slug => !legacyOrder.includes(slug))
+  .sort((a, b) => (relationships[b]?.reading_order ?? 0) - (relationships[a]?.reading_order ?? 0))[0]
+  ?? legacyOrder.filter(slug => novelSlugs.includes(slug)).at(-1);
 const visualNovels = JSON.parse(await readFile(join(repo, 'novel/visual-novels.json'), 'utf8'));
 const catalogueCards = '.catalogue-grid .book-card';
 const bookCards = catalogueCards + ':not(.book-card-visual)';

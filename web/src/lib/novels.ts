@@ -119,7 +119,13 @@ export function getAllNovels(): Novel[] {
     .sort((a, b) => legacyOrder.get(a.slug.toLowerCase())! - legacyOrder.get(b.slug.toLowerCase())!);
   const unlisted = novels.filter((novel) => !legacyOrder.has(novel.slug.toLowerCase()))
     .sort((a, b) => a.order - b.order || a.title.localeCompare(b.title, "en") || a.slug.localeCompare(b.slug, "en"));
-  [...listed, ...unlisted].forEach((novel, index) => { novel.releaseOrder = index + 1; });
+  // New Three Steps Away volumes share order 0. Keep other releases in their
+  // existing slots while ordering these volumes by their registered sequence.
+  const volumes = unlisted.filter((book) => book.seriesId === "three-steps-away")
+    .sort((a, b) => (a.readingOrder ?? Infinity) - (b.readingOrder ?? Infinity));
+  let volumeIndex = 0;
+  const recent = unlisted.map((book) => book.seriesId === "three-steps-away" ? volumes[volumeIndex++]! : book);
+  [...listed, ...recent].forEach((novel, index) => { novel.releaseOrder = index + 1; });
 
   // Newest first everywhere the library lists books.
   novels.sort((a, b) => b.releaseOrder - a.releaseOrder);

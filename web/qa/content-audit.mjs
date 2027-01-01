@@ -36,9 +36,15 @@ try {
   const { getChapterList, getChapter, allChapterParams, getBranchChoicesAfter } = await import(pathToFileURL(path.join(scratch, "chapters.mjs")));
   const novels = getAllNovels();
   const params = allChapterParams();
+  const atlas = JSON.parse(fs.readFileSync(path.join(repoRoot, "tools/three_steps_away_atlas.json"), "utf8"));
+  const seriesSlugs = atlas.books.sort((a, b) => a.order - b.order).map(book => book.slug);
   check("Complete route inventory", () => {
-    assert.equal(novels.length, 63);
-    assert.equal(params.length, 1060);
+    const root = path.join(repoRoot, "novel");
+    const folders = fs.readdirSync(root, { withFileTypes: true }).filter(entry => entry.isDirectory());
+    assert.equal(novels.length, folders.length);
+    const chapterCount = folders.reduce((total, folder) => total + fs.readdirSync(path.join(root, folder.name))
+      .filter(file => /^(chapter|prologue|epilogue).*\.md$/i.test(file)).length, 0);
+    assert.equal(params.length, chapterCount);
     assert.equal(new Set(params.map(({ slug, chapter }) => `/novel/${slug}/${chapter}/`)).size, params.length);
     for (const { slug, chapter } of params) assert.ok(fs.existsSync(path.join(repoRoot, "novel", slug, `${chapter}.md`)));
   });
@@ -50,6 +56,8 @@ try {
     const listed = new Set(published);
     assert.deepEqual(novels.filter((novel) => listed.has(novel.slug)).map((novel) => novel.slug), [...published].reverse());
     assert.ok(novels.findIndex((novel) => listed.has(novel.slug)) === novels.filter((novel) => !listed.has(novel.slug)).length);
+    const volumes = novels.filter((book) => book.seriesId === "three-steps-away").map((book) => book.readingOrder);
+    assert.deepEqual(volumes, [...volumes].sort((a, b) => b - a), "Three Steps Away should appear newest volume first");
     assert.deepEqual(novels.map((novel) => novel.releaseOrder), novels.map((_, index) => novels.length - index));
     assert.deepEqual(novels.filter((novel) => novel.isNew).map((novel) => novel.slug), novels.slice(0, 3).map((novel) => novel.slug));
     assert.ok(novels.every((novel) => !Object.hasOwn(novel, "lastChapterMtime")));
@@ -138,7 +146,7 @@ try {
     assert.deepEqual(novels.filter((novel) => getChapterList(novel.slug).some((chapter) => chapter.epilogueType === "branching")).map((novel) => novel.slug).sort(), ["as-if-you-never-left", "umrah-of-mercy"]);
   });
   check("Known series and standalone sequel order", () => {
-    assert.deepEqual(getNovelReadingSequence(getNovel("the-heiress-who-couldnt-marry")).map((novel) => novel.slug), ["my-childhood-friend-became-the-nations-idol", "a-polite-distance", "the-man-with-the-orange-towel", "the-heiress-who-couldnt-marry", "a-man-with-considerable-shelving", "the-things-we-never-recorded", "the-names-they-erased", "the-girl-who-made-everyone-smile"]);
+    assert.deepEqual(getNovelReadingSequence(getNovel("the-heiress-who-couldnt-marry")).map((novel) => novel.slug), seriesSlugs);
     assert.equal(getChapterList("a-man-with-considerable-shelving").length, 17);
     assert.equal(getNovel("a-man-with-considerable-shelving").gallery.length, 34);
     assert.equal(getChapterList("a-man-with-considerable-shelving").at(-1).slug, "Epilogue");
@@ -147,7 +155,7 @@ try {
     assert.deepEqual(getNovelReadingSequence(getNovel("the-silk-of-fate")).map((novel) => novel.slug), ["crossroads-of-the-heart", "the-silk-of-fate"]);
     assert.deepEqual(getNovelReadingSequence(getNovel("where-we-learned-to-stay")).map((novel) => novel.slug), ["the-seats-we-left-empty", "where-we-learned-to-stay"]);
     assert.deepEqual(getNovelReadingSequence(getNovel("echoes-of-us")).slice(0, 2).map((novel) => novel.slug), ["the-abix-chronicle", "echoes-of-us"]);
-    assert.deepEqual(getNovelReadingSequence(getNovel("a-polite-distance")).map((novel) => novel.slug), ["my-childhood-friend-became-the-nations-idol", "a-polite-distance", "the-man-with-the-orange-towel", "the-heiress-who-couldnt-marry", "a-man-with-considerable-shelving", "the-things-we-never-recorded", "the-names-they-erased", "the-girl-who-made-everyone-smile"]);
+    assert.deepEqual(getNovelReadingSequence(getNovel("a-polite-distance")).map((novel) => novel.slug), seriesSlugs);
     assert.equal(getChapterList("a-polite-distance").length, 16);
     const smile = getNovel("the-girl-who-made-everyone-smile");
     const smileChapters = getChapterList(smile.slug);
