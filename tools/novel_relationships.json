@@ -65,6 +65,13 @@
     "series_id": "three-steps-away",
     "series_label": "Three Steps Away"
   },
+  "in-my-own-key": {
+    "reading_order": 29,
+    "related_to": "the-voice-that-counted-us-in",
+    "relation_type": "companion",
+    "series_id": "three-steps-away",
+    "series_label": "Three Steps Away"
+  },
   "mirror-sync": {
     "reading_order": 1,
     "relation_type": "original",
