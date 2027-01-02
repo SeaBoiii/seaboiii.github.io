@@ -1685,6 +1685,57 @@
         "Chapter9.md": "0abac5430a36738d8ce377f99147e1a6c5f5c490",
         "Epilogue.md": "bd98e40c9d7abd55aecad1ab5ead47b3343bdf2e"
       }
+    },
+    {
+      "id": "XXIX",
+      "title": "In My Own Key",
+      "slug": "in-my-own-key",
+      "color": "#b28a57",
+      "summary": "Shared music-equipment curiosity → Singapore courtship, independent creativity, personally chosen faith and private marriage across two countries",
+      "order": 29,
+      "status": "published",
+      "leads": [
+        "kim-jiwon-liz-xxviii",
+        "muhammad-danish-rahman-xxviii"
+      ],
+      "cast": [
+        "kim-jiwon-liz-xxviii",
+        "muhammad-danish-rahman-xxviii",
+        "an-yujin-xxii",
+        "moon-seongho-xxviii",
+        "kim-gaeul-xxviii",
+        "jang-wonyoung-xxviii",
+        "naoi-rei-xxviii",
+        "lee-hyunseo-leeseo-xxviii",
+        "ive-team-xxviii",
+        "community-arts-team-xxviii",
+        "danish-family-xxviii",
+        "aisyah-xxix",
+        "jiwon-family-xxix",
+        "ms-han-audio-xxix",
+        "faith-guides-xxix"
+      ],
+      "reviewed": "2027-01-02",
+      "reviewNote": "Reviewed all sixteen chapters and epilogue. Preserved XXVIII's performance and friendship chronology, extended Liz and Danish's existing IDs through their fictional long-distance courtship, independent creative and faith decisions, private marriage and two-country life; added Aisyah, family and mentors, without inventing future romances. All depictions of public figures' private lives are fictional.",
+      "chapterSources": {
+        "Chapter1.md": "8a47b7f8f073e795e9d82f59dbe08d6353999859",
+        "Chapter10.md": "de492fe3a83cddc05f43aff45620d7797b2bac0e",
+        "Chapter11.md": "e5ee36c0d26da8ee7105acec2ac35797acb7b485",
+        "Chapter12.md": "8f42988acd125624764148ea98a982e2924dab06",
+        "Chapter13.md": "9f2081dc51b380d00d114ce86ebf83e4a1033cb8",
+        "Chapter14.md": "62c59d36f5f9069c930a606adc067fb37878abae",
+        "Chapter15.md": "9b950571f68cbfa628e230fb04cc5597301de131",
+        "Chapter16.md": "d957e5bfbef8fac6e3908f44b79481f0e8c0a028",
+        "Chapter2.md": "fb4a89467608c39e563b826fbb920d46bfa5bd23",
+        "Chapter3.md": "4027008cb16b0d28a1172cd412c7ecd10cf44a9e",
+        "Chapter4.md": "c1952f4341344b9263f7cc05e9e1bbd8c59e6fa8",
+        "Chapter5.md": "ce357b1f18098e47d5d8a6e8485ad794d0d7d136",
+        "Chapter6.md": "eaf47b37bcc50e94f8c05f27277acf8da21f9244",
+        "Chapter7.md": "874de36fd829ddb885aaa273e9dc1e6f711cf41c",
+        "Chapter8.md": "7c3b19f2acbc5bff62772518a179f24c7d60f1cd",
+        "Chapter9.md": "17c7cdd35c32e25f34f0802ee7d3db17966b81c7",
+        "Epilogue.md": "c179033d14931f49b9c5a6dd46447cc78d31fece"
+      }
     }
   ],
   "nodes": [
@@ -7039,14 +7090,20 @@
       "name": "Liz · Kim Jiwon (김지원)",
       "book": "XXVIII",
       "role": "IVE member / vocalist and music creator",
-      "desc": "Experiences fictional appearance-focused online criticism, receives unconditional group support and pursues her own vocal recordings. Insists on deciding whether to take a solo opportunity and performs it successfully. Meets Danish through music equipment at the arts programme and remains in touch. No romantic outcome or particular physical transformation established.",
+      "desc": "Experiences fictional appearance-focused online criticism, receives unconditional group support and pursues her own vocal recordings. Insists on deciding whether to take a solo opportunity and performs it successfully. Meets Danish through music equipment at the arts programme and remains in touch; they are friends in XXVIII's epilogue.",
       "refs": "XXVIII 1–6,10,12,15–18 & ep.",
-      "main": false,
-      "idea": "Her personal wellbeing and fitness choices, body-image criticism, members’ support and growing friendship with Danish; her own music and agency remain central.",
+      "main": true,
+      "idea": "",
       "draft": false,
       "kind": "person",
       "portrait": "portraits/kim-jiwon-liz-xxviii.webp",
-      "portraitType": "portrait"
+      "portraitType": "portrait",
+      "laterProfile": {
+        "book": "XXIX",
+        "role": "IVE vocalist, independent songwriter / Danish's wife",
+        "desc": "Develops her own music while strengthening a friendship and later a long-distance romance with Danish. In this fictional universe, independently explores faith and chooses Islam; marries Danish privately in Singapore, continuing her career and music between Korea and Singapore. Her worth, creativity and relationships are not contingent on appearance. Two years after marriage they are still making music together; no children introduced.",
+        "refs": "XXVIII 10,15–18 & ep.; XXIX 1–16 & ep."
+      }
     },
     {
       "id": "lee-hyunseo-leeseo-xxviii",
@@ -7067,14 +7124,20 @@
       "name": "Muhammad Danish Rahman",
       "book": "XXVIII",
       "role": "Singaporean Malay Muslim systems engineer / recreational gym-goer",
-      "desc": "Volunteers on the arts programme’s recording-equipment demonstration while working in Seoul. Meets Liz through music; attentive, friendly, gym-going as a personal interest, not a trainer or clinician. Returns to Singapore and stays in touch. Does not prescribe body changes or comment on her appearance. No romance yet.",
+      "desc": "Volunteers on the arts programme's recording-equipment demonstration while working in Seoul. Meets Liz through music; attentive, friendly, with fitness as a personal interest, not a trainer or clinician. Returns to Singapore and stays in touch. They are still friends in XXVIII's epilogue.",
       "refs": "XXVIII 10,15–16,18 & ep.",
-      "main": false,
-      "idea": "Liz’s future companion and steady support through her own wellbeing journey, with a potential cross-cultural romance and independent Singaporean life.",
+      "main": true,
+      "idea": "",
       "draft": false,
       "kind": "person",
       "portrait": "portraits/muhammad-danish-rahman-xxviii.webp",
-      "portraitType": "portrait"
+      "portraitType": "portrait",
+      "laterProfile": {
+        "book": "XXIX",
+        "role": "Singaporean Malay Muslim systems engineer / Jiwon's husband",
+        "desc": "Maintains his own Singapore career and family relationship while developing a private long-distance romance with Jiwon. Learns to listen instead of trying to fix everything; respects her independent music, wellbeing and faith choices. Marries Jiwon in Singapore after meeting both families, keeping work, visits and a shared home across two countries.",
+        "refs": "XXVIII 10,15–16,18 & ep.; XXIX 2–16 & ep."
+      }
     },
     {
       "id": "kwon-eunbi-xxviii",
@@ -7179,8 +7242,64 @@
       "name": "Danish’s family and friends",
       "book": "XXVIII",
       "role": "Family / social circle",
-      "desc": "Referenced when Danish talks about life in Singapore and looking forward to returning; no names or private biographies established.",
-      "refs": "XXVIII 10,18",
+      "desc": "Singapore-based family; Danish's unnamed parents welcome Jiwon with warmth and thoughtful questions about practical life, family and faith. His mother enjoys feeding guests; his father values reliability. His younger sister Aisyah has her own entry. They witness the private marriage.",
+      "refs": "XXVIII 10,18; XXIX 2,8,14,16 & ep.",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "group",
+      "portrait": "portraits/generic-group.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "aisyah-xxix",
+      "name": "Aisyah",
+      "book": "XXIX",
+      "role": "Danish’s younger sister / student working part-time",
+      "desc": "An adult by the romance's main timeline, Aisyah is mischievously affectionate with her brother and warmly welcomes Jiwon. Appears in family conversations and later in Singapore at family gatherings and the wedding. No romantic partner established.",
+      "refs": "XXIX 2,8,14,16",
+      "main": false,
+      "idea": "An original Singaporean character with her own studies, part-time work and close family ties; an independent future story is possible, with no partner or plot yet established.",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "jiwon-family-xxix",
+      "name": "Jiwon’s family",
+      "book": "XXIX",
+      "role": "Family in Jeju",
+      "desc": "Jiwon's family supports her while asking honest questions about her career, faith and future. Her mother participates in calls and meets Danish in Korea; the family attends their private wedding. Names are not established.",
+      "refs": "XXIX 8,15–16 & ep.",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "group",
+      "portrait": "portraits/generic-group.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "ms-han-audio-xxix",
+      "name": "Ms Han",
+      "book": "XXIX",
+      "role": "Community arts programme audio technician",
+      "desc": "Provides appropriate recording expertise when Jiwon and Danish work with the programme's equipment; distinct from Danish's systems engineering role and other characters named Han.",
+      "refs": "XXIX 2",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "faith-guides-xxix",
+      "name": "Jiwon’s faith guides",
+      "book": "XXIX",
+      "role": "Independent teachers and knowledgeable community members",
+      "desc": "Unnamed people with whom fictional Jiwon explores faith, learns and asks questions without pressure before making her own decision. No real organisation or personal identities established.",
+      "refs": "XXIX 10,14–16",
       "main": false,
       "idea": "",
       "draft": false,
@@ -13586,8 +13705,8 @@
       "a": "an-yujin-xxii",
       "b": "kim-jiwon-liz-xxviii",
       "type": "friend",
-      "label": "IVE group colleague and close friend; shared leadership, support and independent agency",
-      "ref": "XXVIII 1–6,10,12,15–18 & ep.",
+      "label": "IVE colleagues and close friends; Yujin supports Jiwon's independent choices, music and private relationship",
+      "ref": "XXVIII 1–6,10,12,15–18 & ep.; XXIX 1,4,8–9,11,13–14,16 & ep.",
       "draft": false
     },
     {
@@ -13618,8 +13737,8 @@
       "a": "kim-gaeul-xxviii",
       "b": "kim-jiwon-liz-xxviii",
       "type": "friend",
-      "label": "Group colleagues and supportive teammates",
-      "ref": "XXVIII 1–6,12,16–18 & ep.",
+      "label": "IVE colleagues and trusted friends; Gaeul offers quiet, nonjudgmental support",
+      "ref": "XXVIII 1–6,12,16–18 & ep.; XXIX 3,6,9–13,16 & ep.",
       "draft": false
     },
     {
@@ -13643,7 +13762,7 @@
       "b": "kim-jiwon-liz-xxviii",
       "type": "friend",
       "label": "Group colleagues and supportive teammates",
-      "ref": "XXVIII 1–6,12,16–18 & ep.",
+      "ref": "XXVIII 1–6,12,16–18 & ep.; XXIX 4,7,13,16 & ep.",
       "draft": false
     },
     {
@@ -13659,7 +13778,7 @@
       "b": "kim-jiwon-liz-xxviii",
       "type": "friend",
       "label": "Group colleagues and supportive teammates",
-      "ref": "XXVIII 1–6,12,16–18 & ep.",
+      "ref": "XXVIII 1–6,12,16–18 & ep.; XXIX 4–6,8,12–13,16 & ep.",
       "draft": false
     },
     {
@@ -13675,15 +13794,15 @@
       "b": "lee-hyunseo-leeseo-xxviii",
       "type": "friend",
       "label": "Group colleagues and supportive teammates",
-      "ref": "XXVIII 1–6,12,16–18 & ep.",
+      "ref": "XXVIII 1–6,12,16–18 & ep.; XXIX 4,6,9,13,16 & ep.",
       "draft": false
     },
     {
       "a": "kim-jiwon-liz-xxviii",
       "b": "muhammad-danish-rahman-xxviii",
-      "type": "friend",
-      "label": "Music-equipment session and ongoing friendship after his return to Singapore; future expansion opportunity, no established romance",
-      "ref": "XXVIII 10,15–16,18 & ep.",
+      "type": "romance",
+      "label": "Music friendship in XXVIII → long-distance courtship, freely chosen commitment and a private Singapore marriage in XXIX; both retain their own careers",
+      "ref": "XXVIII 10,15–16,18 & ep.; XXIX 2–16 & ep.",
       "draft": false
     },
     {
@@ -13691,7 +13810,7 @@
       "b": "muhammad-danish-rahman-xxviii",
       "type": "work",
       "label": "Community arts programme colleagues coordinating design and recording-equipment participation",
-      "ref": "XXVIII 10,18",
+      "ref": "XXVIII 10,18; XXIX 2",
       "draft": false
     },
     {
@@ -13715,7 +13834,7 @@
       "b": "community-arts-team-xxviii",
       "type": "work",
       "label": "Helps with recording-equipment demonstration and participant sessions",
-      "ref": "XXVIII 10,18",
+      "ref": "XXVIII 10,18; XXIX 2",
       "draft": false
     },
     {
@@ -13739,7 +13858,7 @@
       "b": "community-arts-team-xxviii",
       "type": "work",
       "label": "Participates in music recording session and exchanges equipment information",
-      "ref": "XXVIII 10,15–16,18",
+      "ref": "XXVIII 10,15–16,18; XXIX 2",
       "draft": false
     },
     {
@@ -13835,7 +13954,7 @@
       "b": "ive-team-xxviii",
       "type": "work",
       "label": "Coordinates group rehearsals, stage work and individual opportunities",
-      "ref": "XXVIII 1–6,10–17",
+      "ref": "XXVIII 1–6,10–17; XXIX 1,4,11,13,16 & ep.",
       "draft": false
     },
     {
@@ -13867,7 +13986,79 @@
       "b": "danish-family-xxviii",
       "type": "family",
       "label": "Singaporean home and familiar family life",
-      "ref": "XXVIII 10,18",
+      "ref": "XXVIII 10,18; XXIX 2,8,14,16 & ep.",
+      "draft": false
+    },
+    {
+      "a": "kim-jiwon-liz-xxviii",
+      "b": "jiwon-family-xxix",
+      "type": "family",
+      "label": "Family in Jeju; Jiwon shares her creative and personal decisions with them",
+      "ref": "XXIX 8,15–16 & ep.",
+      "draft": false
+    },
+    {
+      "a": "muhammad-danish-rahman-xxviii",
+      "b": "aisyah-xxix",
+      "type": "family",
+      "label": "Older brother and younger sister; affectionate family ties in Singapore",
+      "ref": "XXIX 2,8,14,16",
+      "draft": false
+    },
+    {
+      "a": "aisyah-xxix",
+      "b": "danish-family-xxviii",
+      "type": "family",
+      "label": "Daughter and sister in Danish's Singaporean family",
+      "ref": "XXIX 2,8,14,16",
+      "draft": false
+    },
+    {
+      "a": "kim-jiwon-liz-xxviii",
+      "b": "danish-family-xxviii",
+      "type": "family",
+      "label": "Welcomed into Danish's family; family by marriage",
+      "ref": "XXIX 8,14,16 & ep.",
+      "draft": false
+    },
+    {
+      "a": "muhammad-danish-rahman-xxviii",
+      "b": "jiwon-family-xxix",
+      "type": "family",
+      "label": "Meets Jiwon's family in Jeju and becomes their son-in-law",
+      "ref": "XXIX 15–16 & ep.",
+      "draft": false
+    },
+    {
+      "a": "kim-jiwon-liz-xxviii",
+      "b": "aisyah-xxix",
+      "type": "family",
+      "label": "Aisyah welcomes Jiwon, who becomes her sister-in-law",
+      "ref": "XXIX 8,14,16",
+      "draft": false
+    },
+    {
+      "a": "kim-jiwon-liz-xxviii",
+      "b": "ms-han-audio-xxix",
+      "type": "work",
+      "label": "Audio technician helps with recording and equipment questions",
+      "ref": "XXIX 2",
+      "draft": false
+    },
+    {
+      "a": "ms-han-audio-xxix",
+      "b": "community-arts-team-xxviii",
+      "type": "work",
+      "label": "Audio technician at the community arts programme",
+      "ref": "XXIX 2",
+      "draft": false
+    },
+    {
+      "a": "kim-jiwon-liz-xxviii",
+      "b": "faith-guides-xxix",
+      "type": "work",
+      "label": "Independent learning and faith education; Jiwon makes her own decisions",
+      "ref": "XXIX 10,14–16",
       "draft": false
     }
   ],
