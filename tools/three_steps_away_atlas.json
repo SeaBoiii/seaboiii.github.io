@@ -1627,6 +1627,64 @@
         "Chapter9.md": "6e263dda1fb9310ce664cddad4cecb060819b3f1",
         "Epilogue.md": "5d7859b9715c429cc3a7ab2b9fe4bf3fc0dade9e"
       }
+    },
+    {
+      "id": "XXVIII",
+      "title": "The Voice That Counted Us In",
+      "slug": "the-voice-that-counted-us-in",
+      "color": "#52738f",
+      "summary": "IZ*ONE farewell → IVE debut and leadership struggles → trust, six distinct voices and freely chosen love with Seongho",
+      "order": 28,
+      "status": "published",
+      "leads": [
+        "an-yujin-xxii",
+        "moon-seongho-xxviii"
+      ],
+      "cast": [
+        "an-yujin-xxii",
+        "moon-seongho-xxviii",
+        "kim-gaeul-xxviii",
+        "jang-wonyoung-xxviii",
+        "naoi-rei-xxviii",
+        "kim-jiwon-liz-xxviii",
+        "lee-hyunseo-leeseo-xxviii",
+        "muhammad-danish-rahman-xxviii",
+        "kwon-eunbi-xxviii",
+        "sakura-xxii",
+        "han-somin-xxviii",
+        "ive-team-xxviii",
+        "community-arts-team-xxviii",
+        "yujin-family-xxviii",
+        "izone-friends-xxviii",
+        "seongho-sister-xxviii",
+        "danish-family-xxviii",
+        "kang-eunha",
+        "jimin"
+      ],
+      "reviewed": "2027-01-02",
+      "reviewNote": "Reviewed prologue, chapters 1–18 and epilogue; retained Yujin and Sakura IDs and Eunha’s exact floral encounter, added IVE members and Danish, recorded Yujin–Seongho commitment/shared home and preserved Liz’s independent choices and unresolved future friendship.",
+      "chapterSources": {
+        "Chapter0.md": "5c26eb4c204d9c3f22c62731e35a7df7c0d5558d",
+        "Chapter1.md": "de103da895fa5fbd347f32d9cf922f80f25dd104",
+        "Chapter10.md": "8a20314d72be6392146d16352415d700dc8819f2",
+        "Chapter11.md": "741c5f433ffe7f318765125848fa9bdb028067dd",
+        "Chapter12.md": "62fbf67e81d9aabe17ebb9e4d98c0a39f26341c4",
+        "Chapter13.md": "dd315bd9d5c11a77dac407eb911155023dcf373d",
+        "Chapter14.md": "c8e31bc963c7a02bb179d8e47e01ae8bbfaa0ea9",
+        "Chapter15.md": "d04f90e5409da0323aae53118d9868c7810c7974",
+        "Chapter16.md": "483d8232f513bb3be8377f19915506009d105731",
+        "Chapter17.md": "e8a29a1cd4c9aec64d56c42afaa0a6305a7922f7",
+        "Chapter18.md": "693d4be404081dd0b4653ed3b9483fc08571d53f",
+        "Chapter2.md": "dbd7e7b83c973fc17fedb4e0284643f4cbbc6777",
+        "Chapter3.md": "bf55e45198004b61b803d83f2f90e058952fde9f",
+        "Chapter4.md": "20736682961d6afbe0599270d44d5d22636dd626",
+        "Chapter5.md": "d8563c226e521e6aa2e18b8ed533daed7e9d916e",
+        "Chapter6.md": "62182179891434e2924d62d4bbb5ca705593efef",
+        "Chapter7.md": "14568accb6e0ab6efdfa8f60b90be6fae79b5695",
+        "Chapter8.md": "bd55eba5480623f31611331cfd74eb9ac6bf304f",
+        "Chapter9.md": "0abac5430a36738d8ce377f99147e1a6c5f5c490",
+        "Epilogue.md": "bd98e40c9d7abd55aecad1ab5ead47b3343bdf2e"
+      }
     }
   ],
   "nodes": [
@@ -6103,12 +6161,18 @@
       "role": "IVE / arts-programme guest",
       "desc": "Fictional professional cameo at a music showcase connected to arts education. Asks whether the students can all take a flower arrangement home.",
       "refs": "XXII 9",
-      "main": false,
-      "idea": "Potential future entertainment-industry character; no private relationship established.",
+      "main": true,
+      "idea": "",
       "draft": false,
       "kind": "person",
-      "portrait": "portraits/an-yujin-xxii.webp",
-      "portraitType": "portrait"
+      "portrait": "portraits/an-yujin-xxviii.webp",
+      "portraitType": "portrait",
+      "laterProfile": {
+        "book": "XXVIII",
+        "role": "IVE leader / singer",
+        "desc": "Previously appeared as the arts-programme guest in XXII. Former IZ*ONE member becomes IVE’s leader and learns to ask for help, respect the other five members’ own decisions and share responsibility. Meets architectural designer Moon Seongho in adulthood at the arts showcase, develops a slow-burn romance, intentionally commits and shares a home with him in the years-later epilogue. No marriage or public relationship announcement established.",
+        "refs": "XXII 9; XXVIII pro., 1–18 & ep."
+      }
     },
     {
       "id": "sakura-xxii",
@@ -6122,7 +6186,13 @@
       "draft": false,
       "kind": "person",
       "portrait": "portraits/sakura-xxii.webp",
-      "portraitType": "portrait"
+      "portraitType": "portrait",
+      "laterProfile": {
+        "book": "XXVIII",
+        "role": "LE SSERAFIM / former IZ*ONE colleague",
+        "desc": "Previously appeared at community creative-skills programme and Eunha’s floral table. Former IZ*ONE colleague of Yujin and Wonyoung; offers Yujin reassurance during the transition into IVE. Separate events, no chronology merged.",
+        "refs": "XXII 13; XXVIII pro."
+      }
     },
     {
       "id": "son-heung-min-xxiii",
@@ -6901,6 +6971,216 @@
       "role": "Professional representatives / collaborators",
       "desc": "Coordinates projects and distribution, supports equal joint credit and the couple’s chosen public statement while he retains independent work.",
       "refs": "XXVI 3,9,13,15,19",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "group",
+      "portrait": "portraits/generic-group.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "moon-seongho-xxviii",
+      "name": "Moon Seongho (문성호)",
+      "book": "XXVIII",
+      "role": "Architectural designer",
+      "desc": "Designs accessible community creative spaces with the arts programme. Meets Yujin at the showcase, respects her career and personal boundaries, pursues his own civic-building project, and becomes her committed partner. They share a home in the years-later epilogue.",
+      "refs": "XXVIII 7–8,9,11–14,16–18 & ep.",
+      "main": true,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/moon-seongho-xxviii.webp",
+      "portraitType": "portrait"
+    },
+    {
+      "id": "kim-gaeul-xxviii",
+      "name": "Kim Gaeul (김가을)",
+      "book": "XXVIII",
+      "role": "IVE member / choreographic ambitions",
+      "desc": "Oldest member, observant and practical; helps Yujin understand that advice and shared responsibility are not a challenge to leadership. Develops an independent interest in creating choreography.",
+      "refs": "XXVIII 1–5,11–18 & ep.",
+      "main": false,
+      "idea": "Independent creative identity and choreography beyond being the supportive oldest member.",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/kim-gaeul-xxviii.webp",
+      "portraitType": "portrait"
+    },
+    {
+      "id": "jang-wonyoung-xxviii",
+      "name": "Jang Wonyoung (장원영)",
+      "book": "XXVIII",
+      "role": "IVE member / former IZ*ONE member",
+      "desc": "Yujin’s longstanding friend, shares the IZ*ONE farewell and new debut. Encourages her to ask for what she needs. Pursues independent ambitions and wants space to make her own decisions; romantic life remains open.",
+      "refs": "XXVIII pro.,1–6,9,12–18 & ep.",
+      "main": false,
+      "idea": "Personal identity and ambitions beyond public expectations.",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/jang-wonyoung-xxviii.webp",
+      "portraitType": "portrait"
+    },
+    {
+      "id": "naoi-rei-xxviii",
+      "name": "Naoi Rei (直井怜)",
+      "book": "XXVIII",
+      "role": "IVE member / visual artist",
+      "desc": "Japanese member develops her own drawings and visual projects; describes Korea and Japan as two places she can miss. Asserts her choice to pursue art and her right not to carry all professional translation responsibilities.",
+      "refs": "XXVIII 1–5,9,12,15–18 & ep.",
+      "main": false,
+      "idea": "Art, independent creative work and belonging across Japan and Korea.",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/naoi-rei-xxviii.webp",
+      "portraitType": "portrait"
+    },
+    {
+      "id": "kim-jiwon-liz-xxviii",
+      "name": "Liz · Kim Jiwon (김지원)",
+      "book": "XXVIII",
+      "role": "IVE member / vocalist and music creator",
+      "desc": "Experiences fictional appearance-focused online criticism, receives unconditional group support and pursues her own vocal recordings. Insists on deciding whether to take a solo opportunity and performs it successfully. Meets Danish through music equipment at the arts programme and remains in touch. No romantic outcome or particular physical transformation established.",
+      "refs": "XXVIII 1–6,10,12,15–18 & ep.",
+      "main": false,
+      "idea": "Her personal wellbeing and fitness choices, body-image criticism, members’ support and growing friendship with Danish; her own music and agency remain central.",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/kim-jiwon-liz-xxviii.webp",
+      "portraitType": "portrait"
+    },
+    {
+      "id": "lee-hyunseo-leeseo-xxviii",
+      "name": "Leeseo · Lee Hyunseo (이현서)",
+      "book": "XXVIII",
+      "role": "IVE member / aspiring host",
+      "desc": "Youngest member, curious and increasingly independent. Learns to make her own choices, identifies schedule issues, practises hosting and pursues an individual hosting ambition. Early-era scenes are age appropriate.",
+      "refs": "XXVIII 1–5,11–12,16–18 & ep.",
+      "main": false,
+      "idea": "Coming of age and discovering her own professional identity as an adult.",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/lee-hyunseo-leeseo-xxviii.webp",
+      "portraitType": "portrait"
+    },
+    {
+      "id": "muhammad-danish-rahman-xxviii",
+      "name": "Muhammad Danish Rahman",
+      "book": "XXVIII",
+      "role": "Singaporean Malay Muslim systems engineer / recreational gym-goer",
+      "desc": "Volunteers on the arts programme’s recording-equipment demonstration while working in Seoul. Meets Liz through music; attentive, friendly, gym-going as a personal interest, not a trainer or clinician. Returns to Singapore and stays in touch. Does not prescribe body changes or comment on her appearance. No romance yet.",
+      "refs": "XXVIII 10,15–16,18 & ep.",
+      "main": false,
+      "idea": "Liz’s future companion and steady support through her own wellbeing journey, with a potential cross-cultural romance and independent Singaporean life.",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/muhammad-danish-rahman-xxviii.webp",
+      "portraitType": "portrait"
+    },
+    {
+      "id": "kwon-eunbi-xxviii",
+      "name": "Kwon Eunbi (권은비)",
+      "book": "XXVIII",
+      "role": "Former IZ*ONE leader / senior colleague",
+      "desc": "Comforts Yujin at the group’s farewell, encourages her to learn through making her own choices, and later congratulates the two on IVE’s debut.",
+      "refs": "XXVIII pro.,4,11",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "han-somin-xxviii",
+      "name": "Han Somin (한소민)",
+      "book": "XXVIII",
+      "role": "Architectural/access specialist",
+      "desc": "Works with Seongho and the programme to understand how participants arrive, wait and rehearse and to design realistic improvements. Distinct from other Somin characters.",
+      "refs": "XXVIII 8,14,16",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "izone-friends-xxviii",
+      "name": "Former IZ*ONE members",
+      "book": "XXVIII",
+      "role": "Friendship / former group colleagues",
+      "desc": "Chaewon, Yena, Hyewon and the other former members appear in the early farewell, memories and group chat; the old friendships persist after the group ends. No new private relationship outcomes or biographies are established. Distinct from the procurement specialist Lee Chaewon.",
+      "refs": "XXVIII pro.,4",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "group",
+      "portrait": "portraits/generic-group.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "ive-team-xxviii",
+      "name": "IVE coordinators and creative team",
+      "book": "XXVIII",
+      "role": "Professional representatives / rehearsal and production staff",
+      "desc": "Manage schedules, production, rehearsals and individual requests; verify concerns directly with artists, provide appropriate support channels and help all six prepare together.",
+      "refs": "XXVIII 1–7,10–17",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "group",
+      "portrait": "portraits/generic-group.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "community-arts-team-xxviii",
+      "name": "Community arts programme team",
+      "book": "XXVIII",
+      "role": "Educators, programme organisers and technicians",
+      "desc": "Collect participant feedback and coordinate the music showcase, equipment demonstration and improved waiting areas.",
+      "refs": "XXVIII 7–8,10,14,16,18 & ep.",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "group",
+      "portrait": "portraits/generic-group.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "yujin-family-xxviii",
+      "name": "Yujin’s family",
+      "book": "XXVIII",
+      "role": "Family / trusted loved ones",
+      "desc": "Welcomes her during the post-IZ*ONE transition and supports her new work; no private names or specific biographies established.",
+      "refs": "XXVIII pro.,2",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "group",
+      "portrait": "portraits/generic-group.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "seongho-sister-xxviii",
+      "name": "Seongho’s sister",
+      "book": "XXVIII",
+      "role": "Family",
+      "desc": "Played an instrument as a child using a community centre; Seongho remembers waiting for her. Still plays occasionally and has an unrelated career. Name unestablished.",
+      "refs": "XXVIII 8,13",
+      "main": false,
+      "idea": "",
+      "draft": false,
+      "kind": "person",
+      "portrait": "portraits/generic-female-adult.webp",
+      "portraitType": "placeholder"
+    },
+    {
+      "id": "danish-family-xxviii",
+      "name": "Danish’s family and friends",
+      "book": "XXVIII",
+      "role": "Family / social circle",
+      "desc": "Referenced when Danish talks about life in Singapore and looking forward to returning; no names or private biographies established.",
+      "refs": "XXVIII 10,18",
       "main": false,
       "idea": "",
       "draft": false,
@@ -12042,8 +12322,8 @@
       "a": "kang-eunha",
       "b": "an-yujin-xxii",
       "type": "work",
-      "label": "Brief professional exchange about student showcase flowers",
-      "ref": "XXII 9",
+      "label": "Brief professional exchange about student showcase flowers, revisited from Yujin’s perspective",
+      "ref": "XXII 9; XXVIII 7",
       "draft": false
     },
     {
@@ -13268,6 +13548,326 @@
       "type": "crossover",
       "label": "Listens to Something Left for You in Tokyo",
       "ref": "XXVII 11",
+      "draft": false
+    },
+    {
+      "a": "an-yujin-xxii",
+      "b": "moon-seongho-xxviii",
+      "type": "romance",
+      "label": "Arts-programme acquaintance → dating → mutually committed couple and shared home",
+      "ref": "XXVIII 7–8,11,13–14,18 & ep.",
+      "draft": false
+    },
+    {
+      "a": "an-yujin-xxii",
+      "b": "kim-gaeul-xxviii",
+      "type": "friend",
+      "label": "IVE group colleague and close friend; shared leadership, support and independent agency",
+      "ref": "XXVIII 1–5,12,16–18 & ep.",
+      "draft": false
+    },
+    {
+      "a": "an-yujin-xxii",
+      "b": "jang-wonyoung-xxviii",
+      "type": "friend",
+      "label": "IVE group colleague and close friend; shared leadership, support and independent agency",
+      "ref": "XXVIII pro.,1,4,12–18 & ep.",
+      "draft": false
+    },
+    {
+      "a": "an-yujin-xxii",
+      "b": "naoi-rei-xxviii",
+      "type": "friend",
+      "label": "IVE group colleague and close friend; shared leadership, support and independent agency",
+      "ref": "XXVIII 1–5,9,16–18 & ep.",
+      "draft": false
+    },
+    {
+      "a": "an-yujin-xxii",
+      "b": "kim-jiwon-liz-xxviii",
+      "type": "friend",
+      "label": "IVE group colleague and close friend; shared leadership, support and independent agency",
+      "ref": "XXVIII 1–6,10,12,15–18 & ep.",
+      "draft": false
+    },
+    {
+      "a": "an-yujin-xxii",
+      "b": "lee-hyunseo-leeseo-xxviii",
+      "type": "friend",
+      "label": "IVE group colleague and close friend; shared leadership, support and independent agency",
+      "ref": "XXVIII 1–5,11–12,16–18 & ep.",
+      "draft": false
+    },
+    {
+      "a": "kim-gaeul-xxviii",
+      "b": "jang-wonyoung-xxviii",
+      "type": "friend",
+      "label": "Group colleagues and supportive teammates",
+      "ref": "XXVIII 1–6,12,16–18 & ep.",
+      "draft": false
+    },
+    {
+      "a": "kim-gaeul-xxviii",
+      "b": "naoi-rei-xxviii",
+      "type": "friend",
+      "label": "Group colleagues and supportive teammates",
+      "ref": "XXVIII 1–6,12,16–18 & ep.",
+      "draft": false
+    },
+    {
+      "a": "kim-gaeul-xxviii",
+      "b": "kim-jiwon-liz-xxviii",
+      "type": "friend",
+      "label": "Group colleagues and supportive teammates",
+      "ref": "XXVIII 1–6,12,16–18 & ep.",
+      "draft": false
+    },
+    {
+      "a": "kim-gaeul-xxviii",
+      "b": "lee-hyunseo-leeseo-xxviii",
+      "type": "friend",
+      "label": "Group colleagues and supportive teammates",
+      "ref": "XXVIII 1–6,12,16–18 & ep.",
+      "draft": false
+    },
+    {
+      "a": "jang-wonyoung-xxviii",
+      "b": "naoi-rei-xxviii",
+      "type": "friend",
+      "label": "Group colleagues and supportive teammates",
+      "ref": "XXVIII 1–6,12,16–18 & ep.",
+      "draft": false
+    },
+    {
+      "a": "jang-wonyoung-xxviii",
+      "b": "kim-jiwon-liz-xxviii",
+      "type": "friend",
+      "label": "Group colleagues and supportive teammates",
+      "ref": "XXVIII 1–6,12,16–18 & ep.",
+      "draft": false
+    },
+    {
+      "a": "jang-wonyoung-xxviii",
+      "b": "lee-hyunseo-leeseo-xxviii",
+      "type": "friend",
+      "label": "Group colleagues and supportive teammates",
+      "ref": "XXVIII 1–6,12,16–18 & ep.",
+      "draft": false
+    },
+    {
+      "a": "naoi-rei-xxviii",
+      "b": "kim-jiwon-liz-xxviii",
+      "type": "friend",
+      "label": "Group colleagues and supportive teammates",
+      "ref": "XXVIII 1–6,12,16–18 & ep.",
+      "draft": false
+    },
+    {
+      "a": "naoi-rei-xxviii",
+      "b": "lee-hyunseo-leeseo-xxviii",
+      "type": "friend",
+      "label": "Group colleagues and supportive teammates",
+      "ref": "XXVIII 1–6,12,16–18 & ep.",
+      "draft": false
+    },
+    {
+      "a": "kim-jiwon-liz-xxviii",
+      "b": "lee-hyunseo-leeseo-xxviii",
+      "type": "friend",
+      "label": "Group colleagues and supportive teammates",
+      "ref": "XXVIII 1–6,12,16–18 & ep.",
+      "draft": false
+    },
+    {
+      "a": "kim-jiwon-liz-xxviii",
+      "b": "muhammad-danish-rahman-xxviii",
+      "type": "friend",
+      "label": "Music-equipment session and ongoing friendship after his return to Singapore; future expansion opportunity, no established romance",
+      "ref": "XXVIII 10,15–16,18 & ep.",
+      "draft": false
+    },
+    {
+      "a": "moon-seongho-xxviii",
+      "b": "muhammad-danish-rahman-xxviii",
+      "type": "work",
+      "label": "Community arts programme colleagues coordinating design and recording-equipment participation",
+      "ref": "XXVIII 10,18",
+      "draft": false
+    },
+    {
+      "a": "moon-seongho-xxviii",
+      "b": "han-somin-xxviii",
+      "type": "work",
+      "label": "Collaborates on accessible rehearsal/waiting-space design",
+      "ref": "XXVIII 8,14,16",
+      "draft": false
+    },
+    {
+      "a": "moon-seongho-xxviii",
+      "b": "community-arts-team-xxviii",
+      "type": "work",
+      "label": "Designs improved programme spaces with organisers and participants",
+      "ref": "XXVIII 7–8,14,16,18",
+      "draft": false
+    },
+    {
+      "a": "muhammad-danish-rahman-xxviii",
+      "b": "community-arts-team-xxviii",
+      "type": "work",
+      "label": "Helps with recording-equipment demonstration and participant sessions",
+      "ref": "XXVIII 10,18",
+      "draft": false
+    },
+    {
+      "a": "han-somin-xxviii",
+      "b": "community-arts-team-xxviii",
+      "type": "work",
+      "label": "Access and participant consultation",
+      "ref": "XXVIII 8,14,16",
+      "draft": false
+    },
+    {
+      "a": "an-yujin-xxii",
+      "b": "community-arts-team-xxviii",
+      "type": "work",
+      "label": "Arts showcase guest and voluntary practical design feedback",
+      "ref": "XXVIII 7–8,18",
+      "draft": false
+    },
+    {
+      "a": "kim-jiwon-liz-xxviii",
+      "b": "community-arts-team-xxviii",
+      "type": "work",
+      "label": "Participates in music recording session and exchanges equipment information",
+      "ref": "XXVIII 10,15–16,18",
+      "draft": false
+    },
+    {
+      "a": "an-yujin-xxii",
+      "b": "jimin",
+      "type": "work",
+      "label": "Fellow group leaders exchange practical professional advice during event",
+      "ref": "XXVIII 13",
+      "draft": false
+    },
+    {
+      "a": "an-yujin-xxii",
+      "b": "kwon-eunbi-xxviii",
+      "type": "past",
+      "label": "Former IZ*ONE colleague; enduring gratitude and professional encouragement",
+      "ref": "XXVIII pro.,4,11",
+      "draft": false
+    },
+    {
+      "a": "an-yujin-xxii",
+      "b": "sakura-xxii",
+      "type": "past",
+      "label": "Former IZ*ONE colleague; reassurance during Yujin’s transition",
+      "ref": "XXVIII pro.",
+      "draft": false
+    },
+    {
+      "a": "an-yujin-xxii",
+      "b": "izone-friends-xxviii",
+      "type": "past",
+      "label": "Former group colleagues and enduring group-chat friendship",
+      "ref": "XXVIII pro.,4",
+      "draft": false
+    },
+    {
+      "a": "jang-wonyoung-xxviii",
+      "b": "kwon-eunbi-xxviii",
+      "type": "past",
+      "label": "Former IZ*ONE colleague; enduring gratitude and professional encouragement",
+      "ref": "XXVIII pro.,4",
+      "draft": false
+    },
+    {
+      "a": "jang-wonyoung-xxviii",
+      "b": "sakura-xxii",
+      "type": "past",
+      "label": "Former IZ*ONE colleague; reassurance during Yujin’s transition",
+      "ref": "XXVIII pro.",
+      "draft": false
+    },
+    {
+      "a": "jang-wonyoung-xxviii",
+      "b": "izone-friends-xxviii",
+      "type": "past",
+      "label": "Former group colleagues and enduring group-chat friendship",
+      "ref": "XXVIII pro.,4",
+      "draft": false
+    },
+    {
+      "a": "an-yujin-xxii",
+      "b": "ive-team-xxviii",
+      "type": "work",
+      "label": "Coordinates group rehearsals, stage work and individual opportunities",
+      "ref": "XXVIII 1–6,10–17",
+      "draft": false
+    },
+    {
+      "a": "kim-gaeul-xxviii",
+      "b": "ive-team-xxviii",
+      "type": "work",
+      "label": "Coordinates group rehearsals, stage work and individual opportunities",
+      "ref": "XXVIII 1–6,10–17",
+      "draft": false
+    },
+    {
+      "a": "jang-wonyoung-xxviii",
+      "b": "ive-team-xxviii",
+      "type": "work",
+      "label": "Coordinates group rehearsals, stage work and individual opportunities",
+      "ref": "XXVIII 1–6,10–17",
+      "draft": false
+    },
+    {
+      "a": "naoi-rei-xxviii",
+      "b": "ive-team-xxviii",
+      "type": "work",
+      "label": "Coordinates group rehearsals, stage work and individual opportunities",
+      "ref": "XXVIII 1–6,10–17",
+      "draft": false
+    },
+    {
+      "a": "kim-jiwon-liz-xxviii",
+      "b": "ive-team-xxviii",
+      "type": "work",
+      "label": "Coordinates group rehearsals, stage work and individual opportunities",
+      "ref": "XXVIII 1–6,10–17",
+      "draft": false
+    },
+    {
+      "a": "lee-hyunseo-leeseo-xxviii",
+      "b": "ive-team-xxviii",
+      "type": "work",
+      "label": "Coordinates group rehearsals, stage work and individual opportunities",
+      "ref": "XXVIII 1–6,10–17",
+      "draft": false
+    },
+    {
+      "a": "an-yujin-xxii",
+      "b": "yujin-family-xxviii",
+      "type": "family",
+      "label": "Trusted family support during new beginning",
+      "ref": "XXVIII pro.,2",
+      "draft": false
+    },
+    {
+      "a": "moon-seongho-xxviii",
+      "b": "seongho-sister-xxviii",
+      "type": "family",
+      "label": "Sibling relationship and early community-music memories",
+      "ref": "XXVIII 8,13",
+      "draft": false
+    },
+    {
+      "a": "muhammad-danish-rahman-xxviii",
+      "b": "danish-family-xxviii",
+      "type": "family",
+      "label": "Singaporean home and familiar family life",
+      "ref": "XXVIII 10,18",
       "draft": false
     }
   ],
